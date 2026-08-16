@@ -129,6 +129,8 @@ class DeepBackbone:
     def __init__(self, embedding_dim: int = 128, weights_path: str | None = None):
         self.embedding_dim = embedding_dim
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if self.device.type == "cpu":
+            torch.set_num_threads(1)
         
         # Instantiate PyTorch EfficientNet-B0 model
         self.model = BoneTumorEfficientNetB0(num_binary_classes=2, embedding_dim=embedding_dim)
