@@ -1,10 +1,8 @@
 services:
   - type: web
-    name: osteoxai-diagnostic-suite
+    name: osteoxai
     env: docker
     plan: free
     dockerfilePath: Dockerfile
-    healthCheckPath: /api/cases
-    envVars:
-      - key: PORT
-        value: 8000
+    healthCheckPath: /health
+    autoDeploy: true

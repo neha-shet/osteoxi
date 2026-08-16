@@ -1,103 +1,65 @@
-# 🚀 OsteoXAI Production Deployment Guide
+# 🚀 OsteoXAI: Render Cloud Deployment Guide
 
-This guide covers all methods to deploy the **OsteoXAI Bone Cancer Diagnostic Suite** to the cloud or share it publicly.
-
----
-
-## ⚡ 1. Instant Public Access (Active Now)
-
-A secure public tunnel is currently live:
-- **Public URL**: `https://famous-llamas-hear.loca.lt`
-- **Tunnel Password / IP** *(if prompted by localtunnel)*: `49.37.163.111`
-- **Local Workstation**: `http://localhost:8000`
-- **Local Network (LAN)**: `http://192.168.29.239:8000`
+This guide walks you through deploying the **OsteoXAI — Hybrid Explainable AI for Bone Tumor X-ray Analysis** suite as a Docker Web Service on **Render.com** directly from your **GitHub** repository.
 
 ---
 
-## 🤗 2. Deploy to Hugging Face Spaces (Free 24/7 AI Cloud Hosting)
+## 🏗️ Architecture on Render
 
-Hugging Face Spaces is the recommended platform for hosting PyTorch and Medical AI applications with free CPU/T4 GPU tiers.
-
-### Option A: Using Web UI
-1. Go to [huggingface.co/new-space](https://huggingface.co/new-space).
-2. Set Space Name: `osteo-xai-diagnostic-suite`.
-3. Select License: `MIT` or `Apache 2.0`.
-4. Select Space SDK: **Docker** (Blank).
-5. Click **Create Space**.
-6. Upload the following files/folders from this project:
-   - `Dockerfile`
-   - `requirements.txt`
-   - `backend/`
-   - `frontend/`
-   - `README.md`
-7. Hugging Face will automatically build the container and launch your app with a public URL:
-   `https://huggingface.co/spaces/<your-username>/osteo-xai-diagnostic-suite`
-
-### Option B: Using Git
-```bash
-git init
-git remote add origin https://huggingface.co/spaces/<YOUR_USERNAME>/osteo-xai-diagnostic-suite
-git add Dockerfile requirements.txt backend frontend README.md .dockerignore
-git commit -m "Deploy OsteoXAI Diagnostic Suite"
-git push origin main
-```
+- **Source Code**: GitHub Repository (`main` branch).
+- **Environment**: Docker (`Dockerfile`).
+- **Backend**: FastAPI with PyTorch EfficientNet-B0 + Haralick Radiomics Engine + Grad-CAM++ Visual Explainability.
+- **Frontend**: Custom Glassmorphic PACS Workstation (`frontend/`) served automatically at `/`.
+- **Health Check Endpoint**: `/health` (returns JSON status).
+- **Port**: Dynamically bound to Render's `$PORT` environment variable.
 
 ---
 
-## ☁️ 3. Deploy to Render (One-Click Free Web Service)
+## 📋 Step 1: Push Your Local Code to GitHub
 
-This repository includes a pre-configured `render.yaml` blueprint.
+1. Go to **[github.com/new](https://github.com/new)** and create a new repository:
+   - **Repository Name**: `osteoxai`
+   - **Visibility**: Public (or Private)
+   - Do **NOT** initialize with a README, .gitignore, or license (these already exist locally).
 
-1. Push your repository to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit for OsteoXAI"
-   git branch -M main
-   git remote add origin https://github.com/<YOUR_USERNAME>/osteo-xai-system.git
+2. In your PowerShell terminal in the project directory (`c:\Users\motilal\.gemini\antigravity-ide\scratch\osteo_xai_system`), run:
+   ```powershell
+   git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/osteoxai.git
    git push -u origin main
    ```
-2. Log in to [Render.com](https://render.com).
-3. Click **New +** -> **Web Service** -> Connect your GitHub repo.
-4. Select **Docker** environment.
-5. Set Health Check Path: `/api/cases`.
-6. Click **Create Web Service**. Render will automatically build the image and assign a public `https://<service-name>.onrender.com` domain.
 
 ---
 
-## 🐳 4. Deploy Anywhere with Docker
+## 🌐 Step 2: Connect and Deploy on Render
 
-### Build and Run Locally / on VPS
-```bash
-# Build the Docker image
-docker build -t osteoxai:latest .
-
-# Run container on port 8000
-docker run -d -p 8000:8000 --name osteoxai_app osteoxai:latest
-
-# Or using Docker Compose
-docker compose up -d --build
-```
-
-### Deploy to AWS ECS / GCP Cloud Run / DigitalOcean
-```bash
-# Tag for Google Cloud Artifact Registry / AWS ECR
-docker tag osteoxai:latest gcr.io/<PROJECT_ID>/osteoxai:latest
-docker push gcr.io/<PROJECT_ID>/osteoxai:latest
-
-# Deploy on Cloud Run
-gcloud run deploy osteoxai-service \
-  --image gcr.io/<PROJECT_ID>/osteoxai:latest \
-  --platform managed \
-  --allow-unauthenticated \
-  --port 8000 \
-  --memory 2Gi
-```
+1. Open **[dashboard.render.com](https://dashboard.render.com)** and sign in with GitHub.
+2. Click the **New +** button in the top right and select **Web Service**.
+3. Select **Build and deploy from a Git repository** and click **Next**.
+4. Find and connect your **`osteoxai`** repository.
+5. Configure the service settings:
+   - **Name**: `osteoxai` (or your preferred subdomain)
+   - **Language / Runtime**: **Docker**
+   - **Branch**: `main`
+   - **Region**: Choose the region closest to you (e.g., Singapore, Frankfurt, Oregon, Ohio)
+   - **Instance Type**: **Free**
+   - **Health Check Path**: `/health`
+6. Click **Create Web Service**.
 
 ---
 
-## 🛠️ Configuration & Port Management
+## ⏱️ Step 3: Build & Live URL
 
-OsteoXAI automatically respects standard cloud environment variables:
-- `PORT`: Configurable port number (defaults to `8000`, automatically set by Render/Heroku/Cloud Run).
-- `PYTHONUNBUFFERED=1`: Real-time streaming logs.
+Render will automatically:
+1. Pull your GitHub repository.
+2. Build the lightweight Docker image (`python:3.10-slim`).
+3. Install PyTorch, Torchvision, Scikit-image, and FastAPI dependencies.
+4. Verify the container with the `/health` endpoint probe.
+5. Launch your app at your permanent HTTPS URL:
+   **`https://osteoxai.onrender.com`**
+
+---
+
+## ⚙️ Maintenance & Updates
+
+- **Automatic Deployments**: Any future `git push origin main` to GitHub will automatically trigger Render to rebuild and deploy your application seamlessly with zero downtime.
+- **Zero Localhost/Tunnel Dependency**: Visitors access your app directly in any browser with full Grad-CAM++ and upload support. No local computer is required to stay on.

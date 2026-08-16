@@ -69,6 +69,19 @@ CURRENT_SESSION: dict[str, Any] = {
 class CounterfactualRequest(BaseModel):
     adjusted_features: Dict[str, float]
 
+@app.get("/health")
+@app.get("/api/health")
+async def health_check():
+    """
+    Dedicated lightweight health check endpoint for cloud monitoring & Render probes.
+    """
+    return {
+        "status": "healthy",
+        "service": "OsteoXAI Intelligence Suite",
+        "model_loaded": deep_backbone.model is not None,
+        "device": str(deep_backbone.device)
+    }
+
 @app.get("/api/cases")
 async def get_clinical_cases():
     """Return list of preset clinical benchmark cases with thumbnails."""
