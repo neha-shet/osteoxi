@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+.vscode/
+*.zip
+BTXRD.zip
+osteo_xai_system.zip
+raw_btxrd/
+dataset/
+diagnostic_gradcam_evaluation.png
+test_*.png
+.system_generated/

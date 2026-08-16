@@ -1,0 +1,20 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets and Archives
+*.zip
+BTXRD.zip
+osteo_xai_system.zip
+raw_btxrd/
+dataset/
+
+# IDE and Logs
+.vscode/
+.idea/
+*.log
+.system_generated/
