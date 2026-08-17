@@ -156,7 +156,7 @@ class DeepBackbone:
         # Initialize Multi-Scale Grad-CAM++ engine attached to features[8] and features[5]
         self.gradcam_pp = GradCAMPlusPlus(self.model, target_layer=self.model.target_layer, mid_layer=None)
 
-    def preprocess_image(self, image_np: np.ndarray) -> tuple[torch.Tensor, tuple[int, int]]:
+    def preprocess_image(self, image_np: np.ndarray) -> tuple[torch.Tensor, dict]:
         """
         Convert raw NumPy image to normalized PyTorch tensor [1, 3, 224, 224] using canonical letterbox preprocessing.
         """
@@ -165,7 +165,7 @@ class DeepBackbone:
         except ImportError:
             from backend.preprocessing import preprocess_xray_tensor
         tensor, _, meta = preprocess_xray_tensor(image_np, target_size=224, device=self.device)
-        return tensor, meta["orig_shape"]
+        return tensor, meta
 
     def extract_bone_mask(self, image_np: np.ndarray) -> np.ndarray:
         """
@@ -185,7 +185,7 @@ class DeepBackbone:
         bone_filled = ndimage.binary_fill_holes(bone_bin)
         bone_closed = morphology.closing(bone_filled, morphology.disk(max(2, int(min(H, W) * 0.02))))
 
-        # Border suppression (suppress 5% outermost border where text labels / radiopaque markers exist)
+        # Border suppression (suppress 4% outermost border where text labels / radiopaque markers exist)
         border_mask = np.ones((H, W), dtype=np.float32)
         by = int(0.04 * H)
         bx = int(0.04 * W)
@@ -203,7 +203,7 @@ class DeepBackbone:
         """
         Forward pass through EfficientNet-B0 producing feature maps and dense embedding.
         """
-        tensor, orig_shape = self.preprocess_image(image_np)
+        tensor, meta = self.preprocess_image(image_np)
         
         with torch.no_grad():
             full_out = self.model.forward_full(tensor)
@@ -226,18 +226,20 @@ class DeepBackbone:
             "conv_features": conv_features,
             "binary_probabilities": binary_probs,
             "multi_probabilities": multi_probs,
-            "orig_shape": orig_shape,
+            "orig_shape": meta["orig_shape"],
+            "meta": meta,
             "is_tumor_pred": bool(binary_probs[1] >= 0.5),
             "tumor_confidence": float(binary_probs[1])
         }
 
-    def compute_saliency_and_cam(self, image_np: np.ndarray, target_weights: np.ndarray | None = None, class_idx: int | None = None) -> dict:
+    def compute_saliency_and_cam(self, image_np: np.ndarray, target_weights: np.ndarray | None = None, class_idx: int | None = None, rad_dict: dict | None = None) -> dict:
         """
         Compute genuine PyTorch Grad-CAM, Grad-CAM++, and Saliency heatmaps
-        using the hooked convolutional features of EfficientNet-B0 features[8].
+        using the hooked convolutional features of EfficientNet-B0 features[8]
+        with exact inverse letterbox coordinate alignment.
         """
-        tensor, orig_shape = self.preprocess_image(image_np)
-        H, W = orig_shape
+        tensor, meta = self.preprocess_image(image_np)
+        H, W = meta["orig_shape"]
 
         # Extract anatomical bone mask
         bone_mask = self.extract_bone_mask(image_np)
@@ -262,22 +264,40 @@ class DeepBackbone:
                 "multi_probabilities": fwd["multi_probabilities"]
             }
 
-        # Generate true Grad-CAM and Grad-CAM++ using target layer gradients
+        # Generate true Grad-CAM and Grad-CAM++ in canonical letterbox space (224x224)
         cam_result = self.gradcam_pp.generate(
             input_tensor=tensor,
             target_class=class_idx,
-            orig_size=(H, W),
-            mask=bone_mask
+            orig_size=(224, 224)
         )
 
-        grad_cam_map = cam_result["grad_cam"]
-        grad_cam_pp_map = cam_result["grad_cam_pp"]
-        saliency_map = cam_result["saliency"]
+        try:
+            from preprocessing import unpad_cam_to_original
+        except ImportError:
+            from backend.preprocessing import unpad_cam_to_original
+
+        # Unpad back to original aspect ratio and geometry
+        grad_cam_map = unpad_cam_to_original(cam_result["grad_cam"], meta)
+        grad_cam_pp_map = unpad_cam_to_original(cam_result["grad_cam_pp"], meta)
+        saliency_map = unpad_cam_to_original(cam_result["saliency"], meta)
+
+        # Apply anatomical bone mask to eliminate background air
+        if bone_mask is not None:
+            grad_cam_map *= (0.15 + 0.85 * bone_mask)
+            grad_cam_pp_map *= (0.15 + 0.85 * bone_mask)
+
+        # Normalize to [0, 1]
+        if np.max(grad_cam_map) > 1e-6:
+            grad_cam_map = (grad_cam_map - np.min(grad_cam_map)) / (np.max(grad_cam_map) - np.min(grad_cam_map) + 1e-8)
+        if np.max(grad_cam_pp_map) > 1e-6:
+            grad_cam_pp_map = (grad_cam_pp_map - np.min(grad_cam_pp_map)) / (np.max(grad_cam_pp_map) - np.min(grad_cam_pp_map) + 1e-8)
+        if np.max(saliency_map) > 1e-6:
+            saliency_map = (saliency_map - np.min(saliency_map)) / (np.max(saliency_map) - np.min(saliency_map) + 1e-8)
 
         return {
-            "grad_cam": grad_cam_map,
-            "grad_cam_pp": grad_cam_pp_map,
-            "saliency": saliency_map,
+            "grad_cam": np.clip(grad_cam_map, 0.0, 1.0),
+            "grad_cam_pp": np.clip(grad_cam_pp_map, 0.0, 1.0),
+            "saliency": np.clip(saliency_map, 0.0, 1.0),
             "embedding": fwd["embedding"],
             "gap": fwd["gap"],
             "binary_probabilities": fwd["binary_probabilities"],

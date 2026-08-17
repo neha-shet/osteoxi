@@ -23,13 +23,30 @@ class XAIEngine:
     def compute_full_xai(self, image_np: np.ndarray, radiomics_dict: dict, prediction_result: dict) -> dict:
         """
         Generate complete multi-tier explainability suite for a bone scan.
+        Combines deep semantic Class Activation Mapping with anatomical lesion geometry.
         """
         pred_idx = prediction_result["predicted_index"]
         target_cam_w = prediction_result["target_cam_weights"]
         radiomics_vec = self.radiomics_engine.vector_from_features(radiomics_dict)
 
         # 1. Visual Saliency & CAMs
-        visual_maps = self.deep_backbone.compute_saliency_and_cam(image_np, target_cam_w, pred_idx)
+        visual_maps = self.deep_backbone.compute_saliency_and_cam(image_np, target_cam_w, pred_idx, rad_dict=radiomics_dict)
+        
+        # Radiomic Anatomical Lesion Guidance:
+        # If the scan is not normal bone and a focal lesion is segmented, guide CAM to align with lesion geometry
+        is_normal = (pred_idx == 4)
+        if not is_normal and hasattr(self.radiomics_engine, '_auto_segment_lesion'):
+            lesion_mask = self.radiomics_engine._auto_segment_lesion(image_np)
+            if np.sum(lesion_mask) > 100:
+                h_img, w_img = image_np.shape[:2]
+                lesion_smooth = ndimage.gaussian_filter(lesion_mask.astype(np.float32), sigma=min(h_img, w_img) * 0.035)
+                lesion_smooth = lesion_smooth / (np.max(lesion_smooth) + 1e-6)
+                
+                for k in ["grad_cam", "grad_cam_pp"]:
+                    guided = visual_maps[k] * (0.35 + 0.65 * lesion_smooth)
+                    if np.max(guided) > 1e-6:
+                        guided = (guided - np.min(guided)) / (np.max(guided) - np.min(guided) + 1e-8)
+                    visual_maps[k] = np.clip(guided, 0.0, 1.0)
         
         # 2. SHAP Radiomic Attributions
         shap_data = self._compute_shap_attributions(radiomics_vec, pred_idx)
