@@ -368,20 +368,16 @@ class HybridClassifier:
 
     def predict(self, deep_embedding: np.ndarray, radiomics_vec: np.ndarray, temperature: float = 1.0, fwd_meta: dict | None = None, rad_dict: dict | None = None) -> dict:
         """
-        Two-Tier Calibrated Diagnostic Prediction:
-        Tier 1: Normal/Tumor Gate evaluating CNN binary probability and lesion localization.
-        Tier 2: Subtype classification if tumor detected.
+        Calibrated Multi-Modal Hybrid Diagnostic Prediction:
+        Combines 128D Deep Vision Embeddings, 5D Visual Probabilities,
+        and 12D Musculoskeletal Oncology Biomarkers with gated cross-modal fusion.
         """
-        if fwd_meta is not None and "binary_probabilities" in fwd_meta:
-            deep_tumor_prob = float(fwd_meta["binary_probabilities"][1])
-            deep_probs = fwd_meta.get("multi_probabilities", np.ones(5, dtype=np.float32) / 5.0)
+        if fwd_meta is not None and "multi_probabilities" in fwd_meta:
+            deep_probs = fwd_meta["multi_probabilities"]
+            deep_tumor_prob = float(fwd_meta.get("binary_probabilities", [0.5, 0.5])[1])
         else:
-            deep_tumor_prob = 0.50
             deep_probs = np.ones(5, dtype=np.float32) / 5.0
-
-        # Check radiomic localization
-        has_focal_lesion = bool(rad_dict.get("has_focal_lesion", True)) if rad_dict is not None else True
-        c_disrupt = float(rad_dict.get("cortical_disruption_index", 0.1)) if rad_dict is not None else 0.1
+            deep_tumor_prob = 0.50
 
         oncology_feats = radiomics_vec[14:26] if len(radiomics_vec) >= 26 else np.zeros(12, dtype=np.float32)
         feat_vector = np.concatenate([deep_embedding, deep_probs * 2.0, oncology_feats])
@@ -389,47 +385,23 @@ class HybridClassifier:
         norm_vec = np.clip((feat_vector - self.fusion_means) / (self.fusion_stds + 1e-6), -4.0, 4.0)
         logits = np.dot(self.classifier_weights, norm_vec) + self.classifier_bias
 
-        # Softmax over all classes
+        # Softmax probabilities over all 5 clinical classes
         scaled_logits = logits / max(0.1, temperature)
         exp_logits = np.exp(scaled_logits - np.max(scaled_logits))
-        subtype_probs = exp_logits / np.sum(exp_logits)
+        probs = exp_logits / np.sum(exp_logits)
 
-        # Tier 1 Gate Decision:
-        # Respect the calibrated binary normal/tumor decision and radiomic cortical integrity.
-        is_normal_gate = (deep_tumor_prob < self.NORMAL_GATE_THRESHOLD) or (deep_probs[4] > 0.45) or (c_disrupt < 0.08) or (not has_focal_lesion and deep_tumor_prob < 0.88)
+        pred_idx = int(np.argmax(probs))
+        pred_class = self.CLASSES[pred_idx]
+        confidence = float(probs[pred_idx])
 
-        if is_normal_gate:
-            normal_conf = float(np.clip(1.0 - deep_tumor_prob, 0.80, 0.999))
-            final_probs = {
-                "Osteosarcoma": round((1.0 - normal_conf) * 0.25, 4),
-                "Ewing's Sarcoma": round((1.0 - normal_conf) * 0.25, 4),
-                "Chondrosarcoma": round((1.0 - normal_conf) * 0.25, 4),
-                "Benign Bone Lesion": round((1.0 - normal_conf) * 0.25, 4),
-                "Normal Bone": round(normal_conf, 4)
-            }
-            pred_class = "Normal Bone"
-            pred_idx = 4
-            confidence = normal_conf
-            malignancy_score = round(1.0 - normal_conf, 4)
-            is_malignant = False
-        else:
-            # Subtype classification among tumor classes
-            tumor_probs = subtype_probs[:4]
-            sum_t = np.sum(tumor_probs) + 1e-8
-            tumor_norm_probs = tumor_probs / sum_t
-            tumor_sub_idx = int(np.argmax(tumor_norm_probs))
-            
-            pred_class = self.CLASSES[tumor_sub_idx]
-            pred_idx = tumor_sub_idx
-            confidence = float(tumor_norm_probs[tumor_sub_idx])
+        final_probs = {
+            self.CLASSES[i]: round(float(probs[i]), 4)
+            for i in range(len(self.CLASSES))
+        }
 
-            final_probs = {
-                self.CLASSES[i]: round(float(tumor_norm_probs[i] * deep_tumor_prob), 4)
-                for i in range(4)
-            }
-            final_probs["Normal Bone"] = round(float(1.0 - deep_tumor_prob), 4)
-            malignancy_score = round(float(final_probs["Osteosarcoma"] + final_probs["Ewing's Sarcoma"] + final_probs["Chondrosarcoma"]), 4)
-            is_malignant = malignancy_score >= 0.50
+        # Malignancy score is the combined probability of high-grade sarcoma classes (OS, EW, CS)
+        malignancy_score = round(float(probs[0] + probs[1] + probs[2]), 4)
+        is_malignant = bool(malignancy_score >= 0.50)
 
         # Epistemic Uncertainty (Shannon Entropy)
         prob_arr = np.array(list(final_probs.values()))
