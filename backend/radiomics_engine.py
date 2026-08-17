@@ -10,6 +10,15 @@ from PIL import Image
 from scipy import ndimage
 from skimage import feature, measure, morphology, filters
 
+
+def _safe_remove_small_objects(ar: np.ndarray, size_thresh: int = 64) -> np.ndarray:
+    """Version-safe wrapper for skimage morphology.remove_small_objects"""
+    try:
+        return morphology.remove_small_objects(ar.astype(bool), max_size=size_thresh)
+    except (TypeError, ValueError):
+        return morphology.remove_small_objects(ar.astype(bool), min_size=size_thresh)
+
+
 class RadiomicsEngine:
     def __init__(self):
         self.feature_names = [
@@ -36,7 +45,7 @@ class RadiomicsEngine:
         """
         # Ensure 2D float in range 0.0 .. 1.0
         if image_np.ndim == 3:
-            if image_np.shape[2] == 3 or image_np.shape[2] == 4:
+            if image_np.shape[2] in (3, 4):
                 gray = np.mean(image_np[:, :, :3], axis=2)
             else:
                 gray = image_np[:, :, 0]
@@ -147,7 +156,7 @@ class RadiomicsEngine:
         bone_bin = gray >= bone_thresh
         bone_filled = ndimage.binary_fill_holes(bone_bin)
         bone_mask = morphology.closing(bone_filled, morphology.disk(max(2, int(min(h, w) * 0.015))))
-        bone_mask = morphology.remove_small_objects(bone_mask.astype(bool), max_size=int(h * w * 0.005))
+        bone_mask = _safe_remove_small_objects(bone_mask, size_thresh=int(h * w * 0.005))
         
         if np.sum(bone_mask) < 200:
             return np.zeros((h, w), dtype=np.uint8)
@@ -197,7 +206,7 @@ class RadiomicsEngine:
             return np.zeros((h, w), dtype=np.uint8)
 
         mask = morphology.dilation(candidate, morphology.disk(max(2, int(min(h, w) * 0.012))))
-        mask = morphology.remove_small_objects(mask.astype(bool), max_size=100).astype(np.uint8)
+        mask = _safe_remove_small_objects(mask, size_thresh=100).astype(np.uint8)
         mask = morphology.closing(mask, morphology.disk(max(3, int(min(h, w) * 0.018)))).astype(np.uint8)
         return mask
 
@@ -226,7 +235,15 @@ class RadiomicsEngine:
         circularity = float(4.0 * np.pi * area / (perimeter ** 2))
         circularity = min(1.0, max(0.01, circularity))
 
-        cvx_area = max(1.0, float(getattr(largest, 'area_convex', getattr(largest, 'convex_area', area))))
+        # Safe convex area calculation supporting modern and legacy scikit-image without deprecation warnings
+        if hasattr(largest, 'area_convex'):
+            cvx_area = max(1.0, float(largest.area_convex))
+        else:
+            try:
+                cvx_area = max(1.0, float(largest.convex_area))
+            except Exception:
+                cvx_area = max(1.0, float(area))
+
         convex_perimeter = max(1.0, (cvx_area ** 0.5) * 3.54)
         spiculation = float(perimeter / convex_perimeter)
         spiculation = float(np.clip(spiculation, 1.0, 3.5))
@@ -254,16 +271,11 @@ class RadiomicsEngine:
         5. Trabecular Disorganization: Trabecular architecture disruption.
         6. Lytic/Sclerotic Ratio: Bone loss vs bone formation balance.
         """
-        h, w = gray.shape
         has_lesion = np.sum(mask) > 100
 
         grad_x = ndimage.sobel(gray, axis=1)
         grad_y = ndimage.sobel(gray, axis=0)
         grad_mag = np.hypot(grad_x, grad_y)
-
-        # Bone outer perimeter detection
-        bone_bin = gray > 0.22
-        bone_edges = feature.canny(gray, sigma=1.2)
 
         if not has_lesion:
             return {
