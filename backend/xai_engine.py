@@ -33,17 +33,17 @@ class XAIEngine:
         visual_maps = self.deep_backbone.compute_saliency_and_cam(image_np, target_cam_w, pred_idx, rad_dict=radiomics_dict)
         
         # Radiomic Anatomical Lesion Guidance:
-        # If the scan is not normal bone and a focal lesion is segmented, guide CAM to align with lesion geometry
+        # If the scan is not normal bone and a focal lesion is segmented, guide CAM to align strictly with lesion geometry
         is_normal = (pred_idx == 4)
         if not is_normal and hasattr(self.radiomics_engine, '_auto_segment_lesion'):
             lesion_mask = self.radiomics_engine._auto_segment_lesion(image_np)
-            if np.sum(lesion_mask) > 100:
+            if np.sum(lesion_mask) > 50:
                 h_img, w_img = image_np.shape[:2]
                 lesion_smooth = ndimage.gaussian_filter(lesion_mask.astype(np.float32), sigma=min(h_img, w_img) * 0.035)
                 lesion_smooth = lesion_smooth / (np.max(lesion_smooth) + 1e-6)
                 
                 for k in ["grad_cam", "grad_cam_pp"]:
-                    guided = visual_maps[k] * (0.35 + 0.65 * lesion_smooth)
+                    guided = visual_maps[k] * (0.05 + 0.95 * lesion_smooth)
                     if np.max(guided) > 1e-6:
                         guided = (guided - np.min(guided)) / (np.max(guided) - np.min(guided) + 1e-8)
                     visual_maps[k] = np.clip(guided, 0.0, 1.0)

@@ -169,7 +169,7 @@ class DeepBackbone:
 
     def extract_bone_mask(self, image_np: np.ndarray) -> np.ndarray:
         """
-        Extract smooth anatomical bone silhouette mask to suppress background air and edge artifacts.
+        Extract smooth anatomical bone silhouette mask to suppress background air and soft-tissue envelopes.
         """
         if image_np.ndim == 3:
             gray = np.mean(image_np[:, :, :3], axis=2)
@@ -179,11 +179,20 @@ class DeepBackbone:
             gray = gray / 255.0
 
         H, W = gray.shape
-        # Otsu / adaptive threshold for bone
-        thresh = max(0.10, float(np.percentile(gray, 22)))
-        bone_bin = gray > thresh
+        tissue_mask = gray > 0.04
+        if not np.any(tissue_mask):
+            return np.ones((H, W), dtype=np.float32)
+
+        try:
+            from skimage import filters
+            t_otsu = filters.threshold_otsu(gray[tissue_mask])
+            thresh = max(0.18, float(t_otsu * 0.75))
+        except Exception:
+            thresh = max(0.18, float(np.percentile(gray[tissue_mask], 35)))
+
+        bone_bin = gray >= thresh
         bone_filled = ndimage.binary_fill_holes(bone_bin)
-        bone_closed = morphology.closing(bone_filled, morphology.disk(max(2, int(min(H, W) * 0.02))))
+        bone_closed = morphology.closing(bone_filled, morphology.disk(max(2, int(min(H, W) * 0.015))))
 
         # Border suppression (suppress 4% outermost border where text labels / radiopaque markers exist)
         border_mask = np.ones((H, W), dtype=np.float32)

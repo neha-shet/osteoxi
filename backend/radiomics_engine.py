@@ -130,101 +130,75 @@ class RadiomicsEngine:
         """
         Accurate musculoskeletal lesion anomaly segmentation using multi-scale
         focal osteolysis, osteosclerosis, and intramedullary texture entropy detection.
+        Precisely isolates mineralized osseous bone columns without suppressing metaphyses.
         """
         h, w = gray.shape
-        # 1. Bone tissue envelope
-        bone_thresh = max(0.12, float(np.percentile(gray, 25)))
-        bone_bin = gray > bone_thresh
+        tissue_mask = gray > 0.04
+        if not np.any(tissue_mask):
+            return np.zeros((h, w), dtype=np.uint8)
+
+        # Otsu thresholding over tissue pixels isolates true cortical and trabecular bone from soft tissue
+        try:
+            t_otsu = filters.threshold_otsu(gray[tissue_mask])
+            bone_thresh = max(0.18, float(t_otsu * 0.75))
+        except Exception:
+            bone_thresh = max(0.18, float(np.percentile(gray[tissue_mask], 35)))
+
+        bone_bin = gray >= bone_thresh
         bone_filled = ndimage.binary_fill_holes(bone_bin)
-        bone_filled = morphology.closing(bone_filled, morphology.disk(6))
+        bone_mask = morphology.closing(bone_filled, morphology.disk(max(2, int(min(h, w) * 0.015))))
+        bone_mask = morphology.remove_small_objects(bone_mask.astype(bool), max_size=int(h * w * 0.005))
         
-        if np.sum(bone_filled) < 200:
+        if np.sum(bone_mask) < 200:
             return np.zeros((h, w), dtype=np.uint8)
 
-        # Border mask
-        border_mask = np.ones((h, w), dtype=np.float32)
-        b_size = int(0.08 * min(h, w))
-        border_mask[:b_size, :] = 0.0
-        border_mask[-b_size:, :] = 0.0
-        border_mask[:, :b_size] = 0.0
-        border_mask[:, -b_size:] = 0.0
-        border_mask = ndimage.gaussian_filter(border_mask, sigma=4)
+        # Inner border mask (suppress outer 5% image boundaries)
+        inner_mask = np.zeros((h, w), dtype=bool)
+        by = int(h * 0.05)
+        bx = int(w * 0.05)
+        inner_mask[by:h-by, bx:w-bx] = True
+        b_mask_clean = bone_mask & inner_mask
 
-        # Dominant bone component isolation
-        labeled_bones = measure.label(bone_filled)
-        regions = measure.regionprops(labeled_bones)
-        if not regions:
+        if np.sum(b_mask_clean) < 200:
             return np.zeros((h, w), dtype=np.uint8)
 
-        regions_sorted = sorted(regions, key=lambda r: r.area, reverse=True)
-        candidate_bones = [r for r in regions_sorted if r.area >= 0.15 * regions_sorted[0].area]
+        bone_pixels = gray.copy()
+        bone_pixels[~b_mask_clean] = np.median(gray[b_mask_clean])
 
-        total_lesion_response = np.zeros((h, w), dtype=np.float32)
+        # 2D Gaussian background envelope of bone column
+        bg_bone = ndimage.gaussian_filter(bone_pixels, sigma=(max(6, int(h * 0.04)), max(3, int(w * 0.02))))
+        
+        # 1. Focal lytic cavity (dark osteolytic defect inside bright bone)
+        lytic_cavity = np.maximum(0, bg_bone - bone_pixels) * b_mask_clean
+        
+        # 2. Focal blastic matrix (bright osteoblastic/sclerotic reaction)
+        blastic_matrix = np.maximum(0, bone_pixels - bg_bone) * b_mask_clean
+        
+        # 3. Local variance along bone column
+        local_mean = ndimage.uniform_filter(bone_pixels, size=max(5, int(min(h, w) * 0.035)))
+        local_sqr = ndimage.uniform_filter(bone_pixels**2, size=max(5, int(min(h, w) * 0.035)))
+        local_var = np.maximum(0, local_sqr - local_mean**2) * b_mask_clean
 
-        for bone_prop in candidate_bones:
-            b_mask = (labeled_bones == bone_prop.label) & (border_mask > 0.5)
-            if np.sum(b_mask) < 400:
-                continue
+        # 4. Gradient response at lesion/cortical margins
+        grad_mag = ndimage.gaussian_gradient_magnitude(bone_pixels, sigma=1.8) * b_mask_clean
 
-            bone_pixels = gray.copy()
-            bone_pixels[~b_mask] = np.mean(gray[b_mask])
+        # Composite anomaly response across epiphysis, metaphysis, and diaphysis
+        total_lesion_response = (4.5 * lytic_cavity + 3.0 * blastic_matrix + 2.5 * local_var + 2.0 * grad_mag)
+        anomaly_smooth = ndimage.gaussian_filter(total_lesion_response, sigma=max(3, int(min(h, w) * 0.015))) * b_mask_clean
 
-            # 1D vertical smooth along diaphysis (preserves continuous medullary shaft)
-            bone_smooth_y = ndimage.gaussian_filter1d(bone_pixels, sigma=20, axis=0)
-            
-            # Focal lytic cavity = focal darkening relative to vertical shaft
-            lytic_cavity = np.maximum(0, bone_smooth_y - bone_pixels) * b_mask
-            
-            # Focal blastic matrix = focal brightening relative to vertical shaft
-            blastic_matrix = np.maximum(0, bone_pixels - bone_smooth_y) * b_mask
-            
-            # Local variance along perpendicular direction
-            local_mean = ndimage.uniform_filter(bone_pixels, size=15)
-            local_sqr = ndimage.uniform_filter(bone_pixels**2, size=15)
-            local_var = np.maximum(0, local_sqr - local_mean**2) * b_mask
-
-            y_indices = np.where(np.any(b_mask, axis=1))[0]
-            joint_supp = np.ones((h, w), dtype=np.float32)
-            if len(y_indices) > 20:
-                top_y = y_indices[0]
-                bot_y = y_indices[-1]
-                b_len = bot_y - top_y
-                top_cutoff = top_y + int(b_len * 0.16)
-                for y_i in range(top_y, min(h, top_cutoff)):
-                    factor = (y_i - top_y) / (b_len * 0.16)
-                    joint_supp[y_i, :] *= (factor ** 2.0)
-                bot_cutoff = bot_y - int(b_len * 0.16)
-                for y_i in range(max(0, bot_cutoff), min(h, bot_y + 1)):
-                    factor = (bot_y - y_i) / (b_len * 0.16)
-                    joint_supp[y_i, :] *= (factor ** 2.0)
-
-            bone_lesion_score = (
-                5.0 * lytic_cavity + 
-                3.0 * blastic_matrix + 
-                2.5 * local_var
-            ) * b_mask * joint_supp
-
-            total_lesion_response += bone_lesion_score
-
-        anomaly_smooth = ndimage.gaussian_filter(total_lesion_response, sigma=5)
-
-        med_val = np.median(anomaly_smooth[bone_filled]) if np.any(bone_filled) else 0.0
-        max_val = np.max(anomaly_smooth[bone_filled]) if np.any(bone_filled) else 0.0
-        contrast = max_val - med_val
-
-        # If peak focal anomaly is low, image is normal physiological bone without focal neoplasm
-        if max_val < 0.55 or contrast < 0.50:
+        p_max = np.max(anomaly_smooth)
+        if p_max < 0.25:
             return np.zeros((h, w), dtype=np.uint8)
 
-        thresh = med_val + 0.65 * contrast
-        candidate = (anomaly_smooth > thresh) & (total_lesion_response > 0.05)
+        thresh = p_max * 0.50
+        candidate = (anomaly_smooth >= thresh) & b_mask_clean
 
-        if np.sum(candidate) < 200:
+        if np.sum(candidate) < 80:
             return np.zeros((h, w), dtype=np.uint8)
 
-        mask = morphology.dilation(candidate, morphology.disk(4))
-        mask = morphology.remove_small_objects(mask.astype(bool), max_size=200).astype(np.uint8)
-        mask = morphology.closing(mask, morphology.disk(6)).astype(np.uint8)
+        mask = morphology.dilation(candidate, morphology.disk(max(2, int(min(h, w) * 0.012))))
+        mask = morphology.remove_small_objects(mask.astype(bool), max_size=100).astype(np.uint8)
+        mask = morphology.closing(mask, morphology.disk(max(3, int(min(h, w) * 0.018)))).astype(np.uint8)
         return mask
 
     def _calc_morphology(self, mask: np.ndarray, gray: np.ndarray) -> dict:
