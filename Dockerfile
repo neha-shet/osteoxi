@@ -2,13 +2,14 @@
 # Built for Render (Docker Web Service), Railway, AWS ECS, GCP Cloud Run & Local Docker
 FROM python:3.10-slim
 
-# Set environment variables
+# Set environment variables for headless execution and cache locations
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000 \
-    HOME=/home/appuser
+    MPLCONFIGDIR=/tmp/matplotlib \
+    TORCH_HOME=/tmp/torch
 
-WORKDIR $HOME/app
+WORKDIR /app
 
 # Install system runtime dependencies for computer vision and image processing
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -18,23 +19,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Create non-root user for cloud container security
-RUN useradd -m -u 1000 appuser
-
-# Copy requirements and install python packages
+# Copy requirements and install lightweight CPU python packages
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
 # Copy application backend, frontend, and pretrained weights
-COPY --chown=appuser:appuser backend/ ./backend/
-COPY --chown=appuser:appuser frontend/ ./frontend/
-COPY --chown=appuser:appuser README.md .
+COPY backend/ ./backend/
+COPY frontend/ ./frontend/
+COPY README.md .
 
-# Switch to non-root user
-USER appuser
-
-# Expose standard cloud ports (8000 default, 10000 Render standard)
+# Expose standard cloud ports
 EXPOSE 8000 10000
 
 # Container Healthcheck probing the dedicated lightweight /health endpoint
