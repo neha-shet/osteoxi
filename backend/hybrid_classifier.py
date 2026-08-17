@@ -418,7 +418,7 @@ class HybridClassifier:
 
         # Malignancy score is the combined probability of high-grade sarcoma classes (OS, EW, CS)
         malignancy_score = round(float(probs[0] + probs[1] + probs[2]), 4)
-        is_malignant = bool(malignancy_score >= 0.50)
+        is_malignant = malignancy_score >= 0.50
 
         # Epistemic Uncertainty (Shannon Entropy)
         prob_arr = np.array(list(final_probs.values()))

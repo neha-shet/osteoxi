@@ -149,7 +149,7 @@ class RadiomicsEngine:
         # Otsu thresholding over tissue pixels isolates true cortical and trabecular bone from soft tissue
         try:
             t_otsu = float(filters.threshold_otsu(gray[tissue_mask]))
-            bone_thresh = max(0.18, float(t_otsu * 0.75))
+            bone_thresh = max(0.18, t_otsu * 0.75)
         except Exception:
             bone_thresh = max(0.18, float(np.percentile(gray[tissue_mask], 35)))
 
@@ -229,10 +229,10 @@ class RadiomicsEngine:
         largest = max(props, key=lambda p: p.area)
         area: float = float(largest.area)
         perimeter: float = max(1.0, float(largest.perimeter))
-        area_ratio: float = float(area / total_pixels)
+        area_ratio: float = area / total_pixels
 
         # Circularity = 4 * pi * Area / Perimeter^2
-        circularity: float = float(4.0 * np.pi * area / (perimeter ** 2))
+        circularity: float = 4.0 * np.pi * area / (perimeter ** 2)
         circularity = min(1.0, max(0.01, circularity))
 
         # Safe convex area calculation supporting modern and legacy scikit-image without deprecation warnings
@@ -244,13 +244,13 @@ class RadiomicsEngine:
             except Exception:
                 cvx_area = max(1.0, area)
 
-        convex_perimeter: float = max(1.0, float((cvx_area ** 0.5) * 3.54))
-        spiculation: float = float(perimeter / convex_perimeter)
-        spiculation = float(np.clip(spiculation, 1.0, 3.5))
+        convex_perimeter: float = max(1.0, (cvx_area ** 0.5) * 3.54)
+        spiculation: float = perimeter / convex_perimeter
+        spiculation = min(3.5, max(1.0, spiculation))
 
         solidity: float = float(largest.solidity)
         eccentricity: float = float(largest.eccentricity)
-        convexity: float = float(area / cvx_area)
+        convexity: float = area / cvx_area
 
         return {
             "lesion_area_ratio": round(area_ratio, 4),
