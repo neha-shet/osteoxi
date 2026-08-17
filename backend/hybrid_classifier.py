@@ -368,16 +368,22 @@ class HybridClassifier:
 
     def predict(self, deep_embedding: np.ndarray, radiomics_vec: np.ndarray, temperature: float = 1.0, fwd_meta: dict | None = None, rad_dict: dict | None = None) -> dict:
         """
-        Calibrated Multi-Modal Hybrid Diagnostic Prediction:
-        Combines 128D Deep Vision Embeddings, 5D Visual Probabilities,
-        and 12D Musculoskeletal Oncology Biomarkers with gated cross-modal fusion.
+        Log-Linear Geometric Consensus Diagnostic Prediction:
+        Combines PyTorch Deep Vision Multi-Class Probabilities with Multi-Modal
+        Radiomics Fusion Head via geometric mean ensemble and physiological normal anchoring.
         """
         if fwd_meta is not None and "multi_probabilities" in fwd_meta:
             deep_probs = fwd_meta["multi_probabilities"]
-            deep_tumor_prob = float(fwd_meta.get("binary_probabilities", [0.5, 0.5])[1])
+            deep_binary = fwd_meta.get("binary_probabilities", np.array([0.5, 0.5], dtype=np.float32))
+            deep_tumor_prob = float(deep_binary[1])
+            deep_norm_prob = float(deep_binary[0])
         else:
             deep_probs = np.ones(5, dtype=np.float32) / 5.0
             deep_tumor_prob = 0.50
+            deep_norm_prob = 0.50
+
+        p_norm_multi = float(deep_probs[4])
+        p_ben_multi = float(deep_probs[3])
 
         oncology_feats = radiomics_vec[14:26] if len(radiomics_vec) >= 26 else np.zeros(12, dtype=np.float32)
         feat_vector = np.concatenate([deep_embedding, deep_probs * 2.0, oncology_feats])
@@ -385,10 +391,21 @@ class HybridClassifier:
         norm_vec = np.clip((feat_vector - self.fusion_means) / (self.fusion_stds + 1e-6), -4.0, 4.0)
         logits = np.dot(self.classifier_weights, norm_vec) + self.classifier_bias
 
-        # Softmax probabilities over all 5 clinical classes
+        # Softmax probabilities over multi-modal radiomics fusion head
         scaled_logits = logits / max(0.1, temperature)
         exp_logits = np.exp(scaled_logits - np.max(scaled_logits))
-        probs = exp_logits / np.sum(exp_logits)
+        fusion_probs = exp_logits / np.sum(exp_logits)
+
+        # Log-linear geometric consensus ensemble (50% Deep Vision CNN + 50% Multi-Modal Radiomics)
+        log_probs = 0.50 * np.log(np.clip(deep_probs, 1e-7, 1.0)) + 0.50 * np.log(np.clip(fusion_probs, 1e-7, 1.0))
+
+        # Physiological Normal Consensus Anchoring:
+        # If binary CNN indicates normal bone (>= 50%) AND multi-class normal >= benign:
+        if deep_norm_prob >= 0.50 and p_norm_multi >= p_ben_multi and p_norm_multi >= 0.25:
+            log_probs[4] += 1.5
+
+        exp_log = np.exp(log_probs - np.max(log_probs))
+        probs = exp_log / np.sum(exp_log)
 
         pred_idx = int(np.argmax(probs))
         pred_class = self.CLASSES[pred_idx]
