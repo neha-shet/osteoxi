@@ -482,11 +482,11 @@ class HybridClassifier:
             confidence = 0.80
 
         # Malignancy score is the combined probability of high-grade sarcoma classes (OS, EW, CS)
-        malignancy_score = round(float(probs[0] + probs[1] + probs[2]), 4)
+        malignancy_score = round(float(final_probs["Osteosarcoma"] + final_probs["Ewing's Sarcoma"] + final_probs["Chondrosarcoma"]), 4)
         is_malignant = malignancy_score >= 0.50
 
         # Epistemic Uncertainty (Shannon Entropy)
-        prob_arr = np.array(list(final_probs.values()))
+        prob_arr = np.array([final_probs[c] for c in self.CLASSES], dtype=np.float32)
         entropy = -np.sum(prob_arr * np.log2(prob_arr + 1e-9))
         max_entropy = np.log2(len(self.CLASSES))
         uncertainty = float(np.clip(entropy / max_entropy, 0.0, 1.0))
@@ -506,8 +506,8 @@ class HybridClassifier:
             "clinical_urgency": staging_info["urgency"],
             "description": self.CLASS_DESCRIPTIONS[pred_class],
             "target_cam_weights": target_cam_weights,
-            "deep_logits": logits,
-            "rad_logits": logits,
+            "deep_logits": np.zeros(5, dtype=np.float32),
+            "rad_logits": np.zeros(5, dtype=np.float32),
             "deep_tumor_prob": round(deep_tumor_prob, 4),
             "normal_gate_threshold": self.NORMAL_GATE_THRESHOLD
         }
