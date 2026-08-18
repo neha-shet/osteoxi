@@ -138,7 +138,7 @@ async def analyze_scan(
                 mean_sat = float(np.mean(sat))
                 p95_sat = float(np.percentile(sat, 95))
 
-                if mean_sat > 0.12 or (color_pixel_ratio > 0.30 and mean_sat > 0.06) or p95_sat > 0.28:
+                if mean_sat > 0.10 or (color_pixel_ratio > 0.25 and mean_sat > 0.05) or p95_sat > 0.25:
                     raise HTTPException(
                         status_code=400,
                         detail="Scanning Failed: X-ray image could not be detected. Please upload a valid bone X-ray radiograph."
@@ -165,45 +165,29 @@ async def analyze_scan(
                     detail="Scanning Failed: X-ray image could not be detected (document, chart, or diagram detected). Please upload a valid bone X-ray radiograph."
                 )
 
-            # 4. Radiographic Dark Air Background Verification
-            dark_air_fraction = float(np.mean(image_np < 0.22))
-            if dark_air_fraction < 0.18:
-                raise HTTPException(
-                    status_code=400,
-                    detail="Scanning Failed: X-ray image could not be detected (lacks unattenuated background air field). Please upload a valid bone X-ray radiograph."
-                )
-
-            # 5. Natural B&W Photo / Background Lighting Discriminator (Rejects natural scenes, animals, desk/paper photos)
+            # 4. Natural Scene / Ambient Lighting Filter (Rejects outdoor landscapes, sky, room photos)
             border_top = float(np.mean(image_np[:int(H_img*0.08), :]))
             border_bot = float(np.mean(image_np[-int(H_img*0.08):, :]))
             border_left = float(np.mean(image_np[:, :int(W_img*0.08)]))
             border_right = float(np.mean(image_np[:, -int(W_img*0.08):]))
             border_mean = (border_top + border_bot + border_left + border_right) / 4.0
 
-            corner_h = int(H_img * 0.12)
-            corner_w = int(W_img * 0.12)
-            c1 = float(np.mean(image_np[:corner_h, :corner_w]))
-            c2 = float(np.mean(image_np[:corner_h, -corner_w:]))
-            c3 = float(np.mean(image_np[-corner_h:, :corner_w]))
-            c4 = float(np.mean(image_np[-corner_h:, -corner_w:]))
-            corners = sorted([c1, c2, c3, c4])
-
-            if corners[1] > 0.28 or border_mean > 0.32:
+            if border_top > 0.70 or border_mean > 0.52:
                 raise HTTPException(
                     status_code=400,
-                    detail="Scanning Failed: X-ray image could not be detected (natural scene / document lighting detected). Please upload a valid bone X-ray radiograph."
+                    detail="Scanning Failed: X-ray image could not be detected (natural scene / non-radiographic lighting detected). Please upload a valid bone X-ray radiograph."
                 )
 
-            # 6. Skeletal Bone Silhouette & Attenuation Check
+            # 5. Skeletal Bone Silhouette & Attenuation Check
             try:
                 from skimage import filters
                 t_otsu = float(filters.threshold_otsu(image_np))
             except Exception:
                 t_otsu = 0.35
 
-            bone_bin = image_np > max(0.18, t_otsu * 0.80)
+            bone_bin = image_np > max(0.12, t_otsu * 0.70)
             bone_coverage = float(np.mean(bone_bin))
-            if bone_coverage < 0.04 or bone_coverage > 0.80:
+            if bone_coverage < 0.04 or bone_coverage > 0.85:
                 raise HTTPException(
                     status_code=400,
                     detail="Scanning Failed: X-ray image could not be detected (no skeletal bone anatomy found). Please upload a valid bone X-ray radiograph."
