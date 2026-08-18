@@ -404,6 +404,14 @@ class HybridClassifier:
         if deep_norm_prob >= 0.50 and p_norm_multi >= p_ben_multi and p_norm_multi >= 0.25:
             log_probs[4] += 1.5
 
+        # Check physical radiomics biomarkers for healthy uniform bone shafts (prevents pediatric growth plates / joints from being misdiagnosed as tumors)
+        if rad_dict is not None:
+            periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
+            homogeneity = float(rad_dict.get("glcm_homogeneity", 0.80))
+            energy = float(rad_dict.get("glcm_energy", 0.30))
+            if periostitis <= 0.12 and homogeneity >= 0.85 and energy >= 0.50:
+                log_probs[4] += 3.5
+
         exp_log = np.exp(log_probs - np.max(log_probs))
         probs = exp_log / np.sum(exp_log)
 
