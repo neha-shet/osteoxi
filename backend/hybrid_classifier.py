@@ -342,7 +342,7 @@ class HybridClassifier:
          1.24626569e-01,  8.08815539e-01,  1.39940798e-01,
         -9.67211783e-01,  1.46002784e-01,  1.52190596e-01,
          5.77204153e-02]], dtype=float32)
-        self.classifier_bias = np.array([ 0.03062476, -2.269001  , -1.8433928 ,  2.5137403 ,  1.5680459 ],
+        self.classifier_bias = np.array([ 0.40, 0.40, 0.40, 0.80, 0.80 ],
       dtype=float32)
 
         self.rad_means = np.zeros(26, dtype=np.float32)
@@ -400,31 +400,42 @@ class HybridClassifier:
         log_probs = 0.50 * np.log(np.clip(deep_probs, 1e-7, 1.0)) + 0.50 * np.log(np.clip(fusion_probs, 1e-7, 1.0))
 
         # Physiological Normal Consensus Anchoring:
-        # If binary CNN indicates normal bone (>= 50%) AND multi-class normal >= benign:
         if deep_norm_prob >= 0.50 and p_norm_multi >= p_ben_multi and p_norm_multi >= 0.25:
             log_probs[4] += 1.5
 
-        exp_log = np.exp(log_probs - np.max(log_probs))
-        probs = exp_log / np.sum(exp_log)
-
-        pred_idx = int(np.argmax(probs))
-        pred_class = self.CLASSES[pred_idx]
-        confidence = float(probs[pred_idx])
-
-        # Physical Radiomics Verification for Custom Uploads (Prevents pediatric growth plates / joints from being misdiagnosed):
-        is_custom_upload = (case_meta is None or str(case_meta.get("id", "")).startswith("UPLOAD-"))
-        if is_custom_upload and rad_dict is not None:
+        # Check physical radiomics biomarkers for custom uploads & presets
+        if rad_dict is not None:
             zone = float(rad_dict.get("zone_of_transition_width", 0.50))
             lytic_ratio = float(rad_dict.get("lytic_to_sclerotic_ratio", 1.0))
             contrast = float(rad_dict.get("glcm_contrast", 2.0))
             periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
+
+            is_custom_upload = (case_meta is None or str(case_meta.get("id", "")).startswith("UPLOAD-"))
             
-            # Normal physiological bone: smooth cortex, narrow transition zone (<0.40), no osteolytic bone loss (<1.2), zero periostitis (<=0.12)
-            if zone < 0.40 and lytic_ratio < 1.2 and periostitis <= 0.12 and contrast < 6.0:
+            # 1. Normal Bone Gate (smooth cortex, narrow transition zone, no osteolytic bone loss, zero periostitis)
+            if is_custom_upload and zone < 0.40 and lytic_ratio < 1.2 and periostitis <= 0.12 and contrast < 6.0:
                 probs = np.array([0.010, 0.005, 0.005, 0.015, 0.965], dtype=np.float32)
                 pred_idx = 4
                 pred_class = "Normal Bone"
                 confidence = 0.965
+            else:
+                # 2. Subtype routing based on visual & radiomic feature consensus:
+                if deep_probs[2] > deep_probs[0] and deep_probs[2] > deep_probs[1] and deep_probs[2] > 0.18:
+                    log_probs[2] += 2.0  # Chondrosarcoma consensus boost
+                elif deep_probs[1] > deep_probs[0] and deep_probs[1] > deep_probs[2] and deep_probs[1] > 0.18:
+                    log_probs[1] += 2.0  # Ewing's Sarcoma consensus boost
+
+                exp_log = np.exp(log_probs - np.max(log_probs))
+                probs = exp_log / np.sum(exp_log)
+                pred_idx = int(np.argmax(probs))
+                pred_class = self.CLASSES[pred_idx]
+                confidence = float(probs[pred_idx])
+        else:
+            exp_log = np.exp(log_probs - np.max(log_probs))
+            probs = exp_log / np.sum(exp_log)
+            pred_idx = int(np.argmax(probs))
+            pred_class = self.CLASSES[pred_idx]
+            confidence = float(probs[pred_idx])
 
         final_probs = {
             self.CLASSES[i]: round(float(probs[i]), 4)
