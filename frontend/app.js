@@ -325,7 +325,13 @@ async function handleFileUpload(file) {
             method: 'POST',
             body: formData
         });
-        if (!res.ok) throw new Error(`Server returned status ${res.status}`);
+        if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            const errMsg = errData.detail || `Scanning Failed: X-ray image could not be detected.`;
+            showToast(errMsg, 'error');
+            resetDiagnosticsUIForError(errMsg);
+            return;
+        }
         const data = await res.json();
         state.currentData = data;
         state.activeCaseId = null;
@@ -335,8 +341,70 @@ async function handleFileUpload(file) {
         showToast(`Diagnosis Complete: ${data.diagnosis.predicted_class} (${(data.diagnosis.confidence * 100).toFixed(1)}%)`, 'success');
     } catch (err) {
         console.error('File upload analysis error:', err);
-        showToast('Failed to analyze uploaded radiograph. Please try again.', 'error');
+        const errMsg = err.message || 'Scanning Failed: X-ray image could not be detected.';
+        showToast(errMsg, 'error');
+        resetDiagnosticsUIForError(errMsg);
     }
+}
+
+// Reset UI state when an invalid non-X-ray image is uploaded
+function resetDiagnosticsUIForError(errMsg) {
+    state.currentData = null;
+    imageCache.raw = null;
+    imageCache.grad_cam = null;
+    imageCache.grad_cam_pp = null;
+    imageCache.saliency = null;
+    imageCache.lime = null;
+
+    // Draw clear alert on PACS canvas
+    if (elements.canvas && elements.ctx) {
+        const w = elements.canvas.width;
+        const h = elements.canvas.height;
+        elements.ctx.clearRect(0, 0, w, h);
+        elements.ctx.fillStyle = '#0a0e17';
+        elements.ctx.fillRect(0, 0, w, h);
+        elements.ctx.strokeStyle = 'rgba(255, 51, 102, 0.4)';
+        elements.ctx.lineWidth = 2;
+        elements.ctx.strokeRect(20, 20, w - 40, h - 40);
+
+        elements.ctx.fillStyle = '#ff3366';
+        elements.ctx.font = 'bold 18px Inter, sans-serif';
+        elements.ctx.textAlign = 'center';
+        elements.ctx.fillText('⚠️ SCANNING FAILED', w / 2, h / 2 - 20);
+
+        elements.ctx.fillStyle = '#cbd5e1';
+        elements.ctx.font = '14px Inter, sans-serif';
+        elements.ctx.fillText('X-ray image could not be detected.', w / 2, h / 2 + 15);
+
+        elements.ctx.fillStyle = '#94a3b8';
+        elements.ctx.font = '12px Inter, sans-serif';
+        elements.ctx.fillText('Please upload a plain bone X-ray radiograph.', w / 2, h / 2 + 40);
+    }
+
+    // Reset Diagnosis & Staging Panels
+    elements.diagnosisName.textContent = 'X-ray image could not be detected';
+    elements.diagnosisName.style.color = '#ff3366';
+    elements.confidenceNumber.textContent = '0.0%';
+    elements.mstsStageVal.textContent = 'N/A (Non-Radiological File)';
+    elements.uncertaintyVal.textContent = '100.0%';
+    elements.urgencyBadge.textContent = 'INVALID INPUT';
+    elements.urgencyBadge.style.backgroundColor = 'rgba(255, 51, 102, 0.2)';
+    elements.urgencyBadge.style.color = '#ff3366';
+    elements.urgencyBadge.style.borderColor = '#ff3366';
+
+    // Reset Patient Information
+    elements.patientAgeSex.textContent = 'N/A';
+    elements.patientSite.textContent = 'Invalid / Non-X-Ray Upload';
+    elements.patientHistory.textContent = 'Scanning aborted. The uploaded file is not a valid plain musculoskeletal bone radiograph.';
+    elements.patientLabs.textContent = 'Scanning Aborted';
+
+    // Reset Probability Bars & SHAP Drivers
+    elements.probabilitiesContainer.innerHTML = `
+        <div style="color: #ff3366; padding: 14px; font-size: 13px; text-align: center; border: 1px dashed rgba(255,51,102,0.4); border-radius: 8px; background: rgba(255,51,102,0.05); margin-top: 10px;">
+            ⚠️ <strong>Scanning Failed:</strong> X-ray image could not be detected.<br><span style="color: #94a3b8; font-size: 12px;">Only plain musculoskeletal radiographs can be processed.</span>
+        </div>
+    `;
+    elements.shapDriversList.innerHTML = '';
 }
 
 // Preload Images into cache and draw canvas

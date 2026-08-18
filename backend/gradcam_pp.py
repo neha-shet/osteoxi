@@ -32,10 +32,8 @@ class GradCAMPlusPlus:
         else:
             self.target_layer = target_layer
 
-        # High-resolution mid-level layer for sharp focal lesion localization
+        # High-resolution mid-level layer (only if explicitly enabled)
         self.mid_layer = mid_layer
-        if self.mid_layer is None and hasattr(model, 'features') and len(model.features) > 6:
-            self.mid_layer = model.features[5]
 
         self.activations = None
         self.gradients = None

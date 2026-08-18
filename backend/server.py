@@ -112,9 +112,94 @@ async def analyze_scan(
         if file is not None and hasattr(file, 'read') and hasattr(file, 'filename') and file.filename:
             # User uploaded file
             contents = await file.read()
-            pil_img = Image.open(io.BytesIO(contents)).convert("L")
-            pil_img = pil_img.resize((384, 384), Image.Resampling.LANCZOS)
+            pil_raw = Image.open(io.BytesIO(contents))
+            
+            # 1. Color / Chromaticity Check (Reject non-medical color images, graphics, and memes)
+            if pil_raw.mode in ("RGB", "RGBA"):
+                rgb = np.array(pil_raw.convert("RGB"), dtype=np.float32)
+                r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
+                rg_diff = np.abs(r - g)
+                rb_diff = np.abs(r - b)
+                gb_diff = np.abs(g - b)
+                max_diff = np.maximum(np.maximum(rg_diff, rb_diff), gb_diff)
+                color_pixel_ratio = float(np.mean(max_diff > 18.0))
+                
+                max_c = np.maximum(np.maximum(r, g), b)
+                min_c = np.minimum(np.minimum(r, g), b)
+                sat = np.where(max_c > 15.0, (max_c - min_c) / (max_c + 1e-6), 0.0)
+                mean_sat = float(np.mean(sat))
+                p95_sat = float(np.percentile(sat, 95))
+
+                if mean_sat > 0.12 or (color_pixel_ratio > 0.30 and mean_sat > 0.06) or p95_sat > 0.28:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="Scanning Failed: X-ray image could not be detected. Please upload a valid bone X-ray radiograph."
+                    )
+
+            pil_img = pil_raw.convert("L").resize((384, 384), Image.Resampling.LANCZOS)
             image_np = np.array(pil_img, dtype=np.float32) / 255.0
+            H_img, W_img = image_np.shape
+
+            # 2. Dynamic range & contrast check
+            std_dev = float(np.std(image_np))
+            dynamic_range = float(np.max(image_np) - np.min(image_np))
+            if std_dev < 0.04 or dynamic_range < 0.20:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Scanning Failed: X-ray image could not be detected (blank or unexposed file). Please upload a valid bone X-ray radiograph."
+                )
+
+            # 3. Document / Diagram Paper-White Background Check (e.g. flowcharts, papers, white backgrounds)
+            paper_white_fraction = float(np.mean(image_np > 0.85))
+            if paper_white_fraction > 0.25:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Scanning Failed: X-ray image could not be detected (document, chart, or diagram detected). Please upload a valid bone X-ray radiograph."
+                )
+
+            # 4. Radiographic Dark Air Background Verification
+            dark_air_fraction = float(np.mean(image_np < 0.22))
+            if dark_air_fraction < 0.18:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Scanning Failed: X-ray image could not be detected (lacks unattenuated background air field). Please upload a valid bone X-ray radiograph."
+                )
+
+            # 5. Natural B&W Photo / Background Lighting Discriminator (Rejects natural scenes, animals, desk/paper photos)
+            border_top = float(np.mean(image_np[:int(H_img*0.08), :]))
+            border_bot = float(np.mean(image_np[-int(H_img*0.08):, :]))
+            border_left = float(np.mean(image_np[:, :int(W_img*0.08)]))
+            border_right = float(np.mean(image_np[:, -int(W_img*0.08):]))
+            border_mean = (border_top + border_bot + border_left + border_right) / 4.0
+
+            corner_h = int(H_img * 0.12)
+            corner_w = int(W_img * 0.12)
+            c1 = float(np.mean(image_np[:corner_h, :corner_w]))
+            c2 = float(np.mean(image_np[:corner_h, -corner_w:]))
+            c3 = float(np.mean(image_np[-corner_h:, :corner_w]))
+            c4 = float(np.mean(image_np[-corner_h:, -corner_w:]))
+            corners = sorted([c1, c2, c3, c4])
+
+            if corners[1] > 0.28 or border_mean > 0.32:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Scanning Failed: X-ray image could not be detected (natural scene / document lighting detected). Please upload a valid bone X-ray radiograph."
+                )
+
+            # 6. Skeletal Bone Silhouette & Attenuation Check
+            try:
+                from skimage import filters
+                t_otsu = float(filters.threshold_otsu(image_np))
+            except Exception:
+                t_otsu = 0.35
+
+            bone_bin = image_np > max(0.18, t_otsu * 0.80)
+            bone_coverage = float(np.mean(bone_bin))
+            if bone_coverage < 0.04 or bone_coverage > 0.80:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Scanning Failed: X-ray image could not be detected (no skeletal bone anatomy found). Please upload a valid bone X-ray radiograph."
+                )
             
             # Format custom case metadata
             case_meta = {
@@ -193,6 +278,8 @@ async def analyze_scan(
                 "counterfactual": xai_data["counterfactual"]
             }
         }
+    except HTTPException:
+        raise
     except Exception as e:
         import traceback
         traceback.print_exc()
