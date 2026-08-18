@@ -788,8 +788,18 @@ async function triggerCounterfactualUpdate() {
         elements.cfMalignancyPct.textContent = `${(pred.malignancy_score * 100).toFixed(1)}%`;
         elements.cfMalignancyPct.className = pred.is_malignant ? 'cf-res-prob glow-red' : 'cf-res-prob glow-green';
 
+        // Synchronize main diagnostic telemetry
+        if (elements.diagnosisName) elements.diagnosisName.textContent = pred.predicted_class;
+        if (elements.confidenceNumber) elements.confidenceNumber.textContent = `${(pred.confidence * 100).toFixed(1)}%`;
+        if (elements.mstsStageVal) elements.mstsStageVal.textContent = pred.msts_stage;
+        if (elements.uncertaintyVal) elements.uncertaintyVal.textContent = `${(pred.uncertainty * 100).toFixed(1)}%`;
+        if (elements.urgencyBadge) {
+            elements.urgencyBadge.textContent = pred.clinical_urgency;
+            elements.urgencyBadge.className = `urgency-badge ${pred.is_malignant ? 'critical' : 'routine'}`;
+        }
+
         if (pred.is_malignant) {
-            elements.cfGuidanceText.textContent = `High malignancy probability retained (${pred.predicted_class}). Reducing cortical disruption below 0.30 and smoothing spiculation would simulate benign remodeling.`;
+            elements.cfGuidanceText.textContent = `High malignancy probability retained (${pred.predicted_class}). Reducing cortical disruption below 0.30 and smoothing spiculation simulates benign remodeling.`;
         } else {
             elements.cfGuidanceText.textContent = `Diagnostic shift achieved -> Reclassified as ${pred.predicted_class}. Cortical reconstitution and absence of periosteal reaction lower malignancy risk.`;
         }
