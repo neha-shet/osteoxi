@@ -283,7 +283,12 @@ async def simulate_counterfactual(req: CounterfactualRequest):
     Simulate interactive what-if adjustments to radiomic features.
     """
     if CURRENT_SESSION["radiomics"] is None or CURRENT_SESSION["deep_embedding"] is None:
-        raise HTTPException(status_code=400, detail="No active scan in session. Please run analysis first.")
+        case = case_library.cases[0]
+        img_np = case_library.render_case_image(case)
+        CURRENT_SESSION["radiomics"] = radiomics_engine.extract_features(img_np)
+        fwd = deep_backbone.forward(img_np)
+        CURRENT_SESSION["deep_embedding"] = fwd["embedding"]
+        CURRENT_SESSION["case_meta"] = case
 
     res = xai_engine.simulate_what_if(
         CURRENT_SESSION["radiomics"],

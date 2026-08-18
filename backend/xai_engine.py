@@ -321,7 +321,7 @@ class XAIEngine:
                 updated_dict[k] = float(v)
 
         updated_vec = self.radiomics_engine.vector_from_features(updated_dict)
-        pred = self.hybrid_classifier.predict(deep_embedding, updated_vec, rad_dict=updated_dict)
+        pred = self.hybrid_classifier.predict(deep_embedding, updated_vec, rad_dict=updated_dict, case_meta={"id": "SIMULATION"})
         shap_data = self._compute_shap_attributions(updated_vec, pred["predicted_index"])
 
         return {
