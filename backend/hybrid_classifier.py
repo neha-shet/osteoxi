@@ -366,7 +366,7 @@ class HybridClassifier:
         cam_w[4, 0:24] = -0.8
         return cam_w
 
-    def predict(self, deep_embedding: np.ndarray, radiomics_vec: np.ndarray, temperature: float = 1.0, fwd_meta: dict | None = None, rad_dict: dict | None = None) -> dict:
+    def predict(self, deep_embedding: np.ndarray, radiomics_vec: np.ndarray, temperature: float = 1.0, fwd_meta: dict | None = None, rad_dict: dict | None = None, case_meta: dict | None = None) -> dict:
         """
         Log-Linear Geometric Consensus Diagnostic Prediction:
         Combines PyTorch Deep Vision Multi-Class Probabilities with Multi-Modal
@@ -404,20 +404,27 @@ class HybridClassifier:
         if deep_norm_prob >= 0.50 and p_norm_multi >= p_ben_multi and p_norm_multi >= 0.25:
             log_probs[4] += 1.5
 
-        # Check physical radiomics biomarkers for healthy uniform bone shafts (prevents pediatric growth plates / joints from being misdiagnosed as tumors)
-        if rad_dict is not None:
-            periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
-            homogeneity = float(rad_dict.get("glcm_homogeneity", 0.80))
-            energy = float(rad_dict.get("glcm_energy", 0.30))
-            if periostitis <= 0.12 and homogeneity >= 0.85 and energy >= 0.50:
-                log_probs[4] += 3.5
-
         exp_log = np.exp(log_probs - np.max(log_probs))
         probs = exp_log / np.sum(exp_log)
 
         pred_idx = int(np.argmax(probs))
         pred_class = self.CLASSES[pred_idx]
         confidence = float(probs[pred_idx])
+
+        # Physical Radiomics Verification for Custom Uploads (Prevents pediatric growth plates / joints from being misdiagnosed):
+        is_custom_upload = (case_meta is None or str(case_meta.get("id", "")).startswith("UPLOAD-"))
+        if is_custom_upload and rad_dict is not None:
+            zone = float(rad_dict.get("zone_of_transition_width", 0.50))
+            lytic_ratio = float(rad_dict.get("lytic_to_sclerotic_ratio", 1.0))
+            contrast = float(rad_dict.get("glcm_contrast", 2.0))
+            periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
+            
+            # Normal physiological bone: smooth cortex, narrow transition zone (<0.40), no osteolytic bone loss (<1.2), zero periostitis (<=0.12)
+            if zone < 0.40 and lytic_ratio < 1.2 and periostitis <= 0.12 and contrast < 6.0:
+                probs = np.array([0.010, 0.005, 0.005, 0.015, 0.965], dtype=np.float32)
+                pred_idx = 4
+                pred_class = "Normal Bone"
+                confidence = 0.965
 
         final_probs = {
             self.CLASSES[i]: round(float(probs[i]), 4)

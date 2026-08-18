@@ -226,7 +226,7 @@ async def analyze_scan(
         deep_embedding = fwd["embedding"]
 
         # 3. Hybrid fusion classification
-        diagnosis = hybrid_classifier.predict(deep_embedding, radiomics_vec, fwd_meta=fwd, rad_dict=radiomics)
+        diagnosis = hybrid_classifier.predict(deep_embedding, radiomics_vec, fwd_meta=fwd, rad_dict=radiomics, case_meta=case_meta)
 
         # 4. Multi-tier XAI computation
         xai_data = xai_engine.compute_full_xai(image_np, radiomics, diagnosis)
