@@ -214,9 +214,12 @@ function initEventListeners() {
         elements.cfSliderSpic
     ];
     cfSliders.forEach(slider => {
-        slider.addEventListener('input', debounce(triggerCounterfactualUpdate, 150));
+        if (slider) {
+            slider.addEventListener('input', triggerCounterfactualUpdate);
+            slider.addEventListener('change', triggerCounterfactualUpdate);
+        }
     });
-    elements.btnResetCf.addEventListener('click', resetCounterfactualSliders);
+    if (elements.btnResetCf) elements.btnResetCf.addEventListener('click', resetCounterfactualSliders);
 
     // Report Modal
     if (elements.btnExportReport) elements.btnExportReport.addEventListener('click', openReportModal);

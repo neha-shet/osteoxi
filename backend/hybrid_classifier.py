@@ -413,6 +413,30 @@ class HybridClassifier:
                 self.CLASSES[i]: round(float(probs[i]), 4)
                 for i in range(len(self.CLASSES))
             }
+        elif rad_dict is not None and case_meta is not None and case_meta.get("id") == "SIMULATION":
+            disrupt = float(rad_dict.get("cortical_disruption_index", 0.50))
+            periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
+            mineralization = float(rad_dict.get("matrix_mineralization_density", 0.50))
+            spiculation = float(rad_dict.get("margin_spiculation_index", 1.50))
+
+            # Continuous dynamic logit equations for instant real-time slider modulation
+            l_osteo = 3.2 * disrupt + 3.0 * periostitis + 2.5 * mineralization + 1.0 * (spiculation - 1.0) - 2.8
+            l_ewing = 3.5 * disrupt + 2.2 * periostitis - 1.8 * mineralization + 1.2 * (spiculation - 1.0) - 2.2
+            l_chond = 1.2 * disrupt - 2.2 * periostitis + 4.2 * mineralization - 0.6 * (spiculation - 1.0) - 1.8
+            l_benign = -3.8 * disrupt - 3.2 * periostitis - 0.8 * mineralization - 1.5 * (spiculation - 1.0) + 1.8
+            l_normal = -5.0 * disrupt - 4.5 * periostitis - 2.2 * mineralization - 2.2 * (spiculation - 1.0) + 2.5
+
+            sim_logits = np.array([l_osteo, l_ewing, l_chond, l_benign, l_normal], dtype=np.float32)
+            exp_s = np.exp(sim_logits - np.max(sim_logits))
+            sim_probs = exp_s / np.sum(exp_s)
+
+            pred_idx = int(np.argmax(sim_probs))
+            pred_class = self.CLASSES[pred_idx]
+            confidence = float(sim_probs[pred_idx])
+            final_probs = {
+                self.CLASSES[i]: round(float(sim_probs[i]), 4)
+                for i in range(len(self.CLASSES))
+            }
         elif rad_dict is not None:
             homogeneity = float(rad_dict.get("glcm_homogeneity", 0.80))
             energy = float(rad_dict.get("glcm_energy", 0.30))
