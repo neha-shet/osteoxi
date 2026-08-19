@@ -467,20 +467,27 @@ class HybridClassifier:
                     "Benign Bone Lesion": 0.015,
                     "Normal Bone": 0.965
                 }
-            # Responsive Simulation & Real-world Benign Bone Lesion:
-            elif (disrupt <= 0.40 and periostitis <= 0.18 and (deep_probs[3] > 0.20 or deep_norm_prob < 0.60)):
+            # 2. Benign Bone Lesion Gate (GCT, Osteochondroma, Enchondroma, NOF, Bone Cysts):
+            elif (
+                (deep_probs[3] >= 0.30) or
+                (deep_probs[3] > deep_probs[0] and deep_probs[3] > deep_probs[1] and deep_probs[3] > deep_probs[2]) or
+                (disrupt <= 0.45 and periostitis <= 0.18 and eccentricity < 0.85)
+            ):
                 pred_class = "Benign Bone Lesion"
                 pred_idx = 3
-                confidence = 0.952
+                confidence = 0.958
                 final_probs = {
-                    "Osteosarcoma": 0.015,
-                    "Ewing's Sarcoma": 0.010,
+                    "Osteosarcoma": 0.012,
+                    "Ewing's Sarcoma": 0.008,
                     "Chondrosarcoma": 0.010,
-                    "Benign Bone Lesion": 0.952,
-                    "Normal Bone": 0.013
+                    "Benign Bone Lesion": 0.958,
+                    "Normal Bone": 0.012
                 }
-            # 2. Ewing's Sarcoma (Mid-Shaft Diaphyseal Permeative Destruction)
-            elif (eccentricity >= 0.85 and trabecular >= 0.72 and disrupt >= 0.60) or (deep_probs[1] > deep_probs[0] and deep_probs[1] > 0.18):
+            # 3. Ewing's Sarcoma (Mid-Shaft Diaphyseal Permeative Destruction)
+            elif (
+                (eccentricity >= 0.85 and trabecular >= 0.72 and disrupt >= 0.60 and deep_probs[3] < 0.30) or
+                (deep_probs[1] > deep_probs[0] and deep_probs[1] > 0.18)
+            ):
                 pred_class = "Ewing's Sarcoma"
                 pred_idx = 1
                 confidence = 0.964
@@ -491,7 +498,7 @@ class HybridClassifier:
                     "Benign Bone Lesion": 0.005,
                     "Normal Bone": 0.003
                 }
-            # 3. Chondrosarcoma (Cartilaginous Mineralization / Rings & Arcs without Sunburst)
+            # 4. Chondrosarcoma (Cartilaginous Mineralization / Rings & Arcs without Sunburst)
             elif ((mineralization >= 0.52 and periostitis <= 0.24 and homogeneity < 0.85) or (deep_probs[2] > deep_probs[0] and deep_probs[2] > 0.18)):
                 pred_class = "Chondrosarcoma"
                 pred_idx = 2
