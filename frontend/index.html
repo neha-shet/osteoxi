@@ -197,7 +197,7 @@
 
                 <!-- Tab 1: Counterfactual Simulator -->
                 <div class="suite-tab-content active" id="tab-counterfactual">
-                    <div class="counterfactual-grid single-col">
+                    <div class="counterfactual-grid">
                         <div class="cf-sliders-col">
                             <div class="cf-slider-row">
                                 <div class="cf-slider-meta">
@@ -232,15 +232,29 @@
                             </div>
                         </div>
 
-                        <div class="cf-actions-row">
-                            <button id="btn-reset-cf" class="btn-subtle">Reset Sliders to Baseline</button>
+                        <div class="cf-output-card">
+                            <div class="cf-output-title">Real-Time Simulation Trajectory</div>
+                            <div class="cf-shift-display">
+                                <div class="cf-shift-item">
+                                    <label>Simulated Diagnosis</label>
+                                    <span class="cf-res-pred" id="cf-pred-class">Osteosarcoma</span>
+                                </div>
+                                <div class="cf-shift-item">
+                                    <label>Malignancy Risk</label>
+                                    <span class="cf-res-prob glow-red" id="cf-malignancy-pct">99.0%</span>
+                                </div>
+                            </div>
+                            <p class="cf-guidance" id="cf-guidance-text">
+                                Modulating radiomic markers shows model sensitivity to cortical restoration and periosteal remodeling.
+                            </p>
+                            <button id="btn-reset-cf" class="btn-subtle">Reset to Scan Baseline</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- RIGHT PANEL: Hybrid Prediction & Diagnostics -->
+        <!-- RIGHT PANEL: Hybrid Prediction & SHAP Explainability -->
         <aside class="analysis-panel">
             <!-- Primary Classification Header -->
             <div class="diagnostic-card">
@@ -270,6 +284,30 @@
 
                 <!-- 5-Class Probability Distribution Bars -->
                 <div class="prob-distribution-wrap" id="probabilities-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- SHAP Waterfall & Feature Attribution Panel -->
+            <div class="shap-card">
+                <div class="card-header-flex">
+                    <div class="header-title-wrap">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        <h3>SHAP Radiomic Attributions</h3>
+                    </div>
+                    <span class="badge-subtle">Waterfall Breakdown</span>
+                </div>
+                <div class="shap-legend">
+                    <span class="legend-item"><span class="legend-color pos"></span> + Malignancy Driver</span>
+                    <span class="legend-item"><span class="legend-color neg"></span> - Benign/Healthy Driver</span>
+                </div>
+
+                <!-- Interactive SHAP Horizontal Bar Chart -->
+                <div class="shap-chart-container">
+                    <canvas id="shap-bar-chart"></canvas>
+                </div>
+
+                <div class="shap-key-drivers" id="shap-drivers-list">
                     <!-- Populated by JS -->
                 </div>
             </div>
