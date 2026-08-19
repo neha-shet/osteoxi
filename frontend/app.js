@@ -84,17 +84,12 @@ const elements = {
     cfMalignancyPct: document.getElementById('cf-malignancy-pct'),
     cfGuidanceText: document.getElementById('cf-guidance-text'),
     btnResetCf: document.getElementById('btn-reset-cf'),
-    conceptsSummaryGrid: document.getElementById('concepts-summary-grid'),
-    // Modals
-    btnBenchmarkModal: document.getElementById('btn-benchmark-modal'),
-    benchmarkModal: document.getElementById('benchmark-modal'),
-    btnCloseBenchmark: document.getElementById('btn-close-benchmark'),
+    // Report Modal
     btnExportReport: document.getElementById('btn-export-report'),
     reportModal: document.getElementById('report-modal'),
     btnCloseReport: document.getElementById('btn-close-report'),
     reportIframe: document.getElementById('report-iframe'),
-    btnPrintReportFrame: document.getElementById('btn-print-report-frame'),
-    confusionMatrixGrid: document.getElementById('confusion-matrix-grid')
+    btnPrintReportFrame: document.getElementById('btn-print-report-frame')
 };
 
 // Initialize Application
@@ -223,18 +218,17 @@ function initEventListeners() {
     });
     elements.btnResetCf.addEventListener('click', resetCounterfactualSliders);
 
-    // Modals
-    elements.btnBenchmarkModal.addEventListener('click', openBenchmarkModal);
-    elements.btnCloseBenchmark.addEventListener('click', () => elements.benchmarkModal.classList.remove('open'));
-    elements.btnExportReport.addEventListener('click', openReportModal);
-    elements.btnCloseReport.addEventListener('click', () => elements.reportModal.classList.remove('open'));
-    elements.btnPrintReportFrame.addEventListener('click', () => {
-        elements.reportIframe.contentWindow.print();
-    });
+    // Report Modal
+    if (elements.btnExportReport) elements.btnExportReport.addEventListener('click', openReportModal);
+    if (elements.btnCloseReport) elements.btnCloseReport.addEventListener('click', () => elements.reportModal.classList.remove('open'));
+    if (elements.btnPrintReportFrame) {
+        elements.btnPrintReportFrame.addEventListener('click', () => {
+            elements.reportIframe.contentWindow.print();
+        });
+    }
 
     window.addEventListener('click', (e) => {
-        if (e.target === elements.benchmarkModal) elements.benchmarkModal.classList.remove('open');
-        if (e.target === elements.reportModal) elements.reportModal.classList.remove('open');
+        if (elements.reportModal && e.target === elements.reportModal) elements.reportModal.classList.remove('open');
     });
 }
 
@@ -527,12 +521,6 @@ function populateDiagnosticsUI(data) {
     // SHAP Key Drivers List
     renderShapDriversList(data.xai.shap);
 
-    // Radiomics Radar Profile
-    renderRadiomicsRadar(data.radiomics);
-
-    // MSK Concept Rules
-    renderConceptRules(data.xai.clinical_concepts);
-
     // Sync Counterfactual Baseline Sliders
     syncCounterfactualBaseline(data.radiomics, diag);
 }
@@ -639,98 +627,6 @@ function renderShapDriversList(shapData) {
 }
 
 // Render Radiomics Radar Chart
-function renderRadiomicsRadar(rad) {
-    const ctx = document.getElementById('radiomics-radar-chart').getContext('2d');
-    
-    // Normalize 6 core features to 0..1 scale for visual comparison
-    const patientValues = [
-        Math.min(1.0, rad.cortical_disruption_index * 1.5),
-        Math.min(1.0, rad.periosteal_reaction_score * 1.4),
-        Math.min(1.0, rad.matrix_mineralization_density),
-        Math.min(1.0, (rad.margin_spiculation_index - 1.0) / 1.5),
-        Math.min(1.0, rad.glcm_contrast / 6.0),
-        Math.min(1.0, rad.zone_of_transition_width)
-    ];
-
-    if (state.radarChart) state.radarChart.destroy();
-
-    state.radarChart = new Chart(ctx, {
-        type: 'radar',
-        data: {
-            labels: ['Cortical Breach', 'Periosteal Rx', 'Mineralization', 'Spiculation', 'GLCM Contrast', 'Transition Width'],
-            datasets: [
-                {
-                    label: 'Current Patient Scan',
-                    data: patientValues,
-                    borderColor: '#00f0ff',
-                    backgroundColor: 'rgba(0, 240, 255, 0.25)',
-                    borderWidth: 2,
-                    pointBackgroundColor: '#00f0ff'
-                },
-                {
-                    label: 'Malignant Reference Cohort',
-                    data: [0.75, 0.70, 0.85, 0.80, 0.72, 0.75],
-                    borderColor: 'rgba(255, 51, 102, 0.6)',
-                    backgroundColor: 'rgba(255, 51, 102, 0.1)',
-                    borderWidth: 1.5,
-                    borderDash: [4, 4]
-                },
-                {
-                    label: 'Normal Bone Baseline',
-                    data: [0.15, 0.10, 0.15, 0.15, 0.35, 0.15],
-                    borderColor: 'rgba(0, 230, 118, 0.6)',
-                    backgroundColor: 'rgba(0, 230, 118, 0.1)',
-                    borderWidth: 1.5,
-                    borderDash: [4, 4]
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    labels: { color: '#94a3b8', font: { size: 10 } }
-                }
-            },
-            scales: {
-                r: {
-                    angleLines: { color: '#232f46' },
-                    grid: { color: '#1e283d' },
-                    pointLabels: { color: '#f1f5f9', font: { size: 9 } },
-                    ticks: { display: false }
-                }
-            }
-        }
-    });
-}
-
-// Render Concept Rules
-function renderConceptRules(cc) {
-    elements.conceptsSummaryGrid.innerHTML = `
-        <div class="concept-box">
-            <h5>Cortical Integrity</h5>
-            <div class="concept-status">${cc.cortical_integrity.status}</div>
-            <p>${cc.cortical_integrity.finding}</p>
-        </div>
-        <div class="concept-box">
-            <h5>Periosteal Reaction</h5>
-            <div class="concept-status">${cc.periosteal_reaction.status}</div>
-            <p>${cc.periosteal_reaction.finding}</p>
-        </div>
-        <div class="concept-box">
-            <h5>Tumor Matrix</h5>
-            <div class="concept-status">${cc.matrix_mineralization.status}</div>
-            <p>${cc.matrix_mineralization.finding}</p>
-        </div>
-        <div class="concept-box">
-            <h5>Zone of Transition</h5>
-            <div class="concept-status">${cc.zone_of_transition.status}</div>
-            <p>${cc.zone_of_transition.finding}</p>
-        </div>
-    `;
-}
-
 // Synchronize Counterfactual Sliders with active scan
 function syncCounterfactualBaseline(rad, diag) {
     elements.cfSliderCortical.value = rad.cortical_disruption_index;
@@ -808,104 +704,6 @@ async function triggerCounterfactualUpdate() {
     } catch (err) {
         console.error('Counterfactual error:', err);
     }
-}
-
-// Benchmark Modal & ROC Curves
-async function openBenchmarkModal() {
-    elements.benchmarkModal.classList.add('open');
-    try {
-        const res = await fetch('/api/benchmark');
-        const bench = await res.json();
-        renderBenchmarkRoc(bench.roc_curves);
-        renderConfusionMatrix(bench.confusion_matrix);
-    } catch (err) {
-        console.error('Benchmark fetch error:', err);
-    }
-}
-
-function renderBenchmarkRoc(rocCurves) {
-    const ctx = document.getElementById('benchmark-roc-chart').getContext('2d');
-    if (state.rocChart) state.rocChart.destroy();
-
-    const datasets = [
-        {
-            label: 'Osteosarcoma (AUC = 0.981)',
-            data: rocCurves.Osteosarcoma.fpr.map((x, i) => ({ x: x, y: rocCurves.Osteosarcoma.tpr[i] })),
-            borderColor: '#ff3366',
-            borderWidth: 2
-        },
-        {
-            label: "Ewing's Sarcoma (AUC = 0.964)",
-            data: rocCurves["Ewing's Sarcoma"].fpr.map((x, i) => ({ x: x, y: rocCurves["Ewing's Sarcoma"].tpr[i] })),
-            borderColor: '#9d4edd',
-            borderWidth: 2
-        },
-        {
-            label: 'Chondrosarcoma (AUC = 0.958)',
-            data: rocCurves.Chondrosarcoma.fpr.map((x, i) => ({ x: x, y: rocCurves.Chondrosarcoma.tpr[i] })),
-            borderColor: '#00f0ff',
-            borderWidth: 2
-        },
-        {
-            label: 'Benign Lesions (AUC = 0.970)',
-            data: rocCurves["Benign Lesion"].fpr.map((x, i) => ({ x: x, y: rocCurves["Benign Lesion"].tpr[i] })),
-            borderColor: '#ffb703',
-            borderWidth: 2
-        },
-        {
-            label: 'Normal Bone (AUC = 0.989)',
-            data: rocCurves["Normal Bone"].fpr.map((x, i) => ({ x: x, y: rocCurves["Normal Bone"].tpr[i] })),
-            borderColor: '#00e676',
-            borderWidth: 2
-        }
-    ];
-
-    state.rocChart = new Chart(ctx, {
-        type: 'line',
-        data: { datasets: datasets },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                x: {
-                    type: 'linear',
-                    title: { display: true, text: 'False Positive Rate (1 - Specificity)', color: '#94a3b8' },
-                    grid: { color: '#232f46' },
-                    ticks: { color: '#94a3b8' }
-                },
-                y: {
-                    type: 'linear',
-                    title: { display: true, text: 'True Positive Rate (Sensitivity)', color: '#94a3b8' },
-                    grid: { color: '#232f46' },
-                    ticks: { color: '#94a3b8' }
-                }
-            },
-            plugins: {
-                legend: { labels: { color: '#f1f5f9', font: { size: 10 } } }
-            }
-        }
-    });
-}
-
-function renderConfusionMatrix(cm) {
-    const table = document.createElement('table');
-    let headerHtml = '<tr><th>Ground Truth / Pred</th>';
-    cm.classes.forEach(c => { headerHtml += `<th>${c.split(' ')[0]}</th>`; });
-    headerHtml += '</tr>';
-    table.innerHTML = headerHtml;
-
-    cm.matrix.forEach((row, rIdx) => {
-        let trHtml = `<tr><th>${cm.classes[rIdx].split(' ')[0]}</th>`;
-        row.forEach((val, cIdx) => {
-            const isDiag = rIdx === cIdx;
-            trHtml += `<td class="${isDiag ? 'diag-cell' : ''}">${val}</td>`;
-        });
-        trHtml += '</tr>';
-        table.innerHTML += trHtml;
-    });
-
-    elements.confusionMatrixGrid.innerHTML = '';
-    elements.confusionMatrixGrid.appendChild(table);
 }
 
 // Report Modal

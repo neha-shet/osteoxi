@@ -37,10 +37,6 @@
         </div>
 
         <div class="header-actions">
-            <button id="btn-benchmark-modal" class="btn-secondary" title="View Multicenter Cohort Validation">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-                <span>Cohort Benchmarks</span>
-            </button>
             <button id="btn-export-report" class="btn-primary" title="Export Clinical Diagnostic Consultation Summary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 <span>Generate Clinical Report</span>
@@ -144,9 +140,6 @@
                     <div class="colormap-select-wrap">
                         <select id="colormap-select" title="Colormap Filter">
                             <option value="bone">Bone X-ray</option>
-                            <option value="hot">Hot Metal</option>
-                            <option value="jet">Jet Heatmap</option>
-                            <option value="cool">Radiance Blue</option>
                             <option value="invert">Inverted Negative</option>
                         </select>
                     </div>
@@ -199,14 +192,6 @@
                     <button class="suite-tab-btn active" data-tab="tab-counterfactual">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                         <span>What-If Counterfactual Simulator</span>
-                    </button>
-                    <button class="suite-tab-btn" data-tab="tab-radiomics-matrix">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                        <span>Radiomic Profile Radar</span>
-                    </button>
-                    <button class="suite-tab-btn" data-tab="tab-concept-rules">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        <span>MSK Clinical Concepts</span>
                     </button>
                 </div>
 
@@ -264,20 +249,6 @@
                             </p>
                             <button id="btn-reset-cf" class="btn-subtle">Reset to Scan Baseline</button>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Tab 2: Radiomics Radar -->
-                <div class="suite-tab-content" id="tab-radiomics-matrix">
-                    <div class="radar-container">
-                        <canvas id="radiomics-radar-chart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Tab 3: MSK Clinical Concepts -->
-                <div class="suite-tab-content" id="tab-concept-rules">
-                    <div class="concepts-grid" id="concepts-summary-grid">
-                        <!-- Populated by JS -->
                     </div>
                 </div>
             </div>
@@ -342,53 +313,6 @@
             </div>
         </aside>
     </main>
-
-    <!-- Benchmark Cohort Validation Modal -->
-    <div class="modal-backdrop" id="benchmark-modal">
-        <div class="modal-window">
-            <div class="modal-header">
-                <div class="modal-title">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-                    <h2>Multicenter Bone Oncology Cohort Validation (N = 1,441)</h2>
-                </div>
-                <button class="modal-close" id="btn-close-benchmark">&times;</button>
-            </div>
-
-            <div class="modal-body">
-                <div class="benchmark-stats-row">
-                    <div class="b-stat-card">
-                        <span class="b-stat-val glow-cyan">0.968</span>
-                        <span class="b-stat-lbl">Overall ROC-AUC</span>
-                    </div>
-                    <div class="b-stat-card">
-                        <span class="b-stat-val glow-green">95.4%</span>
-                        <span class="b-stat-lbl">Sensitivity (Recall)</span>
-                    </div>
-                    <div class="b-stat-card">
-                        <span class="b-stat-val glow-purple">96.2%</span>
-                        <span class="b-stat-lbl">Specificity</span>
-                    </div>
-                    <div class="b-stat-card">
-                        <span class="b-stat-val glow-yellow">0.958</span>
-                        <span class="b-stat-lbl">Balanced F1-Score</span>
-                    </div>
-                </div>
-
-                <div class="modal-grid-2">
-                    <div class="chart-box">
-                        <h4>Multi-Class ROC-AUC Curves</h4>
-                        <canvas id="benchmark-roc-chart"></canvas>
-                    </div>
-                    <div class="chart-box">
-                        <h4>Validation Confusion Matrix (N = 1,441)</h4>
-                        <div class="confusion-matrix-grid" id="confusion-matrix-grid">
-                            <!-- Populated by JS -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Report Preview Modal -->
     <div class="modal-backdrop" id="report-modal">
