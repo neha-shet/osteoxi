@@ -1,0 +1,1181 @@
+<USER_REQUEST>
+PHASE 31 — OSTEoXAI 5-CLASS MAXIMUM-PERFORMANCE TRAINING
+MASTER IMPLEMENTATION PROMPT
+
+PROJECT:
+OsteoXAI
+PyTorch + EfficientNet-B0 + Radiomics Hybrid
+Research/development model
+
+============================================================
+PRIMARY OBJECTIVE
+============================================================
+
+Convert the current primary model from:
+
+NORMAL / BENIGN / MALIGNANT
+
+to:
+
+CLASS5_LABELS = [
+    "NORMAL",
+    "BENIGN",
+    "OSTEOSARCOMA",
+    "EWING",
+    "CHONDROSARCOMA"
+]
+
+The 5-class output is now the PRIMARY classification task.
+
+Do not collapse the three malignant subtypes into MALIGNANT during model training.
+
+For secondary risk analysis, calculate:
+
+MALIGNANT =
+OSTEOSARCOMA + EWING + CHONDROSARCOMA
+
+Keep all existing patient-level splitting, subtype balancing, augmentation, radiomics and XAI logic wherever technically compatible.
+
+Do not throw away existing implementations.
+
+Extend/adapt them.
+
+============================================================
+PHASE 0 — PROTECTION
+============================================================
+
+Before making ANY change:
+
+1. Identify all production assets.
+2. Identify all frozen checkpoints.
+3. Identify the locked test set.
+4. Calculate SHA-256 hashes.
+5. Save the hashes.
+
+The locked test set remains permanently sealed.
+
+DO NOT:
+
+- load it for training
+- inspect its images
+- generate predictions
+- calculate metrics
+- tune hyperparameters against it
+- use it for model selection
+- use it for TTA tuning
+- use it for ensemble weighting
+
+Phase 31 is DEVELOPMENT ONLY.
+
+Do not modify production assets.
+
+============================================================
+PHASE 1 — DATASET CONSOLIDATION
+============================================================
+
+Discover ALL legitimate datasets already added to the project.
+
+Inspect:
+
+dataset/
+data/
+outputs/rare_class_expansion/
+raw_btxrd/
+and other existing project data locations.
+
+Do not assume a folder name establishes ground truth.
+
+For every image record:
+
+file path
+source
+class
+subtype
+patient/group ID
+cohort
+publication/provenance
+modality
+anatomical site
+pre/post-treatment status
+SHA-256
+perceptual hash
+resolution
+validity
+duplicate status
+training eligibility
+
+Preserve provenance.
+
+Never invent patient IDs or pathology confirmation.
+
+============================================================
+PHASE 2 — DATA GOVERNANCE
+============================================================
+
+Classify every discovered image:
+
+A = development eligible
+B = external holdout
+C = locked test
+D = duplicate
+E = uncertain provenance
+F = wrong modality
+G = invalid/corrupt
+H = postoperative/hardware
+I = benign mimic/wrong label
+
+Only A enters development training/CV.
+
+Do NOT automatically absorb previously held-out data into training.
+
+============================================================
+PHASE 3 — 5-CLASS LABELING
+============================================================
+
+Use:
+
+NORMAL = 0
+BENIGN = 1
+OSTEOSARCOMA = 2
+EWING = 3
+CHONDROSARCOMA = 4
+
+All dataset classes, manifests, Dataset objects, loss functions,
+metrics and model heads must use this mapping.
+
+Remove the old primary 3-class target pathway.
+
+The old:
+
+SUBTYPE_TO_3CLASS
+
+must NOT be used for the primary classifier.
+
+Subtype remains useful for analysis and grouping but is no longer
+converted into the primary target.
+
+============================================================
+PHASE 4 — DATASET CLASS
+============================================================
+
+Update existing Dataset classes.
+
+Each sample should fundamentally return:
+
+image
+class5_label
+metadata
+
+where:
+
+class5_label ∈ {0,1,2,3,4}
+
+Metadata may contain:
+
+subtype
+patient_group_id
+anatomical_site
+source
+provenance
+
+but subtype must NOT be required to reconstruct the primary label.
+
+Maintain backward compatibility where practical, but eliminate
+ambiguous `(3_class_label, subtype)` behavior from the new training path.
+
+============================================================
+PHASE 5 — SUBTYPE_BALANCE.PY
+============================================================
+
+DO NOT discard existing logic.
+
+Adapt it.
+
+Keep:
+
+WeightedRandomSampler
+patient/group-aware sampling safeguards
+rare-class balancing logic
+
+Change the loss to operate directly on:
+
+5-class labels.
+
+Implement:
+
+SubtypeWeightedCrossEntropy
+
+as a 5-class weighted cross entropy.
+
+Class weights:
+
+inverse frequency per class
+
+using the existing formula already used by the project.
+
+Do not introduce arbitrary extreme weights.
+
+Also support:
+
+label_smoothing=0.0
+
+as a configurable parameter.
+
+Default Phase 31 baseline:
+
+label_smoothing = 0.0
+
+Later experiment:
+
+label_smoothing = 0.1
+
+The loss MUST support:
+
+hard integer targets
+soft/mixed targets
+
+because MixUp/CutMix will be tested later.
+
+============================================================
+PHASE 6 — DATASET_EXPANSION.PY
+============================================================
+
+Preserve all existing augmentation logic.
+
+Adapt labels to the 5-class structure.
+
+Do not create synthetic rare-class images merely to inflate counts.
+
+Existing Albumentations remains the per-image augmentation pipeline.
+
+Batch-level MixUp/CutMix will be implemented separately.
+
+============================================================
+PHASE 7 — PATIENT-LEVEL SPLIT
+============================================================
+
+This is mandatory.
+
+Use patient/group-aware stratification.
+
+Preferred:
+
+StratifiedGroupKFold
+
+or an equivalent deterministic implementation.
+
+All images/views from the same patient/group must remain together.
+
+Use IDENTICAL folds for every experiment.
+
+Never redesign folds after seeing results.
+
+Verify:
+
+train/validation group intersection = 0
+
+fold-to-fold group intersection = 0
+
+duplicate overlap = 0
+
+============================================================
+PHASE 8 — EFFICIENTNET-B0
+============================================================
+
+Use EfficientNet-B0.
+
+Final classifier:
+
+5 output units.
+
+Use:
+
+CLASS5_LABELS = [
+    "NORMAL",
+    "BENIGN",
+    "OSTEOSARCOMA",
+    "EWING",
+    "CHONDROSARCOMA"
+]
+
+Do not reuse an incompatible 3-class checkpoint.
+
+If transferring the existing 3-class backbone:
+
+load only compatible backbone weights.
+
+Replace the final classification layer with a new 5-class head.
+
+Document exactly what was transferred.
+
+============================================================
+PHASE 9 — CLASSIFIER HEAD
+============================================================
+
+Use a configurable classifier head.
+
+Default:
+
+Dropout p=0.4
+
+followed by:
+
+Linear(..., 5)
+
+Make dropout configurable.
+
+Test:
+
+p=0.0
+p=0.2
+p=0.4
+
+Do not assume 0.4 is automatically optimal.
+
+============================================================
+PHASE 10 — EXPERIMENT 1: BASELINE
+============================================================
+
+EXP31_A
+
+EfficientNet-B0
+5-class CE
+existing conservative augmentation
+existing patient-level split
+existing subtype-aware sampling where already established
+
+No MixUp
+No CutMix
+No label smoothing
+No TTA
+
+Establish a clean baseline.
+
+============================================================
+PHASE 11 — RARE-CLASS TRAINING
+============================================================
+
+EXP31_B
+
+Existing weighted sampler.
+
+EXP31_C
+
+Existing subtype/class-weighted loss.
+
+EXP31_D
+
+Sampler + weighted loss.
+
+These are required because Ewing and Chondrosarcoma are rare.
+
+Track their individual behavior.
+
+============================================================
+PHASE 12 — CONSERVATIVE AUGMENTATION
+============================================================
+
+EXP31_E
+
+D + existing dataset_expansion augmentation.
+
+Use conservative radiographic transformations.
+
+Approximately:
+
+rotation ±10°
+mild brightness/contrast
+small affine scale
+small translation
+
+Avoid transformations that could materially alter diagnostic anatomy.
+
+Do not automatically use horizontal/vertical flips without documenting
+their anatomical justification.
+
+============================================================
+PHASE 13 — LABEL SMOOTHING
+============================================================
+
+EXP31_F
+
+Best surviving configuration +:
+
+label_smoothing = 0.1
+
+The weighted loss must continue to work.
+
+Evaluate whether label smoothing improves:
+
+Macro-F1
+BAcc
+rare-class recall
+calibration
+
+without degrading rare-class discrimination.
+
+============================================================
+PHASE 14 — TWO-STAGE DISCRIMINATIVE FINE-TUNING
+============================================================
+
+EXP31_G
+
+Stage 1:
+
+Freeze early EfficientNet layers.
+
+Train:
+
+last 2 convolutional blocks
++
+classifier head
+
+Configurable:
+
+stage1_epochs = N
+stage1_lr = 1e-3
+
+Stage 2:
+
+Unfreeze entire EfficientNet.
+
+Use:
+
+stage2_lr = 1e-5
+
+Scheduler:
+
+CosineAnnealingWarmRestarts
+
+Make:
+
+stage1_epochs
+stage1_lr
+stage2_lr
+T_0
+T_mult
+eta_min
+
+configurable.
+
+Do not assume these defaults are optimal.
+
+Use early stopping based primarily on validation Macro-F1.
+
+============================================================
+PHASE 15 — MIXUP
+============================================================
+
+Implement optional batch-level MixUp.
+
+alpha = 0.2
+
+probability = 0.5
+
+Soft targets required.
+
+IMPORTANT:
+
+By default, exclude:
+
+EWING
+CHONDROSARCOMA
+
+from MixUp.
+
+MixUp may operate only among:
+
+NORMAL
+BENIGN
+OSTEOSARCOMA
+
+Do not silently mix rare classes.
+
+Log how many batches/samples receive MixUp.
+
+============================================================
+PHASE 16 — CUTMIX
+============================================================
+
+Implement optional batch-level CutMix.
+
+alpha = 1.0
+
+probability = 0.5
+
+By default:
+
+NORMAL
+BENIGN
+OSTEOSARCOMA
+
+only.
+
+Exclude:
+
+EWING
+CHONDROSARCOMA
+
+from CutMix.
+
+The implementation must correctly adjust soft-target proportions
+according to the actual CutMix area.
+
+============================================================
+PHASE 17 — MIXUP/CUTMIX ABLATION
+============================================================
+
+Do NOT immediately combine everything.
+
+Test separately:
+
+EXP31_H1 = MixUp
+EXP31_H2 = CutMix
+EXP31_H3 = MixUp + CutMix
+
+Compare against the same parent configuration.
+
+Record:
+
+rare-class recall
+Macro-F1
+BAcc
+calibration
+false-positive behavior
+
+============================================================
+PHASE 18 — WEIGHT DECAY
+============================================================
+
+Test configurable weight decay:
+
+1e-4
+5e-4
+1e-3
+5e-3
+1e-2
+
+Do not perform a huge grid.
+
+Use development CV only.
+
+Never tune against the locked test.
+
+============================================================
+PHASE 19 — RADIOMICS
+============================================================
+
+Maintain the existing radiomics branch.
+
+Compare:
+
+A = CNN only
+B = radiomics only
+C = CNN + radiomics fusion
+
+All must output:
+
+5 classes.
+
+Do not reuse an incompatible 3-class fusion head.
+
+Radiomics normalization must be fitted within training folds only.
+
+Never calculate normalization statistics using validation/test data.
+
+============================================================
+PHASE 20 — 5-SEED CNN ENSEMBLE
+============================================================
+
+Once the strongest training configuration is identified:
+
+Train five independent models.
+
+Seeds:
+
+42
+1337
+2026
+2027
+2028
+
+Use exactly the same patient-level folds/split.
+
+Save every checkpoint separately:
+
+outputs/phase31/checkpoints/cnn_seed42.pth
+outputs/phase31/checkpoints/cnn_seed1337.pth
+outputs/phase31/checkpoints/cnn_seed2026.pth
+outputs/phase31/checkpoints/cnn_seed2027.pth
+outputs/phase31/checkpoints/cnn_seed2028.pth
+
+Do NOT overwrite each checkpoint.
+
+============================================================
+PHASE 21 — SOFT-VOTING ENSEMBLE
+============================================================
+
+Implement:
+
+predict_ensemble()
+
+For each image:
+
+model 1 softmax
+model 2 softmax
+model 3 softmax
+model 4 softmax
+model 5 softmax
+
+Average probabilities.
+
+Then:
+
+argmax(mean_probability)
+
+Do not average class indices.
+
+Save ensemble configuration.
+
+============================================================
+PHASE 22 — THREE-BRANCH ENSEMBLE
+============================================================
+
+Create three independent 5-class branches:
+
+CNN-only
+Radiomics-only
+CNN + Radiomics fusion
+
+Each produces:
+
+5-class probability vector.
+
+Implement:
+
+predict_branch_ensemble()
+
+Default:
+
+equal softmax averaging.
+
+Do not tune branch weights on the locked test.
+
+If weighted ensemble is tested, weights must be selected using
+development CV only.
+
+============================================================
+PHASE 23 — TTA
+============================================================
+
+Implement:
+
+predict_with_tta()
+
+TTA is inference-only.
+
+Do not retrain because of TTA.
+
+Use:
+
+original
+small positive rotation
+small negative rotation
+mild brightness variation
+mild contrast variation
+
+Average probabilities.
+
+Keep TTA independent from the training experiments.
+
+Compare:
+
+no TTA
+vs
+TTA
+
+using identical evaluation folds.
+
+Do not assume TTA improves performance.
+
+============================================================
+PHASE 24 — EVALUATION
+============================================================
+
+Primary output is now 5-class.
+
+For EVERY candidate report:
+
+Accuracy
+Balanced Accuracy
+Macro-F1
+Weighted-F1
+
+For each class:
+
+NORMAL
+BENIGN
+OSTEOSARCOMA
+EWING
+CHONDROSARCOMA
+
+report:
+
+Precision
+Recall
+F1
+Support
+
+Also report:
+
+5x5 confusion matrix.
+
+============================================================
+PHASE 25 — RARE SUBTYPE CONFUSION
+============================================================
+
+Explicitly calculate:
+
+EWING → NORMAL
+EWING → BENIGN
+EWING → OSTEOSARCOMA
+EWING → CHONDROSARCOMA
+
+CHONDROSARCOMA → NORMAL
+CHONDROSARCOMA → BENIGN
+CHONDROSARCOMA → OSTEOSARCOMA
+CHONDROSARCOMA → EWING
+
+Do the same for Osteosarcoma.
+
+These are PRIMARY metrics now.
+
+Do not hide rare-class results under a generic malignant audit.
+
+============================================================
+PHASE 26 — AGGREGATED MALIGNANT AUDIT
+============================================================
+
+Also calculate:
+
+MALIGNANT SENSITIVITY
+
+MALIGNANT → BENIGN
+
+MALIGNANT → NORMAL
+
+BENIGN → MALIGNANT
+
+NORMAL → MALIGNANT
+
+This is secondary to the 5-class results.
+
+============================================================
+PHASE 27 — CALIBRATION
+============================================================
+
+Report:
+
+ECE
+Brier score
+mean confidence
+
+for every serious candidate.
+
+============================================================
+PHASE 28 — EARLY STOPPING
+============================================================
+
+Track every epoch:
+
+training loss
+validation loss
+training Macro-F1
+validation Macro-F1
+validation BAcc
+learning rate
+
+Primary early-stopping criterion:
+
+validation Macro-F1
+
+Use configurable:
+
+patience
+minimum_delta
+
+Do not select solely from training accuracy.
+
+============================================================
+PHASE 29 — MODEL SELECTION
+============================================================
+
+Selection must consider:
+
+1. Ewing recall
+2. Chondrosarcoma recall
+3. Osteosarcoma recall
+4. Macro-F1
+5. Balanced Accuracy
+6. Benign recall
+7. Normal recall
+8. malignant false-negative behavior
+9. calibration
+10. seed/CV stability
+
+Do not select a model solely because it has the highest raw accuracy.
+
+Do not artificially favor rare classes at the expense of pathological
+false-positive rates.
+
+============================================================
+PHASE 30 — PATIENT-LEVEL CV
+============================================================
+
+For the strongest candidates:
+
+run 5-fold patient/group-level CV.
+
+Report:
+
+mean ± SD
+
+and where possible:
+
+95% CI
+
+for:
+
+BAcc
+Macro-F1
+per-class recall
+malignant sensitivity
+ECE
+
+Also report fold-level Ewing and Chondrosarcoma support.
+
+If a rare class has extremely small fold support, explicitly flag it.
+
+============================================================
+PHASE 31 — REQUIRED FINAL COMPARISON
+============================================================
+
+Before finalizing any candidate, produce:
+
+------------------------------------------------------------
+BEST SINGLE MODEL
+------------------------------------------------------------
+
+NORMAL:
+Precision / Recall / F1
+
+BENIGN:
+Precision / Recall / F1
+
+OSTEOSARCOMA:
+Precision / Recall / F1
+
+EWING:
+Precision / Recall / F1
+
+CHONDROSARCOMA:
+Precision / Recall / F1
+
+Balanced Accuracy
+Macro-F1
+5x5 confusion matrix
+
+------------------------------------------------------------
+5-SEED CNN ENSEMBLE
+------------------------------------------------------------
+
+Same complete breakdown.
+
+------------------------------------------------------------
+3-WAY BRANCH ENSEMBLE
+------------------------------------------------------------
+
+Same complete breakdown.
+
+------------------------------------------------------------
+
+Do NOT declare one as "best" merely from one metric.
+
+Present the actual numerical comparison.
+
+============================================================
+PHASE 32 — ABLATION HARNESS
+============================================================
+
+Update:
+
+ablation_harness.py
+
+without removing the existing comparison.
+
+Preserve the existing four conceptual arms:
+
+baseline
+sampling
+loss
+sampling + loss
+
+Adapt them to 5-class.
+
+Add optional arms:
+
+label smoothing
+MixUp
+CutMix
+fine-tuning
+dropout
+weight decay
+TTA
+CNN ensemble
+branch ensemble
+
+The existing harness must continue to work.
+
+Do not break old experiment configuration parsing unless required
+for the 5-class conversion.
+
+============================================================
+PHASE 33 — XAI
+============================================================
+
+Run on the strongest development candidate:
+
+Grad-CAM
+Grad-CAM++
+SHAP
+LIME
+counterfactual
+
+All explanations must use the 5-class model.
+
+For each prediction show:
+
+predicted class
+class probabilities
+target class used for explanation
+
+Use terminology:
+
+MODEL ATTENTION
+
+or
+
+MODEL-ASSOCIATED REGION
+
+Do not call Grad-CAM a confirmed tumor boundary.
+
+============================================================
+PHASE 34 — CHECKPOINT MANAGEMENT
+============================================================
+
+Every trained model must be independently saved.
+
+Examples:
+
+outputs/phase31/checkpoints/
+
+single_best.pth
+
+cnn_seed42.pth
+cnn_seed1337.pth
+cnn_seed2026.pth
+cnn_seed2027.pth
+cnn_seed2028.pth
+
+radiomics_best.pth
+
+fusion_best.pth
+
+branch_ensemble_config.json
+
+ensemble_config.json
+
+training_config.json
+
+Each checkpoint must include:
+
+class mapping
+architecture
+seed
+optimizer
+scheduler
+training configuration
+dataset manifest hash
+model hash
+
+============================================================
+PHASE 35 — INTEGRITY
+============================================================
+
+Create:
+
+outputs/phase31/scripts/verify_phase31_integrity.py
+
+Verify all protected hashes.
+
+Run:
+
+python test_system.py
+
+Expected:
+
+SOFTWARE REGRESSION PASSED
+
+If regression fails, isolate Phase 31 changes.
+
+Never modify frozen production files just to force a passing test.
+
+============================================================
+PHASE 36 — DATA LEAKAGE VERIFICATION
+============================================================
+
+Create:
+
+outputs/phase31/scripts/verify_patient_leakage.py
+
+Require:
+
+patient leakage = 0
+duplicate leakage = 0
+cross-fold group leakage = 0
+external holdout contamination = 0
+locked test access = 0
+
+============================================================
+PHASE 37 — FINAL REPORT
+============================================================
+
+Create:
+
+outputs/phase31/PHASE31_FINAL_REPORT.md
+
+Include:
+
+dataset inventory
+tier audit
+final class counts
+unique patient/group counts
+deduplication
+patient split
+CV structure
+all experiment results
+per-class metrics
+5x5 confusion matrices
+rare-class analysis
+ensemble results
+TTA results
+radiomics results
+calibration
+XAI
+leakage audit
+integrity audit
+regression test
+limitations
+
+============================================================
+PHASE 38 — HARD RULES
+============================================================
+
+NEVER:
+
+claim 100% accuracy
+fabricate missing labels
+invent patient IDs
+invent pathology confirmation
+use locked test during development
+modify frozen production weights
+tune against external holdout
+merge external holdout into training without documented protocol
+use validation information to construct training normalization
+call Grad-CAM a tumor segmentation
+select a model from one lucky seed
+collapse 5 classes back into 3 during primary evaluation
+
+============================================================
+PHASE 39 — FINAL STATUS
+============================================================
+
+Use:
+
+PHASE31 STATUS: DEVELOPMENT COMPLETE
+
+PRIMARY TASK:
+5-CLASS BONE-TUMOR CLASSIFICATION
+
+CLASSES:
+NORMAL
+BENIGN
+OSTEOSARCOMA
+EWING
+CHONDROSARCOMA
+
+LOCKED TEST:
+SEALED / NOT ACCESSED
+
+PRODUCTION:
+UNCHANGED
+
+PATIENT LEAKAGE:
+PASS/FAIL
+
+DUPLICATE CONTROL:
+PASS/FAIL
+
+SOFTWARE REGRESSION:
+PASSED/FAILED
+
+CLINICAL VALIDITY:
+NOT ESTABLISHED
+
+REGULATORY CLEARANCE:
+NOT ESTABLISHED
+
+AUTONOMOUS CLINICAL DIAGNOSIS:
+NOT ESTABLISHED
+
+============================================================
+START
+============================================================
+
+First inspect the existing codebase.
+
+DO NOT immediately rewrite files.
+
+First produce:
+
+1. Current architecture map
+2. Current dataset pipeline
+3. Current subtype_balance.py behavior
+4. Current dataset_expansion.py behavior
+5. Current ablation_harness.py behavior
+6. Current radiomics pipeline
+7. Current checkpoint structure
+8. Current protected assets
+9. Proposed file-by-file changes
+
+Then implement Phase 31 incrementally.
+
+After each major stage run the relevant tests.
+
+At the end provide:
+
+- full file change summary
+- experiment matrix
+- dataset counts
+- patient/group counts
+- per-class metrics
+- 5x5 confusion matrices
+- single-model vs 5-seed ensemble vs 3-way branch ensemble
+- CV results
+- integrity results
+- regression result
+- exact location of every generated checkpoint and report.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-19T04:00:31+05:30.
+</ADDITIONAL_METADATA>

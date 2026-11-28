@@ -1,0 +1,52 @@
+{
+  "created_timestamp": "2026-09-14 14:23:00 UTC",
+  "train_split": {
+    "path": "outputs/splits/train_split.csv",
+    "sha256": "ecd549f9b291d68fb66722b64d4fbff09c33fc386cc254e8c1e07d6efc9ea3f2",
+    "row_count": 2980,
+    "5class_counts": {
+      "normal_bone": 1499,
+      "benign_bone_lesion": 1213,
+      "osteosarcoma": 231,
+      "ewings_sarcoma": 23,
+      "chondrosarcoma": 14
+    },
+    "3class_counts": {
+      "NORMAL": 1499,
+      "BENIGN": 1213,
+      "MALIGNANT": 268
+    },
+    "columns": [
+      "filename",
+      "class_idx",
+      "class_name",
+      "rel_path",
+      "split"
+    ]
+  },
+  "val_split": {
+    "path": "outputs/splits/val_split.csv",
+    "sha256": "4da0da51a9eb2b197480c5019c77c7a5846230d118d82f98524385644b951524",
+    "row_count": 388,
+    "5class_counts": {
+      "normal_bone": 194,
+      "benign_bone_lesion": 152,
+      "osteosarcoma": 37,
+      "ewings_sarcoma": 3,
+      "chondrosarcoma": 2
+    },
+    "3class_counts": {
+      "NORMAL": 194,
+      "BENIGN": 152,
+      "MALIGNANT": 42
+    },
+    "columns": [
+      "filename",
+      "class_idx",
+      "class_name",
+      "rel_path",
+      "split"
+    ]
+  },
+  "total_samples": 3368
+}

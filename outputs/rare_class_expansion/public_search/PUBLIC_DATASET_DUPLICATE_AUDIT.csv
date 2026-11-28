@@ -1,0 +1,14 @@
+dataset_id,dataset_name,total_images_audited,exact_sha256_btxrd_matches,perceptual_hash_btxrd_matches,ziya07_overlap_matches,internal_split_duplicate_groups,cross_split_leakage_detected,duplicate_status,rationale
+ziya07_bone_cancer,Bone Cancer Detection Dataset (Ziya07 / Roboflow),8811,0,2446,8811,1059,"YES (2,118 identical images duplicated across train, valid, and test splits)",HIGHLY_DUPLICATED_DERIVATIVE,"2,446 images scraped from BTXRD with Roboflow 640x640 re-encoding; 1,059 internal duplicate groups across splits."
+kaggle_btxrd_mirrors,"Kaggle BTXRD Mirrors (shukdevdatta, kefaet03, etc.)",1029,1029,1029,1029,0,"NO (Internal to BTXRD), but 100% duplicate of existing OsteoXAI BTXRD assets",EXACT_BTXRD_MIRROR,100% bitwise and perceptual match to existing BTXRD images; zero new diagnostic data.
+deeptirp_zenodo,DeepTIRP Zenodo Dataset (Wang et al. 2024),57,0,0,0,0,NO,DISTINCT_COHORT_RESTRICTED,"Distinct Chinese hospital cohort; zero overlap with BTXRD, but restricted access."
+bone_cnn_figshare,Primary Bone Tumor Radiograph Dataset 884 (Hu et al.),884,0,884,884,0,NO,BTXRD_PRECURSOR,Direct parent cohort of BTXRD; public release withheld rare subtype labels.
+xr_sfbt_mendeley,X-ray Structured Features of Bone Tumors (XR-SFBT),0,0,0,0,0,NO,TABULAR_NON_IMAGE,Tabular radiomics features only; zero image files.
+tcia_sarcoma,"TCIA Sarcoma Collections (QIN-SARCOMA, etc.)",15000,0,0,0,0,NO,DISTINCT_MODALITY,Cross-sectional CT/MRI; zero overlap with plain radiograph cohorts.
+tcia_histology_mirrors,Kaggle TCIA Histopathology Mirrors,1144,0,0,0,0,NO,DISTINCT_MODALITY,Histopathology microscopy slides; zero overlap with plain radiographs.
+knee_cancer_mri,Knee Cancer Classification (janakigovindaraj),15047,0,0,0,0,NO,DISTINCT_MODALITY,Knee MRI slices; zero overlap with plain radiographs.
+spinal_lesions_ct,Annotated Medical Image Dataset for Spinal Lesions,3200,0,0,0,0,NO,DISTINCT_MODALITY,Spine CT/MRI; zero overlap with plain radiographs.
+medpix_nih,MedPix 2.0 Teaching File Database,2050,0,0,0,0,NO,DISTINCT_MODALITY,"MedPix 2.0 archive contains 1,032 CTs and 1,015 MRIs; exactly 0 plain radiographs; zero overlap with BTXRD."
+radiopaedia_cases,Radiopaedia Primary Bone Tumor Cases,84,0,0,0,0,NO,DISTINCT_COMMUNITY_CASES,Independent online case reports; zero overlap with BTXRD; restricted by Terms of Use.
+hibiscus_pcdc,HIBiSCus Ewing Sarcoma Registry (PCDC),0,0,0,0,0,NO,NON_IMAGING_REGISTRY,Clinical and genomic trial data only; zero image files.
+munich_freiburg_cohort,Munich / Freiburg Bone Tumor Cohort (von Schacky et al.),1185,0,0,0,0,NO,INDEPENDENT_CLINICAL_COHORT,Completely independent German clinical PACS cohort; zero overlap with BTXRD; governed by GDPR Art. 89.

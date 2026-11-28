@@ -1,0 +1,46 @@
+{
+  "robustness_probes": [
+    {
+      "perturbation": "Gaussian_Noise_0.02",
+      "prediction_flips": 5,
+      "flip_rate": 0.0099,
+      "mean_confidence_change": 0.0005,
+      "perturbed_malignant_sensitivity": 0.8222
+    },
+    {
+      "perturbation": "Brightness_Plus15%",
+      "prediction_flips": 0,
+      "flip_rate": 0.0,
+      "mean_confidence_change": 0.0239,
+      "perturbed_malignant_sensitivity": 0.8
+    },
+    {
+      "perturbation": "Brightness_Minus15%",
+      "prediction_flips": 0,
+      "flip_rate": 0.0,
+      "mean_confidence_change": -0.03,
+      "perturbed_malignant_sensitivity": 0.8
+    },
+    {
+      "perturbation": "Contrast_Plus15%",
+      "prediction_flips": 7,
+      "flip_rate": 0.0139,
+      "mean_confidence_change": 0.0242,
+      "perturbed_malignant_sensitivity": 0.8222
+    },
+    {
+      "perturbation": "Feature_Scale_1.05",
+      "prediction_flips": 0,
+      "flip_rate": 0.0,
+      "mean_confidence_change": 0.0086,
+      "perturbed_malignant_sensitivity": 0.8
+    },
+    {
+      "perturbation": "Feature_Scale_0.95",
+      "prediction_flips": 0,
+      "flip_rate": 0.0,
+      "mean_confidence_change": -0.0092,
+      "perturbed_malignant_sensitivity": 0.8
+    }
+  ]
+}

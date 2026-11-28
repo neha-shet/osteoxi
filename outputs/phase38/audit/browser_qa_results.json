@@ -1,0 +1,173 @@
+{
+  "phase": 38,
+  "timestamp": "2026-09-19T22:41:47",
+  "total_checks": 27,
+  "passed_checks": 27,
+  "overall_status": "PASS",
+  "console_logs_count": 2,
+  "page_errors_count": 0,
+  "checks": [
+    {
+      "check": "Desktop: Page Title",
+      "passed": true,
+      "status": "PASS",
+      "details": "Title: 'OsteoXAI \u2022 PACS Investigational Research Workstation (5-Class Ensemble)'"
+    },
+    {
+      "check": "Desktop: Regulatory Strip",
+      "passed": true,
+      "status": "PASS",
+      "details": "Mandatory regulatory notice visible"
+    },
+    {
+      "check": "Desktop: API Ping Display",
+      "passed": true,
+      "status": "PASS",
+      "details": "API ping indicator: 3022 ms"
+    },
+    {
+      "check": "Desktop: Screenshot Captured",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved to screenshot_desktop_1920x1080.png"
+    },
+    {
+      "check": "Modal: Open Manifest",
+      "passed": true,
+      "status": "PASS",
+      "details": "Manifest dialog is visible"
+    },
+    {
+      "check": "Modal: 25 Checkpoints Rendered",
+      "passed": true,
+      "status": "PASS",
+      "details": "Found 25 checkpoint rows in manifest table"
+    },
+    {
+      "check": "Modal: Close Manifest",
+      "passed": true,
+      "status": "PASS",
+      "details": "Manifest dialog dismissed"
+    },
+    {
+      "check": "Preset Load: NORMAL",
+      "passed": true,
+      "status": "PASS",
+      "details": "Active file card visible, site: Distal Femur"
+    },
+    {
+      "check": "Prediction: Primary Category",
+      "passed": true,
+      "status": "PASS",
+      "details": "Predicted: CHONDROSARCOMA (Model Probability: 45.4%)"
+    },
+    {
+      "check": "Prediction: Probability Sum \u2248 100%",
+      "passed": true,
+      "status": "PASS",
+      "details": "Sum: 100.1%"
+    },
+    {
+      "check": "Prediction: Secondary Risk Display",
+      "passed": true,
+      "status": "PASS",
+      "details": "Secondary Malignant Risk: 63.4%"
+    },
+    {
+      "check": "XAI: Mode A (Seed 42 Fold 0)",
+      "passed": true,
+      "status": "PASS",
+      "details": "Peak: 0.998, Gradient status: PASS (ACTIVE)"
+    },
+    {
+      "check": "XAI: Mode B (5-Seed Mean & Uncertainty)",
+      "passed": true,
+      "status": "PASS",
+      "details": "Inter-seed r: 0.9862, Top-20% IoU: 0.8672"
+    },
+    {
+      "check": "XAI: Interactive Class Targeting",
+      "passed": true,
+      "status": "PASS",
+      "details": "Active target updated to: OSTEOSARCOMA (Index 2)"
+    },
+    {
+      "check": "PACS: Split / Wipe View",
+      "passed": true,
+      "status": "PASS",
+      "details": "Split wipe divider active"
+    },
+    {
+      "check": "PACS: Dual Synced View",
+      "passed": true,
+      "status": "PASS",
+      "details": "Both original and attention canvases visible"
+    },
+    {
+      "check": "PACS Toolbar: Invert Grayscale",
+      "passed": true,
+      "status": "PASS",
+      "details": "Invert toggle toggled on"
+    },
+    {
+      "check": "PACS Toolbar: Zoom In",
+      "passed": true,
+      "status": "PASS",
+      "details": "Zoom updated to: 125%"
+    },
+    {
+      "check": "PACS Toolbar: Fit / 1:1 Reset",
+      "passed": true,
+      "status": "PASS",
+      "details": "Zoom reset to 100%"
+    },
+    {
+      "check": "Workspace: Reset Clear",
+      "passed": true,
+      "status": "PASS",
+      "details": "Workspace cleared successfully"
+    },
+    {
+      "check": "Upload: User Radiograph",
+      "passed": true,
+      "status": "PASS",
+      "details": "Uploaded: EW_PMC12648448_Fig1.jpg"
+    },
+    {
+      "check": "Upload: Inference on User Image",
+      "passed": true,
+      "status": "PASS",
+      "details": "Classified as BENIGN (55.6%)"
+    },
+    {
+      "check": "Laptop: No Horizontal Overflow",
+      "passed": true,
+      "status": "PASS",
+      "details": "scrollWidth=1366 vs clientWidth=1366"
+    },
+    {
+      "check": "Laptop: Screenshot Captured",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved to screenshot_laptop_1366x768.png"
+    },
+    {
+      "check": "Tablet: No Horizontal Overflow",
+      "passed": true,
+      "status": "PASS",
+      "details": "scrollWidth=768 vs clientWidth=768"
+    },
+    {
+      "check": "Tablet: Screenshot Captured",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved to screenshot_tablet_768x1024.png"
+    },
+    {
+      "check": "Console: Zero Page Exceptions",
+      "passed": true,
+      "status": "PASS",
+      "details": "Exceptions found: 0"
+    }
+  ]
+}

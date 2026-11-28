@@ -1,0 +1,79 @@
+{
+  "phase": 35,
+  "environment": {
+    "python_version": "3.14.6",
+    "torch_version": "2.13.0+cpu",
+    "torchvision_version": "0.28.0+cpu",
+    "numpy_version": "2.5.1",
+    "pandas_version": "3.0.5",
+    "sklearn_version": "1.9.0",
+    "os": "Windows 11 AMD64"
+  },
+  "frozen_xai_implementation": {
+    "file": "backend/investigational_5class/xai_gradcam.py",
+    "sha256": "5b8652c573f5d8a11aef8f367c77096ffb607a5ff69d68835ec76e7451f217d1",
+    "target_layer": "model.features[8]",
+    "target_layer_channels": 1280,
+    "target_layer_spatial": "7x7",
+    "canonical_method": "Standard Grad-CAM (Selvaraju et al., ICCV 2017)",
+    "negative_gradients": "PRESERVED (No relu(g) pre-truncation)",
+    "spatial_smoothing": "REMOVED (Bilinear upsampling only, no Gaussian blur)"
+  },
+  "evaluation_cohort": {
+    "total_n": 300,
+    "unique_patient_groups": 285,
+    "selection_seed": 42,
+    "per_class_counts": {
+      "NORMAL": 63,
+      "BENIGN": 63,
+      "OSTEOSARCOMA": 63,
+      "CHONDROSARCOMA": 57,
+      "EWING": 54
+    },
+    "manifest_file": "outputs/phase35/reports/evaluation_cohort_manifest.csv",
+    "manifest_sha256": "0712a9fc8fc93bf5d48b695b3b6354d60b892bfe8cbaab4c60393c4076701463"
+  },
+  "checkpoint_manifest": {
+    "total_checkpoints": 25,
+    "hashes": {
+      "cnn_seed42_fold0.pth": "b959fcde39c33be3488e360a8b685d9cfd06bc844b694dd166273c167dd050d1",
+      "cnn_seed42_fold1.pth": "25a81e24326d1edfd5530f59606959638ac0bc4d6841ad19075fa77b8fdaf5aa",
+      "cnn_seed42_fold2.pth": "9fb12ee4d49de0076c3a5fd078489b0127d7955cd1b1248bbf5aea0b7075ac1b",
+      "cnn_seed42_fold3.pth": "a87acefab7219b020654baf3c0284a026e866f4b08336082d3303360e2c553b6",
+      "cnn_seed42_fold4.pth": "7367c768a7c1ba20b548c119a12fdf75fc6040c41d2bd26781297c7fc21e072c",
+      "cnn_seed1337_fold0.pth": "9081405580b604ece3803f4afa8bd85c5de1d43cbf0a5bd14348ef1c831de9d8",
+      "cnn_seed1337_fold1.pth": "cc6d0f8e10933dc3a2eaa2dcbef6c8115ad4a2b42ff7ea533295e284ed5a6482",
+      "cnn_seed1337_fold2.pth": "f96eb9793b2ebaedbef3e51f95fbe1e9dfc5392e78a308291666b83dd07b714a",
+      "cnn_seed1337_fold3.pth": "e48f20d5b80b9d852d25c63fe3958d32ae754c766e611379fe311977d929b4bf",
+      "cnn_seed1337_fold4.pth": "9501d0bf210a63bd4ab585bb5d2890196bc47b52fce5de0ff00527b1b9486aae",
+      "cnn_seed2026_fold0.pth": "9b9cb7dc013a95ddcf89f7b5b23255838b49d9f93603f223bba1cdb1d6fa239c",
+      "cnn_seed2026_fold1.pth": "397486fc6fb105e5e8c7e9b641dea0fc7ed5ecec6d4017fab76a17d1fb0ee6ed",
+      "cnn_seed2026_fold2.pth": "b1bb5e1573b0d8b5b09ac548db90ab4095f087ce47849a90f9a4d171d7dc28c5",
+      "cnn_seed2026_fold3.pth": "63a05923a93d5989fa5ea08c10e8547f48ccd8d9f9f1433ecebc1ab9b5e6cb15",
+      "cnn_seed2026_fold4.pth": "370035461272216b6d7ff26a507eb9f292e02378589a53aeb02f467f340db432",
+      "cnn_seed2027_fold0.pth": "57f9ff1997b766f9dc39c8968ada7898a01845f1f31a627f25f75c4e8f9982f3",
+      "cnn_seed2027_fold1.pth": "3fd21fdac07a4a6a26b8569eb4a427b10bf32735502cfdb62ba68059f7248421",
+      "cnn_seed2027_fold2.pth": "0176a350a161cb64456de8a19202d4bde2a4cee50f6c075c2d794912dc43ecd0",
+      "cnn_seed2027_fold3.pth": "07424644b59c58b439582e5c597582a45798f028c66f5a108a6eec2dc8cab5aa",
+      "cnn_seed2027_fold4.pth": "1a27c9db0eae19205e1fd4be6380c052b80e12625b13ac7815edb101230d033a",
+      "cnn_seed2028_fold0.pth": "a0174975321759298d843801dfaa8f7af1da27fdc1eadf4c4ab9084eb5680be2",
+      "cnn_seed2028_fold1.pth": "dc7a1c4aed64f5d8d231b2243ead1ae0cd5d48236101baf58bda81786a5ab385",
+      "cnn_seed2028_fold2.pth": "7c080519f2714f306c8775a3592896016e4244cffd613249c15b66cee814c334",
+      "cnn_seed2028_fold3.pth": "7d234bc9a9768c3829498cca8eee7051c65c8ea8e26ce9b8fddd6d020f6b63d0",
+      "cnn_seed2028_fold4.pth": "a39c51387f6a011aa6ab3d8e748d8cb949b184d368158a2e36b4f72dfd0c05f7"
+    }
+  },
+  "script_hashes": {
+    "select_cohort.py": "c20f44a4f0432be1d7ceed26e61c6c0b844d69db51a836fe003c3274238a35be",
+    "evaluate_phase35_xai.py": "a9a5f21d94281dad56748e89268bf772517d103e0f2e20001822575048a91ac8",
+    "generate_phase35_figures.py": "0b94709ab8edb2372ad6f082a04391c03d67946d37124457b243a948c9919f4f",
+    "compile_phase35_report.py": "c58880d922129d8afb391b666addc33a5fd1dd28752637c78632f1bb4697e9a6"
+  },
+  "firewall_status": {
+    "test_split_LOCKED_accessed": false,
+    "features_test_locked_accessed": false,
+    "external_holdout_accessed": false,
+    "production_server_modified": false,
+    "checkpoints_retrained_or_modified": false
+  }
+}

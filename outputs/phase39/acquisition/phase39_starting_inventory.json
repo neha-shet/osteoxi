@@ -1,0 +1,59 @@
+{
+  "phase": 39,
+  "mode": "STRICT DATA ACQUISITION / GOVERNANCE / NO RETRAINING",
+  "audit_timestamp": "2026-09-16T00:15:00Z",
+  "source_of_truth": "Phase 38 Verified Artefacts (outputs/phase38/)",
+  "clean_development_splits_baseline_N3368": {
+    "total_images": 3368,
+    "train_images": 2358,
+    "val_images": 503,
+    "reserve_images": 507,
+    "class_distribution": {
+      "normal": 1658,
+      "benign": 1416,
+      "osteosarcoma": 268,
+      "ewings_sarcoma": 26,
+      "chondrosarcoma": 16
+    },
+    "bulk_dataset_patient_metadata_limitation": "The bulk BTXRD image corpus does NOT provide granular DICOM patient identifiers. Universal patient-level separation cannot be claimed across bulk normal/benign images; separation is strictly verified and enforced specifically for rare-class patients."
+  },
+  "repository_verified_rare_class_holdings": {
+    "total_admitted_radiographs": 48,
+    "total_verified_unique_patients": 35,
+    "ewings_sarcoma": {
+      "unique_patients": 19,
+      "admitted_radiographs": 30,
+      "radiographs_per_patient": 1.58,
+      "minimum_target": 50,
+      "minimum_gap": 31,
+      "preferred_target": 100,
+      "preferred_gap": 81
+    },
+    "chondrosarcoma": {
+      "unique_patients": 16,
+      "admitted_radiographs": 18,
+      "radiographs_per_patient": 1.12,
+      "minimum_target": 50,
+      "minimum_gap": 34,
+      "preferred_target": 100,
+      "preferred_gap": 84
+    }
+  },
+  "pathology_evidence_baseline": {
+    "Tier_A_biopsy_confirmed": 3,
+    "Tier_B_surgical_pathology_confirmed": 2,
+    "Tier_C_multidisciplinary_confirmed": 0,
+    "Tier_D_curated_dataset_label": 30,
+    "Tier_E_unverified_label": 0,
+    "Tier_A_B_patient_count": 5,
+    "Tier_A_B_percentage": 14.29
+  },
+  "initial_pipeline_status": {
+    "incoming_external_cases_count": 0,
+    "admitted_external_cases_count": 0,
+    "quarantined_external_cases_count": 0,
+    "RETRAINING_ELIGIBLE": false,
+    "PREFERRED_RETRAINING_ELIGIBLE": false,
+    "pipeline_state": "ACQUISITION_PIPELINE_ACTIVE_NO_DATA_RECEIVED"
+  }
+}

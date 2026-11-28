@@ -1,0 +1,202 @@
+{
+  "timestamp": "2026-09-19 18:16:25",
+  "task": "Phase 32 Component D, E, F, H: Prediction Safety & Integrity",
+  "dataset": "Development OOF (N=3,423 across 3,408 patient groups)",
+  "probability_integrity": {
+    "total_samples_audited": 3423,
+    "passed_samples": 3423,
+    "failed_samples": 0,
+    "status": "100% PASS",
+    "max_sum_diff": 1.8000000001627825e-07,
+    "max_mean_diff": 1.3200000015256563e-07
+  },
+  "prediction_confidence": {
+    "max_confidence_stats": {
+      "mean": 0.6791980681799592,
+      "std": 0.1837245660825951,
+      "median": 0.68195903,
+      "iqr": 0.30877707500000007,
+      "min": 0.24004504,
+      "max": 1.0
+    },
+    "shannon_entropy_stats": {
+      "mean": 1.2565210563137774,
+      "std": 0.5152746744248619,
+      "median": 1.3123609762183759,
+      "iqr": 0.7776839001143223,
+      "min": 2.7269185960302803e-09,
+      "max": 2.311091382698811
+    },
+    "class_confidence_details": {
+      "NORMAL": {
+        "support": 1684,
+        "mean_confidence": 0.6869452606413301,
+        "median_confidence": 0.70123717,
+        "high_conf_correct": 801,
+        "high_conf_incorrect": 44,
+        "low_conf_correct": 564,
+        "low_conf_incorrect": 275
+      },
+      "BENIGN": {
+        "support": 1361,
+        "mean_confidence": 0.6447895463556209,
+        "median_confidence": 0.6351842,
+        "high_conf_correct": 426,
+        "high_conf_incorrect": 110,
+        "low_conf_correct": 493,
+        "low_conf_incorrect": 332
+      },
+      "OSTEOSARCOMA": {
+        "support": 267,
+        "mean_confidence": 0.808686478801498,
+        "median_confidence": 0.90101993,
+        "high_conf_correct": 194,
+        "high_conf_incorrect": 2,
+        "low_conf_correct": 47,
+        "low_conf_incorrect": 24
+      },
+      "EWING": {
+        "support": 54,
+        "mean_confidence": 0.6765154648148148,
+        "median_confidence": 0.661618175,
+        "high_conf_correct": 17,
+        "high_conf_incorrect": 7,
+        "low_conf_correct": 10,
+        "low_conf_incorrect": 20
+      },
+      "CHONDROSARCOMA": {
+        "support": 57,
+        "mean_confidence": 0.6678854549122807,
+        "median_confidence": 0.6142255,
+        "high_conf_correct": 22,
+        "high_conf_incorrect": 2,
+        "low_conf_correct": 19,
+        "low_conf_incorrect": 14
+      }
+    }
+  },
+  "error_taxonomy_summary": {
+    "total_errors": 830,
+    "error_rate": 0.24247735904177622,
+    "top_error_pathways": [
+      {
+        "Error_Pathway": "1. NORMAL -> BENIGN",
+        "Count": 261,
+        "Source_Class": "NORMAL",
+        "Source_Class_Support": 1684,
+        "Pct_of_Source_Class": 15.498812351543942,
+        "Pct_of_All_Errors": 31.44578313253012
+      },
+      {
+        "Error_Pathway": "2. NORMAL -> Malignant Subtype",
+        "Count": 58,
+        "Source_Class": "NORMAL",
+        "Source_Class_Support": 1684,
+        "Pct_of_Source_Class": 3.44418052256532,
+        "Pct_of_All_Errors": 6.987951807228916
+      },
+      {
+        "Error_Pathway": "3. BENIGN -> NORMAL",
+        "Count": 287,
+        "Source_Class": "BENIGN",
+        "Source_Class_Support": 1361,
+        "Pct_of_Source_Class": 21.08743570903747,
+        "Pct_of_All_Errors": 34.57831325301205
+      },
+      {
+        "Error_Pathway": "4. BENIGN -> Malignant Subtype",
+        "Count": 155,
+        "Source_Class": "BENIGN",
+        "Source_Class_Support": 1361,
+        "Pct_of_Source_Class": 11.388684790595152,
+        "Pct_of_All_Errors": 18.67469879518072
+      },
+      {
+        "Error_Pathway": "5. OSTEOSARCOMA -> BENIGN",
+        "Count": 19,
+        "Source_Class": "OSTEOSARCOMA",
+        "Source_Class_Support": 267,
+        "Pct_of_Source_Class": 7.116104868913857,
+        "Pct_of_All_Errors": 2.289156626506024
+      },
+      {
+        "Error_Pathway": "6. EWING -> BENIGN",
+        "Count": 8,
+        "Source_Class": "EWING",
+        "Source_Class_Support": 54,
+        "Pct_of_Source_Class": 14.814814814814813,
+        "Pct_of_All_Errors": 0.9638554216867471
+      },
+      {
+        "Error_Pathway": "7. EWING -> CHONDROSARCOMA",
+        "Count": 14,
+        "Source_Class": "EWING",
+        "Source_Class_Support": 54,
+        "Pct_of_Source_Class": 25.925925925925924,
+        "Pct_of_All_Errors": 1.6867469879518073
+      },
+      {
+        "Error_Pathway": "8. CHONDROSARCOMA -> BENIGN",
+        "Count": 6,
+        "Source_Class": "CHONDROSARCOMA",
+        "Source_Class_Support": 57,
+        "Pct_of_Source_Class": 10.526315789473683,
+        "Pct_of_All_Errors": 0.7228915662650602
+      },
+      {
+        "Error_Pathway": "9. CHONDROSARCOMA -> EWING",
+        "Count": 8,
+        "Source_Class": "CHONDROSARCOMA",
+        "Source_Class_Support": 57,
+        "Pct_of_Source_Class": 14.035087719298245,
+        "Pct_of_All_Errors": 0.9638554216867471
+      },
+      {
+        "Error_Pathway": "10. Other Malignant Subtype Confusions",
+        "Count": 14,
+        "Source_Class": "ALL_MALIGNANT",
+        "Source_Class_Support": 378,
+        "Pct_of_Source_Class": 3.7037037037037033,
+        "Pct_of_All_Errors": 1.6867469879518073
+      }
+    ]
+  },
+  "rare_class_audit_summary": [
+    {
+      "Class": "EWING",
+      "Support": 54,
+      "True_Positives": 27,
+      "False_Negatives": 27,
+      "False_Positives": 69,
+      "Precision": 0.28125,
+      "Recall": 0.5,
+      "F1_Score": 0.36,
+      "Confusion_to_Normal": 0,
+      "Confusion_to_Benign": 8,
+      "Confusion_to_Osteosarcoma": 5,
+      "Confusion_to_Chondrosarcoma": 14,
+      "Fold_Recall_Mean": 0.5018181818181817,
+      "Fold_Recall_Std": 0.1636767626898458,
+      "Fold_Recall_Min": 0.18181818181818182,
+      "Fold_Recall_Max": 0.6363636363636364
+    },
+    {
+      "Class": "CHONDROSARCOMA",
+      "Support": 57,
+      "True_Positives": 41,
+      "False_Negatives": 16,
+      "False_Positives": 69,
+      "Precision": 0.37272727272727274,
+      "Recall": 0.7192982456140351,
+      "F1_Score": 0.49101796407185627,
+      "Confusion_to_Normal": 1,
+      "Confusion_to_Benign": 6,
+      "Confusion_to_Osteosarcoma": 1,
+      "Confusion_to_Ewing": 8,
+      "Fold_Recall_Mean": 0.7196969696969697,
+      "Fold_Recall_Std": 0.11833711630161599,
+      "Fold_Recall_Min": 0.5454545454545454,
+      "Fold_Recall_Max": 0.9090909090909091
+    }
+  ]
+}

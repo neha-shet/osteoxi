@@ -1,0 +1,169 @@
+{
+  "baseline": {
+    "model_name": "Baseline Checkpoint (Legacy)",
+    "accuracy": 0.7282,
+    "macro_f1": 0.6714,
+    "balanced_accuracy": 0.8629,
+    "confusion_matrix": [
+      [
+        27,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        16,
+        3,
+        1,
+        109,
+        31
+      ],
+      [
+        11,
+        0,
+        1,
+        40,
+        143
+      ]
+    ],
+    "per_class": {
+      "Osteosarcoma": {
+        "precision": 0.5,
+        "recall": 0.9,
+        "f1": 0.6429,
+        "support": 30
+      },
+      "Ewing's Sarcoma": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 3
+      },
+      "Chondrosarcoma": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "support": 2
+      },
+      "Benign Bone Lesion": {
+        "precision": 0.7219,
+        "recall": 0.6813,
+        "f1": 0.701,
+        "support": 160
+      },
+      "Normal Bone": {
+        "precision": 0.8218,
+        "recall": 0.7333,
+        "f1": 0.7751,
+        "support": 195
+      }
+    },
+    "normal_metrics": {
+      "recall": 0.7333,
+      "specificity": 0.841,
+      "fpr": 0.159,
+      "normal_to_tumor_errors": 52,
+      "tumor_to_normal_errors": 31
+    }
+  },
+  "candidate": {
+    "model_name": "Remediated Multimodal Consensus Model",
+    "accuracy": 0.7205,
+    "macro_f1": 0.6965,
+    "balanced_accuracy": 0.844,
+    "confusion_matrix": [
+      [
+        24,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        16,
+        2,
+        2,
+        114,
+        26
+      ],
+      [
+        10,
+        0,
+        0,
+        47,
+        138
+      ]
+    ],
+    "per_class": {
+      "Osteosarcoma": {
+        "precision": 0.48,
+        "recall": 0.8,
+        "f1": 0.6,
+        "support": 30
+      },
+      "Ewing's Sarcoma": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "support": 3
+      },
+      "Chondrosarcoma": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 2
+      },
+      "Benign Bone Lesion": {
+        "precision": 0.6867,
+        "recall": 0.7125,
+        "f1": 0.6994,
+        "support": 160
+      },
+      "Normal Bone": {
+        "precision": 0.8364,
+        "recall": 0.7077,
+        "f1": 0.7667,
+        "support": 195
+      }
+    },
+    "normal_metrics": {
+      "recall": 0.7077,
+      "specificity": 0.8615,
+      "fpr": 0.1385,
+      "normal_to_tumor_errors": 57,
+      "tumor_to_normal_errors": 27
+    }
+  },
+  "total_failures_in_candidate": 109,
+  "total_failures_in_baseline": 106,
+  "improved": false
+}

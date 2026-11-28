@@ -1,0 +1,19 @@
+{
+  "script_path": "C:\\Users\\dell\\.gemini\\antigravity\\brain\\11d8158d-ed33-4e60-a3a8-82883081b494\\scratch\\run_phase31_cv_and_candidates.py",
+  "script_exists": true,
+  "claimed_method": "Patient/Group-Aware 5-Fold Cross-Validation",
+  "grouping_key": "patient_group_id from MASTER_PATIENT_MANIFEST for rare classes; BTXRD_IMG_{idx} for bulk images",
+  "patient_id_coverage": {
+    "total_development_samples": 3368,
+    "samples_with_verified_patient_id": 42,
+    "samples_with_pseudo_group": 3326,
+    "coverage_pct": 1.25
+  },
+  "study_id_usage": "NONE (Study IDs not modeled or tracked in grouping key)",
+  "fallback_behavior": "Individual image assigned unique group ID (BTXRD_IMG_{idx}), degenerating into standard image-level partitioning for 98.75% of cohort",
+  "exact_duplicate_handling": "Exact cross-split duplicate (IMG001799 in train, IMG001721 in val) was treated as two separate groups (BTXRD_IMG_x, BTXRD_IMG_y) and was NOT prevented from crossing folds",
+  "near_duplicate_handling": "Near-duplicate clusters were NOT grouped; allowed to cross folds",
+  "stratification_behavior": "Stratified by 3-class primary label across groups",
+  "audit_finding": "The Phase 31 CV successfully isolated the 42 verified rare-class patient encounters, but because 98.75% of the cohort lacked patient IDs, it degenerated to individual image random splitting for bulk Normal, Benign, and Osteosarcoma images. Known exact and near-duplicates were not grouped.",
+  "phase31_cv_grouping_status": "INVALID_OR_PARTIAL"
+}

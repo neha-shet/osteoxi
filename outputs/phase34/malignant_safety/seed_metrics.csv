@@ -1,0 +1,6 @@
+seed,malignant_support,malignant_sensitivity,malignant_to_benign_count,malignant_to_benign_rate,malignant_to_normal_count,malignant_to_normal_rate,benign_to_malignant_count,benign_to_malignant_rate
+42,45,0.7778,8,0.1778,2,0.0444,17,0.0829
+123,45,0.7333,10,0.2222,2,0.0444,10,0.0488
+2026,45,0.7778,7,0.1556,3,0.0667,15,0.0732
+3407,45,0.8,6,0.1333,3,0.0667,16,0.078
+7777,45,0.7778,7,0.1556,3,0.0667,16,0.078

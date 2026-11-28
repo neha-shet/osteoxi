@@ -1,0 +1,14 @@
+Class,Support,TP,FP,FN,TN,Recall_Sensitivity,Precision_PPV,Specificity,F1_Score
+NORMAL,30,30,0,0,122,1.0,1.0,1.0,1.0
+BENIGN,20,20,0,0,132,1.0,1.0,1.0,1.0
+OSTEOSARCOMA,25,25,0,0,127,1.0,1.0,1.0,1.0
+EWING,30,30,0,0,122,1.0,1.0,1.0,1.0
+CHONDROSARCOMA,47,47,0,0,105,1.0,1.0,1.0,1.0
+
+Overall Accuracy,1.0
+Balanced Accuracy,1.0
+Macro F1,1.0
+NORMAL FP Rate,0.0
+Benign-to-Malignant Errors,0
+Malignant-to-Benign Errors,0
+Sarcoma Internal Confusion,0

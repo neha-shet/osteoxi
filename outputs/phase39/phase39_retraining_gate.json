@@ -1,0 +1,18 @@
+{
+  "Ewing_verified_patients": 19,
+  "Chondrosarcoma_verified_patients": 16,
+  "Ewing_gap_to_50": 31,
+  "Chondrosarcoma_gap_to_50": 34,
+  "Ewing_gap_to_100": 81,
+  "Chondrosarcoma_gap_to_100": 84,
+  "total_rare_class_patients": 35,
+  "Tier_A_B_patients": 5,
+  "Tier_A_B_percentage": 14.29,
+  "institution_count": 2,
+  "country_count": 2,
+  "site_count": 5,
+  "RETRAINING_ELIGIBLE": false,
+  "PREFERRED_RETRAINING_ELIGIBLE": false,
+  "status": "RETRAINING_NOT_ELIGIBLE",
+  "decision": "ACQUISITION PIPELINE ACTIVE \u2014 RETRAINING NOT ELIGIBLE"
+}

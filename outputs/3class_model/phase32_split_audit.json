@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "phase": "PHASE_32",
+    "objective": "Clean Development Split & Patient/Study-Level Leakage Remediation",
+    "timestamp": "2026-09-14 14:38:30 UTC",
+    "runtime_seconds": 151.47,
+    "random_seed": 42
+  },
+  "manifest_paths": {
+    "clean_train": "outputs\\splits\\phase32_clean_train.csv",
+    "clean_val": "outputs\\splits\\phase32_clean_val.csv",
+    "clean_reserve": "outputs\\splits\\phase32_clean_reserve.csv"
+  },
+  "manifest_hashes": {
+    "clean_train_sha256": "070124b908ccbe8f35a546d97eec1d3b6fb09c1359aecb99126cc361c119ad8b",
+    "clean_val_sha256": "73ae3e5ad7a3f085c329e9093029fdabaf87f0a3a7c9ee65837052c5c73565d4",
+    "clean_reserve_sha256": "708100c57a8261ccd3fb724a97b70497408b0beb35f1d32d2961dbbb30b3f5b3"
+  },
+  "partition_statistics": {
+    "train": {
+      "partition": "TRAIN",
+      "total_images": 2358,
+      "percentage_of_cohort": 70.01,
+      "total_groups": 2338,
+      "verified_patients": 22,
+      "unlinked_patients": 2327,
+      "3class_distribution": {
+        "NORMAL": {
+          "count": 1184,
+          "pct": 50.21
+        },
+        "BENIGN": {
+          "count": 955,
+          "pct": 40.5
+        },
+        "MALIGNANT": {
+          "count": 219,
+          "pct": 9.29
+        }
+      },
+      "5class_distribution": {
+        "normal_bone": 1184,
+        "benign_bone_lesion": 955,
+        "osteosarcoma": 188,
+        "ewings_sarcoma": 20,
+        "chondrosarcoma": 11
+      }
+    },
+    "val": {
+      "partition": "VAL",
+      "total_images": 503,
+      "percentage_of_cohort": 14.93,
+      "total_groups": 501,
+      "verified_patients": 4,
+      "unlinked_patients": 498,
+      "3class_distribution": {
+        "NORMAL": {
+          "count": 253,
+          "pct": 50.3
+        },
+        "BENIGN": {
+          "count": 205,
+          "pct": 40.76
+        },
+        "MALIGNANT": {
+          "count": 45,
+          "pct": 8.95
+        }
+      },
+      "5class_distribution": {
+        "normal_bone": 253,
+        "benign_bone_lesion": 205,
+        "osteosarcoma": 40,
+        "ewings_sarcoma": 3,
+        "chondrosarcoma": 2
+      }
+    },
+    "reserve": {
+      "partition": "RESERVE",
+      "total_images": 507,
+      "percentage_of_cohort": 15.05,
+      "total_groups": 501,
+      "verified_patients": 4,
+      "unlinked_patients": 501,
+      "3class_distribution": {
+        "NORMAL": {
+          "count": 256,
+          "pct": 50.49
+        },
+        "BENIGN": {
+          "count": 205,
+          "pct": 40.43
+        },
+        "MALIGNANT": {
+          "count": 46,
+          "pct": 9.07
+        }
+      },
+      "5class_distribution": {
+        "normal_bone": 256,
+        "benign_bone_lesion": 205,
+        "osteosarcoma": 40,
+        "ewings_sarcoma": 3,
+        "chondrosarcoma": 3
+      }
+    },
+    "total_samples": 3368
+  },
+  "leakage_remediation_audit": {
+    "cross_split_exact_duplicates": 0,
+    "cross_split_verified_patients": 0,
+    "cross_split_groups": 0,
+    "ew_patient_008_status": "ISOLATED_IN_TRAIN",
+    "ew_patient_009_status": "ISOLATED_IN_RESERVE",
+    "img001799_img001721_clone_status": "ISOLATED_IN_TRAIN",
+    "independent_audit_status": "PASSED"
+  },
+  "historical_contamination_impact": {
+    "historical_val_size": 388,
+    "exact_duplicates_in_hist_val": 1,
+    "exact_duplicates_pct": 0.26,
+    "verified_patient_multi_views_in_hist_val": 2,
+    "verified_patient_multi_views_pct": 0.52,
+    "ewing_validation_cohort_size": 3,
+    "ewing_validation_cases_contaminated": 2,
+    "ewing_validation_contamination_pct": 66.67,
+    "same_class_dhash_le2_matches": 98,
+    "same_class_dhash_le2_pct": 25.26,
+    "historical_metrics_preserved": {
+      "phase28_val_accuracy": 0.8093,
+      "phase28_val_balanced_accuracy": 0.8395,
+      "phase28_val_macro_f1": 0.8047
+    },
+    "formal_statement": "Historical development metrics are retained as historical results and are not re-labeled as clean-split performance."
+  },
+  "governance_verdict": {
+    "clean_development_split_created": true,
+    "train_val_exact_duplicate_leak_after_remediation": false,
+    "train_val_verified_patient_overlap_after_remediation": false,
+    "train_val_verified_study_overlap_after_remediation": false,
+    "train_val_verified_lesion_overlap_after_remediation": false,
+    "locked_test_access": false,
+    "model_retraining": false
+  }
+}

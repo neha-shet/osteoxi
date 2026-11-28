@@ -1,0 +1,674 @@
+{
+  "external_samples_audit": [
+    {
+      "identifier": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Chondrosarcoma",
+      "validator_result": true,
+      "validator_msg": "Valid plain bone radiograph confirmed.",
+      "validator_telemetry": {
+        "width": 457,
+        "height": 375,
+        "color_pixel_ratio": 0.0,
+        "mean_saturation": 0.053,
+        "p95_saturation": 0.1045,
+        "std_dev": 0.2814,
+        "dynamic_range": 1.0,
+        "blur_variance": 38.16,
+        "paper_white_fraction": 0.0115,
+        "dark_air_fraction": 0.3042,
+        "border_mean": 0.2677,
+        "corners_sorted": [
+          0.0152,
+          0.1615,
+          0.1816,
+          0.3444
+        ],
+        "bone_coverage": 0.6035,
+        "main_object_aspect": 0.846,
+        "main_object_circularity": 0.331,
+        "all_borders_isolated_air": false,
+        "radial_distance_std_ratio": 0.42
+      },
+      "dimensions": "457x375",
+      "aspect_ratio": 1.219,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.000, 1.000]",
+      "has_annotations": false,
+      "annotations_desc": "Compressed web thumbnail; minimal border text",
+      "is_cropped": true,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Web thumbnail of pelvic radiograph",
+      "lesion_relative_size": "Large chondroid mass in left iliac wing (~30% of pelvis)",
+      "raw_cnn_prediction": "Chondrosarcoma",
+      "raw_cnn_confidence": 0.5687,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.0311,
+        "Ewing's Sarcoma": 0.0481,
+        "Chondrosarcoma": 0.5687,
+        "Benign Bone Lesion": 0.3114,
+        "Normal Bone": 0.0408
+      },
+      "hybrid_prediction": "Chondrosarcoma",
+      "hybrid_confidence": 0.6931,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.001,
+        "Ewing's Sarcoma": 0.0092,
+        "Chondrosarcoma": 0.6931,
+        "Benign Bone Lesion": 0.2855,
+        "Normal Bone": 0.0111
+      },
+      "error_stage": "CORRECT (Both CNN and Hybrid classified correctly)",
+      "confidence_category": "CORRECT PREDICTION",
+      "entropy": 0.712,
+      "correct_class_prob": 0.6931,
+      "prob_margin": 0.0,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_CS_01_pelvis_chondrosarcoma.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.565,
+        "glcm_contrast": 3.644,
+        "glcm_homogeneity": 0.719
+      }
+    },
+    {
+      "identifier": "EXT_CS_02_proximal_femur.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Chondrosarcoma",
+      "validator_result": true,
+      "validator_msg": "Valid plain bone radiograph confirmed.",
+      "validator_telemetry": {
+        "width": 3345,
+        "height": 1557,
+        "std_dev": 0.2183,
+        "dynamic_range": 1.0,
+        "blur_variance": 80.46,
+        "paper_white_fraction": 0.0469,
+        "dark_air_fraction": 0.2047,
+        "border_mean": 0.3827,
+        "corners_sorted": [
+          0.1154,
+          0.2172,
+          0.6367,
+          0.775
+        ],
+        "bone_coverage": 0.3771,
+        "main_object_aspect": 0.345,
+        "main_object_circularity": 0.1,
+        "all_borders_isolated_air": false,
+        "radial_distance_std_ratio": 0.502
+      },
+      "dimensions": "3345x1557",
+      "aspect_ratio": 2.148,
+      "color_mode": "L",
+      "dynamic_range": "[0.000, 1.000]",
+      "has_annotations": true,
+      "annotations_desc": "Split-panel comparison: Axial CT slice on left, Plain X-ray on right with embedded German clinical labels",
+      "is_cropped": false,
+      "multiple_views": true,
+      "appears_radiograph": false,
+      "photo_or_scan": "Dual-modality collage (CT + Plain X-ray)",
+      "lesion_relative_size": "Occupies proximal femur in right panel",
+      "raw_cnn_prediction": "Osteosarcoma",
+      "raw_cnn_confidence": 0.6225,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.6225,
+        "Ewing's Sarcoma": 0.0431,
+        "Chondrosarcoma": 0.267,
+        "Benign Bone Lesion": 0.0565,
+        "Normal Bone": 0.011
+      },
+      "hybrid_prediction": "Osteosarcoma",
+      "hybrid_confidence": 0.9922,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.9922,
+        "Ewing's Sarcoma": 0.0006,
+        "Chondrosarcoma": 0.0041,
+        "Benign Bone Lesion": 0.003,
+        "Normal Bone": 0.0
+      },
+      "error_stage": "A. ALREADY IN CNN (Upstream representation failure reinforced by fusion)",
+      "confidence_category": "HIGH-CONFIDENCE MISCLASSIFICATION",
+      "entropy": 0.0522,
+      "correct_class_prob": 0.0041,
+      "prob_margin": 0.9881,
+      "attention_locus": "Diverted across multi-panel split borders and non-radiographic CT panel",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_CS_02_proximal_femur.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "B. DOMAIN SHIFT (Multi-panel collage / non-standard acquisition)",
+        "G. INPUT VALIDATION GAP (Collage passed validation gate)",
+        "C. IMAGE QUALITY / PRESENTATION (Burnt-in text / clinical calipers)",
+        "E. MODEL REPRESENTATION LIMITATION (Feature space unpopulated for this morphological subtype)",
+        "F. FUSION / RADIOMICS CONTRIBUTION (High benign prior bias reinforced upstream error)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.95,
+        "glcm_contrast": 9.693,
+        "glcm_homogeneity": 0.614
+      }
+    },
+    {
+      "identifier": "EXT_CS_03_femur_sin.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Chondrosarcoma",
+      "validator_result": true,
+      "validator_msg": "Valid plain bone radiograph confirmed.",
+      "validator_telemetry": {
+        "width": 805,
+        "height": 629,
+        "color_pixel_ratio": 0.0003,
+        "mean_saturation": 0.002,
+        "p95_saturation": 0.0,
+        "std_dev": 0.1696,
+        "dynamic_range": 1.0,
+        "blur_variance": 87.55,
+        "paper_white_fraction": 0.0017,
+        "dark_air_fraction": 0.5704,
+        "border_mean": 0.0722,
+        "corners_sorted": [
+          0.0523,
+          0.061,
+          0.0846,
+          0.1414
+        ],
+        "bone_coverage": 0.4546,
+        "main_object_aspect": 1.416,
+        "main_object_circularity": 0.633,
+        "all_borders_isolated_air": false,
+        "radial_distance_std_ratio": 0.386
+      },
+      "dimensions": "805x629",
+      "aspect_ratio": 1.28,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.000, 1.000]",
+      "has_annotations": true,
+      "annotations_desc": "Lateral anatomical marker and hospital tag",
+      "is_cropped": false,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Plain radiograph (AP view)",
+      "lesion_relative_size": "Distal femur cartilaginous matrix (~25% of frame)",
+      "raw_cnn_prediction": "Benign Bone Lesion",
+      "raw_cnn_confidence": 0.432,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.0676,
+        "Ewing's Sarcoma": 0.0637,
+        "Chondrosarcoma": 0.3275,
+        "Benign Bone Lesion": 0.432,
+        "Normal Bone": 0.1092
+      },
+      "hybrid_prediction": "Benign Bone Lesion",
+      "hybrid_confidence": 0.6805,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.0148,
+        "Ewing's Sarcoma": 0.0005,
+        "Chondrosarcoma": 0.2598,
+        "Benign Bone Lesion": 0.6805,
+        "Normal Bone": 0.0445
+      },
+      "error_stage": "A. ALREADY IN CNN (Upstream representation failure reinforced by fusion)",
+      "confidence_category": "LOW-CONFIDENCE AMBIGUOUS CASE",
+      "entropy": 0.8168,
+      "correct_class_prob": 0.2598,
+      "prob_margin": 0.4207,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_CS_03_femur_sin.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "C. IMAGE QUALITY / PRESENTATION (Burnt-in text / clinical calipers)",
+        "E. MODEL REPRESENTATION LIMITATION (Feature space unpopulated for this morphological subtype)",
+        "F. FUSION / RADIOMICS CONTRIBUTION (High benign prior bias reinforced upstream error)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.516,
+        "glcm_contrast": 4.241,
+        "glcm_homogeneity": 0.705
+      }
+    },
+    {
+      "identifier": "EXT_CS_04_hand_cs.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Chondrosarcoma",
+      "validator_result": false,
+      "validator_msg": "Scanning Failed: Non-medical color image or graphic detected. Plain bone radiographs are monochrome transmission studies.",
+      "validator_telemetry": {
+        "width": 700,
+        "height": 527,
+        "color_pixel_ratio": 0.5669,
+        "mean_saturation": 0.228,
+        "p95_saturation": 0.7537
+      },
+      "dimensions": "700x527",
+      "aspect_ratio": 1.328,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.000, 1.000]",
+      "has_annotations": false,
+      "annotations_desc": "Clean hand plain radiograph with phalangeal rings-and-arcs",
+      "is_cropped": false,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Plain radiograph of hand",
+      "lesion_relative_size": "Focal phalangeal lesion (~8% of total hand area)",
+      "raw_cnn_prediction": "Chondrosarcoma",
+      "raw_cnn_confidence": 0.7996,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.0264,
+        "Ewing's Sarcoma": 0.0514,
+        "Chondrosarcoma": 0.7996,
+        "Benign Bone Lesion": 0.0801,
+        "Normal Bone": 0.0425
+      },
+      "hybrid_prediction": "Chondrosarcoma",
+      "hybrid_confidence": 0.99,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.0044,
+        "Ewing's Sarcoma": 0.0009,
+        "Chondrosarcoma": 0.99,
+        "Benign Bone Lesion": 0.0033,
+        "Normal Bone": 0.0015
+      },
+      "error_stage": "CORRECT (Both CNN and Hybrid classified correctly)",
+      "confidence_category": "CORRECT PREDICTION",
+      "entropy": 0.0687,
+      "correct_class_prob": 0.99,
+      "prob_margin": 0.0,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_CS_04_hand_cs.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.95,
+        "glcm_contrast": 29.15,
+        "glcm_homogeneity": 0.358
+      }
+    },
+    {
+      "identifier": "EXT_CS_05_humerus_cs.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Chondrosarcoma",
+      "validator_result": false,
+      "validator_msg": "Scanning Failed: Non-medical color image or graphic detected. Plain bone radiographs are monochrome transmission studies.",
+      "validator_telemetry": {
+        "width": 700,
+        "height": 527,
+        "color_pixel_ratio": 0.6445,
+        "mean_saturation": 0.2527,
+        "p95_saturation": 0.7647
+      },
+      "dimensions": "700x527",
+      "aspect_ratio": 1.328,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.000, 1.000]",
+      "has_annotations": true,
+      "annotations_desc": "Orientation marker and joint border",
+      "is_cropped": false,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Plain radiograph (proximal humerus)",
+      "lesion_relative_size": "Expansile proximal humeral lesion (~35% of humerus)",
+      "raw_cnn_prediction": "Chondrosarcoma",
+      "raw_cnn_confidence": 0.6762,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.0756,
+        "Ewing's Sarcoma": 0.0931,
+        "Chondrosarcoma": 0.6762,
+        "Benign Bone Lesion": 0.0935,
+        "Normal Bone": 0.0615
+      },
+      "hybrid_prediction": "Chondrosarcoma",
+      "hybrid_confidence": 0.951,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.0323,
+        "Ewing's Sarcoma": 0.0043,
+        "Chondrosarcoma": 0.951,
+        "Benign Bone Lesion": 0.0063,
+        "Normal Bone": 0.006
+      },
+      "error_stage": "CORRECT (Both CNN and Hybrid classified correctly)",
+      "confidence_category": "CORRECT PREDICTION",
+      "entropy": 0.2447,
+      "correct_class_prob": 0.951,
+      "prob_margin": 0.0,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_CS_05_humerus_cs.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "C. IMAGE QUALITY / PRESENTATION (Burnt-in text / clinical calipers)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.95,
+        "glcm_contrast": 25.49,
+        "glcm_homogeneity": 0.399
+      }
+    },
+    {
+      "identifier": "EXT_EW_01_tibia_child.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Ewing's Sarcoma",
+      "validator_result": true,
+      "validator_msg": "Valid plain bone radiograph confirmed.",
+      "validator_telemetry": {
+        "width": 277,
+        "height": 700,
+        "color_pixel_ratio": 0.0,
+        "mean_saturation": 0.0,
+        "p95_saturation": 0.0,
+        "std_dev": 0.1755,
+        "dynamic_range": 0.9843,
+        "blur_variance": 6.87,
+        "paper_white_fraction": 0.002,
+        "dark_air_fraction": 0.5867,
+        "border_mean": 0.1333,
+        "corners_sorted": [
+          0.047,
+          0.0655,
+          0.072,
+          0.1032
+        ],
+        "bone_coverage": 0.4361,
+        "main_object_aspect": 0.723,
+        "main_object_circularity": 0.521,
+        "all_borders_isolated_air": false,
+        "radial_distance_std_ratio": 0.448
+      },
+      "dimensions": "277x700",
+      "aspect_ratio": 0.396,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.016, 1.000]",
+      "has_annotations": true,
+      "annotations_desc": "Embedded clinical text/labels on top-left and right border",
+      "is_cropped": false,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Plain radiograph scan",
+      "lesion_relative_size": "Large diaphyseal lesion occupying ~40% of tibia shaft",
+      "raw_cnn_prediction": "Ewing's Sarcoma",
+      "raw_cnn_confidence": 0.3292,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.2647,
+        "Ewing's Sarcoma": 0.3292,
+        "Chondrosarcoma": 0.0165,
+        "Benign Bone Lesion": 0.281,
+        "Normal Bone": 0.1086
+      },
+      "hybrid_prediction": "Benign Bone Lesion",
+      "hybrid_confidence": 0.6595,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.2536,
+        "Ewing's Sarcoma": 0.0763,
+        "Chondrosarcoma": 0.0013,
+        "Benign Bone Lesion": 0.6595,
+        "Normal Bone": 0.0094
+      },
+      "error_stage": "B. ONLY AFTER FUSION (CNN had correct rare class, but fusion/radiomics overrode to Benign/Normal)",
+      "confidence_category": "LOW-CONFIDENCE AMBIGUOUS CASE",
+      "entropy": 0.8713,
+      "correct_class_prob": 0.0763,
+      "prob_margin": 0.5832,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_EW_01_tibia_child.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "C. IMAGE QUALITY / PRESENTATION (Burnt-in text / clinical calipers)",
+        "F. FUSION / RADIOMICS CONTRIBUTION (High benign prior bias reinforced upstream error)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.731,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.597,
+        "glcm_contrast": 0.79,
+        "glcm_homogeneity": 0.868
+      }
+    },
+    {
+      "identifier": "EXT_EW_02_tibia_cropped.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Ewing's Sarcoma",
+      "validator_result": true,
+      "validator_msg": "Valid plain bone radiograph confirmed.",
+      "validator_telemetry": {
+        "width": 276,
+        "height": 382,
+        "std_dev": 0.194,
+        "dynamic_range": 1.0,
+        "blur_variance": 8.29,
+        "paper_white_fraction": 0.0037,
+        "dark_air_fraction": 0.4843,
+        "border_mean": 0.1691,
+        "corners_sorted": [
+          0.0738,
+          0.0814,
+          0.0931,
+          0.0944
+        ],
+        "bone_coverage": 0.5157,
+        "main_object_aspect": 0.71,
+        "main_object_circularity": 0.572,
+        "all_borders_isolated_air": false,
+        "radial_distance_std_ratio": 0.424
+      },
+      "dimensions": "276x382",
+      "aspect_ratio": 0.723,
+      "color_mode": "L",
+      "dynamic_range": "[0.000, 1.000]",
+      "has_annotations": false,
+      "annotations_desc": "None; tightly cropped lesion patch",
+      "is_cropped": true,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Plain radiograph (cropped)",
+      "lesion_relative_size": "Occupies majority (>70%) of cropped frame",
+      "raw_cnn_prediction": "Benign Bone Lesion",
+      "raw_cnn_confidence": 0.3184,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.1935,
+        "Ewing's Sarcoma": 0.1626,
+        "Chondrosarcoma": 0.014,
+        "Benign Bone Lesion": 0.3184,
+        "Normal Bone": 0.3115
+      },
+      "hybrid_prediction": "Benign Bone Lesion",
+      "hybrid_confidence": 0.4632,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.2048,
+        "Ewing's Sarcoma": 0.0322,
+        "Chondrosarcoma": 0.0043,
+        "Benign Bone Lesion": 0.4632,
+        "Normal Bone": 0.2956
+      },
+      "error_stage": "A. ALREADY IN CNN (Upstream representation failure reinforced by fusion)",
+      "confidence_category": "LOW-CONFIDENCE AMBIGUOUS CASE",
+      "entropy": 1.1756,
+      "correct_class_prob": 0.0322,
+      "prob_margin": 0.431,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_EW_02_tibia_cropped.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "E. MODEL REPRESENTATION LIMITATION (Feature space unpopulated for this morphological subtype)",
+        "F. FUSION / RADIOMICS CONTRIBUTION (High benign prior bias reinforced upstream error)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.9,
+        "glcm_contrast": 0.936,
+        "glcm_homogeneity": 0.865
+      }
+    },
+    {
+      "identifier": "EXT_EW_03_arm_ewing.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Ewing's Sarcoma",
+      "validator_result": false,
+      "validator_msg": "Scanning Failed: Non-medical color image or graphic detected. Plain bone radiographs are monochrome transmission studies.",
+      "validator_telemetry": {
+        "width": 2048,
+        "height": 1536,
+        "color_pixel_ratio": 0.8724,
+        "mean_saturation": 0.2748,
+        "p95_saturation": 0.4948
+      },
+      "dimensions": "2048x1536",
+      "aspect_ratio": 1.333,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.239, 0.902]",
+      "has_annotations": true,
+      "annotations_desc": "Orientation marker 'R' and scale bar on lateral edge",
+      "is_cropped": false,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Digital plain radiograph",
+      "lesion_relative_size": "Metaphyseal/diaphyseal permeation (~25% of image)",
+      "raw_cnn_prediction": "Chondrosarcoma",
+      "raw_cnn_confidence": 0.5383,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.102,
+        "Ewing's Sarcoma": 0.1447,
+        "Chondrosarcoma": 0.5383,
+        "Benign Bone Lesion": 0.1298,
+        "Normal Bone": 0.0852
+      },
+      "hybrid_prediction": "Chondrosarcoma",
+      "hybrid_confidence": 0.8161,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.0649,
+        "Ewing's Sarcoma": 0.0203,
+        "Chondrosarcoma": 0.8161,
+        "Benign Bone Lesion": 0.0344,
+        "Normal Bone": 0.0643
+      },
+      "error_stage": "A. ALREADY IN CNN (Upstream representation failure reinforced by fusion)",
+      "confidence_category": "HIGH-CONFIDENCE MISCLASSIFICATION",
+      "entropy": 0.7148,
+      "correct_class_prob": 0.0203,
+      "prob_margin": 0.7958,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_EW_03_arm_ewing.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "C. IMAGE QUALITY / PRESENTATION (Burnt-in text / clinical calipers)",
+        "E. MODEL REPRESENTATION LIMITATION (Feature space unpopulated for this morphological subtype)",
+        "F. FUSION / RADIOMICS CONTRIBUTION (High benign prior bias reinforced upstream error)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.539,
+        "glcm_contrast": 10.664,
+        "glcm_homogeneity": 0.359
+      }
+    },
+    {
+      "identifier": "EXT_EW_04_chest_rib_ewing.jpg",
+      "source_type": "External/Unseen Google Image",
+      "expected_class": "Ewing's Sarcoma",
+      "validator_result": false,
+      "validator_msg": "Scanning Failed: Non-medical color image or graphic detected. Plain bone radiographs are monochrome transmission studies.",
+      "validator_telemetry": {
+        "width": 2048,
+        "height": 1536,
+        "color_pixel_ratio": 0.9109,
+        "mean_saturation": 0.2764,
+        "p95_saturation": 0.4694
+      },
+      "dimensions": "2048x1536",
+      "aspect_ratio": 1.333,
+      "color_mode": "RGB",
+      "dynamic_range": "[0.310, 0.851]",
+      "has_annotations": true,
+      "annotations_desc": "Anatomical collimator borders and corner hospital metadata",
+      "is_cropped": false,
+      "multiple_views": false,
+      "appears_radiograph": true,
+      "photo_or_scan": "Chest plain radiograph (Askin tumor presentation)",
+      "lesion_relative_size": "Thoracic rib lesion (~15% of thoracic frame)",
+      "raw_cnn_prediction": "Chondrosarcoma",
+      "raw_cnn_confidence": 0.504,
+      "raw_cnn_probabilities": {
+        "Osteosarcoma": 0.1224,
+        "Ewing's Sarcoma": 0.1413,
+        "Chondrosarcoma": 0.504,
+        "Benign Bone Lesion": 0.14,
+        "Normal Bone": 0.0923
+      },
+      "hybrid_prediction": "Chondrosarcoma",
+      "hybrid_confidence": 0.4604,
+      "hybrid_probabilities": {
+        "Osteosarcoma": 0.1299,
+        "Ewing's Sarcoma": 0.0707,
+        "Chondrosarcoma": 0.4604,
+        "Benign Bone Lesion": 0.027,
+        "Normal Bone": 0.312
+      },
+      "error_stage": "A. ALREADY IN CNN (Upstream representation failure reinforced by fusion)",
+      "confidence_category": "LOW-CONFIDENCE AMBIGUOUS CASE",
+      "entropy": 1.2705,
+      "correct_class_prob": 0.0707,
+      "prob_margin": 0.3897,
+      "attention_locus": "Concentrated on cortical osseous margin and bone shaft (pathology region)",
+      "xai_gradcam_pp_path": "C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\rare_class_audit\\xai\\EXT_EW_04_chest_rib_ewing.jpg_gradcam_pp.png",
+      "likely_root_causes": [
+        "A. DATA SCARCITY (Severely limited training volume)",
+        "C. IMAGE QUALITY / PRESENTATION (Burnt-in text / clinical calipers)",
+        "E. MODEL REPRESENTATION LIMITATION (Feature space unpopulated for this morphological subtype)"
+      ],
+      "radiomics_snapshot": {
+        "cortical_disruption": 0.98,
+        "periosteal_reaction": 0.1,
+        "mineralization": 0.301,
+        "glcm_contrast": 7.195,
+        "glcm_homogeneity": 0.387
+      }
+    }
+  ],
+  "development_ewing_summary": {
+    "train_count": 23,
+    "train_hybrid_recall": 0.782608695652174,
+    "train_cnn_recall": 0.782608695652174,
+    "train_confusion": {
+      "Ewing's Sarcoma": 18,
+      "Benign Bone Lesion": 2,
+      "Osteosarcoma": 2,
+      "Normal Bone": 1
+    },
+    "val_count": 3,
+    "val_hybrid_recall": 1.0,
+    "val_cnn_recall": 1.0,
+    "val_confusion": {
+      "Ewing's Sarcoma": 3
+    }
+  },
+  "development_chondro_summary": {
+    "train_count": 14,
+    "train_hybrid_recall": 0.8571428571428571,
+    "train_cnn_recall": 0.8571428571428571,
+    "train_confusion": {
+      "Chondrosarcoma": 12,
+      "Normal Bone": 1,
+      "Benign Bone Lesion": 1
+    },
+    "val_count": 2,
+    "val_hybrid_recall": 1.0,
+    "val_cnn_recall": 1.0,
+    "val_confusion": {
+      "Chondrosarcoma": 2
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "labels": [
+    "Osteosarcoma",
+    "Ewing's Sarcoma",
+    "Chondrosarcoma",
+    "Benign Bone Lesion",
+    "Normal Bone"
+  ],
+  "matrix": [
+    [
+      37,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      15,
+      0,
+      2,
+      113,
+      22
+    ],
+    [
+      6,
+      1,
+      0,
+      26,
+      161
+    ]
+  ]
+}

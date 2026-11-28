@@ -1,0 +1,14 @@
+experiment_id,architecture,loss_function,loss_weights,accuracy,balanced_accuracy,macro_f1,normal_recall,benign_recall,malignant_recall,malignant_to_benign_rate,malignant_to_benign_count,benign_to_malignant_count,normal_to_malignant_count,os_recall,ew_recall,cs_recall,calibration_brier,status
+EXP_3C_A,Linear Head,Standard Cross-Entropy,None,79.64,80.03,0.8013,85.05,71.71,83.33,14.29%,6,5,2,94.59%,0.00%,0.00%,0.3038,Evaluated
+EXP_3C_B1,Linear Head,Full Inverse Weighted CE,"[0.66, 0.82, 3.71]",79.64,82.38,0.7891,84.54,69.74,92.86,7.14%,3,15,3,97.30%,33.33%,100.00%,0.3171,Evaluated
+EXP_3C_B2,Linear Head,Moderated Weighted CE,"[0.80, 1.00, 2.50]",79.90,82.60,0.7973,84.54,70.39,92.86,7.14%,3,12,3,97.30%,33.33%,100.00%,0.3089,Evaluated (CV Baseline)
+EXP_3C_C,Linear Head,Balanced Sampler + CE,None,77.58,79.76,0.7701,81.44,69.74,88.10,9.52%,4,14,3,94.59%,0.00%,100.00%,0.3163,Evaluated
+EXP_3C_D,Linear Head,Multi-Class Focal Loss (gamma=2.0),None,76.55,75.15,0.7594,84.54,67.11,73.81,21.43%,9,6,2,83.78%,0.00%,0.00%,0.3282,Evaluated
+EXP_3C_E,Linear Head,Weighted Focal Loss (gamma=2.0),"[0.80, 1.00, 2.50]",75.52,78.72,0.7606,79.90,65.79,90.48,9.52%,4,12,3,94.59%,33.33%,100.00%,0.3407,Evaluated
+EXP_3C_F,Linear Head,Medical Augmentation + Weighted CE,"[0.80, 1.00, 2.50]",78.87,81.33,0.7915,82.47,71.05,90.48,7.14%,3,10,3,94.59%,33.33%,100.00%,0.3137,Evaluated
+EXP_3C_G,Linear Head,Cosine Annealing + Weighted CE,"[0.80, 1.00, 2.50]",80.93,82.90,0.8120,84.54,73.68,90.48,7.14%,3,8,3,97.30%,0.00%,100.00%,0.2932,Evaluated
+EXP_3C_H,Cosine Margin Head (s=30 m=0.35),Weighted CE,"[0.80, 1.00, 2.50]",80.93,83.95,0.8047,85.57,71.05,95.24,0.00%,0,12,5,100.00%,33.33%,100.00%,0.3240,FROZEN CANDIDATE (RETAINED)
+EXP_3C_FUSION_LIN,Multimodal Fusion 140D Linear Head,Weighted CE,"[0.80, 1.00, 2.50]",74.48,78.75,0.7253,76.29,67.11,92.86,7.14%,3,22,13,94.59%,66.67%,100.00%,0.3627,REJECTED (INFERIOR SAFETY)
+EXP_3C_FUSION_COS,Multimodal Fusion 140D Cosine Head,Weighted CE,"[0.80, 1.00, 2.50]",73.45,79.26,0.7102,79.90,57.89,100.00,0.00%,0,28,16,100.00%,100.00%,100.00%,0.4679,REJECTED (BENIGN COLLAPSE)
+EXP_3C_CNN_128D,Unimodal CNN 128D Linear Head,Weighted CE,"[0.80, 1.00, 2.50]",74.23,79.73,0.7307,75.77,65.79,97.62,2.38%,1,20,13,100.00%,66.67%,100.00%,0.3723,Evaluated (Baseline)
+EXP_3C_RADIOMICS_12D,Radiomics Baseline 12D Linear Head,Weighted CE,"[0.80, 1.00, 2.50]",37.63,50.70,0.3647,15.46,53.29,83.33,9.52%,4,58,112,83.78%,66.67%,100.00%,0.6593,Evaluated (Baseline)

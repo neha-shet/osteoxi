@@ -1,0 +1,149 @@
+{
+  "phase": 40,
+  "timestamp": "2026-09-20 00:36:13",
+  "passed_count": 20,
+  "total_count": 20,
+  "overall_status": "PASS",
+  "tests": [
+    {
+      "test_name": "Test 01: Grad-CAM Explain Endpoint",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 527.04,
+      "details": "Status 200, returned Grad-CAM heatmap (201.9ms)"
+    },
+    {
+      "test_name": "Test 02: Image LIME Explain Endpoint",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 4681.93,
+      "details": "Status 200, R2=0.2661 (4492.9ms)"
+    },
+    {
+      "test_name": "Test 03: Sampled KernelSHAP Explain Endpoint",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 3837.94,
+      "details": "Status 200, eff_error=2.9802322387695312e-08 (3645.6ms)"
+    },
+    {
+      "test_name": "Test 04: Target Class Resolution (0..4)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 1654.88,
+      "details": "All 5 classes (0=Normal..4=Chondro) resolved"
+    },
+    {
+      "test_name": "Test 05: Predicted vs Target Distinction",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 283.58,
+      "details": "Target=NORMAL != Pred=CHONDROSARCOMA"
+    },
+    {
+      "test_name": "Test 06: Probability Parity & Sum-to-One",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.01,
+      "details": "Sum=1.000000, max prob matches predicted"
+    },
+    {
+      "test_name": "Test 07: Map Dimensions Invariance (224, 224)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 11.13,
+      "details": "Grad-CAM=(224, 224), LIME=(224, 224), SHAP=(224, 224)"
+    },
+    {
+      "test_name": "Test 08: Numerical Integrity (No NaN)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.51,
+      "details": "Zero NaNs in all 3 explainers"
+    },
+    {
+      "test_name": "Test 09: Numerical Integrity (No Inf)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.13,
+      "details": "Zero Infs in all 3 explainers"
+    },
+    {
+      "test_name": "Test 10: Zero-Variance Handling",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 249.79,
+      "details": "Handled flat input; is_zero_variance=False"
+    },
+    {
+      "test_name": "Test 11: Unified Metadata Contract",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.04,
+      "details": "All 15 standard schema fields present across methods"
+    },
+    {
+      "test_name": "Test 12: SHAP Exact Enumeration False",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.0,
+      "details": "exact_enumeration=False, type=sampled_kernelshap_style"
+    },
+    {
+      "test_name": "Test 13: LIME Surrogate Fidelity Metadata",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.0,
+      "details": "R2=0.2661, segments=32"
+    },
+    {
+      "test_name": "Test 14: Grad-CAM features[8] Layer Metadata",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.0,
+      "details": "target_layer=model.features[8], mode=Seed 42 Fold 0"
+    },
+    {
+      "test_name": "Test 15: Invalid Method Error (400)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 5.75,
+      "details": "HTTP 400: Invalid explainability method 'invalid_explainer'. Supported methods: ['gradcam', 'lime', 'shap']."
+    },
+    {
+      "test_name": "Test 16: Invalid Class Error (400)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 8.29,
+      "details": "HTTP 400: Target class index '99' out of range. Must be 0 to 4."
+    },
+    {
+      "test_name": "Test 17: Malformed Image Error (400)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 806.14,
+      "details": "HTTP 400: Failed to decode image file. Ensure a valid image format (PNG, JPEG, TIFF, BMP) is provided. Error: cannot identify image file <_io.BytesIO object at 0x00000289862C4950>"
+    },
+    {
+      "test_name": "Test 18: Multi-XAI Compare Endpoint (/compare)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 10023.35,
+      "details": "Returned all 3 methods in 9728.3ms"
+    },
+    {
+      "test_name": "Test 19: Production Firewall Invariance",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.67,
+      "details": "server.py=7e4c034f... hybrid_classifier.py=46f3eb53..."
+    },
+    {
+      "test_name": "Test 20: Locked Test Sealed Invariance",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.96,
+      "details": "test_split=b9113953... features_npz=d87e1392..."
+    }
+  ]
+}

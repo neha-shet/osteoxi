@@ -1,0 +1,12 @@
+source_dataset,source_label,sample_count,target_osteo_xai_class,confidence,mapping_action,clinical_rationale
+kaggle_bone_tumor_classification,Ewing Sarcoma,60,EWING,LOW,DO NOT MAP,Circular BTXRD derivative with unverified ground truth; no persistent patient IDs; severe risk of patient leakage.
+kaggle_bone_tumor_classification,Chondrosarcoma,60,CHONDROSARCOMA,LOW,DO NOT MAP,Circular BTXRD derivative with unverified ground truth; no persistent patient IDs; severe risk of patient leakage.
+kaggle_bone_tumor_classification,Osteosarcoma,60,OSTEOSARCOMA,LOW,DO NOT MAP,Duplicate of existing OsteoXAI BTXRD cases.
+primary_bone_tumor_884,Ewing sarcoma,75,EWING,HIGH (Paper) / NONE (Release),AWAIT AUTHOR UNPOOLING,"Published paper had confirmed histology, but public download is 404; public BTXRD pooled cases into ""other mt""."
+primary_bone_tumor_884,Chondrosarcoma,105,CHONDROSARCOMA,HIGH (Paper) / NONE (Release),AWAIT AUTHOR UNPOOLING,"Published paper had confirmed histology, but public download is 404; public BTXRD pooled cases into ""other mt""."
+munich_freiburg_bone_tumor,Chondrosarcoma,118,CHONDROSARCOMA,HIGH,CONDITIONAL UPON DTA EXECUTION,Histopathologically confirmed German institutional PACS cohort (87 unique patients). Safe to map once DTA is signed.
+munich_freiburg_bone_tumor,Ewing sarcoma,45,EWING,HIGH,CONDITIONAL UPON DTA EXECUTION,Histopathologically confirmed German institutional PACS cohort (32 unique patients). Safe to map once DTA is signed.
+radiopaedia,Ewing sarcoma,29,EWING,MEDIUM,VALIDATION ONLY / DO NOT MERGE,Legally restricted by Radiopaedia Terms of Use; commercial/AI model training prohibited without license.
+radiopaedia,Chondrosarcoma,25,CHONDROSARCOMA,MEDIUM,VALIDATION ONLY / DO NOT MERGE,Legally restricted by Radiopaedia Terms of Use; commercial/AI model training prohibited without license.
+bone_cancer_detection_dataset,cancer,5618,CANNOT MAP,NONE,DO NOT MAP,"Strict violation of clinical protocol: generic cancer cannot be assigned to EWING, CHONDROSARCOMA, or OSTEOSARCOMA."
+bone_cancer_detection_dataset,normal,3193,NORMAL,LOW,DO NOT MAP,Severe label contamination: benign osteochondromas were scraped and erroneously labeled as normal.

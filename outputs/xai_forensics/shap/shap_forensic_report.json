@@ -1,0 +1,198 @@
+{
+  "configurations": {
+    "N_60": {
+      "num_samples": 60,
+      "superpixels": 32,
+      "full_probability": 0.7229638695716858,
+      "baseline_probability": 0.12305143475532532,
+      "target_difference": 0.5999124348163605,
+      "efficiency_sum": 0.5999124050140381,
+      "efficiency_error": 2.9802322387695312e-08,
+      "efficiency_verified": true,
+      "elapsed_seconds": 3.35,
+      "top_positive_shapley": [
+        {
+          "segment_id": 21,
+          "shapley_value": 0.28416576981544495
+        },
+        {
+          "segment_id": 17,
+          "shapley_value": 0.0835365578532219
+        },
+        {
+          "segment_id": 13,
+          "shapley_value": 0.056887414306402206
+        },
+        {
+          "segment_id": 9,
+          "shapley_value": 0.051298048347234726
+        },
+        {
+          "segment_id": 18,
+          "shapley_value": 0.03836073726415634
+        }
+      ],
+      "top_negative_shapley": [
+        {
+          "segment_id": 29,
+          "shapley_value": -0.04617562144994736
+        },
+        {
+          "segment_id": 30,
+          "shapley_value": -0.04617562144994736
+        },
+        {
+          "segment_id": 31,
+          "shapley_value": -0.04617562144994736
+        },
+        {
+          "segment_id": 28,
+          "shapley_value": -0.008981475606560707
+        },
+        {
+          "segment_id": 26,
+          "shapley_value": -0.0054255579598248005
+        }
+      ],
+      "map_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.19235552847385406,
+        "std": 0.14871759712696075
+      }
+    },
+    "N_120": {
+      "num_samples": 120,
+      "superpixels": 32,
+      "full_probability": 0.7229638695716858,
+      "baseline_probability": 0.12305143475532532,
+      "target_difference": 0.5999124348163605,
+      "efficiency_sum": 0.5999124050140381,
+      "efficiency_error": 2.9802322387695312e-08,
+      "efficiency_verified": true,
+      "elapsed_seconds": 4.37,
+      "top_positive_shapley": [
+        {
+          "segment_id": 21,
+          "shapley_value": 0.27870357036590576
+        },
+        {
+          "segment_id": 17,
+          "shapley_value": 0.0780743658542633
+        },
+        {
+          "segment_id": 13,
+          "shapley_value": 0.051425207406282425
+        },
+        {
+          "segment_id": 9,
+          "shapley_value": 0.04583585634827614
+        },
+        {
+          "segment_id": 18,
+          "shapley_value": 0.03289853408932686
+        }
+      ],
+      "top_negative_shapley": [
+        {
+          "segment_id": 28,
+          "shapley_value": -0.014443670399487019
+        },
+        {
+          "segment_id": 26,
+          "shapley_value": -0.010887742042541504
+        },
+        {
+          "segment_id": 19,
+          "shapley_value": -0.008846192620694637
+        },
+        {
+          "segment_id": 5,
+          "shapley_value": -0.008449897170066833
+        },
+        {
+          "segment_id": 0,
+          "shapley_value": -0.007818592712283134
+        }
+      ],
+      "map_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.10952851921319962,
+        "std": 0.15185801684856415
+      }
+    },
+    "N_240": {
+      "num_samples": 240,
+      "superpixels": 32,
+      "full_probability": 0.7229638695716858,
+      "baseline_probability": 0.12305143475532532,
+      "target_difference": 0.5999124348163605,
+      "efficiency_sum": 0.5999124050140381,
+      "efficiency_error": 2.9802322387695312e-08,
+      "efficiency_verified": true,
+      "elapsed_seconds": 9.09,
+      "top_positive_shapley": [
+        {
+          "segment_id": 21,
+          "shapley_value": 0.2787035405635834
+        },
+        {
+          "segment_id": 17,
+          "shapley_value": 0.07807435840368271
+        },
+        {
+          "segment_id": 13,
+          "shapley_value": 0.05142519623041153
+        },
+        {
+          "segment_id": 9,
+          "shapley_value": 0.04583584517240524
+        },
+        {
+          "segment_id": 18,
+          "shapley_value": 0.03289853036403656
+        }
+      ],
+      "top_negative_shapley": [
+        {
+          "segment_id": 28,
+          "shapley_value": -0.014443662017583847
+        },
+        {
+          "segment_id": 26,
+          "shapley_value": -0.010887740179896355
+        },
+        {
+          "segment_id": 19,
+          "shapley_value": -0.008846184238791466
+        },
+        {
+          "segment_id": 5,
+          "shapley_value": -0.008449895307421684
+        },
+        {
+          "segment_id": 0,
+          "shapley_value": -0.007818588986992836
+        }
+      ],
+      "map_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.10952850431203842,
+        "std": 0.15185801684856415
+      }
+    }
+  },
+  "convergence_metrics": {
+    "pearson_N60_vs_N120": 0.9362462759017944,
+    "pearson_N120_vs_N240": 1.0000001192092896,
+    "pearson_N60_vs_N240": 0.9362462759017944,
+    "spearman_N60_vs_N120": 0.8592025612188852,
+    "spearman_N120_vs_N240": 1.0,
+    "spearman_N60_vs_N240": 0.8592025612188852,
+    "iou20_N60_vs_N120": 0.9999999999999998,
+    "iou20_N120_vs_N240": 0.9999999999999998,
+    "iou20_N60_vs_N240": 0.9999999999999998
+  }
+}

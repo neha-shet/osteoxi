@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+#c { width: 100%; height: 100%; }
+</style>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/GLTFLoader.js"></script>
+</head>
+<body>
+<div id="c"></div>
+<script>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010101);
+
+const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 50);
+camera.position.set(0.12, 0.08, 1.48);
+camera.lookAt(0.58, 0.02, 0.0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(2.0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.20;
+document.getElementById('c').appendChild(renderer.domElement);
+
+// Cinematic Lights
+// Dark chiaroscuro ambient
+const ambient = new THREE.AmbientLight(0x0e0c0a, 0.55);
+scene.add(ambient);
+
+// Key grazing light from top-right (illuminates bone ridges in warm ivory)
+const keyLight = new THREE.DirectionalLight(0xfff6ea, 3.2);
+keyLight.position.set(3.4, 4.4, 2.4);
+scene.add(keyLight);
+
+// Soft cool fill
+const fillLight = new THREE.DirectionalLight(0x38322a, 0.38);
+fillLight.position.set(-2.5, -1.0, 1.2);
+scene.add(fillLight);
+
+const boneGroup = new THREE.Group();
+scene.add(boneGroup);
+
+// Targeted Crimson Spotlight aimed directly into the central geode chamber
+const craterTarget = new THREE.Object3D();
+craterTarget.position.set(0.48, 0.08, -0.15);
+boneGroup.add(craterTarget);
+
+const rubySpot = new THREE.SpotLight(0xee0022, 14.0, 2.8, Math.PI / 5, 0.6, 1.8);
+rubySpot.position.set(0.15, 0.25, 1.10);
+rubySpot.target = craterTarget;
+boneGroup.add(rubySpot);
+
+// Deep interior ruby lights placed directly inside the crater hollows
+const rubyLight1 = new THREE.PointLight(0xee0022, 8.0, 0.75, 1.8);
+rubyLight1.position.set(0.48, 0.08, 0.0);
+boneGroup.add(rubyLight1);
+
+const rubyLight1_core = new THREE.PointLight(0xff2244, 4.5, 0.55, 1.8);
+rubyLight1_core.position.set(0.48, 0.08, -0.08);
+boneGroup.add(rubyLight1_core);
+
+// Secondary glow for lower saddle pocket
+const rubyLight1_saddle = new THREE.PointLight(0xdc0018, 5.0, 0.65, 1.8);
+rubyLight1_saddle.position.set(0.55, -0.15, -0.20);
+boneGroup.add(rubyLight1_saddle);
+
+// Lower Crater
+const rubyLight2 = new THREE.PointLight(0xdc0018, 6.5, 0.70, 1.8);
+rubyLight2.position.set(0.65, -0.55, -0.15);
+boneGroup.add(rubyLight2);
+
+// Upper Right Crater
+const rubyLight3 = new THREE.PointLight(0xdc0018, 6.5, 0.70, 1.8);
+rubyLight3.position.set(1.35, 0.55, -0.15);
+boneGroup.add(rubyLight3);
+
+// Mid Right Crater
+const rubyLight4 = new THREE.PointLight(0xb50014, 4.5, 0.60, 1.8);
+rubyLight4.position.set(1.50, -0.15, -0.15);
+boneGroup.add(rubyLight4);
+
+const texLoader = new THREE.TextureLoader();
+const boneDiff = texLoader.load('assets/images/bone_mineral_diffuse.png');
+boneDiff.wrapS = THREE.RepeatWrapping;
+boneDiff.wrapT = THREE.RepeatWrapping;
+boneDiff.repeat.set(5.0, 5.0);
+
+const boneNorm = texLoader.load('assets/images/bone_mineral_normal.png');
+boneNorm.wrapS = THREE.RepeatWrapping;
+boneNorm.wrapT = THREE.RepeatWrapping;
+boneNorm.repeat.set(5.0, 5.0);
+
+const loader = new THREE.GLTFLoader();
+loader.load('assets/models/hero_bone_cavern.glb', (gltf) => {
+    const mesh = gltf.scene.children[0];
+    mesh.material = new THREE.MeshStandardMaterial({
+        color: 0x9a9184,         // Authentic warm mineral ivory/taupe bone
+        map: boneDiff,
+        normalMap: boneNorm,
+        normalScale: new THREE.Vector2(1.10, 1.10),
+        roughness: 0.82,         // Matte mineral relief
+        metalness: 0.02,
+        side: THREE.DoubleSide
+    });
+    boneGroup.add(mesh);
+
+    // Faceted Deep Ruby Crystalline Formations
+    const crystalGeos = [
+        new THREE.OctahedronGeometry(0.018, 0),
+        new THREE.CylinderGeometry(0.006, 0.010, 0.032, 6),
+        new THREE.DodecahedronGeometry(0.014, 0),
+        new THREE.ConeGeometry(0.009, 0.026, 6)
+    ];
+
+    const rubyMat = new THREE.MeshPhysicalMaterial({
+        color: 0x7a000a,         // Deep blood crimson ruby
+        emissive: 0x440006,      // Rich glowing garnet core
+        emissiveIntensity: 0.95,
+        roughness: 0.08,         // Sharp sparkling facets
+        metalness: 0.06,
+        clearcoat: 1.0,          // Gemstone optical luster
+        clearcoatRoughness: 0.05,
+        transmission: 0.40,
+        ior: 1.76
+    });
+
+    const geodeCenters = [
+        { x: 0.48, y: 0.08,  z: -0.04, count: 95, rad: 0.28 },
+        { x: 0.65, y: -0.55, z: -0.15, count: 36, rad: 0.22 },
+        { x: 1.35, y: 0.55,  z: -0.15, count: 36, rad: 0.22 },
+        { x: 1.50, y: -0.15, z: -0.15, count: 26, rad: 0.20 }
+    ];
+
+    geodeCenters.forEach(c => {
+        for (let i = 0; i < c.count; i++) {
+            const geo = crystalGeos[i % crystalGeos.length];
+            const crystal = new THREE.Mesh(geo, rubyMat);
+            const a = Math.random() * Math.PI * 2;
+            const r = Math.pow(Math.random(), 0.65) * c.rad;
+            crystal.position.set(
+                c.x + Math.cos(a) * r,
+                c.y + Math.sin(a) * r,
+                c.z + (Math.random() - 0.5) * 0.06
+            );
+            const s = 0.55 + Math.random() * 0.65;
+            crystal.scale.set(s, s * (0.9 + Math.random() * 0.6), s);
+            crystal.rotation.set(
+                Math.random() * Math.PI * 0.4,
+                Math.random() * Math.PI * 2,
+                Math.random() * Math.PI * 0.4
+            );
+            boneGroup.add(crystal);
+        }
+    });
+
+    // Dynamic rotation to match master reference angle
+    boneGroup.rotation.set(-0.10, -0.25, 0.04);
+    boneGroup.position.set(0.12, 0.02, 0.0);
+
+    renderer.render(scene, camera);
+    window.renderComplete = true;
+});
+</script>
+</body>
+</html>

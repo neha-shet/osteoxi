@@ -1,0 +1,53 @@
+{
+  "macro_anatomical_distribution_all": {
+    "Lower Extremity (Femur / Tibia / Knee)": 16,
+    "Other Long Bone / Shaft": 14,
+    "Upper Extremity (Humerus / Radius / Scapula)": 8,
+    "Pelvis / Hip / Acetabulum": 5,
+    "Hand / Phalanx": 2,
+    "Thorax / Rib": 2,
+    "Spine / Vertebra": 1
+  },
+  "ewings_sarcoma_anatomical_distribution": {
+    "Other Long Bone / Shaft": 13,
+    "Lower Extremity (Femur / Tibia / Knee)": 9,
+    "Upper Extremity (Humerus / Radius / Scapula)": 4,
+    "Pelvis / Hip / Acetabulum": 1,
+    "Hand / Phalanx": 1,
+    "Spine / Vertebra": 1,
+    "Thorax / Rib": 1
+  },
+  "chondrosarcoma_anatomical_distribution": {
+    "Lower Extremity (Femur / Tibia / Knee)": 7,
+    "Pelvis / Hip / Acetabulum": 4,
+    "Upper Extremity (Humerus / Radius / Scapula)": 4,
+    "Other Long Bone / Shaft": 1,
+    "Hand / Phalanx": 1,
+    "Thorax / Rib": 1
+  },
+  "projections_distribution": {
+    "AP": 14,
+    "Bi-planar (AP + Lateral)": 6,
+    "Multi-angle projections": 5,
+    "Anteroposterior (AP)": 5,
+    "AP + Oblique": 4,
+    "Cropped Patch": 2,
+    "Lateral": 2,
+    "Paired projections": 2,
+    "Bi-planar (AP + Lat)": 2,
+    "AP + Lateral": 2,
+    "AP Pelvis": 1,
+    "AP Hip": 1,
+    "Oblique": 1,
+    "Lateral (LAT)": 1
+  },
+  "institutional_concentration": {
+    "Legacy Baseline Hospital Archive": "30 patients (85.7%)",
+    "Europe PMC Open Access Case Series": "5 patients (14.3%)"
+  },
+  "geographic_distribution": {
+    "Asia (South Asian hospital baseline)": "85.7%",
+    "Europe / North America (PMC literature)": "14.3%"
+  },
+  "diversity_deficiency_assessment": "Current rare-class data exhibits heavy institutional concentration (85.7% from single hospital source) and anatomical bias toward extremity long bones (66.7%). Pelvic and axial skeletal sarcomas are substantially under-represented. Multi-center institutional outreach is mandatory."
+}

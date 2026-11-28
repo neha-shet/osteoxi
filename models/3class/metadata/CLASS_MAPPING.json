@@ -1,0 +1,46 @@
+{
+  "model_version": "3-class-development-v1",
+  "num_classes": 3,
+  "class_to_idx": {
+    "NORMAL": 0,
+    "BENIGN": 1,
+    "MALIGNANT": 2
+  },
+  "idx_to_class": {
+    "0": "NORMAL",
+    "1": "BENIGN",
+    "2": "MALIGNANT"
+  },
+  "source_to_target": {
+    "normal_bone": {
+      "target_class": "NORMAL",
+      "target_index": 0,
+      "is_malignant": false,
+      "source_subtype": "Normal Bone"
+    },
+    "benign_bone_lesion": {
+      "target_class": "BENIGN",
+      "target_index": 1,
+      "is_malignant": false,
+      "source_subtype": "Benign Bone Lesion"
+    },
+    "osteosarcoma": {
+      "target_class": "MALIGNANT",
+      "target_index": 2,
+      "is_malignant": true,
+      "source_subtype": "Osteosarcoma"
+    },
+    "ewings_sarcoma": {
+      "target_class": "MALIGNANT",
+      "target_index": 2,
+      "is_malignant": true,
+      "source_subtype": "Ewing's Sarcoma"
+    },
+    "chondrosarcoma": {
+      "target_class": "MALIGNANT",
+      "target_index": 2,
+      "is_malignant": true,
+      "source_subtype": "Chondrosarcoma"
+    }
+  }
+}

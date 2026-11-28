@@ -1,0 +1,51 @@
+model,true_class_idx,true_class_name,pred_class_idx,pred_class_name,count
+Production Baseline,0,Osteosarcoma,0,Osteosarcoma,27
+Production Baseline,0,Osteosarcoma,1,Ewing's Sarcoma,0
+Production Baseline,0,Osteosarcoma,2,Chondrosarcoma,1
+Production Baseline,0,Osteosarcoma,3,Benign Bone Lesion,2
+Production Baseline,0,Osteosarcoma,4,Normal Bone,0
+Production Baseline,1,Ewing's Sarcoma,0,Osteosarcoma,0
+Production Baseline,1,Ewing's Sarcoma,1,Ewing's Sarcoma,3
+Production Baseline,1,Ewing's Sarcoma,2,Chondrosarcoma,0
+Production Baseline,1,Ewing's Sarcoma,3,Benign Bone Lesion,0
+Production Baseline,1,Ewing's Sarcoma,4,Normal Bone,0
+Production Baseline,2,Chondrosarcoma,0,Osteosarcoma,0
+Production Baseline,2,Chondrosarcoma,1,Ewing's Sarcoma,0
+Production Baseline,2,Chondrosarcoma,2,Chondrosarcoma,2
+Production Baseline,2,Chondrosarcoma,3,Benign Bone Lesion,0
+Production Baseline,2,Chondrosarcoma,4,Normal Bone,0
+Production Baseline,3,Benign Bone Lesion,0,Osteosarcoma,16
+Production Baseline,3,Benign Bone Lesion,1,Ewing's Sarcoma,3
+Production Baseline,3,Benign Bone Lesion,2,Chondrosarcoma,1
+Production Baseline,3,Benign Bone Lesion,3,Benign Bone Lesion,111
+Production Baseline,3,Benign Bone Lesion,4,Normal Bone,29
+Production Baseline,4,Normal Bone,0,Osteosarcoma,12
+Production Baseline,4,Normal Bone,1,Ewing's Sarcoma,0
+Production Baseline,4,Normal Bone,2,Chondrosarcoma,1
+Production Baseline,4,Normal Bone,3,Benign Bone Lesion,42
+Production Baseline,4,Normal Bone,4,Normal Bone,140
+Experiment 9 E-MS,0,Osteosarcoma,0,Osteosarcoma,25
+Experiment 9 E-MS,0,Osteosarcoma,1,Ewing's Sarcoma,0
+Experiment 9 E-MS,0,Osteosarcoma,2,Chondrosarcoma,0
+Experiment 9 E-MS,0,Osteosarcoma,3,Benign Bone Lesion,5
+Experiment 9 E-MS,0,Osteosarcoma,4,Normal Bone,0
+Experiment 9 E-MS,1,Ewing's Sarcoma,0,Osteosarcoma,0
+Experiment 9 E-MS,1,Ewing's Sarcoma,1,Ewing's Sarcoma,3
+Experiment 9 E-MS,1,Ewing's Sarcoma,2,Chondrosarcoma,0
+Experiment 9 E-MS,1,Ewing's Sarcoma,3,Benign Bone Lesion,0
+Experiment 9 E-MS,1,Ewing's Sarcoma,4,Normal Bone,0
+Experiment 9 E-MS,2,Chondrosarcoma,0,Osteosarcoma,0
+Experiment 9 E-MS,2,Chondrosarcoma,1,Ewing's Sarcoma,0
+Experiment 9 E-MS,2,Chondrosarcoma,2,Chondrosarcoma,2
+Experiment 9 E-MS,2,Chondrosarcoma,3,Benign Bone Lesion,0
+Experiment 9 E-MS,2,Chondrosarcoma,4,Normal Bone,0
+Experiment 9 E-MS,3,Benign Bone Lesion,0,Osteosarcoma,14
+Experiment 9 E-MS,3,Benign Bone Lesion,1,Ewing's Sarcoma,3
+Experiment 9 E-MS,3,Benign Bone Lesion,2,Chondrosarcoma,1
+Experiment 9 E-MS,3,Benign Bone Lesion,3,Benign Bone Lesion,113
+Experiment 9 E-MS,3,Benign Bone Lesion,4,Normal Bone,29
+Experiment 9 E-MS,4,Normal Bone,0,Osteosarcoma,10
+Experiment 9 E-MS,4,Normal Bone,1,Ewing's Sarcoma,0
+Experiment 9 E-MS,4,Normal Bone,2,Chondrosarcoma,1
+Experiment 9 E-MS,4,Normal Bone,3,Benign Bone Lesion,50
+Experiment 9 E-MS,4,Normal Bone,4,Normal Bone,134

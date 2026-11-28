@@ -1,0 +1,78 @@
+{
+  "accuracy": 0.785,
+  "balanced_accuracy": 0.7885,
+  "macro_f1": 0.7669,
+  "per_class": {
+    "NORMAL": {
+      "precision": 0.7964,
+      "recall": 0.8711,
+      "f1": 0.8321,
+      "support": 256
+    },
+    "BENIGN": {
+      "precision": 0.8059,
+      "recall": 0.6683,
+      "f1": 0.7307,
+      "support": 205
+    },
+    "MALIGNANT": {
+      "precision": 0.6667,
+      "recall": 0.8261,
+      "f1": 0.7379,
+      "support": 46
+    }
+  },
+  "directional_errors": {
+    "malignant_to_benign_count": 4,
+    "malignant_to_benign_rate": 0.087,
+    "malignant_to_normal_count": 4,
+    "malignant_to_normal_rate": 0.087,
+    "benign_to_malignant_count": 15,
+    "benign_to_malignant_rate": 0.0732,
+    "benign_to_normal_count": 53,
+    "benign_to_normal_rate": 0.2585,
+    "normal_to_malignant_count": 4,
+    "normal_to_malignant_rate": 0.0156,
+    "normal_to_benign_count": 29,
+    "normal_to_benign_rate": 0.1133
+  },
+  "ece": 0.165,
+  "brier_score": 0.3737,
+  "mean_confidence": 0.9437,
+  "correct_confidence": 0.961,
+  "incorrect_confidence": 0.8807,
+  "confusion_matrix": [
+    [
+      223,
+      29,
+      4
+    ],
+    [
+      53,
+      137,
+      15
+    ],
+    [
+      4,
+      4,
+      38
+    ]
+  ],
+  "subtypes": {
+    "osteosarcoma": {
+      "support": 40,
+      "correct_malignant": 35,
+      "recall": 0.875
+    },
+    "ewings_sarcoma": {
+      "support": 3,
+      "correct_malignant": 1,
+      "recall": 0.3333
+    },
+    "chondrosarcoma": {
+      "support": 3,
+      "correct_malignant": 2,
+      "recall": 0.6667
+    }
+  }
+}

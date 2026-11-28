@@ -1,0 +1,101 @@
+{
+  "class_discrimination": {
+    "NORMAL": {
+      "pearson_r": 0.07159841805696487,
+      "iou_top20": 0.09117599086609036,
+      "logit": -1.0330404043197632,
+      "prob": 0.04032125324010849
+    },
+    "BENIGN": {
+      "pearson_r": 0.07662932574748993,
+      "iou_top20": 0.09582309582309582,
+      "logit": -0.23297300934791565,
+      "prob": 0.08974265307188034
+    },
+    "OSTEOSARCOMA": {
+      "pearson_r": -0.46437570452690125,
+      "iou_top20": 0.0,
+      "logit": -0.1633031964302063,
+      "prob": 0.09621793776750565
+    },
+    "EWING": {
+      "pearson_r": 0.19678658246994019,
+      "iou_top20": 0.24680084482544412,
+      "logit": -0.8029219508171082,
+      "prob": 0.05075434595346451
+    },
+    "CHONDROSARCOMA": {
+      "pearson_r": 1.0000001192092896,
+      "iou_top20": 0.9999999999999998,
+      "logit": 1.8534401655197144,
+      "prob": 0.7229638695716858
+    }
+  },
+  "perturbation_equivariance": {
+    "horizontal_flip": {
+      "pearson_r": 0.9901047945022583,
+      "iou_top20": 0.8153039073806077
+    },
+    "translation_10px": {
+      "pearson_r": 0.9536583423614502,
+      "iou_top20": 0.7408274785323965
+    },
+    "brightness_20pct": {
+      "pearson_r": 0.9978273510932922,
+      "iou_top20": 0.9154418782210344
+    }
+  },
+  "occlusion_deletion_test": {
+    "top_10pct": {
+      "percentage": 10,
+      "target_cam_deletion": {
+        "resulting_prob": 0.5529077053070068,
+        "delta_prob": 0.17005616426467896,
+        "resulting_logit": 2.005450963973999,
+        "delta_logit": -0.15201079845428467
+      },
+      "random_deletion": {
+        "mean_delta_prob": 0.07391563057899475,
+        "std_delta_prob": 0.07836093753576279,
+        "mean_delta_logit": 0.12728706002235413,
+        "std_delta_logit": 0.21409262716770172
+      },
+      "ratio_target_to_random_prob_drop": 2.300679029940049,
+      "passes_attribution_sanity": true
+    },
+    "top_20pct": {
+      "percentage": 20,
+      "target_cam_deletion": {
+        "resulting_prob": 0.4745962917804718,
+        "delta_prob": 0.248367577791214,
+        "resulting_logit": 1.8804898262023926,
+        "delta_logit": -0.027049660682678223
+      },
+      "random_deletion": {
+        "mean_delta_prob": 0.12855783104896545,
+        "std_delta_prob": 0.07085646688938141,
+        "mean_delta_logit": 0.19999495148658752,
+        "std_delta_logit": 0.2329111397266388
+      },
+      "ratio_target_to_random_prob_drop": 1.9319519973629231,
+      "passes_attribution_sanity": true
+    },
+    "top_30pct": {
+      "percentage": 30,
+      "target_cam_deletion": {
+        "resulting_prob": 0.3760682940483093,
+        "delta_prob": 0.34689557552337646,
+        "resulting_logit": 1.0482043027877808,
+        "delta_logit": 0.8052358627319336
+      },
+      "random_deletion": {
+        "mean_delta_prob": 0.33773231506347656,
+        "std_delta_prob": 0.05817541480064392,
+        "mean_delta_logit": 0.900404155254364,
+        "std_delta_logit": 0.17699521780014038
+      },
+      "ratio_target_to_random_prob_drop": 1.0271316950729477,
+      "passes_attribution_sanity": true
+    }
+  }
+}

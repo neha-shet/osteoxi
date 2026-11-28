@@ -1,0 +1,11 @@
+{
+  "image_loading": "PIL.Image.open followed by RGB conversion (img.convert('RGB'))",
+  "resize_strategy": "Direct resize to (224, 224) via Image.Resampling.BILINEAR",
+  "letterboxing": false,
+  "intensity_scaling": "Standard PyTorch ToTensor() scaling [0.0, 1.0]",
+  "normalization": "ImageNet mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]",
+  "backbone_model": "EfficientNet-B0 (frozen feature extractor, weights bone_tumor_efficientnet.pth)",
+  "pooling": "Global Average Pooling -> 1280D vector",
+  "numerical_identity_check": "Verified: features in tr_cache and va_cache match the exact backbone output for clean train and clean val.",
+  "findings": "Zero preprocessing discrepancies exist between Phase 27 and Phase 34/35. Both consume identical 1280D frozen backbone embeddings."
+}

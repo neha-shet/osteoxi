@@ -1,0 +1,301 @@
+{
+  "total_non_locked": 26,
+  "train_count": 23,
+  "val_count": 3,
+  "exact_duplicates": [],
+  "near_duplicates": [
+    {
+      "case_1": "IMG000607.png (TRAIN)",
+      "case_2": "IMG000608.png (TRAIN)",
+      "hamming_distance": 8
+    }
+  ],
+  "cases": [
+    {
+      "filename": "CASE-EW-02.png",
+      "split": "TRAIN",
+      "width": 384,
+      "height": 384,
+      "aspect_ratio": 1.0,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 89722,
+      "sha256": "ac3138f054a91bbb520b71ca367b9a4790161d959ac0d58989e8cf9e1908c0d5"
+    },
+    {
+      "filename": "IMG001764.png",
+      "split": "TRAIN",
+      "width": 1024,
+      "height": 851,
+      "aspect_ratio": 1.2033,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 247847,
+      "sha256": "5ecbbf86dad837aacee99a3710873dbac0f7de1aac57870fd1bd5b46730e5e70"
+    },
+    {
+      "filename": "IMG001747.png",
+      "split": "TRAIN",
+      "width": 1024,
+      "height": 1162,
+      "aspect_ratio": 0.8812,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 275544,
+      "sha256": "67210b4489ab8829f4de289d2baeb817ef590101de0529dbe368e9ee796ccb47"
+    },
+    {
+      "filename": "IMG001748.png",
+      "split": "TRAIN",
+      "width": 1024,
+      "height": 1162,
+      "aspect_ratio": 0.8812,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 189666,
+      "sha256": "d73e5a8ac105f3fbc51f905199d38d7bdee43cc1749e02c4e098f2de7f47d842"
+    },
+    {
+      "filename": "IMG000026.png",
+      "split": "TRAIN",
+      "width": 3056,
+      "height": 2544,
+      "aspect_ratio": 1.2013,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 2972460,
+      "sha256": "6b33620424fa077bb20e9c1b9fe2d1ef71fb9fb0990c25cc86a6e9b6286d19c3"
+    },
+    {
+      "filename": "IMG001599.png",
+      "split": "TRAIN",
+      "width": 1242,
+      "height": 958,
+      "aspect_ratio": 1.2965,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 287551,
+      "sha256": "0b7d928ecda2b113b68c0612e764199fd4050f4eb90f74d2fea4bb8068bafda5"
+    },
+    {
+      "filename": "IMG001600.png",
+      "split": "TRAIN",
+      "width": 1412,
+      "height": 711,
+      "aspect_ratio": 1.9859,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 313006,
+      "sha256": "e8861baaaa3cabe87d982f0b7b69ed10937e0fd9b4afd8e9d82568e374ce94c3"
+    },
+    {
+      "filename": "IMG001413.png",
+      "split": "TRAIN",
+      "width": 1484,
+      "height": 1628,
+      "aspect_ratio": 0.9115,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 712767,
+      "sha256": "726b6b6757efe5c0070ddc5b87cb990745df5c7af8cd9693917d7090db4c83e3"
+    },
+    {
+      "filename": "IMG001453.png",
+      "split": "TRAIN",
+      "width": 874,
+      "height": 2133,
+      "aspect_ratio": 0.4098,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 568892,
+      "sha256": "cf96919aa4200735bb961004db71f8d8663ff4edb385c7e02ea91a2a6662b412"
+    },
+    {
+      "filename": "IMG001633.png",
+      "split": "TRAIN",
+      "width": 862,
+      "height": 2132,
+      "aspect_ratio": 0.4043,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 604860,
+      "sha256": "962767124351a5b494cd1f2b0cdeda3a3c97dec72ac203f67e86a1c3563fd2e4"
+    },
+    {
+      "filename": "IMG000022.png",
+      "split": "TRAIN",
+      "width": 1951,
+      "height": 3056,
+      "aspect_ratio": 0.6384,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 1271535,
+      "sha256": "2c57d2d36351c3de10c39a5d4d5ed95472a77aee8000f0474ccc8bbf63ccc13e"
+    },
+    {
+      "filename": "IMG000023.png",
+      "split": "TRAIN",
+      "width": 1723,
+      "height": 3056,
+      "aspect_ratio": 0.5638,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 1287753,
+      "sha256": "adc84fbf70627b57fe5c5b7511c7f2f0509152a5f0b696c082a44e6945e509ae"
+    },
+    {
+      "filename": "IMG001717.png",
+      "split": "TRAIN",
+      "width": 661,
+      "height": 1500,
+      "aspect_ratio": 0.4407,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 260086,
+      "sha256": "c9f37912656b8bf1dcdb83deb196ba958cfe48f94cf10b452618d37756f31d5e"
+    },
+    {
+      "filename": "IMG001718.png",
+      "split": "TRAIN",
+      "width": 889,
+      "height": 1500,
+      "aspect_ratio": 0.5927,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 334689,
+      "sha256": "4babb21833f2b8c64413f517a2a3cb769f7f415c85883fce687bbe24300c0304"
+    },
+    {
+      "filename": "IMG000607.png",
+      "split": "TRAIN",
+      "width": 2172,
+      "height": 1972,
+      "aspect_ratio": 1.1014,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 715247,
+      "sha256": "d9f684de5579a8114df12d57f3398100f8ba5869ed11d93b2c3af2c765ee898f"
+    },
+    {
+      "filename": "IMG000608.png",
+      "split": "TRAIN",
+      "width": 2284,
+      "height": 2124,
+      "aspect_ratio": 1.0753,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 797819,
+      "sha256": "9d022e5f2b461b16121b4d48fe20bb2bc752c50ade42a1f0cceff5b6506384ba"
+    },
+    {
+      "filename": "IMG001835.png",
+      "split": "TRAIN",
+      "width": 1024,
+      "height": 1304,
+      "aspect_ratio": 0.7853,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 273114,
+      "sha256": "2f206aab406598d6d94d6332446d2fcc5ca40b670b905ce6366b6fb56fa5a52a"
+    },
+    {
+      "filename": "IMG000019.png",
+      "split": "TRAIN",
+      "width": 1900,
+      "height": 3056,
+      "aspect_ratio": 0.6217,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 1705220,
+      "sha256": "53e8050a3c5bcc551b2b3f95cfdddb58a968463d606f018b3cd828c79cb8e428"
+    },
+    {
+      "filename": "IMG000020.png",
+      "split": "TRAIN",
+      "width": 2232,
+      "height": 3056,
+      "aspect_ratio": 0.7304,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 1464804,
+      "sha256": "fa8e7976250c8b044629fe0de45880fabb593773579df040226c8ac6c48d3514"
+    },
+    {
+      "filename": "IMG000021.png",
+      "split": "TRAIN",
+      "width": 1940,
+      "height": 3056,
+      "aspect_ratio": 0.6348,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 1505768,
+      "sha256": "d8dfe13c32aefd4ab828208e58a65177860db4b65e218fa2e3663c2c0553c82a"
+    },
+    {
+      "filename": "IMG001439.png",
+      "split": "TRAIN",
+      "width": 1150,
+      "height": 1068,
+      "aspect_ratio": 1.0768,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 407945,
+      "sha256": "58b29f8b01bd065763c53f92df62c7642d87e149feebcd8acce60567d859a94f"
+    },
+    {
+      "filename": "IMG001865.png",
+      "split": "TRAIN",
+      "width": 550,
+      "height": 1029,
+      "aspect_ratio": 0.5345,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 186779,
+      "sha256": "591fca7a0b185c7a3ebd75f7486cf10a63c5973528204ffabd4db918ca7efa3a"
+    },
+    {
+      "filename": "IMG001866.png",
+      "split": "TRAIN",
+      "width": 575,
+      "height": 1027,
+      "aspect_ratio": 0.5599,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 185688,
+      "sha256": "268fe9529d7f223db8905130b17dacb13348dea37792d5070d2fab4b52bc0544"
+    },
+    {
+      "filename": "IMG001379.png",
+      "split": "VAL",
+      "width": 2766,
+      "height": 1099,
+      "aspect_ratio": 2.5168,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 1648155,
+      "sha256": "2d88d37db5365beac950710c60967f74741682eae4d3ea6162f6a66eef15bad4"
+    },
+    {
+      "filename": "IMG000030.png",
+      "split": "VAL",
+      "width": 2544,
+      "height": 3056,
+      "aspect_ratio": 0.8325,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 2348547,
+      "sha256": "c3f2a10054154382f1dc67684c793c2a58db953e623884b7d088aa7d32416725"
+    },
+    {
+      "filename": "IMG000031.png",
+      "split": "VAL",
+      "width": 2544,
+      "height": 3056,
+      "aspect_ratio": 0.8325,
+      "mode": "L",
+      "format": "PNG",
+      "size_bytes": 2104787,
+      "sha256": "867f8bdc3201506658bcde752028f6715b41d8db9ca53698e44400a87a9a016e"
+    }
+  ]
+}

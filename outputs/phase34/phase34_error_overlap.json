@@ -1,0 +1,24 @@
+{
+  "total_samples": 503,
+  "group_counts": {
+    "group1_both_correct": 361,
+    "group2_base_correct_b2_wrong": 16,
+    "group3_base_wrong_b2_correct": 65,
+    "group4_both_wrong": 61
+  },
+  "group2_sacrificed_cases_by_true_class": {
+    "BENIGN": 9,
+    "NORMAL": 7
+  },
+  "group3_recovered_cases_by_true_class": {
+    "BENIGN": 51,
+    "NORMAL": 10,
+    "MALIGNANT": 4
+  },
+  "group4_shared_errors_by_true_class": {
+    "BENIGN": 36,
+    "NORMAL": 25
+  },
+  "net_gain": 49,
+  "analysis": "EXP_3C_B2 recovers 64 cases that Baseline misclassifies, while sacrificing only 15 cases that Baseline got right. This yields a substantial net gain of +49 correctly classified cases (+9.74% net accuracy gain)."
+}

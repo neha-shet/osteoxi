@@ -1,0 +1,149 @@
+{
+  "benchmark_accuracy": 100.0,
+  "results": [
+    {
+      "case": "Blank Black",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "POOR_EXPOSURE_QUALITY",
+      "message": "Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",
+      "telemetry": {
+        "width": 384,
+        "height": 384,
+        "std_dev": 0.0,
+        "dynamic_range": 0.0
+      }
+    },
+    {
+      "case": "Blank White",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "POOR_EXPOSURE_QUALITY",
+      "message": "Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",
+      "telemetry": {
+        "width": 384,
+        "height": 384,
+        "std_dev": 0.0,
+        "dynamic_range": 0.0
+      }
+    },
+    {
+      "case": "Document / Flowchart",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "DOCUMENT_OR_DIAGRAM",
+      "message": "Scanning Failed: Document, paper page, flowchart, or diagram detected. The background is predominantly paper-white rather than radiographic ambient air.",
+      "telemetry": {
+        "width": 384,
+        "height": 384,
+        "std_dev": 0.236,
+        "dynamic_range": 1.0,
+        "blur_variance": 106.49,
+        "paper_white_fraction": 0.9152
+      }
+    },
+    {
+      "case": "Uniform Noise",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "NATURAL_PHOTO_LIGHTING",
+      "message": "Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require dark unattenuated peripheral air fields.",
+      "telemetry": {
+        "width": 384,
+        "height": 384,
+        "std_dev": 0.2888,
+        "dynamic_range": 0.9961,
+        "blur_variance": 16524.33,
+        "paper_white_fraction": 0.1366,
+        "dark_air_fraction": 0.2243,
+        "border_mean": 0.4994,
+        "corners_sorted": [
+          0.4969,
+          0.5107,
+          0.5109,
+          0.514
+        ],
+        "mean_corners": 0.5081
+      }
+    },
+    {
+      "case": "Color Photo / Meme",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "NON_MEDICAL_COLOR_IMAGE",
+      "message": "Scanning Failed: Non-medical color image or graphic detected. Plain bone radiographs are monochrome transmission studies.",
+      "telemetry": {
+        "width": 384,
+        "height": 384,
+        "color_pixel_ratio": 1.0,
+        "mean_saturation": 0.75,
+        "p95_saturation": 0.75
+      }
+    },
+    {
+      "case": "Brain MRI (Axial)",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "UNSUPPORTED_MODALITY_CROSS_SECTIONAL",
+      "message": "Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs.",
+      "telemetry": {
+        "width": 384,
+        "height": 384,
+        "std_dev": 0.267,
+        "dynamic_range": 0.6627,
+        "blur_variance": 71.46,
+        "paper_white_fraction": 0.0,
+        "dark_air_fraction": 0.6403,
+        "border_mean": 0.0,
+        "corners_sorted": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_corners": 0.0,
+        "bone_coverage": 0.3597,
+        "main_object_aspect": 1.0,
+        "main_object_circularity": 1.244,
+        "all_borders_isolated_air": true,
+        "radial_distance_std_ratio": 0.354
+      }
+    },
+    {
+      "case": "Real Osteosarcoma X-ray",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed.",
+      "telemetry": {
+        "width": 2561,
+        "height": 2817,
+        "std_dev": 0.2234,
+        "dynamic_range": 1.0,
+        "blur_variance": 34.0,
+        "paper_white_fraction": 0.0041,
+        "dark_air_fraction": 0.7868,
+        "border_mean": 0.1519,
+        "corners_sorted": [
+          0.0662,
+          0.1155,
+          0.1407,
+          0.1659
+        ],
+        "mean_corners": 0.1221,
+        "bone_coverage": 0.1924,
+        "main_object_aspect": 0.467,
+        "main_object_circularity": 0.414,
+        "all_borders_isolated_air": false,
+        "radial_distance_std_ratio": 0.49
+      }
+    }
+  ]
+}

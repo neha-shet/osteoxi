@@ -1,0 +1,402 @@
+{
+  "located_artifacts": {
+    "outputs/phase31/checkpoints/best_phase31_5class_candidate.pth": {
+      "exists": true,
+      "size_bytes": 28421,
+      "sha256": "56f88cb3bed37e6c94577c7cb8d6a6488cc79770b466cd92f9466c96e7a91f7d"
+    },
+    "outputs/phase31/checkpoints/EXP31_H5_TwoStage_FineTune.pth": {
+      "exists": true,
+      "size_bytes": 27773,
+      "sha256": "4ceca0d77832171358be299937d27ddeed5128dad2f94741c597c85091e9af7a"
+    },
+    "outputs/phase31/checkpoints/best_phase31_single.pth": {
+      "exists": true,
+      "size_bytes": 27653,
+      "sha256": "fad9077c2dbccf1f894345cbac21688d658942535404c4ed39d7e596f3f14068"
+    },
+    "outputs/phase31/checkpoints/single_best.pth": {
+      "exists": true,
+      "size_bytes": 28421,
+      "sha256": "56f88cb3bed37e6c94577c7cb8d6a6488cc79770b466cd92f9466c96e7a91f7d"
+    },
+    "models/5class/checkpoints/best_phase31_5class_candidate.pth": {
+      "exists": true,
+      "size_bytes": 28421,
+      "sha256": "56f88cb3bed37e6c94577c7cb8d6a6488cc79770b466cd92f9466c96e7a91f7d"
+    },
+    "outputs/phase31/checkpoints/training_config.json": {
+      "exists": true,
+      "size_bytes": 730,
+      "sha256": "3bcaba34442bd07371f4fce9969c31687cb6fc9002098e59b8f2ae46f3810461"
+    },
+    "outputs/phase31/audit/PHASE31_METRICS.json": {
+      "exists": true,
+      "size_bytes": 47587,
+      "sha256": "821d4b8a86f6b6406e0538d9b1cba2604803b6d0fe453b691efd12ca8cf0972b"
+    },
+    "outputs/phase31/cache/tier_a_deep_features.npz": {
+      "exists": true,
+      "size_bytes": 17925609,
+      "sha256": "c4ed334a080d41f7c8abdec5208adc93f6802ddf18d6e2ed2836abf62702b7e9"
+    },
+    "outputs/phase31/manifests/cv_groups.csv": {
+      "exists": true,
+      "size_bytes": 1093224,
+      "sha256": "62cc4f0d9a90995c4d7f8acaec2a3a0891ab8b0c1c031ecc05e5fb41a2eac1b2"
+    },
+    "outputs/phase31/manifests/train.csv": {
+      "exists": true,
+      "size_bytes": 874330,
+      "sha256": "98fcbba16cb4a853082da177cb6216914da5808c1db7df03cea02af751d2e36d"
+    },
+    "outputs/phase31/manifests/val.csv": {
+      "exists": true,
+      "size_bytes": 219175,
+      "sha256": "4e9f818dc343182f3975d656253440da59465e122cc0bcb2051bab3a3c0fabda"
+    },
+    "outputs/phase31/reports/phase31_ablation_summary.json": {
+      "exists": true,
+      "size_bytes": 11923,
+      "sha256": "877905c4c967024cc1ca3ae41301ec787b23da6822902e4a17004d7251ae05a7"
+    },
+    "outputs/phase31/reports/phase31_ablation_summary.csv": {
+      "exists": true,
+      "size_bytes": 1731,
+      "sha256": "469a763654cdf354aa872337f47b2163e12d8abb0ce7c4029d5d2090fa679968"
+    },
+    "outputs/phase31/reports/phase31_final_report.md": {
+      "exists": true,
+      "size_bytes": 30570,
+      "sha256": "fb51e7d9b107c263e5e5bf65a9df25c91660438ecab590e986017803a348ee4a"
+    },
+    "outputs/phase31/PHASE31_FINAL_REPORT.md": {
+      "exists": true,
+      "size_bytes": 30570,
+      "sha256": "fb51e7d9b107c263e5e5bf65a9df25c91660438ecab590e986017803a348ee4a"
+    },
+    "outputs/phase31/PHASE31_FINAL_EVIDENCE_AUDIT.md": {
+      "exists": true,
+      "size_bytes": 15182,
+      "sha256": "ebc5fe4b291e97adcae71f4b9bc8a9112748fa1fe60ada5d9fa9499ec3e1cbd1"
+    },
+    "outputs/phase31/reports/MODEL_COMPARISON.md": {
+      "exists": true,
+      "size_bytes": 7033,
+      "sha256": "3f0dfa24ce042f5df28d07c068028eeb7a7adfce64215eeb602a121a0dd8308b"
+    }
+  },
+  "class_mapping": {
+    "authoritative_mapping": {
+      "0": "NORMAL",
+      "1": "BENIGN",
+      "2": "OSTEOSARCOMA",
+      "3": "EWING",
+      "4": "CHONDROSARCOMA"
+    },
+    "checkpoint_mapping": {
+      "0": "NORMAL",
+      "1": "BENIGN",
+      "2": "OSTEOSARCOMA",
+      "3": "EWING",
+      "4": "CHONDROSARCOMA"
+    },
+    "matches_authoritative": true,
+    "legacy_detected_in_active_scripts": []
+  },
+  "training_configuration": {
+    "json_config": {
+      "primary_task": "5-CLASS BONE-TUMOR CLASSIFICATION",
+      "classes": {
+        "0": "NORMAL",
+        "1": "BENIGN",
+        "2": "OSTEOSARCOMA",
+        "3": "EWING",
+        "4": "CHONDROSARCOMA"
+      },
+      "selected_architecture": "EXP31_H5_TwoStage_FineTune",
+      "backbone": "EfficientNet-B0",
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "stage1": {
+        "epochs": 5,
+        "lr": 0.001,
+        "frozen": "early_backbone"
+      },
+      "stage2": {
+        "epochs": 15,
+        "lr": 1e-05,
+        "unfrozen": "all_layers"
+      },
+      "loss": "SubtypeWeightedCrossEntropy",
+      "class_weights": "damped_inverse_frequency",
+      "label_smoothing": 0.05,
+      "dataset_manifest_sha256": "739f389667940f325ef0f8e6cbc6aa0eb8bb658a7f41f853aba5cb4cc03b2045"
+    },
+    "checkpoint_config": {
+      "stage1_epochs": 5,
+      "stage1_lr": 0.001,
+      "stage2_epochs": 15,
+      "stage2_lr": 1e-05,
+      "label_smoothing": 0.05,
+      "mixup_alpha": 0.2,
+      "cutmix_alpha": 1.0,
+      "rare_classes_excluded_from_mixing": true
+    },
+    "optimizer": "AdamW(lr=1e-3, weight_decay=1e-3)",
+    "scheduler": "CosineAnnealingWarmRestarts(T_0=10, T_mult=2, eta_min=1e-6)",
+    "seed": 42
+  },
+  "cv_fold_audit": {
+    "total_images": 3423,
+    "total_patients": 3408,
+    "fold_stats": {
+      "0": {
+        "fold": 0,
+        "train_images": 2738,
+        "val_images": 685,
+        "train_patients": 2727,
+        "val_patients": 681,
+        "patient_leakage_count": 0,
+        "val_support_normal": 336,
+        "val_support_benign": 272,
+        "val_support_osteo": 54,
+        "val_support_ewing": 11,
+        "val_support_chondro": 12
+      },
+      "1": {
+        "fold": 1,
+        "train_images": 2738,
+        "val_images": 685,
+        "train_patients": 2726,
+        "val_patients": 682,
+        "patient_leakage_count": 0,
+        "val_support_normal": 337,
+        "val_support_benign": 272,
+        "val_support_osteo": 53,
+        "val_support_ewing": 11,
+        "val_support_chondro": 12
+      },
+      "2": {
+        "fold": 2,
+        "train_images": 2738,
+        "val_images": 685,
+        "train_patients": 2725,
+        "val_patients": 683,
+        "patient_leakage_count": 0,
+        "val_support_normal": 337,
+        "val_support_benign": 273,
+        "val_support_osteo": 54,
+        "val_support_ewing": 10,
+        "val_support_chondro": 11
+      },
+      "3": {
+        "fold": 3,
+        "train_images": 2739,
+        "val_images": 684,
+        "train_patients": 2727,
+        "val_patients": 681,
+        "patient_leakage_count": 0,
+        "val_support_normal": 337,
+        "val_support_benign": 272,
+        "val_support_osteo": 53,
+        "val_support_ewing": 11,
+        "val_support_chondro": 11
+      },
+      "4": {
+        "fold": 4,
+        "train_images": 2739,
+        "val_images": 684,
+        "train_patients": 2727,
+        "val_patients": 681,
+        "patient_leakage_count": 0,
+        "val_support_normal": 337,
+        "val_support_benign": 272,
+        "val_support_osteo": 53,
+        "val_support_ewing": 11,
+        "val_support_chondro": 11
+      }
+    },
+    "cross_fold_patient_leakage": 0
+  },
+  "recomputed_metrics": {
+    "accuracy": 0.781021897810219,
+    "balanced_accuracy": 0.7761600599835894,
+    "macro_f1": 0.665806952717332,
+    "weighted_f1": 0.7838652142630688,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.8362573099415205,
+        "recall": 0.8511904761904762,
+        "f1": 0.8436578171091446,
+        "support": 336
+      },
+      "BENIGN": {
+        "precision": 0.8035714285714286,
+        "recall": 0.6617647058823529,
+        "f1": 0.7258064516129032,
+        "support": 272
+      },
+      "OSTEOSARCOMA": {
+        "precision": 0.7361111111111112,
+        "recall": 0.9814814814814815,
+        "f1": 0.8412698412698413,
+        "support": 54
+      },
+      "EWING": {
+        "precision": 0.28,
+        "recall": 0.6363636363636364,
+        "f1": 0.3888888888888889,
+        "support": 11
+      },
+      "CHONDROSARCOMA": {
+        "precision": 0.4090909090909091,
+        "recall": 0.75,
+        "f1": 0.5294117647058824,
+        "support": 12
+      }
+    },
+    "confusion_matrix": [
+      [
+        286,
+        41,
+        2,
+        2,
+        5
+      ],
+      [
+        56,
+        180,
+        17,
+        13,
+        6
+      ],
+      [
+        0,
+        1,
+        53,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        7,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        9
+      ]
+    ],
+    "malignant_sensitivity": 0.961038961038961,
+    "malignant_to_benign_misses": 3,
+    "malignant_to_normal_misses": 0,
+    "benign_to_malignant_false_alarms": 36,
+    "normal_to_malignant_false_alarms": 9
+  },
+  "rare_class_audit": {
+    "ewing": {
+      "tp": 7,
+      "fn": 4,
+      "fp": 18,
+      "recall": 0.6363636363636364,
+      "to_normal": 0,
+      "to_benign": 2,
+      "to_osteo": 0,
+      "to_chondro": 2
+    },
+    "chondrosarcoma": {
+      "tp": 9,
+      "fn": 3,
+      "fp": 13,
+      "recall": 0.75,
+      "to_normal": 0,
+      "to_benign": 0,
+      "to_osteo": 0,
+      "to_ewing": 3
+    }
+  },
+  "reproducibility_status": "PASS",
+  "discrepancies": [],
+  "model_selection_provenance": {
+    "selection_metric": "balanced_accuracy & malignant_sensitivity",
+    "selection_rule": "Maximize Balanced Accuracy subject to Malignant Sensitivity >= 90% and Malignant->Benign misses <= 5 on validation fold data only",
+    "candidate_comparison_set": [
+      "EXP31_H1_Baseline",
+      "EXP31_H2_LabelSmoothing_0.1",
+      "EXP31_H3_Dropout_0.4",
+      "EXP31_H4_WeightDecay_1e-3",
+      "EXP31_H5_TwoStage_FineTune",
+      "EXP31_H6_MixUp_RareExcluded",
+      "EXP31_H7_CutMix_RareExcluded"
+    ],
+    "selected_checkpoint": "outputs/phase31/checkpoints/best_phase31_5class_candidate.pth",
+    "locked_test_used": false,
+    "external_holdout_used": false,
+    "production_data_used": false
+  },
+  "checkpoint_metadata": {
+    "keys": [
+      "class_mapping",
+      "architecture",
+      "seed",
+      "optimizer",
+      "scheduler",
+      "training_configuration",
+      "dataset_manifest_hash",
+      "model_hash"
+    ],
+    "architecture": "EfficientNet-B0 + 5-Class Head",
+    "seed": 42,
+    "dataset_manifest_hash": "739f389667940f325ef0f8e6cbc6aa0eb8bb658a7f41f853aba5cb4cc03b2045",
+    "model_hash": "bfd7be8791f83ac314c6d0a3a81764778a0fe17c94940e5989bfd1c18512c16f",
+    "class_mapping_valid": true
+  },
+  "protected_assets_integrity": {
+    "all_passed": true,
+    "assets": {
+      "backend/weights/bone_tumor_efficientnet.pth": {
+        "expected_hash": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+        "actual_hash": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+        "matches": true
+      },
+      "backend/hybrid_classifier.py": {
+        "expected_hash": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+        "actual_hash": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+        "matches": true
+      },
+      "outputs/splits/test_split_LOCKED.csv": {
+        "expected_hash": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b",
+        "actual_hash": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b",
+        "matches": true
+      },
+      "outputs/cache/features_test_locked.npz": {
+        "expected_hash": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842",
+        "actual_hash": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842",
+        "matches": true
+      },
+      "models/3class/checkpoints/final_frozen_3class_candidate.pth": {
+        "expected_hash": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+        "actual_hash": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+        "matches": true
+      }
+    }
+  },
+  "gates": {
+    "class_mapping": "PASS",
+    "patient_cv": "PASS",
+    "prediction_provenance": "PASS",
+    "metric_reproducibility": "PASS",
+    "protected_assets": "PASS",
+    "model_selection_provenance": "PASS",
+    "overall_gate": "PASS"
+  }
+}

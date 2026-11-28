@@ -1,0 +1,59 @@
+{
+  "experiment": "Phase 31 Controlled 3-Branch Multimodal Benchmark",
+  "date": "2026-09-19 17:44:05",
+  "seed": 42,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_samples": 3423,
+  "n_patient_groups": 3408,
+  "taxonomy": {
+    "0": "NORMAL",
+    "1": "BENIGN",
+    "2": "OSTEOSARCOMA",
+    "3": "EWING",
+    "4": "CHONDROSARCOMA"
+  },
+  "branch_1_cnn": {
+    "type": "5-Seed Soft-Voting CNN Ensemble (Seeds: 42, 1337, 2026, 2027, 2028)",
+    "source_oof": "outputs/phase31/predictions/ensemble/oof_predictions_ensemble.csv",
+    "feature_dim": 1280
+  },
+  "branch_2_radiomics": {
+    "type": "RadiomicsMLP5Class",
+    "in_features": 28,
+    "scaling": "StandardScaler fit strictly on training fold, transform val",
+    "optimizer": "AdamW(lr=1e-3, weight_decay=1e-3)",
+    "scheduler": "CosineAnnealingWarmRestarts(T_0=10, T_mult=2)",
+    "epochs": 25,
+    "loss": "SubtypeWeightedCrossEntropy(damped=True, label_smoothing=0.05)"
+  },
+  "branch_3_fusion": {
+    "type": "MultimodalFusion5Class",
+    "visual_dim": 1280,
+    "radiomics_dim": 28,
+    "visual_proj": "1280 -> 64",
+    "rad_proj": "28 -> 32",
+    "fusion_head": "96 -> 48 -> 5",
+    "scaling": "Radiomics StandardScaler fit on train fold only",
+    "optimizer": "AdamW(lr=1e-3, weight_decay=5e-4)",
+    "epochs": "Stage 1 (5 ep, lr=1e-3) + Stage 2 (15 ep, lr=1e-5)",
+    "loss": "SubtypeWeightedCrossEntropy(damped=True, label_smoothing=0.05)"
+  },
+  "branch_d_ensemble": {
+    "primary": "Equal-weight soft voting (1/3 CNN + 1/3 Rad + 1/3 Fusion)",
+    "preregistered_weighted": "0.50 CNN + 0.20 Rad + 0.30 Fusion",
+    "high_cnn": "0.70 CNN + 0.10 Rad + 0.20 Fusion"
+  },
+  "hashes": {
+    "cv_groups_csv": "62cc4f0d9a90995c4d7f8acaec2a3a0891ab8b0c1c031ecc05e5fb41a2eac1b2",
+    "tier_a_deep_features_npz": "c4ed334a080d41f7c8abdec5208adc93f6802ddf18d6e2ed2836abf62702b7e9",
+    "tier_a_radiomics_features_npz": "0c0041f4f8f605f015abc2ef9adc80e699e9af833fa56351bb4206e2d9f82fcd",
+    "cnn_ensemble_oof_csv": "7c28b90e1ba16337bddc798f1b8012f54d1587a15a0c179deca011666ec8ce1a",
+    "h5_full_cv_oof_csv": "ffc99bb961e7774e0aadcd74bb8107a09f8d59b9800066f624335d2e5568f6a7"
+  }
+}

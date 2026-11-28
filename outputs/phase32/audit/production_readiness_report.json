@@ -1,0 +1,93 @@
+{
+  "audit_timestamp": "2026-09-19 18:25:07",
+  "evaluated_system": "5-Seed EfficientNet-B0 CNN Soft-Voting Ensemble (Seeds: 42, 1337, 2026, 2027, 2028; 25 Models)",
+  "overall_production_readiness_status": "INVESTIGATIONAL_ONLY / NOT_PRODUCTION_READY",
+  "deployment_recommendation": "RETAIN_PRODUCTION_3CLASS_STATUS_QUO; DEPLOY_5CLASS_AS_INVESTIGATIONAL_ONLY",
+  "audit_components_summary": {
+    "component_a_model_reproducibility": {
+      "status": "PASS",
+      "models_audited": 25,
+      "all_loaded_on_cpu": true,
+      "bit_exact_reproducibility": true,
+      "stale_3class_references": 2,
+      "class_mapping": "100% Verified strictly 5-class in order: NORMAL, BENIGN, OSTEOSARCOMA, EWING, CHONDROSARCOMA"
+    },
+    "component_b_xai_correctness": {
+      "status": "PASS_WITH_MANDATORY_CAVEATS",
+      "method": "Grad-CAM++ (EfficientNet-B0 features[8])",
+      "representative_cases_audited": 5,
+      "dimension_match": true,
+      "nan_inf_free": true,
+      "spatial_normalization_valid": true,
+      "mandatory_terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION exclusively. Anatomical lesion boundaries PROHIBITED."
+    },
+    "component_c_xai_sanity_tests": {
+      "status": "CAUTION_FAIL",
+      "test_1_model_randomization": {
+        "result": "FAIL (Pearson corr: 0.9518). Post-hoc Grad-CAM++ is heavily driven by backbone edge/silhouette representations rather than class-discriminative head parameters."
+      },
+      "test_2_input_perturbation": {
+        "result": "PASS (Pearson corr: 0.9478). Attribution maps respond smoothly without exploding."
+      },
+      "test_3_class_target_disambiguation": {
+        "result": "FAIL (Correlation between opposing class targets: 0.9457-0.9737). CAM highlights generic bone lesion regions rather than class-specific subtype features."
+      },
+      "test_4_batch_order_consistency": {
+        "result": "PASS (Difference < 1e-7). Fully deterministic."
+      },
+      "clinical_consequence": "Grad-CAM++ can assist radiologist orientation to model attention, but CANNOT be used as diagnostic confirmation or tumor segmentation."
+    },
+    "component_d_prediction_safety": {
+      "status": "ACCEPTABLE_FOR_RESEARCH",
+      "mean_confidence": 0.6791980681799592,
+      "median_confidence": 0.68195903,
+      "shannon_entropy_mean": 1.2565210563137774,
+      "high_conf_incorrect_rate": "Normal: 2.6%, Benign: 8.1%, Osteo: 0.75%, Ewing: 13.0%, Chondro: 3.5%"
+    },
+    "component_e_error_taxonomy": {
+      "total_errors": 830,
+      "error_rate": 0.24247735904177622,
+      "primary_confusion": "Normal <-> Benign represents 66.0% of all classification errors.",
+      "critical_malignant_to_benign_misses": 33,
+      "malignant_sensitivity": 0.9021
+    },
+    "component_f_rare_class_audit": {
+      "status": "CLINICALLY_CONSTRAINED",
+      "ewing_recall": 0.5,
+      "ewing_precision": 0.2812,
+      "ewing_false_positives": 69,
+      "chondrosarcoma_recall": 0.7193,
+      "chondrosarcoma_precision": 0.3727,
+      "chondrosarcoma_false_positives": 69,
+      "clinical_gap": "Low precision (28.1% Ewing, 37.3% Chondrosarcoma) means 2 out of 3 predicted rare sarcomas are false alarms, necessitating mandatory histopathology confirmation."
+    },
+    "component_g_production_inference_audit": {
+      "production_server_status": "UNTOUCHED (Preserves existing 3-class production pipeline)",
+      "investigational_module_created": true,
+      "investigational_module_path": "backend/investigational_5class/",
+      "endpoint": "/api/predict_5class (Investigational Prototype)"
+    },
+    "component_h_probability_integrity": {
+      "status": "100% PASS",
+      "samples_audited": 3423,
+      "failures": 0,
+      "arithmetic_mean_equality": true
+    },
+    "component_j_protected_assets": {
+      "status": "100% BITWISE INVARIANT",
+      "verified_assets": [
+        "backend/weights/bone_tumor_efficientnet.pth",
+        "backend/hybrid_classifier.py",
+        "outputs/splits/test_split_LOCKED.csv",
+        "outputs/cache/features_test_locked.npz",
+        "models/3class/checkpoints/final_frozen_3class_candidate.pth"
+      ]
+    },
+    "component_k_locked_test": {
+      "status": "100% SEALED",
+      "access_count": 0,
+      "evaluation_count": 0,
+      "tuning_count": 0
+    }
+  }
+}

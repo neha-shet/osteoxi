@@ -1,0 +1,7 @@
+﻿patient_group,subtype,image_count,proposed_split,reason
+PMC13136729-PAT01,EWING,1,PROPOSED_EXTERNAL_HOLDOUT,"INSUFFICIENT_PATIENT_COUNT_FOR_ROBUST_3WAY_SPLIT; 1 patient / 1 image cannot support robust training; designated for independent external holdout validation."
+PMC13381017-PAT01,EWING,2,PROPOSED_EXTERNAL_HOLDOUT,"INSUFFICIENT_PATIENT_COUNT_FOR_ROBUST_3WAY_SPLIT; Multi-view orthogonal pair (AP + Lateral) held strictly unified; designated for independent external holdout validation."
+PMC12648448-PAT01,EWING,1,PROPOSED_EXTERNAL_HOLDOUT,"INSUFFICIENT_PATIENT_COUNT_FOR_ROBUST_3WAY_SPLIT; 1 patient / 1 image cannot support robust training; designated for independent external holdout validation."
+PMC12867468-PAT01,CHONDROSARCOMA,1,PROPOSED_EXTERNAL_HOLDOUT,"INSUFFICIENT_PATIENT_COUNT_FOR_ROBUST_3WAY_SPLIT; 1 patient / 1 image cannot support robust training; designated for independent external holdout validation."
+PMC12996726-PAT01,CHONDROSARCOMA,1,PROPOSED_EXTERNAL_HOLDOUT,"INSUFFICIENT_PATIENT_COUNT_FOR_ROBUST_3WAY_SPLIT; 1 patient / 1 image cannot support robust training; designated for independent external holdout validation."
+PMC12508602-PAT01,CHONDROSARCOMA,2,PROPOSED_EXTERNAL_HOLDOUT,"INSUFFICIENT_PATIENT_COUNT_FOR_ROBUST_3WAY_SPLIT; Multicentric lower-limb pair (tibia + foot) held strictly unified; designated for independent external holdout validation."

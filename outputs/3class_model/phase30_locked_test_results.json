@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "evaluation_type": "ONE-SHOT LOCKED-TEST CONFIRMATION",
+    "regulatory_status": "NON-CLINICAL DEVELOPMENT EVALUATION",
+    "timestamp": "2026-09-13 21:48:58 UTC",
+    "cohort_size": 390,
+    "model_path": "models/3class/checkpoints/final_frozen_3class_candidate.pth",
+    "model_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+    "locked_test_manifest": "outputs/splits/test_split_LOCKED.csv",
+    "locked_test_sha256": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b",
+    "features_test_locked_sha256": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842"
+  },
+  "governance_declarations": {
+    "LOCKED_TEST_ACCESSED": true,
+    "EVALUATION_COUNT": 1,
+    "MODEL_MODIFIED_AFTER_EVALUATION": false,
+    "RETRAINING_AFTER_EVALUATION": false,
+    "TUNING_AFTER_EVALUATION": false,
+    "CLINICAL_VALIDITY": "NOT ESTABLISHED"
+  },
+  "overall_metrics": {
+    "accuracy": 0.659,
+    "balanced_accuracy": 0.6843,
+    "macro_f1": 0.6285,
+    "expected_calibration_error": 0.2826,
+    "brier_score": 0.589
+  },
+  "per_class_metrics": {
+    "NORMAL": {
+      "precision": 0.7433,
+      "recall": 0.7128,
+      "f1": 0.7277,
+      "support": 195
+    },
+    "BENIGN": {
+      "precision": 0.65,
+      "recall": 0.5687,
+      "f1": 0.6067,
+      "support": 160
+    },
+    "MALIGNANT": {
+      "precision": 0.4286,
+      "recall": 0.7714,
+      "f1": 0.551,
+      "support": 35
+    }
+  },
+  "safety_transitions": {
+    "malignant_to_benign": {
+      "count": 6,
+      "rate": 0.1714
+    },
+    "malignant_to_normal": {
+      "count": 2,
+      "rate": 0.0571
+    },
+    "benign_to_malignant": {
+      "count": 23,
+      "rate": 0.1437
+    },
+    "normal_to_malignant": {
+      "count": 13,
+      "rate": 0.0667
+    }
+  },
+  "sarcoma_subtype_breakdown": {
+    "osteosarcoma": {
+      "support": 30,
+      "predicted_malignant": 24,
+      "predicted_benign": 4,
+      "predicted_normal": 2,
+      "recall": 0.8
+    },
+    "ewings_sarcoma": {
+      "support": 3,
+      "predicted_malignant": 3,
+      "predicted_benign": 0,
+      "predicted_normal": 0,
+      "recall": 1.0
+    },
+    "chondrosarcoma": {
+      "support": 2,
+      "predicted_malignant": 0,
+      "predicted_benign": 2,
+      "predicted_normal": 0,
+      "recall": 0.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      139,
+      43,
+      13
+    ],
+    [
+      46,
+      91,
+      23
+    ],
+    [
+      2,
+      6,
+      27
+    ]
+  ]
+}

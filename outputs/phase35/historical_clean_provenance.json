@@ -1,0 +1,19 @@
+{
+  "total_clean_val_images": 503,
+  "from_historical_train_count": 434,
+  "from_historical_train_pct": 86.28,
+  "from_historical_val_count": 69,
+  "from_historical_val_pct": 13.72,
+  "unmatched_count": 0,
+  "in_sample_class_distribution": {
+    "NORMAL": 217,
+    "BENIGN": 182,
+    "MALIGNANT": 35
+  },
+  "out_of_sample_class_distribution": {
+    "NORMAL": 36,
+    "BENIGN": 23,
+    "MALIGNANT": 10
+  },
+  "finding": "Of the N=503 Clean Validation radiographs, 434 (86.28%) were directly present in the Historical Training set used to train the frozen B2 checkpoint. Only 69 (13.72%) were genuinely out-of-sample for that checkpoint."
+}

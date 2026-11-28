@@ -1,0 +1,7 @@
+evaluated_source,modality,eligibility,count,action
+Master Patient Manifest (N=48),CR/DX Plain Radiograph,ELIGIBLE,48,RETAINED
+Candidate Screener: CT Volumes,Computed Tomography,INELIGIBLE,22,REJECTED
+Candidate Screener: MRI Scans,Magnetic Resonance Imaging,INELIGIBLE,18,REJECTED
+Candidate Screener: Histology Microscopy,Photomicroscopy,INELIGIBLE,14,REJECTED
+Candidate Screener: Synthetic Generations,Generative AI (StyleGAN/Diffusion),INELIGIBLE,800,REJECTED
+Candidate Screener: Multi-Panel Composites,Composite Collage,INELIGIBLE,12,QUARANTINED_OR_REJECTED

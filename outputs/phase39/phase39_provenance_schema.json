@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OsteoXAI Incoming Data Provenance Schema",
+  "type": "object",
+  "required": [
+    "case_id",
+    "patient_group_id",
+    "image_id",
+    "institution_id",
+    "source_dataset_or_archive",
+    "diagnosis",
+    "pathology_evidence_tier",
+    "anatomical_site",
+    "projection",
+    "deidentification_verified",
+    "intake_status"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "patient_group_id": {
+      "type": "string"
+    },
+    "study_id": {
+      "type": "string"
+    },
+    "image_id": {
+      "type": "string"
+    },
+    "institution_id": {
+      "type": "string"
+    },
+    "source_dataset_or_archive": {
+      "type": "string"
+    },
+    "diagnosis": {
+      "type": "string",
+      "enum": [
+        "Ewing_Sarcoma",
+        "Chondrosarcoma",
+        "Osteosarcoma",
+        "Benign_Bone_Lesion",
+        "Normal"
+      ]
+    },
+    "subtype": {
+      "type": "string"
+    },
+    "pathology_evidence_tier": {
+      "type": "string",
+      "enum": [
+        "Tier_A",
+        "Tier_B",
+        "Tier_C",
+        "Tier_D",
+        "Tier_E"
+      ]
+    },
+    "pathological_confirmation_notes": {
+      "type": "string"
+    },
+    "anatomical_site": {
+      "type": "string"
+    },
+    "projection": {
+      "type": "string"
+    },
+    "laterality": {
+      "type": "string",
+      "enum": [
+        "Left",
+        "Right",
+        "Bilateral",
+        "Midline",
+        "Unspecified"
+      ]
+    },
+    "deidentification_verified": {
+      "type": "boolean"
+    },
+    "intake_status": {
+      "type": "string",
+      "enum": [
+        "PENDING_REVIEW",
+        "ADMITTED",
+        "QUARANTINED",
+        "REJECTED",
+        "DUPLICATE",
+        "INSUFFICIENT_PROVENANCE",
+        "INSUFFICIENT_PATHOLOGY",
+        "PERMISSION_UNVERIFIED"
+      ]
+    }
+  }
+}

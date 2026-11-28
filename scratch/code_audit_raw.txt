@@ -1,0 +1,44 @@
+./export_robust_hybrid.py:13 -> CLASSES = [
+./export_robust_hybrid.py:101 -> CLASSES = [
+./recalibrate.py:25 -> CLASSES = [
+./recalibrate.py:169 -> CLASSES = [
+./test_cam_classes.py:14 -> classes = ['Osteosarcoma', 'Ewings Sarcoma', 'Chondrosarcoma', 'Benign Bone Lesion', 'Normal Bone']
+./test_robust_diag.py:11 -> CLASSES = [
+./train_robust_classifier.py:14 -> CLASSES = [
+./backend/hybrid_3class.py:20 -> CLASSES = ["NORMAL", "BENIGN", "MALIGNANT"]
+./backend/hybrid_classifier.py:12 -> CLASSES = [
+./backend/model_3class.py:2 -> # Target Classes: 0: NORMAL, 1: BENIGN, 2: MALIGNANT
+./backend/model_3class.py:19 -> Forces high angular separation between Normal, Benign, and Malignant lesions.
+./backend/model_3class.py:21 -> def __init__(self, in_features: int = 1280, num_classes: int = 3, s: float = 30.0, m: float = 0.35):
+./backend/model_3class.py:39 -> Primary outputs: NORMAL, BENIGN, MALIGNANT.
+./backend/model_3class.py:41 -> CLASSES = ["NORMAL", "BENIGN", "MALIGNANT"]
+./backend/model_3class.py:58 -> self.head = CosineMarginHead3Class(in_features=1280, num_classes=3, s=30.0, m=0.35).to(self.device)
+./backend/model_3class.py:152 -> # Target weight mapping: 0: Normal, 1: Benign, 2: Malignant
+./backend/train_backbone.py:35 -> CLASSES = [
+./backend/xai_engine.py:7 -> Governing Model: EXP_3C_H (3-Class: NORMAL, BENIGN, MALIGNANT)
+./backend/xai_engine.py:46 -> CLASSES_3C = ["NORMAL", "BENIGN", "MALIGNANT"]
+./backend/xai_engine.py:74 -> # Class 0: NORMAL, Class 1: BENIGN, Class 2: MALIGNANT
+./experiments/prototypical_fewshot/model_prototypical.py:41 -> num_classes: int = 3,
+./experiments/prototypical_fewshot/train_prototypical.py:69 -> def compute_multiclass_brier(probs, labels, num_classes=3):
+./experiments/prototypical_fewshot/train_prototypical.py:177 -> # Class weights (NORMAL: 0.8, BENIGN: 1.0, MALIGNANT: 2.5)
+./experiments/prototypical_fewshot/train_prototypical.py:185 -> num_classes=3,
+./experiments/prototypical_fewshot/train_prototypical.py:304 -> # Targets: 3-Class (0: Normal, 1: Benign, 2: Malignant)
+./scratch/audit_codebase.py:8 -> r'SUBTYPE_TO_3CLASS',
+./scratch/audit_codebase.py:9 -> r'NORMAL.*BENIGN.*MALIGNANT',
+./scratch/audit_codebase.py:12 -> r'3_class',
+./scratch/audit_phase29_hardened.py:61 -> assert m3.CLASSES == ["NORMAL", "BENIGN", "MALIGNANT"], f"Invalid classes: {m3.CLASSES}"
+./scratch/audit_phase29_hardened.py:62 -> print("  [PASS] Model3Class target classes strictly: ['NORMAL', 'BENIGN', 'MALIGNANT']")
+./scratch/audit_phase29_hardened.py:98 -> assert pred_cls in ["NORMAL", "BENIGN", "MALIGNANT"], f"Invalid API predicted_class: {pred_cls}"
+./scratch/audit_phase29_hardened.py:121 -> for c_idx, c_name in enumerate(["NORMAL", "BENIGN", "MALIGNANT"]):
+./scratch/audit_phase29_hardened.py:220 -> assert diag["predicted_class"] in ["NORMAL", "BENIGN", "MALIGNANT"]
+./scratch/audit_phase29_hardened.py:230 -> assert cf_pred["predicted_class"] in ["NORMAL", "BENIGN", "MALIGNANT"]
+./scratch/eval_probes_phase28.py:45 -> print(f"  Hybrid Probs      : NORMAL: {probs['NORMAL']*100:.1f}%, BENIGN: {probs['BENIGN']*100:.1f}%, MALIGNANT: {probs['MALIGNANT']*100:.1f}%")
+./scratch/eval_probes_phase28.py:46 -> print(f"  Vision Probs      : NORMAL: {vis['NORMAL']*100:.1f}%, BENIGN: {vis['BENIGN']*100:.1f}%, MALIGNANT: {vis['MALIGNANT']*100:.1f}%")
+./scratch/eval_probes_phase28.py:81 -> classes_3c = ["NORMAL", "BENIGN", "MALIGNANT"]
+./scratch/run_full_external_validation.py:30 -> CLASS_NAMES = ["OSTEOSARCOMA", "EWING", "CHONDROSARCOMA", "BENIGN", "NORMAL"]
+./scratch/run_full_external_validation.py:245 -> all_5_classes = ["NORMAL", "BENIGN", "OSTEOSARCOMA", "EWING", "CHONDROSARCOMA"]
+./scratch/run_phase28_comparison.py:43 -> def compute_multiclass_brier(probs, labels, num_classes=3):
+./scratch/run_phase28_comparison.py:50 -> def __init__(self, in_features, num_classes=3, s=30.0, m=0.35):
+./scratch/run_phase28_comparison.py:65 -> def __init__(self, in_features, num_classes=3, dropout=0.2):
+./scratch/run_phase28_comparison.py:119 -> print(f"[OK] Loaded Multimodal Cohort: N = {len(X_fus_all)} (Normal: {np.sum(y_3c_1245==0)}, Benign: {np.sum(y_3c_1245==1)}, Malignant: {np.sum(y_3c_1245==2)})")
+./scripts/check_3class_integrity.py:50 -> expected_classes = ["NORMAL", "BENIGN", "MALIGNANT"]

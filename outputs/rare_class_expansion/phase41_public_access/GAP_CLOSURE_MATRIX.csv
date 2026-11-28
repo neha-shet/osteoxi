@@ -1,0 +1,13 @@
+source,verified_ewing_patients,verified_chondro_patients,remaining_ewing_gap,remaining_chondro_gap,can_close_ewing_gap,can_close_chondro_gap,confidence
+Current_OsteoXAI_Verified_Baseline,34,32,16,18,FALSE,FALSE,HIGH
+SRC_11_MedPix_NLM_Teaching_Files,8,6,8,12,FALSE,FALSE,HIGH
+SRC_02_Figshare_BTXRD_Public_Release,0,0,16,18,FALSE,FALSE,HIGH
+SRC_01_DeepTIRP_Zenodo_Public_Release,0,0,16,18,FALSE,FALSE,HIGH
+SRC_07_Rizzoli_Campanacci_Registry,0,0,16,18,FALSE,FALSE,HIGH
+SRC_08_RNOH_London_Sarcoma_Service,0,0,16,18,FALSE,FALSE,HIGH
+SRC_09_MD_Anderson_Sarcoma_Center,0,0,16,18,FALSE,FALSE,HIGH
+SRC_10_MSKCC_Sarcoma_Service,0,0,16,18,FALSE,FALSE,HIGH
+SRC_06_TUM_Munich_Radiology,0,0,16,18,FALSE,FALSE,HIGH
+SRC_04_TCIA_NCI_Public_Catalog,0,0,16,18,FALSE,FALSE,HIGH
+SRC_03_HIBiSCus_Consortium,0,0,16,18,FALSE,FALSE,HIGH
+SRC_05_NCTN_COG_Clinical_Archive,0,0,16,18,FALSE,FALSE,HIGH

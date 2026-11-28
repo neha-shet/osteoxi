@@ -1,0 +1,226 @@
+{
+  "timestamp": "2026-09-19 18:22:10",
+  "task": "Phase 32 Component B & C: XAI Correctness Audit & Sanity Testing",
+  "method": "Grad-CAM++ (Generalized Gradient-weighted Class Activation Mapping)",
+  "target_layer": "EfficientNet-B0 final conv stage (features[8], 1280 channels)",
+  "terminology_compliance": "STRICT: 'MODEL ATTENTION' and 'MODEL-ASSOCIATED IMAGE REGION' exclusively. Forbidden clinical boundary claims prohibited.",
+  "representative_cases": [
+    {
+      "class_index": 0,
+      "true_class": "NORMAL",
+      "filename": "IMG001872.png",
+      "image_path": "dataset/normal_bone/IMG001872.png",
+      "image_dimensions": [
+        1230,
+        2954
+      ],
+      "predicted_class": "EWING",
+      "predicted_confidence": 0.33651965856552124,
+      "top3_predictions": [
+        {
+          "class": "EWING",
+          "probability": 0.33651965856552124
+        },
+        {
+          "class": "BENIGN",
+          "probability": 0.28531166911125183
+        },
+        {
+          "class": "NORMAL",
+          "probability": 0.17401832342147827
+        }
+      ],
+      "heatmap_min": 0.0,
+      "heatmap_max": 1.0,
+      "heatmap_mean": 0.23601825535297394,
+      "has_nan": false,
+      "has_inf": false,
+      "dimension_match": true,
+      "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+      "files": {
+        "original": "outputs/phase32/xai/representative_cases/case_0_normal_orig.png",
+        "cam_heatmap": "outputs/phase32/xai/representative_cases/case_0_normal_cam.png",
+        "overlay": "outputs/phase32/xai/representative_cases/case_0_normal_overlay.png"
+      }
+    },
+    {
+      "class_index": 1,
+      "true_class": "BENIGN",
+      "filename": "CASE-BEN-04.png",
+      "image_path": "dataset/benign_bone_lesion/CASE-BEN-04.png",
+      "image_dimensions": [
+        384,
+        384
+      ],
+      "predicted_class": "BENIGN",
+      "predicted_confidence": 0.3527669608592987,
+      "top3_predictions": [
+        {
+          "class": "BENIGN",
+          "probability": 0.3527669608592987
+        },
+        {
+          "class": "CHONDROSARCOMA",
+          "probability": 0.22514434158802032
+        },
+        {
+          "class": "OSTEOSARCOMA",
+          "probability": 0.21908576786518097
+        }
+      ],
+      "heatmap_min": 0.0,
+      "heatmap_max": 1.0,
+      "heatmap_mean": 0.20845253765583038,
+      "has_nan": false,
+      "has_inf": false,
+      "dimension_match": true,
+      "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+      "files": {
+        "original": "outputs/phase32/xai/representative_cases/case_1_benign_orig.png",
+        "cam_heatmap": "outputs/phase32/xai/representative_cases/case_1_benign_cam.png",
+        "overlay": "outputs/phase32/xai/representative_cases/case_1_benign_overlay.png"
+      }
+    },
+    {
+      "class_index": 2,
+      "true_class": "OSTEOSARCOMA",
+      "filename": "IMG000006.png",
+      "image_path": "dataset/osteosarcoma/IMG000006.png",
+      "image_dimensions": [
+        1886,
+        2984
+      ],
+      "predicted_class": "EWING",
+      "predicted_confidence": 0.5600227117538452,
+      "top3_predictions": [
+        {
+          "class": "EWING",
+          "probability": 0.5600227117538452
+        },
+        {
+          "class": "OSTEOSARCOMA",
+          "probability": 0.18352249264717102
+        },
+        {
+          "class": "NORMAL",
+          "probability": 0.1324186623096466
+        }
+      ],
+      "heatmap_min": 0.0,
+      "heatmap_max": 1.0,
+      "heatmap_mean": 0.34723830223083496,
+      "has_nan": false,
+      "has_inf": false,
+      "dimension_match": true,
+      "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+      "files": {
+        "original": "outputs/phase32/xai/representative_cases/case_2_osteosarcoma_orig.png",
+        "cam_heatmap": "outputs/phase32/xai/representative_cases/case_2_osteosarcoma_cam.png",
+        "overlay": "outputs/phase32/xai/representative_cases/case_2_osteosarcoma_overlay.png"
+      }
+    },
+    {
+      "class_index": 3,
+      "true_class": "EWING",
+      "filename": "IMG001379.png",
+      "image_path": "dataset/ewings_sarcoma/IMG001379.png",
+      "image_dimensions": [
+        2766,
+        1099
+      ],
+      "predicted_class": "BENIGN",
+      "predicted_confidence": 0.49527427554130554,
+      "top3_predictions": [
+        {
+          "class": "BENIGN",
+          "probability": 0.49527427554130554
+        },
+        {
+          "class": "NORMAL",
+          "probability": 0.21608199179172516
+        },
+        {
+          "class": "EWING",
+          "probability": 0.12324061989784241
+        }
+      ],
+      "heatmap_min": 0.0,
+      "heatmap_max": 1.0,
+      "heatmap_mean": 0.3231155276298523,
+      "has_nan": false,
+      "has_inf": false,
+      "dimension_match": true,
+      "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+      "files": {
+        "original": "outputs/phase32/xai/representative_cases/case_3_ewing_orig.png",
+        "cam_heatmap": "outputs/phase32/xai/representative_cases/case_3_ewing_cam.png",
+        "overlay": "outputs/phase32/xai/representative_cases/case_3_ewing_overlay.png"
+      }
+    },
+    {
+      "class_index": 4,
+      "true_class": "CHONDROSARCOMA",
+      "filename": "IMG000011.png",
+      "image_path": "dataset/chondrosarcoma/IMG000011.png",
+      "image_dimensions": [
+        3320,
+        3408
+      ],
+      "predicted_class": "BENIGN",
+      "predicted_confidence": 0.5622333288192749,
+      "top3_predictions": [
+        {
+          "class": "BENIGN",
+          "probability": 0.5622333288192749
+        },
+        {
+          "class": "NORMAL",
+          "probability": 0.21315054595470428
+        },
+        {
+          "class": "CHONDROSARCOMA",
+          "probability": 0.11192042380571365
+        }
+      ],
+      "heatmap_min": 0.0,
+      "heatmap_max": 1.0,
+      "heatmap_mean": 0.3022935092449188,
+      "has_nan": false,
+      "has_inf": false,
+      "dimension_match": true,
+      "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+      "files": {
+        "original": "outputs/phase32/xai/representative_cases/case_4_chondrosarcoma_orig.png",
+        "cam_heatmap": "outputs/phase32/xai/representative_cases/case_4_chondrosarcoma_cam.png",
+        "overlay": "outputs/phase32/xai/representative_cases/case_4_chondrosarcoma_overlay.png"
+      }
+    }
+  ],
+  "sanity_tests": {
+    "timestamp": "2026-09-19 18:22:10",
+    "test_1_randomization": {
+      "description": "Model parameter randomization test",
+      "pearson_correlation": 0.9517508334455519,
+      "mse": 0.01486880425363779,
+      "status": "FAIL"
+    },
+    "test_2_input_perturbation": {
+      "description": "Input perturbation test with Gaussian noise",
+      "pearson_correlation": 0.9477622233851086,
+      "status": "PASS"
+    },
+    "test_3_class_target": {
+      "description": "Class-target disambiguation test",
+      "corr_target_osteo_vs_normal": 0.9737053068752479,
+      "corr_target_osteo_vs_benign": 0.9457134845613104,
+      "status": "FAIL"
+    },
+    "test_4_batch_order": {
+      "description": "Batch and order numerical consistency test",
+      "repeated_diff": 0.0,
+      "batched_diff": 8.940696716308594e-08,
+      "status": "PASS"
+    },
+    "overall_sanity_status": "FAIL"
+  }
+}

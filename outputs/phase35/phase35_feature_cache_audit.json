@@ -1,0 +1,18 @@
+{
+  "feature_dimension": 1280,
+  "feature_dtype": "float32",
+  "cache_files_inspected": [
+    "outputs/accuracy_experiments/cache/features_train_1280.npz",
+    "outputs/accuracy_experiments/cache/features_val_1280.npz"
+  ],
+  "feature_statistics": {
+    "historical_train_mean": 0.19424094259738922,
+    "historical_train_std": 0.40234947204589844,
+    "clean_train_mean": 0.19449977576732635,
+    "clean_train_std": 0.4032619297504425,
+    "clean_val_mean": 0.19452688097953796,
+    "clean_val_std": 0.40017610788345337
+  },
+  "nan_count": 0,
+  "clipping_or_scaling": "None applied (raw 1280D features fed into nn.Dropout(0.2) + nn.Linear(1280, 3))"
+}

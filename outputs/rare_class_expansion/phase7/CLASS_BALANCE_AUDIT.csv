@@ -1,0 +1,4 @@
+class,unique_patients,radiographs,patient_percentage,image_percentage,minimum_target,patient_deficit,gating_status
+Ewing's Sarcoma,19,30,54.3,62.5,50,31,UNMET
+Chondrosarcoma,16,18,45.7,37.5,50,34,UNMET
+TOTAL RARE COHORT,35,48,100.0,100.0,100,65,NOT_READY_RETRAINING_EMBARGO_ACTIVE

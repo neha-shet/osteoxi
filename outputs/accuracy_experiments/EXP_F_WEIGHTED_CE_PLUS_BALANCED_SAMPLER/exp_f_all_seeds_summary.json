@@ -1,0 +1,1933 @@
+{
+  "candidate": "EXP_F_WEIGHTED_CE_PLUS_BALANCED_SAMPLER",
+  "description": "Combination of Class-Weighted Cross-Entropy Loss and Balanced Mini-Batch Sampling",
+  "seeds_evaluated": [
+    42,
+    43,
+    44
+  ],
+  "seed_results": {
+    "seed_42": {
+      "accuracy": 0.7861,
+      "balanced_accuracy": 0.8371,
+      "macro_f1": 0.6453,
+      "weighted_f1": 0.7929,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.5692,
+          "recall": 1.0,
+          "f1": 0.7255,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.2857,
+          "recall": 0.6667,
+          "f1": 0.4,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.7986,
+          "recall": 0.7303,
+          "f1": 0.7629,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.8947,
+          "recall": 0.7887,
+          "f1": 0.8384,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.2857,
+        "recall": 0.6667,
+        "recall_ratio": "2/3",
+        "f1": 0.4,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.3333,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.5,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.5692,
+        "recall": 1.0,
+        "f1": 0.7255,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.9072,
+      "normal_specificity": 0.7887,
+      "tumor_to_normal_errors": 18,
+      "normal_to_tumor_errors": 41,
+      "ece": 0.0619,
+      "brier_score": 0.335,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          19,
+          2,
+          2,
+          111,
+          18
+        ],
+        [
+          8,
+          3,
+          2,
+          28,
+          153
+        ]
+      ],
+      "best_epoch": 31,
+      "composite_score": 0.7604,
+      "classification_label": "NO RELIABLE IMPROVEMENT",
+      "external_probe": {
+        "ewing_accuracy": "1/4 (25.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "5/9 (55.6%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5645,
+            "probabilities": {
+              "Osteosarcoma": 0.0001,
+              "Ewing's Sarcoma": 0.4228,
+              "Chondrosarcoma": 0.5645,
+              "Benign Bone Lesion": 0.0076,
+              "Normal Bone": 0.0051
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8989,
+            "probabilities": {
+              "Osteosarcoma": 0.0456,
+              "Ewing's Sarcoma": 0.0123,
+              "Chondrosarcoma": 0.8989,
+              "Benign Bone Lesion": 0.0271,
+              "Normal Bone": 0.0161
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.5347,
+            "probabilities": {
+              "Osteosarcoma": 0.0044,
+              "Ewing's Sarcoma": 0.0016,
+              "Chondrosarcoma": 0.0704,
+              "Benign Bone Lesion": 0.389,
+              "Normal Bone": 0.5347
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8788,
+            "probabilities": {
+              "Osteosarcoma": 0.074,
+              "Ewing's Sarcoma": 0.0051,
+              "Chondrosarcoma": 0.8788,
+              "Benign Bone Lesion": 0.0319,
+              "Normal Bone": 0.0102
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7778,
+            "probabilities": {
+              "Osteosarcoma": 0.18,
+              "Ewing's Sarcoma": 0.0054,
+              "Chondrosarcoma": 0.7778,
+              "Benign Bone Lesion": 0.0179,
+              "Normal Bone": 0.0189
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Ewing's Sarcoma",
+            "confidence": 0.4071,
+            "probabilities": {
+              "Osteosarcoma": 0.1571,
+              "Ewing's Sarcoma": 0.4071,
+              "Chondrosarcoma": 0.3363,
+              "Benign Bone Lesion": 0.0675,
+              "Normal Bone": 0.0321
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.6397,
+            "probabilities": {
+              "Osteosarcoma": 0.2222,
+              "Ewing's Sarcoma": 0.0157,
+              "Chondrosarcoma": 0.003,
+              "Benign Bone Lesion": 0.6397,
+              "Normal Bone": 0.1194
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8553,
+            "probabilities": {
+              "Osteosarcoma": 0.0688,
+              "Ewing's Sarcoma": 0.0506,
+              "Chondrosarcoma": 0.8553,
+              "Benign Bone Lesion": 0.014,
+              "Normal Bone": 0.0113
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7055,
+            "probabilities": {
+              "Osteosarcoma": 0.1524,
+              "Ewing's Sarcoma": 0.0409,
+              "Chondrosarcoma": 0.7055,
+              "Benign Bone Lesion": 0.0627,
+              "Normal Bone": 0.0384
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "seed_43": {
+      "accuracy": 0.7887,
+      "balanced_accuracy": 0.8373,
+      "macro_f1": 0.6543,
+      "weighted_f1": 0.7942,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.5692,
+          "recall": 1.0,
+          "f1": 0.7255,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.3333,
+          "recall": 0.6667,
+          "f1": 0.4444,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.806,
+          "recall": 0.7105,
+          "f1": 0.7552,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.887,
+          "recall": 0.8093,
+          "f1": 0.8464,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.3333,
+        "recall": 0.6667,
+        "recall_ratio": "2/3",
+        "f1": 0.4444,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.3333,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.5,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.5692,
+        "recall": 1.0,
+        "f1": 0.7255,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.8969,
+      "normal_specificity": 0.8093,
+      "tumor_to_normal_errors": 20,
+      "normal_to_tumor_errors": 37,
+      "ece": 0.0504,
+      "brier_score": 0.3329,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          19,
+          2,
+          3,
+          108,
+          20
+        ],
+        [
+          8,
+          2,
+          1,
+          26,
+          157
+        ]
+      ],
+      "best_epoch": 39,
+      "composite_score": 0.7641,
+      "classification_label": "NO RELIABLE IMPROVEMENT",
+      "external_probe": {
+        "ewing_accuracy": "1/4 (25.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "5/9 (55.6%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5132,
+            "probabilities": {
+              "Osteosarcoma": 0.0,
+              "Ewing's Sarcoma": 0.469,
+              "Chondrosarcoma": 0.5132,
+              "Benign Bone Lesion": 0.0132,
+              "Normal Bone": 0.0046
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.932,
+            "probabilities": {
+              "Osteosarcoma": 0.0306,
+              "Ewing's Sarcoma": 0.008,
+              "Chondrosarcoma": 0.932,
+              "Benign Bone Lesion": 0.0208,
+              "Normal Bone": 0.0086
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.6644,
+            "probabilities": {
+              "Osteosarcoma": 0.0042,
+              "Ewing's Sarcoma": 0.003,
+              "Chondrosarcoma": 0.0753,
+              "Benign Bone Lesion": 0.2531,
+              "Normal Bone": 0.6644
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.9059,
+            "probabilities": {
+              "Osteosarcoma": 0.0623,
+              "Ewing's Sarcoma": 0.0038,
+              "Chondrosarcoma": 0.9059,
+              "Benign Bone Lesion": 0.0216,
+              "Normal Bone": 0.0064
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7962,
+            "probabilities": {
+              "Osteosarcoma": 0.1754,
+              "Ewing's Sarcoma": 0.004,
+              "Chondrosarcoma": 0.7962,
+              "Benign Bone Lesion": 0.0123,
+              "Normal Bone": 0.012
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Ewing's Sarcoma",
+            "confidence": 0.4165,
+            "probabilities": {
+              "Osteosarcoma": 0.1687,
+              "Ewing's Sarcoma": 0.4165,
+              "Chondrosarcoma": 0.3011,
+              "Benign Bone Lesion": 0.0861,
+              "Normal Bone": 0.0276
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.6276,
+            "probabilities": {
+              "Osteosarcoma": 0.2833,
+              "Ewing's Sarcoma": 0.0092,
+              "Chondrosarcoma": 0.0033,
+              "Benign Bone Lesion": 0.6276,
+              "Normal Bone": 0.0765
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8968,
+            "probabilities": {
+              "Osteosarcoma": 0.05,
+              "Ewing's Sarcoma": 0.034,
+              "Chondrosarcoma": 0.8968,
+              "Benign Bone Lesion": 0.0102,
+              "Normal Bone": 0.009
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7317,
+            "probabilities": {
+              "Osteosarcoma": 0.1327,
+              "Ewing's Sarcoma": 0.0365,
+              "Chondrosarcoma": 0.7317,
+              "Benign Bone Lesion": 0.0723,
+              "Normal Bone": 0.0268
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "seed_44": {
+      "accuracy": 0.7964,
+      "balanced_accuracy": 0.8415,
+      "macro_f1": 0.6498,
+      "weighted_f1": 0.8029,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.5873,
+          "recall": 1.0,
+          "f1": 0.74,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.3333,
+          "recall": 0.6667,
+          "f1": 0.4444,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.2857,
+          "recall": 1.0,
+          "f1": 0.4444,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.8058,
+          "recall": 0.7368,
+          "f1": 0.7698,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.9017,
+          "recall": 0.8041,
+          "f1": 0.8501,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.3333,
+        "recall": 0.6667,
+        "recall_ratio": "2/3",
+        "f1": 0.4444,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.2857,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.4444,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.5873,
+        "recall": 1.0,
+        "f1": 0.74,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.9124,
+      "normal_specificity": 0.8041,
+      "tumor_to_normal_errors": 17,
+      "normal_to_tumor_errors": 38,
+      "ece": 0.0646,
+      "brier_score": 0.3272,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          18,
+          2,
+          3,
+          112,
+          17
+        ],
+        [
+          7,
+          2,
+          2,
+          27,
+          156
+        ]
+      ],
+      "best_epoch": 39,
+      "composite_score": 0.7648,
+      "classification_label": "NO RELIABLE IMPROVEMENT",
+      "external_probe": {
+        "ewing_accuracy": "1/4 (25.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "5/9 (55.6%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5115,
+            "probabilities": {
+              "Osteosarcoma": 0.0001,
+              "Ewing's Sarcoma": 0.4671,
+              "Chondrosarcoma": 0.5115,
+              "Benign Bone Lesion": 0.0165,
+              "Normal Bone": 0.005
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.92,
+            "probabilities": {
+              "Osteosarcoma": 0.0361,
+              "Ewing's Sarcoma": 0.0133,
+              "Chondrosarcoma": 0.92,
+              "Benign Bone Lesion": 0.0217,
+              "Normal Bone": 0.0089
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.6041,
+            "probabilities": {
+              "Osteosarcoma": 0.0054,
+              "Ewing's Sarcoma": 0.0024,
+              "Chondrosarcoma": 0.0516,
+              "Benign Bone Lesion": 0.3364,
+              "Normal Bone": 0.6041
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.9035,
+            "probabilities": {
+              "Osteosarcoma": 0.0572,
+              "Ewing's Sarcoma": 0.0055,
+              "Chondrosarcoma": 0.9035,
+              "Benign Bone Lesion": 0.0254,
+              "Normal Bone": 0.0083
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7876,
+            "probabilities": {
+              "Osteosarcoma": 0.1709,
+              "Ewing's Sarcoma": 0.0053,
+              "Chondrosarcoma": 0.7876,
+              "Benign Bone Lesion": 0.0195,
+              "Normal Bone": 0.0167
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Ewing's Sarcoma",
+            "confidence": 0.4228,
+            "probabilities": {
+              "Osteosarcoma": 0.1634,
+              "Ewing's Sarcoma": 0.4228,
+              "Chondrosarcoma": 0.2596,
+              "Benign Bone Lesion": 0.1102,
+              "Normal Bone": 0.0441
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.6821,
+            "probabilities": {
+              "Osteosarcoma": 0.2281,
+              "Ewing's Sarcoma": 0.0079,
+              "Chondrosarcoma": 0.0019,
+              "Benign Bone Lesion": 0.6821,
+              "Normal Bone": 0.08
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8366,
+            "probabilities": {
+              "Osteosarcoma": 0.0637,
+              "Ewing's Sarcoma": 0.068,
+              "Chondrosarcoma": 0.8366,
+              "Benign Bone Lesion": 0.0182,
+              "Normal Bone": 0.0135
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6464,
+            "probabilities": {
+              "Osteosarcoma": 0.1916,
+              "Ewing's Sarcoma": 0.0483,
+              "Chondrosarcoma": 0.6464,
+              "Benign Bone Lesion": 0.0795,
+              "Normal Bone": 0.0341
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    }
+  },
+  "baseline_comparison": {
+    "EXP_B_seed42": {
+      "accuracy": 0.8222,
+      "balanced_accuracy": 0.918,
+      "macro_f1": 0.7478,
+      "weighted_f1": 0.8233,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.7115,
+          "recall": 1.0,
+          "f1": 0.8315,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.4286,
+          "recall": 1.0,
+          "f1": 0.6,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.8143,
+          "recall": 0.75,
+          "f1": 0.7808,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.8811,
+          "recall": 0.8402,
+          "f1": 0.8602,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.4286,
+        "recall": 1.0,
+        "recall_ratio": "3/3",
+        "f1": 0.6,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.6667,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.7115,
+        "recall": 1.0,
+        "f1": 0.8315,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.8866,
+      "normal_specificity": 0.8402,
+      "tumor_to_normal_errors": 22,
+      "normal_to_tumor_errors": 31,
+      "ece": 0.0795,
+      "brier_score": 0.2976,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          12,
+          3,
+          1,
+          114,
+          22
+        ],
+        [
+          3,
+          1,
+          1,
+          26,
+          163
+        ]
+      ],
+      "best_epoch": 2,
+      "composite_score": 0.85,
+      "classification_label": "PROMISING CNN CANDIDATE",
+      "external_probe": {
+        "ewing_accuracy": "1/4 (25.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "5/9 (55.6%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5763,
+            "probabilities": {
+              "Osteosarcoma": 0.003,
+              "Ewing's Sarcoma": 0.3156,
+              "Chondrosarcoma": 0.5763,
+              "Benign Bone Lesion": 0.0676,
+              "Normal Bone": 0.0375
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6041,
+            "probabilities": {
+              "Osteosarcoma": 0.1383,
+              "Ewing's Sarcoma": 0.0942,
+              "Chondrosarcoma": 0.6041,
+              "Benign Bone Lesion": 0.1125,
+              "Normal Bone": 0.0509
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.456,
+            "probabilities": {
+              "Osteosarcoma": 0.0184,
+              "Ewing's Sarcoma": 0.0085,
+              "Chondrosarcoma": 0.1351,
+              "Benign Bone Lesion": 0.3819,
+              "Normal Bone": 0.456
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5959,
+            "probabilities": {
+              "Osteosarcoma": 0.1701,
+              "Ewing's Sarcoma": 0.0488,
+              "Chondrosarcoma": 0.5959,
+              "Benign Bone Lesion": 0.1037,
+              "Normal Bone": 0.0815
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5287,
+            "probabilities": {
+              "Osteosarcoma": 0.2518,
+              "Ewing's Sarcoma": 0.056,
+              "Chondrosarcoma": 0.5287,
+              "Benign Bone Lesion": 0.0603,
+              "Normal Bone": 0.1032
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Ewing's Sarcoma",
+            "confidence": 0.294,
+            "probabilities": {
+              "Osteosarcoma": 0.1335,
+              "Ewing's Sarcoma": 0.294,
+              "Chondrosarcoma": 0.1968,
+              "Benign Bone Lesion": 0.2283,
+              "Normal Bone": 0.1475
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.6544,
+            "probabilities": {
+              "Osteosarcoma": 0.164,
+              "Ewing's Sarcoma": 0.0811,
+              "Chondrosarcoma": 0.0165,
+              "Benign Bone Lesion": 0.6544,
+              "Normal Bone": 0.0841
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5154,
+            "probabilities": {
+              "Osteosarcoma": 0.2008,
+              "Ewing's Sarcoma": 0.1532,
+              "Chondrosarcoma": 0.5154,
+              "Benign Bone Lesion": 0.063,
+              "Normal Bone": 0.0677
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.4874,
+            "probabilities": {
+              "Osteosarcoma": 0.1697,
+              "Ewing's Sarcoma": 0.0999,
+              "Chondrosarcoma": 0.4874,
+              "Benign Bone Lesion": 0.1356,
+              "Normal Bone": 0.1074
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "EXP_B_seed43": {
+      "accuracy": 0.8299,
+      "balanced_accuracy": 0.8569,
+      "macro_f1": 0.7789,
+      "weighted_f1": 0.8296,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.8605,
+          "recall": 1.0,
+          "f1": 0.925,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.7933,
+          "recall": 0.7829,
+          "f1": 0.7881,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.8617,
+          "recall": 0.8351,
+          "f1": 0.8482,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "recall_ratio": "2/3",
+        "f1": 0.6667,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.6667,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.8605,
+        "recall": 1.0,
+        "f1": 0.925,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.866,
+      "normal_specificity": 0.8351,
+      "tumor_to_normal_errors": 26,
+      "normal_to_tumor_errors": 32,
+      "ece": 0.0523,
+      "brier_score": 0.2751,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          2,
+          119,
+          25
+        ],
+        [
+          0,
+          1,
+          0,
+          31,
+          162
+        ]
+      ],
+      "best_epoch": 12,
+      "composite_score": 0.8257,
+      "classification_label": "NO RELIABLE IMPROVEMENT",
+      "external_probe": {
+        "ewing_accuracy": "0/4 (0.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "4/9 (44.4%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.4467,
+            "probabilities": {
+              "Osteosarcoma": 0.0002,
+              "Ewing's Sarcoma": 0.4054,
+              "Chondrosarcoma": 0.4467,
+              "Benign Bone Lesion": 0.1224,
+              "Normal Bone": 0.0252
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7583,
+            "probabilities": {
+              "Osteosarcoma": 0.0776,
+              "Ewing's Sarcoma": 0.0119,
+              "Chondrosarcoma": 0.7583,
+              "Benign Bone Lesion": 0.1345,
+              "Normal Bone": 0.0177
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.7858,
+            "probabilities": {
+              "Osteosarcoma": 0.0042,
+              "Ewing's Sarcoma": 0.0018,
+              "Chondrosarcoma": 0.0147,
+              "Benign Bone Lesion": 0.1934,
+              "Normal Bone": 0.7858
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8179,
+            "probabilities": {
+              "Osteosarcoma": 0.0862,
+              "Ewing's Sarcoma": 0.0077,
+              "Chondrosarcoma": 0.8179,
+              "Benign Bone Lesion": 0.072,
+              "Normal Bone": 0.0162
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7893,
+            "probabilities": {
+              "Osteosarcoma": 0.1491,
+              "Ewing's Sarcoma": 0.0079,
+              "Chondrosarcoma": 0.7893,
+              "Benign Bone Lesion": 0.0286,
+              "Normal Bone": 0.025
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.4469,
+            "probabilities": {
+              "Osteosarcoma": 0.1292,
+              "Ewing's Sarcoma": 0.1485,
+              "Chondrosarcoma": 0.1749,
+              "Benign Bone Lesion": 0.4469,
+              "Normal Bone": 0.1006
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.7406,
+            "probabilities": {
+              "Osteosarcoma": 0.0984,
+              "Ewing's Sarcoma": 0.0023,
+              "Chondrosarcoma": 0.0024,
+              "Benign Bone Lesion": 0.7406,
+              "Normal Bone": 0.1563
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8788,
+            "probabilities": {
+              "Osteosarcoma": 0.0536,
+              "Ewing's Sarcoma": 0.037,
+              "Chondrosarcoma": 0.8788,
+              "Benign Bone Lesion": 0.017,
+              "Normal Bone": 0.0137
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6281,
+            "probabilities": {
+              "Osteosarcoma": 0.1765,
+              "Ewing's Sarcoma": 0.0436,
+              "Chondrosarcoma": 0.6281,
+              "Benign Bone Lesion": 0.1076,
+              "Normal Bone": 0.0442
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "EXP_B_seed44": {
+      "accuracy": 0.8299,
+      "balanced_accuracy": 0.8517,
+      "macro_f1": 0.7597,
+      "weighted_f1": 0.8297,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.878,
+          "recall": 0.973,
+          "f1": 0.9231,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.5,
+          "recall": 0.6667,
+          "f1": 0.5714,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.8056,
+          "recall": 0.7632,
+          "f1": 0.7838,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.8513,
+          "recall": 0.8557,
+          "f1": 0.8535,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.5,
+        "recall": 0.6667,
+        "recall_ratio": "2/3",
+        "f1": 0.5714,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.6667,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.878,
+        "recall": 0.973,
+        "f1": 0.9231,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.8505,
+      "normal_specificity": 0.8557,
+      "tumor_to_normal_errors": 29,
+      "normal_to_tumor_errors": 28,
+      "ece": 0.0606,
+      "brier_score": 0.2748,
+      "confusion_matrix": [
+        [
+          36,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          5,
+          1,
+          2,
+          116,
+          28
+        ],
+        [
+          0,
+          1,
+          0,
+          27,
+          166
+        ]
+      ],
+      "best_epoch": 26,
+      "composite_score": 0.8149,
+      "classification_label": "NO RELIABLE IMPROVEMENT",
+      "external_probe": {
+        "ewing_accuracy": "0/4 (0.0%)",
+        "chondro_accuracy": "3/5 (60.0%)",
+        "overall_accuracy": "3/9 (33.3%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Ewing's Sarcoma",
+            "confidence": 0.4554,
+            "probabilities": {
+              "Osteosarcoma": 0.0001,
+              "Ewing's Sarcoma": 0.4554,
+              "Chondrosarcoma": 0.3416,
+              "Benign Bone Lesion": 0.1411,
+              "Normal Bone": 0.0618
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8263,
+            "probabilities": {
+              "Osteosarcoma": 0.0517,
+              "Ewing's Sarcoma": 0.0067,
+              "Chondrosarcoma": 0.8263,
+              "Benign Bone Lesion": 0.0896,
+              "Normal Bone": 0.0257
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.7597,
+            "probabilities": {
+              "Osteosarcoma": 0.0011,
+              "Ewing's Sarcoma": 0.0004,
+              "Chondrosarcoma": 0.0052,
+              "Benign Bone Lesion": 0.2337,
+              "Normal Bone": 0.7597
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8972,
+            "probabilities": {
+              "Osteosarcoma": 0.0312,
+              "Ewing's Sarcoma": 0.0035,
+              "Chondrosarcoma": 0.8972,
+              "Benign Bone Lesion": 0.06,
+              "Normal Bone": 0.0081
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.8827,
+            "probabilities": {
+              "Osteosarcoma": 0.072,
+              "Ewing's Sarcoma": 0.0038,
+              "Chondrosarcoma": 0.8827,
+              "Benign Bone Lesion": 0.0261,
+              "Normal Bone": 0.0153
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.4619,
+            "probabilities": {
+              "Osteosarcoma": 0.1294,
+              "Ewing's Sarcoma": 0.0971,
+              "Chondrosarcoma": 0.1422,
+              "Benign Bone Lesion": 0.4619,
+              "Normal Bone": 0.1694
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.7057,
+            "probabilities": {
+              "Osteosarcoma": 0.0457,
+              "Ewing's Sarcoma": 0.0003,
+              "Chondrosarcoma": 0.0007,
+              "Benign Bone Lesion": 0.7057,
+              "Normal Bone": 0.2476
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.9106,
+            "probabilities": {
+              "Osteosarcoma": 0.0293,
+              "Ewing's Sarcoma": 0.038,
+              "Chondrosarcoma": 0.9106,
+              "Benign Bone Lesion": 0.0142,
+              "Normal Bone": 0.0079
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6054,
+            "probabilities": {
+              "Osteosarcoma": 0.188,
+              "Ewing's Sarcoma": 0.0417,
+              "Chondrosarcoma": 0.6054,
+              "Benign Bone Lesion": 0.1238,
+              "Normal Bone": 0.0412
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "EXP_C_seed42": {
+      "accuracy": 0.8247,
+      "balanced_accuracy": 0.9188,
+      "macro_f1": 0.7925,
+      "weighted_f1": 0.8256,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.6491,
+          "recall": 1.0,
+          "f1": 0.7872,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.837,
+          "recall": 0.7434,
+          "f1": 0.7875,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.8777,
+          "recall": 0.8505,
+          "f1": 0.8639,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "recall_ratio": "3/3",
+        "f1": 0.8571,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 0.6667,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.6491,
+        "recall": 1.0,
+        "f1": 0.7872,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.8814,
+      "normal_specificity": 0.8505,
+      "tumor_to_normal_errors": 23,
+      "normal_to_tumor_errors": 29,
+      "ece": 0.0719,
+      "brier_score": 0.2885,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          1,
+          113,
+          23
+        ],
+        [
+          5,
+          1,
+          1,
+          22,
+          165
+        ]
+      ],
+      "best_epoch": 5,
+      "composite_score": 0.8683,
+      "classification_label": "PROMISING CNN CANDIDATE",
+      "external_probe": {
+        "ewing_accuracy": "0/4 (0.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "4/9 (44.4%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5321,
+            "probabilities": {
+              "Osteosarcoma": 0.007,
+              "Ewing's Sarcoma": 0.3018,
+              "Chondrosarcoma": 0.5321,
+              "Benign Bone Lesion": 0.0793,
+              "Normal Bone": 0.0798
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.4365,
+            "probabilities": {
+              "Osteosarcoma": 0.2165,
+              "Ewing's Sarcoma": 0.0995,
+              "Chondrosarcoma": 0.4365,
+              "Benign Bone Lesion": 0.1465,
+              "Normal Bone": 0.101
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.4901,
+            "probabilities": {
+              "Osteosarcoma": 0.0219,
+              "Ewing's Sarcoma": 0.012,
+              "Chondrosarcoma": 0.1093,
+              "Benign Bone Lesion": 0.3666,
+              "Normal Bone": 0.4901
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5749,
+            "probabilities": {
+              "Osteosarcoma": 0.1916,
+              "Ewing's Sarcoma": 0.063,
+              "Chondrosarcoma": 0.5749,
+              "Benign Bone Lesion": 0.1023,
+              "Normal Bone": 0.0682
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5034,
+            "probabilities": {
+              "Osteosarcoma": 0.2679,
+              "Ewing's Sarcoma": 0.0707,
+              "Chondrosarcoma": 0.5034,
+              "Benign Bone Lesion": 0.063,
+              "Normal Bone": 0.095
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.3283,
+            "probabilities": {
+              "Osteosarcoma": 0.2455,
+              "Ewing's Sarcoma": 0.189,
+              "Chondrosarcoma": 0.0687,
+              "Benign Bone Lesion": 0.3283,
+              "Normal Bone": 0.1685
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.6307,
+            "probabilities": {
+              "Osteosarcoma": 0.2098,
+              "Ewing's Sarcoma": 0.0507,
+              "Chondrosarcoma": 0.0076,
+              "Benign Bone Lesion": 0.6307,
+              "Normal Bone": 0.1011
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5012,
+            "probabilities": {
+              "Osteosarcoma": 0.195,
+              "Ewing's Sarcoma": 0.1747,
+              "Chondrosarcoma": 0.5012,
+              "Benign Bone Lesion": 0.0621,
+              "Normal Bone": 0.067
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.5136,
+            "probabilities": {
+              "Osteosarcoma": 0.1686,
+              "Ewing's Sarcoma": 0.1162,
+              "Chondrosarcoma": 0.5136,
+              "Benign Bone Lesion": 0.1139,
+              "Normal Bone": 0.0877
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "EXP_C_seed43": {
+      "accuracy": 0.8119,
+      "balanced_accuracy": 0.8483,
+      "macro_f1": 0.8216,
+      "weighted_f1": 0.8114,
+      "per_class": {
+        "Osteosarcoma": {
+          "precision": 0.7115,
+          "recall": 1.0,
+          "f1": 0.8315,
+          "support": 37
+        },
+        "Ewing's Sarcoma": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667,
+          "support": 3
+        },
+        "Chondrosarcoma": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "Benign Bone Lesion": {
+          "precision": 0.7862,
+          "recall": 0.75,
+          "f1": 0.7677,
+          "support": 152
+        },
+        "Normal Bone": {
+          "precision": 0.8602,
+          "recall": 0.8247,
+          "f1": 0.8421,
+          "support": 194
+        }
+      },
+      "ewing_metrics": {
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "recall_ratio": "2/3",
+        "f1": 0.6667,
+        "support": 3,
+        "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "chondrosarcoma_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "recall_ratio": "2/2",
+        "f1": 1.0,
+        "support": 2,
+        "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+      },
+      "osteosarcoma_metrics": {
+        "precision": 0.7115,
+        "recall": 1.0,
+        "f1": 0.8315,
+        "support": 37
+      },
+      "overall_tumor_sensitivity": 0.866,
+      "normal_specificity": 0.8247,
+      "tumor_to_normal_errors": 26,
+      "normal_to_tumor_errors": 34,
+      "ece": 0.05,
+      "brier_score": 0.2879,
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          12,
+          1,
+          0,
+          114,
+          25
+        ],
+        [
+          3,
+          0,
+          0,
+          31,
+          160
+        ]
+      ],
+      "best_epoch": 14,
+      "composite_score": 0.8376,
+      "classification_label": "NO RELIABLE IMPROVEMENT",
+      "external_probe": {
+        "ewing_accuracy": "0/4 (0.0%)",
+        "chondro_accuracy": "4/5 (80.0%)",
+        "overall_accuracy": "4/9 (44.4%)",
+        "probe_note": "External Web Robustness Probe \u2014 NOT TRAINING DATA. Evaluated strictly post-experiment on unseen external images.",
+        "case_details": [
+          {
+            "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.4943,
+            "probabilities": {
+              "Osteosarcoma": 0.001,
+              "Ewing's Sarcoma": 0.3158,
+              "Chondrosarcoma": 0.4943,
+              "Benign Bone Lesion": 0.1316,
+              "Normal Bone": 0.0574
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_02_proximal_femur.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6075,
+            "probabilities": {
+              "Osteosarcoma": 0.142,
+              "Ewing's Sarcoma": 0.0453,
+              "Chondrosarcoma": 0.6075,
+              "Benign Bone Lesion": 0.1495,
+              "Normal Bone": 0.0556
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_03_femur_sin.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Normal Bone",
+            "confidence": 0.643,
+            "probabilities": {
+              "Osteosarcoma": 0.0078,
+              "Ewing's Sarcoma": 0.0039,
+              "Chondrosarcoma": 0.0388,
+              "Benign Bone Lesion": 0.3067,
+              "Normal Bone": 0.643
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_CS_04_hand_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6815,
+            "probabilities": {
+              "Osteosarcoma": 0.1563,
+              "Ewing's Sarcoma": 0.0191,
+              "Chondrosarcoma": 0.6815,
+              "Benign Bone Lesion": 0.1149,
+              "Normal Bone": 0.0282
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_CS_05_humerus_cs.jpg",
+            "expected_class": "Chondrosarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6551,
+            "probabilities": {
+              "Osteosarcoma": 0.2375,
+              "Ewing's Sarcoma": 0.0195,
+              "Chondrosarcoma": 0.6551,
+              "Benign Bone Lesion": 0.0432,
+              "Normal Bone": 0.0447
+            },
+            "is_correct": true
+          },
+          {
+            "image": "EXT_EW_01_tibia_child.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.3421,
+            "probabilities": {
+              "Osteosarcoma": 0.1879,
+              "Ewing's Sarcoma": 0.2659,
+              "Chondrosarcoma": 0.1134,
+              "Benign Bone Lesion": 0.3421,
+              "Normal Bone": 0.0907
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_02_tibia_cropped.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Benign Bone Lesion",
+            "confidence": 0.7359,
+            "probabilities": {
+              "Osteosarcoma": 0.1241,
+              "Ewing's Sarcoma": 0.0144,
+              "Chondrosarcoma": 0.0021,
+              "Benign Bone Lesion": 0.7359,
+              "Normal Bone": 0.1235
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_03_arm_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.7974,
+            "probabilities": {
+              "Osteosarcoma": 0.0884,
+              "Ewing's Sarcoma": 0.0597,
+              "Chondrosarcoma": 0.7974,
+              "Benign Bone Lesion": 0.0283,
+              "Normal Bone": 0.0262
+            },
+            "is_correct": false
+          },
+          {
+            "image": "EXT_EW_04_chest_rib_ewing.jpg",
+            "expected_class": "Ewing's Sarcoma",
+            "predicted_class": "Chondrosarcoma",
+            "confidence": 0.6055,
+            "probabilities": {
+              "Osteosarcoma": 0.1696,
+              "Ewing's Sarcoma": 0.0634,
+              "Chondrosarcoma": 0.6055,
+              "Benign Bone Lesion": 0.1106,
+              "Normal Bone": 0.0509
+            },
+            "is_correct": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "phase": 43,
+  "status": "PASS",
+  "file_completeness": {
+    "outputs/phase43/reports/final_project_report.md": {
+      "exists": true,
+      "size_bytes": 25836
+    },
+    "outputs/phase43/reports/final_abstract.md": {
+      "exists": true,
+      "size_bytes": 2479
+    },
+    "outputs/phase43/reports/final_methodology.md": {
+      "exists": true,
+      "size_bytes": 13998
+    },
+    "outputs/phase43/reports/final_results.md": {
+      "exists": true,
+      "size_bytes": 9602
+    },
+    "outputs/phase43/reports/final_conclusion.md": {
+      "exists": true,
+      "size_bytes": 3799
+    },
+    "outputs/phase43/reports/final_future_work.md": {
+      "exists": true,
+      "size_bytes": 4968
+    },
+    "outputs/phase43/presentation/final_presentation_content.md": {
+      "exists": true,
+      "size_bytes": 15897
+    },
+    "outputs/phase43/demo/final_demo_script.md": {
+      "exists": true,
+      "size_bytes": 8135
+    },
+    "outputs/phase43/viva/final_viva_preparation.md": {
+      "exists": true,
+      "size_bytes": 15586
+    },
+    "outputs/phase43/references/reference_inventory.md": {
+      "exists": true,
+      "size_bytes": 6813
+    }
+  },
+  "firewall_integrity": {
+    "backend/weights/bone_tumor_efficientnet.pth": {
+      "expected": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+      "actual": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+      "matches": true
+    },
+    "backend/hybrid_classifier.py": {
+      "expected": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+      "actual": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+      "matches": true
+    },
+    "backend/server.py": {
+      "expected": "7e4c034f60b4a48f68063dc383a1415fede1503171b5b80b95ffbb81ab04e82d",
+      "actual": "7e4c034f60b4a48f68063dc383a1415fede1503171b5b80b95ffbb81ab04e82d",
+      "matches": true
+    },
+    "outputs/splits/test_split_LOCKED.csv": {
+      "expected": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b",
+      "actual": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b",
+      "matches": true
+    },
+    "outputs/cache/features_test_locked.npz": {
+      "expected": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842",
+      "actual": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842",
+      "matches": true
+    }
+  },
+  "locked_test_status": "SEALED",
+  "cross_document_consistency": {
+    "status": "PASS",
+    "verified_invariants": [
+      "75.75%",
+      "72.15%",
+      "0.6332",
+      "0.7610",
+      "90.21%",
+      "50.00%",
+      "71.93%",
+      "0.2852",
+      "0.3410",
+      "0.3027",
+      "0.3551",
+      "0.2757",
+      "0.3764",
+      "3,423",
+      "3,408",
+      "1,684",
+      "1,361",
+      "267",
+      "54",
+      "57"
+    ]
+  },
+  "prohibited_claims_audit": {
+    "status": "PASS",
+    "found_violations": []
+  },
+  "violations": []
+}

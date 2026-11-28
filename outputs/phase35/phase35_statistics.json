@@ -1,0 +1,21 @@
+{
+  "out_of_sample_subset_N69_analysis": {
+    "mcnemar_contingency": {
+      "both_correct": 51,
+      "frozen_correct_clean_wrong": 2,
+      "clean_correct_frozen_wrong": 3,
+      "both_wrong": 13
+    },
+    "mcnemar_chi2": 0.0,
+    "mcnemar_p_value": 1.0,
+    "paired_bootstrap_accuracy_delta": {
+      "point_estimate": -0.0145,
+      "ci95": [
+        -0.0725,
+        0.0435
+      ],
+      "p_value": 0.745
+    }
+  },
+  "conclusion": "On the genuinely out-of-sample subset (N=69), the performance difference between frozen B2 and clean B2 is not statistically significant at alpha=0.05, confirming that the apparent 88.47% advantage on the full Clean Val was an artifact of in-sample training overlap."
+}

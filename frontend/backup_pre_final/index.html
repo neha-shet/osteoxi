@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OsteoXAI • Cinematic Medical-AI Research Workstation</title>
+
+    <!-- Medical & Cinematic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Design System Styles -->
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css?v=3.5.0">
+
+    <!-- Vendor 3D & Animation Libraries (Locally Vendored for 100% Offline Reliability) -->
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="assets/vendor/DRACOLoader.js"></script>
+    <script src="assets/vendor/GLTFLoader.js"></script>
+    <script src="assets/vendor/OrbitControls.js"></script>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script src="assets/vendor/lenis.min.js"></script>
+</head>
+<body>
+
+    <!-- Minimal Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+    <div class="custom-cursor-follower" id="custom-cursor-follower" aria-hidden="true"></div>
+
+    <!-- Cinematic Loading Screen -->
+    <div class="loading-screen" id="loading-screen" role="progressbar" aria-label="Workstation Initializing">
+        <div class="loader-brand">OSTEO<span style="color: var(--blue-bright);">XAI</span></div>
+        <div class="loader-bar-wrap">
+            <div class="loader-bar-line" id="loader-bar-line"></div>
+        </div>
+        <div class="loader-status-text" id="loader-status-text">INITIALIZING 3D ANATOMICAL ENGINE...</div>
+    </div>
+
+    <!-- Persistent WebGL 3D Canvas Stage -->
+    <div id="canvas-stage" aria-hidden="true"></div>
+
+    <!-- Spatial 2D/3D Anchor Lines SVG Overlay -->
+    <svg id="spatial-svg-overlay" aria-hidden="true">
+        <g id="spatial-lines-group"></g>
+    </svg>
+
+    <!-- Floating 3D Spatial Bone Chips -->
+    <div class="spatial-anchor-container" id="spatial-anchor-container">
+        <div class="spatial-bone-chip" id="chip-skull" data-bone="Skull">
+            <span>●</span> SKULL / CRANIUM
+        </div>
+        <div class="spatial-bone-chip" id="chip-spine" data-bone="Spine">
+            <span>●</span> VERTEBRAE / SPINE
+        </div>
+        <div class="spatial-bone-chip" id="chip-pelvis" data-bone="Pelvis">
+            <span>●</span> PELVIS / SACRUM
+        </div>
+        <div class="spatial-bone-chip" id="chip-femur" data-bone="Femur.r.001">
+            <span>●</span> FEMUR (R)
+        </div>
+        <div class="spatial-bone-chip" id="chip-patella" data-bone="Patella.r.001">
+            <span>●</span> PATELLA (R)
+        </div>
+        <div class="spatial-bone-chip" id="chip-tibia" data-bone="Tibia.r.001">
+            <span>●</span> TIBIA (R)
+        </div>
+        <div class="spatial-bone-chip" id="chip-fibula" data-bone="Fibula.r.001">
+            <span>●</span> FIBULA (R)
+        </div>
+        <div class="spatial-bone-chip target-lesion" id="chip-lesion">
+            <span>●</span> PRIMARY LESION: PROXIMAL TIBIA
+        </div>
+        <div class="spatial-bone-chip caliper-chip" id="chip-caliper">
+            <span>↔</span> CALIPER: 42.8 mm SPAN
+        </div>
+        <div class="spatial-bone-chip" id="chip-full" data-bone="Full">
+            <span>↺</span> FULL SKELETON RESET
+        </div>
+    </div>
+
+    <!-- Master Editorial Navigation Bar -->
+    <header class="cinematic-header" role="banner">
+        <div class="brand-group">
+            <div class="brand-logo-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 3v18M3 12h18"></path>
+                </svg>
+            </div>
+            <div class="brand-title">
+                OSTEO<span class="brand-accent">XAI</span>
+                <span class="brand-badge">RESEARCH 5-CLASS</span>
+            </div>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+            <ul class="nav-links">
+                <li><a href="#scene-01-intro" class="nav-link active" data-target="scene-01-intro">01 VOID</a></li>
+                <li><a href="#scene-02-framework" class="nav-link" data-target="scene-02-framework">02 FRAMEWORK</a></li>
+                <li><a href="#scene-04-upload" class="nav-link" data-target="scene-04-upload">04 UPLOAD</a></li>
+                <li><a href="#scene-06-evidence" class="nav-link" data-target="scene-06-evidence">06 X-RAY</a></li>
+                <li><a href="#scene-07-prediction" class="nav-link" data-target="scene-07-prediction">07 PREDICTION</a></li>
+                <li><a href="#scene-08-gradcampp" class="nav-link" data-target="scene-08-gradcampp">08 XAI</a></li>
+                <li><a href="#scene-10-connection" class="nav-link" data-target="scene-10-connection">10 CONNECT</a></li>
+                <li><a href="#scene-11-cases" class="nav-link" data-target="scene-11-cases">11 CASES</a></li>
+                <li><a href="#scene-12-research" class="nav-link" data-target="scene-12-research">12 RESEARCH</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <div class="research-status-pill" id="research-status-pill" role="button" tabindex="0" title="Click to view regulatory disclosure">
+                <span class="research-dot"></span>
+                <span>INVESTIGATIONAL RESEARCH</span>
+            </div>
+
+            <div class="status-indicator-pill" id="api-status-pill" title="Backend Port 8001">
+                <span class="status-dot" id="api-status-dot"></span>
+                <span id="api-status-text">AI READY</span>
+            </div>
+
+            <button type="button" class="btn-header" id="btn-open-manifest" title="View 25-Checkpoint Ensemble Manifest">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <span>25-Ckpt Manifest</span>
+            </button>
+
+            <button type="button" class="btn-header" id="btn-header-report" title="Generate Clinical Analysis Report">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Analysis Report</span>
+            </button>
+
+            <button type="button" class="btn-header" id="btn-toggle-presentation" title="Toggle Clean Presentation Mode">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20M2 17h20M7 21h10M12 17v4"></path></svg>
+                <span>Presentation</span>
+            </button>
+
+            <button type="button" class="btn-header" id="btn-toggle-hud" aria-label="Toggle Spatial HUD">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                <span>Spatial HUD</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Discreet Regulatory Disclosure Popover -->
+    <div class="regulatory-popover" id="regulatory-popover" role="dialog" aria-modal="false" aria-labelledby="popover-title">
+        <div class="popover-header">
+            <span class="popover-title" id="popover-title">INVESTIGATIONAL RESEARCH SYSTEM</span>
+            <button type="button" class="btn-icon-close" id="btn-close-popover" title="Dismiss">✕</button>
+        </div>
+        <div class="popover-body">
+            <p class="popover-lead"><strong>INVESTIGATIONAL RESEARCH USE ONLY • NOT FOR CLINICAL DIAGNOSTIC USE</strong></p>
+            <p class="popover-desc">
+                Experimental machine learning research workstation for bone tumor radiograph classification and multi-modal explainability analysis.
+                Heatmaps denote model-attributed evidence, not validated surgical or anatomical margins.
+            </p>
+            <div class="popover-manifest-k">
+                <span>ENSEMBLE ARCHITECTURE:</span>
+                <strong>5 seeds × 5 patient-level folds = 25 frozen checkpoints</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- WebGL Fallback Notification Banner -->
+    <div id="canvas-stage-fallback" class="canvas-stage-fallback" style="display: none;" role="status">
+        <div class="fallback-content">
+            <span class="fallback-badge">ANATOMICAL CONTEXT UNAVAILABLE</span>
+            <p class="fallback-desc">3D WebGL context is not active or unsupported on this display device. The primary 2D radiograph analysis and multi-modal explainability pipeline remain fully operational.</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Opening Aperture Curtain -->
+    <div class="curtain-overlay" id="curtain-overlay" aria-hidden="true">
+        <div class="curtain-panel panel-left"></div>
+        <div class="curtain-panel panel-right"></div>
+    </div>
+
+    <!-- Floating 3D Anatomy Controls Bar -->
+    <div class="viewport-3d-controls" id="viewport-3d-controls" role="toolbar" aria-label="3D Anatomical Controls">
+        <button type="button" class="ctrl-btn active" id="btn-mode-anatomical" data-mode="anatomical">ANATOMICAL</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-xray" data-mode="xray">X-RAY</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-hyperglow" data-mode="hyperglow">HYPER-GLOW</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-scanline" data-mode="scanline">SCANLINE</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-transparent" data-mode="transparent">TRANSPARENT</button>
+        <button type="button" class="ctrl-btn" id="btn-mode-crosssection" data-mode="crosssection">CROSS-SECTION</button>
+        <button type="button" class="ctrl-btn" id="btn-toggle-calipers" title="Toggle 3D Calipers">CALIPERS</button>
+        <div class="ctrl-divider"></div>
+        <button type="button" class="ctrl-btn" id="btn-toggle-autorotate" title="Toggle Auto-Rotation">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+            <span>360°</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-reset-view" title="Reset Camera View">RESET</button>
+    </div>
+
+    <!-- Persistent Vertical Chapter Navigator (Storyboard 01 - 13) -->
+    <nav class="vertical-chapter-nav" id="vertical-chapter-nav" aria-label="Cinematic Scenes">
+        <div class="chapter-nav-track">
+            <div class="chapter-nav-active-pill" id="chapter-nav-active-pill"></div>
+        </div>
+        <ul class="chapter-nav-list" id="chapter-nav-list">
+            <li class="chapter-nav-item active" data-chapter="01" data-target="scene-01-intro">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">01</span>
+                <span class="chapter-tooltip">01 / The Void</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="02" data-target="scene-02-framework">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">02</span>
+                <span class="chapter-tooltip">02 / Human Framework</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="03" data-target="scene-03-discovery">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">03</span>
+                <span class="chapter-tooltip">03 / Anatomical Discovery</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="04" data-target="scene-04-upload">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">04</span>
+                <span class="chapter-tooltip">04 / Upload Radiograph</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="05" data-target="scene-05-transition">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">05</span>
+                <span class="chapter-tooltip">05 / Anatomy to X-Ray</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="06" data-target="scene-06-evidence">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">06</span>
+                <span class="chapter-tooltip">06 / X-Ray — The Evidence</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="07" data-target="scene-07-prediction">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">07</span>
+                <span class="chapter-tooltip">07 / Model Prediction</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="08" data-target="scene-08-gradcampp">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">08</span>
+                <span class="chapter-tooltip">08 / Grad-CAM++</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="09" data-target="scene-09-multi-xai">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">09</span>
+                <span class="chapter-tooltip">09 / Multi-Method Lens</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="10" data-target="scene-10-connection">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">10</span>
+                <span class="chapter-tooltip">10 / Connect to Anatomy</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="11" data-target="scene-11-cases">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">11</span>
+                <span class="chapter-tooltip">11 / Case Explorer</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="12" data-target="scene-12-research">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">12</span>
+                <span class="chapter-tooltip">12 / Research Science</span>
+            </li>
+            <li class="chapter-nav-item" data-chapter="13" data-target="scene-13-conclusion">
+                <span class="chapter-dot"></span>
+                <span class="chapter-num">13</span>
+                <span class="chapter-tooltip">13 / Conclusion</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ============================================================
+         13-SCENE MASTER CINEMATIC NARRATIVE WORKSTATION EXPERIENCE
+         ============================================================ -->
+    <div class="narrative-scroll-wrapper" id="narrative-scroll-wrapper">
+
+        <!-- ========================================================
+             01 / INTRO — THE VOID
+             ======================================================== -->
+        <section class="narrative-section section-intro-void" id="scene-01-intro" data-alias="hero">
+            <div class="cinematic-hero-monolith">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 01 / INTRO — THE VOID ]</span>
+                    <span class="stage-tag">INVESTIGATIONAL WORKSTATION</span>
+                </div>
+
+                <h1 class="hero-brand-name">OSTEO<span class="brand-accent">XAI</span></h1>
+                <h2 class="editorial-headline">Real images. Real questions.<br><span class="highlight-cyan">See beyond the bone.</span></h2>
+
+                <p class="editorial-lead">
+                    An investigational deep-learning framework for musculoskeletal oncology research. 25 frozen convolutional networks synthesizing multi-modal explainability to illuminate radiographic evidence.
+                </p>
+
+                <div class="hero-cta-group">
+                    <button type="button" class="btn-cinematic-primary" id="btn-hero-analyze">
+                        <span>ANALYZE RADIOGRAPH</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                    <button type="button" class="btn-cinematic-secondary" id="btn-hero-demo">
+                        <span>EXPLORE ANATOMICAL FRAMEWORK</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"></path></svg>
+                    </button>
+                </div>
+
+                <div class="hero-scroll-indicator" id="hero-prompt-scroll" role="button" tabindex="0">
+                    <span class="scroll-text">SCROLL TO EXPLORE ↓</span>
+                    <div class="scroll-pulse-line"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             02 / THE HUMAN FRAMEWORK
+             ======================================================== -->
+        <section class="narrative-section section-framework" id="scene-02-framework">
+            <div class="framework-content-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 02 / THE HUMAN FRAMEWORK ]</span>
+                    <span class="stage-tag">STRUCTURAL ANATOMICAL BASELINE</span>
+                </div>
+
+                <h2 class="editorial-title">The human framework.</h2>
+                <p class="editorial-lead">
+                    The skeletal structure forms the anatomical baseline of plain radiographic evaluation. Every bone presents a distinct matrix pattern, trabecular architecture, and biomechanical stress profile.
+                </p>
+
+                <div class="framework-hotspots-grid">
+                    <div class="hotspot-card" data-bone="Shoulder">
+                        <div class="hotspot-dot"></div>
+                        <div class="hotspot-info">
+                            <span class="hotspot-label">SHOULDER / HUMERUS</span>
+                            <span class="hotspot-desc">Proximal metaphysis, epiphysis</span>
+                        </div>
+                    </div>
+                    <div class="hotspot-card" data-bone="Spine">
+                        <div class="hotspot-dot"></div>
+                        <div class="hotspot-info">
+                            <span class="hotspot-label">AXIAL SPINE</span>
+                            <span class="hotspot-desc">Thoracic & lumbar vertebrae</span>
+                        </div>
+                    </div>
+                    <div class="hotspot-card" data-bone="Pelvis">
+                        <div class="hotspot-dot"></div>
+                        <div class="hotspot-info">
+                            <span class="hotspot-label">PELVIC GIRDLE</span>
+                            <span class="hotspot-desc">Ilium, ischium, acetabulum</span>
+                        </div>
+                    </div>
+                    <div class="hotspot-card highlight-focus" data-bone="Tibia.r.001">
+                        <div class="hotspot-dot red-pulse"></div>
+                        <div class="hotspot-info">
+                            <span class="hotspot-label highlight-red">KNEE METAPHYSIS (R)</span>
+                            <span class="hotspot-desc">Epicenter for primary sarcomas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="framework-metrics-row">
+                    <div class="f-metric">
+                        <span class="fm-val">1,244</span>
+                        <span class="fm-lbl">ATLAS NODES</span>
+                    </div>
+                    <div class="f-metric">
+                        <span class="fm-val">278</span>
+                        <span class="fm-lbl">BONE MESHES</span>
+                    </div>
+                    <div class="f-metric">
+                        <span class="fm-val">Z-ANATOMY</span>
+                        <span class="fm-lbl">SOURCE ATLAS (CC BY-SA)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             03 / ANATOMICAL DISCOVERY
+             ======================================================== -->
+        <section class="narrative-section section-discovery" id="scene-03-discovery">
+            <div class="discovery-content-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 03 / ANATOMICAL DISCOVERY ]</span>
+                    <span class="stage-tag">REGIONAL LOCALIZATION</span>
+                </div>
+
+                <h2 class="editorial-title">Distal femur &amp; proximal tibia.</h2>
+                <p class="editorial-lead">
+                    Correlating 3D articular geometry with Plain Transmission Radiography. The distal femoral condyles, proximal tibial plateau, and fibular head delineate the most frequent epicenter for primary musculoskeletal neoplasms.
+                </p>
+
+                <div class="discovery-telemetry-box">
+                    <div class="disc-readout-item">
+                        <span class="dro-lbl">ANATOMICAL SITE</span>
+                        <span class="dro-val highlight-red">RIGHT KNEE METAPHYSIS</span>
+                    </div>
+                    <div class="disc-readout-item">
+                        <span class="dro-lbl">COORDINATE CENTROID</span>
+                        <span class="dro-val font-mono">X:+32.4  Y:-58.2  Z:-6.1</span>
+                    </div>
+                    <div class="disc-readout-item">
+                        <span class="dro-lbl">VASCULAR PERFUSION</span>
+                        <span class="dro-val">Nutrient Artery Metaphyseal Loop</span>
+                    </div>
+                    <div class="disc-readout-item">
+                        <span class="dro-lbl">COMMON PATHOLOGY</span>
+                        <span class="dro-val highlight-cyan">Osteosarcoma / Ewing / Benign</span>
+                    </div>
+                </div>
+
+                <div class="discovery-actions">
+                    <button type="button" class="btn-cinematic-primary" id="btn-enter-lesion-mode">
+                        <span class="btn-glow-pulse"></span>
+                        <span>[ ENTER REGION → ]</span>
+                    </button>
+                    <span class="discovery-hint">Engages metaphyseal zoom &amp; activates radiograph intake</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             04 / UPLOAD RADIOGRAPH (WORKSTATION INTAKE GATEWAY)
+             ======================================================== -->
+        <section class="narrative-section section-upload" id="scene-04-upload" data-alias="case-initialization">
+            <div class="cinematic-workstation-upload-card" id="hero-upload-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 04 / UPLOAD RADIOGRAPH ]</span>
+                    <span class="stage-tag">RADIOGRAPH INTAKE GATEWAY</span>
+                </div>
+
+                <h2 class="editorial-title">Workstation case initialization.</h2>
+                <p class="editorial-lead">
+                    Upload a plain musculoskeletal radiograph to engage the 25-checkpoint ensemble. Non-radiographic inputs are screened and rejected prior to model inference.
+                </p>
+
+                <!-- Dual Workstation Container: Dropzone on Left, Live Intake Preview on Right -->
+                <div class="workstation-intake-dual-grid">
+                    <!-- Dropzone Left -->
+                    <div class="medical-dropzone-wrap">
+                        <div class="medical-dropzone" id="hero-dropzone" role="button" tabindex="0">
+                            <input type="file" id="hero-file-input" accept="image/png,image/jpeg,image/jpg,image/tiff,image/bmp" hidden>
+                            <input type="file" id="radiograph-file-input" accept="image/png,image/jpeg,image/tiff,image/bmp" hidden>
+                            <div class="dropzone-reticle" aria-hidden="true">
+                                <span class="reticle-corner tl"></span>
+                                <span class="reticle-corner tr"></span>
+                                <span class="reticle-corner bl"></span>
+                                <span class="reticle-corner br"></span>
+                                <div class="scan-laser-line"></div>
+                                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                            </div>
+                            <div class="dropzone-text-group">
+                                <span class="dropzone-primary-text">DROP RADIOGRAPH HERE</span>
+                                <span class="dropzone-sub-text">or <span class="browse-link">CLICK TO BROWSE</span></span>
+                            </div>
+                            <div class="dropzone-format-info">
+                                SUPPORTED: PNG / JPEG / TIFF • High-resolution monochrome transmission
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Radiograph Preview Card Right (Matching Storyboard Reference) -->
+                    <div class="intake-preview-card" id="intake-preview-card">
+                        <div class="preview-card-header">
+                            <span class="preview-badge">ACTIVE RADIOGRAPH PREVIEW</span>
+                            <span class="preview-status-pill" id="telem-validation">VERIFIED RADIOGRAPH</span>
+                        </div>
+                        <div class="preview-thumbnail-frame">
+                            <img id="upload-preview-thumb" src="assets/sample_cases/ewing_sample.jpg" alt="Active Radiograph Intake Thumbnail">
+                            <div class="preview-reticle-overlay">
+                                <span class="reticle-corner tl"></span>
+                                <span class="reticle-corner tr"></span>
+                                <span class="reticle-corner bl"></span>
+                                <span class="reticle-corner br"></span>
+                                <span class="reticle-center-cross">+</span>
+                            </div>
+                        </div>
+                        <div class="preview-telemetry-grid">
+                            <div class="pt-item">
+                                <span class="pt-lbl">RESOLUTION:</span>
+                                <span class="pt-val font-mono" id="telem-dimensions">750 × 492 px</span>
+                            </div>
+                            <div class="pt-item">
+                                <span class="pt-lbl">OOD STATUS:</span>
+                                <span class="pt-val highlight-cyan" id="telem-status">PASS • MONOCHROME</span>
+                            </div>
+                            <div class="pt-item">
+                                <span class="pt-lbl">CURRENT PRESET:</span>
+                                <span class="pt-val" id="active-preset-name">EWING SARCOMA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- One-Click Benchmark Presets Strip -->
+                <div class="benchmark-presets-wrapper">
+                    <div class="presets-header-row">
+                        <span class="presets-label">BUNDLED BENCHMARK CASES (ONE-CLICK INITIALIZATION):</span>
+                        <span class="presets-sublabel">5 PHENOTYPIC TAXONOMIES</span>
+                    </div>
+                    <div class="presets-carousel" id="hero-presets-carousel">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+
+                <!-- Primary Action & Analysis Progress Stepper Sequence -->
+                <div class="intake-action-row">
+                    <button type="button" class="btn-cinematic-primary" id="btn-run-analysis" title="Run 25-checkpoint ensemble inference">
+                        <span>ANALYZE RADIOGRAPH</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                </div>
+
+                <div class="analysis-stepper-wrap" id="analysis-stepper-wrap" style="display: none;" aria-live="polite">
+                    <div class="step-chip" id="step-validating"><span class="step-dot"></span><span>VALIDATING INPUT</span></div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-chip" id="step-ensemble"><span class="step-dot"></span><span>RUNNING 25 CKPTS</span></div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-chip" id="step-evidence"><span class="step-dot"></span><span>GENERATING XAI</span></div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-chip" id="step-ready"><span class="step-dot"></span><span>ANALYSIS READY</span></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             05 / TRANSITION — ANATOMY TO RADIOGRAPH
+             ======================================================== -->
+        <section class="narrative-section section-transition" id="scene-05-transition">
+            <div class="transition-narrative-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 05 / TRANSITION — ANATOMY TO RADIOGRAPH ]</span>
+                    <span class="stage-tag">SPATIAL-TO-PLANAR MAPPING</span>
+                </div>
+
+                <h2 class="editorial-title">From anatomy to radiograph.</h2>
+                <p class="editorial-lead">
+                    Planar X-ray transmission projects 3D spatial bone density onto a 2D high-resolution monochrome sensor. Differential radio-opacity reveals cortical lysis, matrix mineralization, and periosteal reaction.
+                </p>
+
+                <div class="transition-cards-duo">
+                    <div class="trans-card">
+                        <div class="trans-badge">3D SKELETAL GEOMETRY</div>
+                        <h3 class="trans-title">Volumetric Matrix</h3>
+                        <p class="trans-desc">Cortical thickness, medullary cavity span, and trabecular alignment orient spatial bone stress.</p>
+                        <div class="trans-specs font-mono">3D EPSILON: ±0.05 mm • RIGID RIG</div>
+                    </div>
+                    <div class="trans-card highlight">
+                        <div class="trans-badge highlight-cyan">2D TRANSMISSION SHADOW</div>
+                        <h3 class="trans-title">Radiodensity Gradient</h3>
+                        <p class="trans-desc">Photons passing through high-density bone attenuate, producing the characteristic high-attenuation white signal.</p>
+                        <div class="trans-specs font-mono">12-BIT MONOCHROME • 224×224 ENSEMBLE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             06 / X-RAY — THE EVIDENCE
+             ======================================================== -->
+        <section class="narrative-section section-evidence" id="scene-06-evidence" data-alias="workstation-section">
+            <div class="workstation-protagonist-card">
+                <div class="workstation-header">
+                    <div class="workstation-header-left">
+                        <div class="stage-kicker-inline">
+                            <span class="stage-num">[ 06 / X-RAY — THE EVIDENCE ]</span>
+                        </div>
+                        <h2 class="editorial-title" id="workstation-case-title">One image. A complex signal.</h2>
+                    </div>
+
+                    <div class="workstation-header-actions">
+                        <button type="button" class="btn-workstation-upload" id="hud-dropzone" title="Upload another radiograph">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <span>Upload Radiograph</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Presets Quick Access Strip inside Workstation -->
+                <div class="workstation-presets-strip">
+                    <span class="presets-label">QUICK SWITCH BENCHMARK:</span>
+                    <div class="presets-carousel" id="hud-presets-carousel">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+
+                <!-- THE PROTAGONIST: FULL-WIDTH CINEMATIC PACS STAGE -->
+                <div class="pacs-protagonist-container">
+                    <div class="pacs-viewer-stage" id="pacs-viewer-stage">
+                        <!-- Corner Crosshairs / Reticles -->
+                        <div class="pacs-hud-reticle tl"><span>FOV: AP TRANSMISSION</span></div>
+                        <div class="pacs-hud-reticle tr"><span>W/L: DYNAMIC 12-BIT</span></div>
+                        <div class="pacs-hud-reticle bl"><span>SCALE: 100% (INTERACTIVE)</span></div>
+                        <div class="pacs-hud-reticle br"><span>MATRIX: 25-CKPT FOLD 0-4</span></div>
+
+                        <!-- Scanline Overlay -->
+                        <div class="pacs-scanline-overlay" aria-hidden="true"></div>
+
+                        <!-- Image Layers -->
+                        <img id="pacs-img-original" class="pacs-canvas-layer" alt="Original Bone Radiograph" src="assets/sample_cases/ewing_sample.jpg">
+                        <img id="pacs-img-attention" class="pacs-canvas-layer" alt="Model-Attributed Evidence Layer" style="opacity: 0.65; display: none;">
+
+                        <!-- Interactive A/B Comparison Split Slider -->
+                        <div class="pacs-split-slider" id="pacs-split-slider" style="left: 50%;" title="Drag to compare Original vs Model-Attributed Evidence">
+                            <div class="pacs-split-handle">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- Status Overlay -->
+                        <div class="pacs-status-overlay" id="pacs-status-overlay" style="display:none;">
+                            <span class="status-msg" id="pacs-status-msg">XAI UNAVAILABLE</span>
+                        </div>
+
+                        <!-- OOD Rejection Safety Alert Overlay -->
+                        <div class="pacs-ood-overlay" id="pacs-ood-overlay" style="display:none;" role="alert">
+                            <div class="ood-alert-box">
+                                <div class="ood-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                </div>
+                                <div class="ood-title">OUT-OF-DISTRIBUTION INPUT REJECTED</div>
+                                <div class="ood-code" id="pacs-ood-code">NON_MEDICAL_COLOR_IMAGE</div>
+                                <div class="ood-reason" id="pacs-ood-reason">Non-medical image detected. The OsteoXAI input validation gate requires a plain musculoskeletal bone radiograph. Natural color photos, documents, and non-X-ray media are rejected to protect diagnostic integrity.</div>
+                                <button type="button" class="btn-ood-dismiss" id="btn-ood-dismiss">DISMISS ALERT</button>
+                            </div>
+                        </div>
+
+                        <!-- FLOATING MINIMAL PACS INSPECTION CONTROLS -->
+                        <div class="pacs-floating-toolbar" role="toolbar" aria-label="PACS Viewer Controls">
+                            <div class="floating-btn-group">
+                                <button type="button" class="tool-btn" id="tool-zoom-in" title="Zoom In (+)">+</button>
+                                <button type="button" class="tool-btn" id="tool-zoom-out" title="Zoom Out (-)">-</button>
+                                <button type="button" class="tool-btn" id="tool-fit" title="Fit to View (Key: F)">
+                                    <span>⊡</span><span class="tool-kbd-badge">F</span>
+                                </button>
+                                <button type="button" class="tool-btn" id="tool-invert" title="Invert Radiograph (Key: I)">
+                                    <span>◑</span><span class="tool-kbd-badge">I</span>
+                                </button>
+                                <button type="button" class="tool-btn" id="tool-reset-pacs" title="Reset Image Controls (Key: R)">
+                                    <span>↺</span><span class="tool-kbd-badge">R</span>
+                                </button>
+                            </div>
+
+                            <div class="floating-slider-divider"></div>
+
+                            <div class="floating-sliders-group">
+                                <div class="tool-slider-item">
+                                    <span class="slider-label">BRIGHTNESS</span>
+                                    <input type="range" id="slider-brightness" min="50" max="200" step="5" value="100" class="tool-slider" aria-label="Brightness">
+                                </div>
+                                <div class="tool-slider-item">
+                                    <span class="slider-label">CONTRAST</span>
+                                    <input type="range" id="slider-contrast" min="50" max="200" step="5" value="100" class="tool-slider" aria-label="Contrast">
+                                </div>
+                                <div class="tool-slider-item">
+                                    <span class="slider-label">ALPHA</span>
+                                    <input type="range" id="slider-xai-alpha" min="0" max="1" step="0.05" value="0.65" class="tool-slider" aria-label="Attribution Alpha">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             07 / ANALYSIS — MODEL PREDICTION
+             ======================================================== -->
+        <section class="narrative-section section-prediction" id="scene-07-prediction" data-alias="classification-reveal">
+            <div class="prediction-cinematic-stage">
+                <!-- Left: 3D Holographic Skeleton Viewport Reticle & Spatial Telemetry -->
+                <div class="skeleton-spatial-hud" id="skeleton-spatial-hud">
+                    <div class="spatial-hud-crosshairs">
+                        <span class="hud-ch-tl">+</span>
+                        <span class="hud-ch-tr">+</span>
+                        <span class="hud-ch-bl">+</span>
+                        <span class="hud-ch-br">+</span>
+                    </div>
+                    <div class="spatial-hud-radar">
+                        <div class="radar-scanline"></div>
+                        <div class="radar-target-circle"></div>
+                        <div class="radar-target-dot"></div>
+                    </div>
+                    <div class="spatial-hud-readout">
+                        <div class="hud-readout-line"><span class="readout-label">SITE:</span> <span class="readout-val">PROXIMAL TIBIA (R)</span></div>
+                        <div class="hud-readout-line"><span class="readout-label">COORDS:</span> <span class="readout-val font-mono">X:+35.5 Y:-63.5 Z:-5.5</span></div>
+                        <div class="hud-readout-line"><span class="readout-label">VOLUMETRIC:</span> <span class="readout-val">42.8 cm³ | HYPER-ATTENUATION</span></div>
+                        <div class="hud-readout-line"><span class="readout-label">TARGET RETICLE:</span> <span class="readout-val status-locked">LOCKED ●</span></div>
+                    </div>
+                    <!-- Dynamic SVG connector line from 3D skeleton to HUD card -->
+                    <svg class="hud-connector-svg" id="hud-connector-svg" aria-hidden="true">
+                        <path id="hud-connector-path" d="" fill="none" stroke="rgba(0, 242, 254, 0.75)" stroke-width="1.5" stroke-dasharray="4,4" />
+                        <circle id="hud-connector-node-origin" cx="0" cy="0" r="4.5" fill="#00f2fe" filter="drop-shadow(0 0 6px #00f2fe)" />
+                        <circle id="hud-connector-node-target" cx="0" cy="0" r="4.5" fill="#00f2fe" filter="drop-shadow(0 0 6px #00f2fe)" />
+                    </svg>
+                </div>
+
+                <!-- Right: Glassmorphic Holographic HUD Prediction Card (3D Tilt) -->
+                <div class="cinematic-telemetry-card holo-glass-card" id="holo-prediction-card">
+                    <div class="card-chamfer-border"></div>
+                    <div class="stage-kicker">
+                        <div class="kicker-left">
+                            <span class="stage-num">[ 07 / ANALYSIS — MODEL PREDICTION ]</span>
+                            <span class="stage-tag">ENSEMBLE CONSENSUS PREDICTION</span>
+                        </div>
+                        <div class="kicker-status-pill">
+                            <span class="pulse-beacon"></span>
+                            <span>CONSENSUS LOCK ACTIVE</span>
+                        </div>
+                    </div>
+
+                    <h2 class="editorial-title" style="margin-bottom: 12px;">Model prediction.</h2>
+
+                    <!-- Technical Telemetry Chips Bar -->
+                    <div class="telemetry-chips-row">
+                        <div class="telemetry-chip"><span class="tc-label">ENSEMBLE:</span> <span class="tc-val">25 CHECKPOINTS (5×5)</span></div>
+                        <div class="telemetry-chip"><span class="tc-label">AUROC:</span> <span class="tc-val">0.964</span></div>
+                        <div class="telemetry-chip"><span class="tc-label">INFERENCE:</span> <span class="tc-val">12.4ms</span></div>
+                        <div class="telemetry-chip"><span class="tc-label">UNCERTAINTY:</span> <span class="tc-val">±1.8%</span></div>
+                    </div>
+
+                    <div class="telemetry-grid">
+                        <!-- Left: Large Hero Prediction & Secondary Malignancy Aggregation -->
+                        <div class="telemetry-hero-col">
+                            <div class="prediction-monolith holo-monolith">
+                                <div class="pred-header-bar">
+                                    <span class="pred-subtitle">CONSENSUS CLASSIFICATION</span>
+                                    <span class="pred-status-tag malignant-tag" id="pred-status-tag">HIGH CONFIDENCE // MALIGNANT</span>
+                                </div>
+                                <div class="pred-confidence-badge" id="pred-confidence-badge">EVALUATING...</div>
+                                <div class="ensemble-meta-tag">
+                                    <span>25 FROZEN CHECKPOINTS (5 FOLDS × 5 SEEDS)</span>
+                                </div>
+                            </div>
+
+                            <!-- Secondary Research Malignancy Risk Box -->
+                            <div class="risk-aggregate-box holo-risk-box">
+                                <div class="risk-header">
+                                    <span class="risk-label">RESEARCH MALIGNANCY AGGREGATION</span>
+                                    <span class="risk-pct" id="risk-pct-val">--%</span>
+                                </div>
+                                <div class="risk-track">
+                                    <div class="risk-fill" id="risk-fill-bar" style="width: 0%;">
+                                        <div class="risk-fill-glow"></div>
+                                    </div>
+                                </div>
+                                <div class="risk-formula">
+                                    \(P(\text{Malignancy}) = P(\text{Osteo}) + P(\text{Ewing}) + P(\text{Chondro})\)
+                                </div>
+                                <div class="risk-disclaimer-note">
+                                    Secondary research aggregation derived from the 5-class model output; not clinically validated.
+                                </div>
+                            </div>
+
+                            <div class="preset-ref-card" id="preset-ref-card" style="display: none;">
+                                <span class="ref-k">REFERENCE CASE IDENTIFIER:</span>
+                                <strong id="preset-ref-label" class="ref-v">EWING SARCOMA</strong>
+                            </div>
+                        </div>
+
+                        <!-- Right: Sophisticated 5-Class Horizontal Distribution -->
+                        <div class="telemetry-distribution-col">
+                            <div class="dist-header">
+                                <span class="dist-title">5-CLASS SOFT-VOTING DISTRIBUTION</span>
+                                <span class="dist-action-hint">CLICK ROW TO TEST ALTERNATIVE HYPOTHESIS</span>
+                            </div>
+
+                            <div class="probability-stack" id="prob-stack">
+                                <div class="prob-row" data-class="normal" role="button" tabindex="0">
+                                    <div class="prob-meta">
+                                        <span class="prob-badge normal-badge">CLASS 0</span>
+                                        <span class="prob-name">NORMAL</span>
+                                        <span class="prob-val" id="val-normal">0.0%</span>
+                                    </div>
+                                    <div class="prob-bar-track"><div class="prob-bar-fill fill-normal" id="bar-normal" style="width: 0%;"><div class="bar-head-glow"></div></div></div>
+                                </div>
+
+                                <div class="prob-row" data-class="benign" role="button" tabindex="0">
+                                    <div class="prob-meta">
+                                        <span class="prob-badge benign-badge">CLASS 1</span>
+                                        <span class="prob-name">BENIGN</span>
+                                        <span class="prob-val" id="val-benign">0.0%</span>
+                                    </div>
+                                    <div class="prob-bar-track"><div class="prob-bar-fill fill-benign" id="bar-benign" style="width: 0%;"><div class="bar-head-glow"></div></div></div>
+                                </div>
+
+                                <div class="prob-row" data-class="osteosarcoma" role="button" tabindex="0">
+                                    <div class="prob-meta">
+                                        <span class="prob-badge osteo-badge">CLASS 2</span>
+                                        <span class="prob-name">OSTEOSARCOMA</span>
+                                        <span class="prob-val" id="val-osteosarcoma">0.0%</span>
+                                    </div>
+                                    <div class="prob-bar-track"><div class="prob-bar-fill fill-osteo" id="bar-osteosarcoma" style="width: 0%;"><div class="bar-head-glow"></div></div></div>
+                                </div>
+
+                                <div class="prob-row" data-class="ewing" role="button" tabindex="0">
+                                    <div class="prob-meta">
+                                        <span class="prob-badge ewing-badge">CLASS 3</span>
+                                        <span class="prob-name">EWING SARCOMA</span>
+                                        <span class="prob-val" id="val-ewing">0.0%</span>
+                                    </div>
+                                    <div class="prob-bar-track"><div class="prob-bar-fill fill-ewing" id="bar-ewing" style="width: 0%;"><div class="bar-head-glow"></div></div></div>
+                                </div>
+
+                                <div class="prob-row" data-class="chondrosarcoma" role="button" tabindex="0">
+                                    <div class="prob-meta">
+                                        <span class="prob-badge chondro-badge">CLASS 4</span>
+                                        <span class="prob-name">CHONDROSARCOMA</span>
+                                        <span class="prob-val" id="val-chondrosarcoma">0.0%</span>
+                                    </div>
+                                    <div class="prob-bar-track"><div class="prob-bar-fill fill-chondro" id="bar-chondrosarcoma" style="width: 0%;"><div class="bar-head-glow"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             08 / EXPLAINABILITY — GRAD-CAM++
+             ======================================================== -->
+        <section class="narrative-section section-gradcampp" id="scene-08-gradcampp" data-alias="xai-method-exploration">
+            <div class="cinematic-xai-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 08 / EXPLAINABILITY — GRAD-CAM++ ]</span>
+                    <span class="stage-tag">HIGHER-ORDER GRADIENT SENSITIVITY</span>
+                </div>
+
+                <h2 class="editorial-title">Where did the model look?</h2>
+                <p class="editorial-lead">
+                    Higher-order gradient-weighted class activation mapping (Grad-CAM++) computes 1st, 2nd, and 3rd order gradients at features[8] to illuminate model-attributed evidence.
+                </p>
+
+                <!-- Active XAI Target Distinction Strip -->
+                <div class="xai-target-strip" id="xai-target-strip">
+                    <div class="xai-target-row">
+                        <div class="target-col">
+                            <span class="xai-target-label">MODEL PREDICTION:</span>
+                            <span id="xai-pred-display" class="xai-pred-display">EVALUATING...</span>
+                        </div>
+                        <div class="target-neq" title="Model prediction remains invariant while explanation target changes">≠</div>
+                        <div class="target-col">
+                            <span class="xai-target-label">ACTIVE XAI TARGET:</span>
+                            <span id="xai-target-badge" class="xai-target-val">TARGET CLASS: EWING (INDEX 3)</span>
+                        </div>
+                    </div>
+                    <div class="xai-target-clarification" id="xai-target-clarification">
+                        The explanation is being calculated for the selected target class while the model prediction remains invariant.
+                    </div>
+                </div>
+
+                <!-- Interactive Split Wipe Stage for Grad-CAM++ -->
+                <div class="gradcam-wipe-stage" id="gradcam-wipe-stage">
+                    <div class="wipe-container" id="wipe-container">
+                        <div class="wipe-side wipe-left">
+                            <img id="wipe-img-raw" src="assets/sample_cases/ewing_sample.jpg" alt="Raw Plain Radiograph">
+                            <span class="wipe-badge left-badge">RAW TRANSMISSION RADIOGRAPH</span>
+                        </div>
+                        <div class="wipe-side wipe-right" id="wipe-right-pane">
+                            <img id="wipe-img-overlay" src="assets/sample_cases/ewing_sample.jpg" alt="Grad-CAM++ Attribution Heatmap">
+                            <span class="wipe-badge right-badge">GRAD-CAM++ ATTRIBUTED EVIDENCE</span>
+                        </div>
+                        <div class="wipe-slider-handle" id="wipe-slider-handle" style="left: 50%;">
+                            <div class="handle-line"></div>
+                            <div class="handle-pill">
+                                <span>⟷</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hypothesis Target Class Selection Pills -->
+                <div class="hypothesis-selector-row">
+                    <span class="hypo-label">TEST HYPOTHESIS TARGET CLASS:</span>
+                    <div class="hypo-buttons-group" id="hypo-buttons-group">
+                        <button type="button" class="btn-hypo" data-target-class="NORMAL">NORMAL</button>
+                        <button type="button" class="btn-hypo" data-target-class="BENIGN">BENIGN</button>
+                        <button type="button" class="btn-hypo" data-target-class="OSTEOSARCOMA">OSTEOSARCOMA</button>
+                        <button type="button" class="btn-hypo active" data-target-class="EWING">EWING</button>
+                        <button type="button" class="btn-hypo" data-target-class="CHONDROSARCOMA">CHONDROSARCOMA</button>
+                    </div>
+                </div>
+
+                <div class="xai-footnote-note" id="xai-footnote-note">
+                    *MODEL-ATTRIBUTED EVIDENCE: Saliency attributions indicate image regions contributing to model prediction. They are not clinical tumor segmentations, exact tumor locations, or validated surgical margins.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             09 / XAI EXPLORER — MULTI-METHOD LENS
+             ======================================================== -->
+        <section class="narrative-section section-multi-xai" id="scene-09-multi-xai">
+            <div class="cinematic-xai-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 09 / XAI EXPLORER — MULTI-METHOD LENS ]</span>
+                    <span class="stage-tag">MULTI-PARADIGM ATTRIBUTION COMPARISON</span>
+                </div>
+
+                <h2 class="editorial-title">Different perspectives. One truth.</h2>
+                <p class="editorial-lead">
+                    Synthesizing complementary gradient activation, local perturbation surrogates, and game-theoretic Shapley attributions across the same plain radiograph.
+                </p>
+
+                <!-- 3D Perspective Floating Stack of Attribution Planes -->
+                <div class="perspective-stack-viewport" id="perspective-stack-viewport">
+                    <div class="stack-3d-rig" id="stack-3d-rig">
+                        <!-- Plane 1: Raw Original Radiograph -->
+                        <div class="stack-plane plane-raw active" data-method="original">
+                            <div class="plane-header">
+                                <span class="plane-num">01</span>
+                                <span class="plane-title">RAW RADIOGRAPH</span>
+                                <span class="plane-tag">MONOCHROME AP</span>
+                            </div>
+                            <div class="plane-body">
+                                <img id="stack-img-raw" src="assets/sample_cases/ewing_sample.jpg" alt="Raw Radiograph">
+                            </div>
+                        </div>
+
+                        <!-- Plane 2: Standard Grad-CAM -->
+                        <div class="stack-plane plane-gradcam" data-method="gradcam">
+                            <div class="plane-header">
+                                <span class="plane-num">02</span>
+                                <span class="plane-title">STANDARD GRAD-CAM</span>
+                                <span class="plane-tag">features[8] COARSE</span>
+                            </div>
+                            <div class="plane-body">
+                                <img id="stack-img-gradcam" src="assets/sample_cases/ewing_sample.jpg" alt="Grad-CAM Overlay">
+                            </div>
+                        </div>
+
+                        <!-- Plane 3: Grad-CAM++ -->
+                        <div class="stack-plane plane-gcpp" data-method="gradcam++">
+                            <div class="plane-header">
+                                <span class="plane-num">03</span>
+                                <span class="plane-title">GRAD-CAM++</span>
+                                <span class="plane-tag">HIGHER-ORDER GRADIENTS</span>
+                            </div>
+                            <div class="plane-body">
+                                <img id="stack-img-gcpp" src="assets/sample_cases/ewing_sample.jpg" alt="Grad-CAM++ Overlay">
+                            </div>
+                        </div>
+
+                        <!-- Plane 4: Image LIME -->
+                        <div class="stack-plane plane-lime" data-method="lime">
+                            <div class="plane-header">
+                                <span class="plane-num">04</span>
+                                <span class="plane-title">IMAGE LIME</span>
+                                <span class="plane-tag">SLIC SUPERPIXELS</span>
+                            </div>
+                            <div class="plane-body">
+                                <img id="stack-img-lime" src="assets/sample_cases/ewing_sample.jpg" alt="Image LIME Overlay">
+                            </div>
+                        </div>
+
+                        <!-- Plane 5: Sampled KernelSHAP -->
+                        <div class="stack-plane plane-shap" data-method="shap">
+                            <div class="plane-header">
+                                <span class="plane-num">05</span>
+                                <span class="plane-title">KERNELSHAP</span>
+                                <span class="plane-tag">SHAPLEY EFFICIENCY</span>
+                            </div>
+                            <div class="plane-body">
+                                <img id="stack-img-shap" src="assets/sample_cases/ewing_sample.jpg" alt="KernelSHAP Overlay">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Lens Selector Pills -->
+                <div class="xai-lenses-grid" id="xai-method-selector">
+                    <button type="button" class="xai-pill active" data-xai="original">
+                        <span class="pill-name">ORIGINAL</span>
+                        <span class="pill-spec">Raw Plain Transmission Radiograph</span>
+                    </button>
+                    <button type="button" class="xai-pill" data-xai="gradcam">
+                        <span class="pill-name">STANDARD GRAD-CAM</span>
+                        <span class="pill-spec">Target Layer: features[8] Coarse Focal Map</span>
+                    </button>
+                    <button type="button" class="xai-pill" data-xai="gradcam++">
+                        <span class="pill-name">GRAD-CAM++</span>
+                        <span class="pill-spec">Higher-Order Gradient Sensitivity</span>
+                    </button>
+                    <button type="button" class="xai-pill" data-xai="lime">
+                        <span class="pill-name">IMAGE LIME</span>
+                        <span class="pill-spec">Local Superpixel Linear Surrogate</span>
+                    </button>
+                    <button type="button" class="xai-pill" data-xai="shap">
+                        <span class="pill-name">SAMPLED KERNELSHAP</span>
+                        <span class="pill-spec">Sampled Superpixel Attribution</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             10 / CONNECTION — X-RAY TO ANATOMY
+             ======================================================== -->
+        <section class="narrative-section section-connection" id="scene-10-connection">
+            <div class="connection-cinematic-stage">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 10 / CONNECTION — X-RAY TO ANATOMY ]</span>
+                    <span class="stage-tag">SPATIO-RADIOGRAPHIC REGISTRATION</span>
+                </div>
+
+                <h2 class="editorial-title">This image belongs to this anatomy.</h2>
+                <p class="editorial-lead">
+                    Correlating 2D radiographic attention with 3D musculoskeletal anatomical space. The laser projection beam connects the metaphyseal lesion coordinates directly into the 3D right tibia.
+                </p>
+
+                <div class="connection-dual-display">
+                    <!-- Left: 2D Radiograph Lens Anchor -->
+                    <div class="conn-box conn-radiograph">
+                        <div class="conn-header">
+                            <span class="conn-badge">PLAIN RADIOGRAPH VIEWPORT</span>
+                            <span class="conn-coord font-mono">ROI: PROXIMAL TIBIA</span>
+                        </div>
+                        <div class="conn-img-frame">
+                            <img id="conn-radiograph-img" src="assets/sample_cases/ewing_sample.jpg" alt="Connected Radiograph Evidence">
+                            <div class="conn-reticle-pulse" id="conn-reticle-pulse">
+                                <span class="pulse-ring"></span>
+                                <span class="pulse-center"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center: Visual Connection Laser Beam SVG -->
+                    <div class="conn-laser-bridge" id="conn-laser-bridge">
+                        <svg class="laser-bridge-svg" viewBox="0 0 200 120">
+                            <path class="laser-beam-glow" d="M 10 60 C 90 60, 110 60, 190 60" />
+                            <path class="laser-beam-core" d="M 10 60 C 90 60, 110 60, 190 60" />
+                            <circle cx="10" cy="60" r="4" class="laser-node-origin" />
+                            <circle cx="190" cy="60" r="4" class="laser-node-target" />
+                        </svg>
+                        <span class="laser-label font-mono">SPATIAL REGISTRATION BEAM</span>
+                    </div>
+
+                    <!-- Right: 3D Anatomical Readout -->
+                    <div class="conn-box conn-anatomy-readout">
+                        <div class="conn-header">
+                            <span class="conn-badge highlight-red">3D SKELETAL TARGET LOCK</span>
+                            <span class="conn-coord font-mono">SITE: RIGHT TIBIA</span>
+                        </div>
+                        <div class="conn-readout-content">
+                            <div class="conn-metric">
+                                <span class="cm-k">BONE ATTR:</span>
+                                <span class="cm-v">Right Proximal Tibial Metaphysis</span>
+                            </div>
+                            <div class="conn-metric">
+                                <span class="cm-k">SPATIAL DELTA:</span>
+                                <span class="cm-v font-mono">&lt; 0.25 mm REGISTRATION</span>
+                            </div>
+                            <div class="conn-metric">
+                                <span class="cm-k">PROJECTION ANGLE:</span>
+                                <span class="cm-v font-mono">0.0° AP RECUMBENT</span>
+                            </div>
+                            <div class="conn-metric">
+                                <span class="cm-k">3D ATLAS LOCK:</span>
+                                <span class="cm-v highlight-cyan">ACTIVE &bull; CORRELATED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             11 / CASE EXPLORER
+             ======================================================== -->
+        <section class="narrative-section section-cases" id="scene-11-cases" data-alias="cases">
+            <div class="cases-cinematic-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 11 / CASE EXPLORER ]</span>
+                    <span class="stage-tag">VERIFIED BENCHMARK REPOSITORY</span>
+                </div>
+
+                <h2 class="editorial-title">Explore real cases.</h2>
+                <p class="editorial-lead">
+                    Investigational musculoskeletal radiograph repository spanning 5 distinct phenotypes. Select any case to load the radiograph, trigger live 25-checkpoint ensemble inference, and inspect multi-modal XAI.
+                </p>
+
+                <div class="curated-cases-grid" id="curated-cases-grid">
+                    <!-- Case 1: Normal -->
+                    <div class="curated-case-card" data-case-id="case-normal-01" data-case-file="normal_sample.png" role="button" tabindex="0">
+                        <div class="case-card-thumb">
+                            <img src="assets/sample_cases/normal_sample.png" alt="Normal Bone Radiograph">
+                            <span class="case-card-badge normal-badge">CLASS 0: NORMAL</span>
+                        </div>
+                        <div class="case-card-body">
+                            <h3 class="case-card-title">Healthy Bone Architecture</h3>
+                            <p class="case-card-desc">Intact cortical margins, uniform trabecular density, and absence of osteolysis or periostitis.</p>
+                            <div class="case-card-meta">
+                                <span>SITE: Knee / Distal Femur</span>
+                                <span>PROJ: AP Plain Film</span>
+                            </div>
+                            <button type="button" class="btn-case-load">LOAD &amp; ANALYZE →</button>
+                        </div>
+                    </div>
+
+                    <!-- Case 2: Benign -->
+                    <div class="curated-case-card" data-case-id="case-benign-01" data-case-file="benign_sample.png" role="button" tabindex="0">
+                        <div class="case-card-thumb">
+                            <img src="assets/sample_cases/benign_sample.png" alt="Benign Bone Radiograph">
+                            <span class="case-card-badge benign-badge">CLASS 1: BENIGN</span>
+                        </div>
+                        <div class="case-card-body">
+                            <h3 class="case-card-title">Benign Bone Neoplasm</h3>
+                            <p class="case-card-desc">Geographic bone destruction with narrow zone of transition and sclerotic rim.</p>
+                            <div class="case-card-meta">
+                                <span>SITE: Proximal Humerus</span>
+                                <span>PROJ: AP Plain Film</span>
+                            </div>
+                            <button type="button" class="btn-case-load">LOAD &amp; ANALYZE →</button>
+                        </div>
+                    </div>
+
+                    <!-- Case 3: Osteosarcoma -->
+                    <div class="curated-case-card" data-case-id="case-osteo-01" data-case-file="osteosarcoma_sample.png" role="button" tabindex="0">
+                        <div class="case-card-thumb">
+                            <img src="assets/sample_cases/osteosarcoma_sample.png" alt="Osteosarcoma Radiograph">
+                            <span class="case-card-badge osteo-badge">CLASS 2: OSTEOSARCOMA</span>
+                        </div>
+                        <div class="case-card-body">
+                            <h3 class="case-card-title">Osteosarcoma (High-Grade)</h3>
+                            <p class="case-card-desc">Immature osteoid mineralization, cortical breakthrough, and Codman triangle periosteal elevation.</p>
+                            <div class="case-card-meta">
+                                <span>SITE: Distal Femur</span>
+                                <span>PROJ: AP Plain Film</span>
+                            </div>
+                            <button type="button" class="btn-case-load">LOAD &amp; ANALYZE →</button>
+                        </div>
+                    </div>
+
+                    <!-- Case 4: Ewing Sarcoma -->
+                    <div class="curated-case-card active" data-case-id="case-ewing-01" data-case-file="ewing_sample.jpg" role="button" tabindex="0">
+                        <div class="case-card-thumb">
+                            <img src="assets/sample_cases/ewing_sample.jpg" alt="Ewing Sarcoma Radiograph">
+                            <span class="case-card-badge ewing-badge">CLASS 3: EWING SARCOMA</span>
+                        </div>
+                        <div class="case-card-body">
+                            <h3 class="case-card-title">Ewing Sarcoma</h3>
+                            <p class="case-card-desc">Permeative small round cell destruction, wide transitional zone, and laminated onion-skin periostitis.</p>
+                            <div class="case-card-meta">
+                                <span>SITE: Femoral Diaphysis</span>
+                                <span>PROJ: AP Plain Film</span>
+                            </div>
+                            <button type="button" class="btn-case-load">ACTIVE CASE</button>
+                        </div>
+                    </div>
+
+                    <!-- Case 5: Chondrosarcoma -->
+                    <div class="curated-case-card" data-case-id="case-chondro-01" data-case-file="chondrosarcoma_sample.jpg" role="button" tabindex="0">
+                        <div class="case-card-thumb">
+                            <img src="assets/sample_cases/chondrosarcoma_sample.jpg" alt="Chondrosarcoma Radiograph">
+                            <span class="case-card-badge chondro-badge">CLASS 4: CHONDROSARCOMA</span>
+                        </div>
+                        <div class="case-card-body">
+                            <h3 class="case-card-title">Chondrosarcoma</h3>
+                            <p class="case-card-desc">Cartilaginous matrix calcification with characteristic rings-and-arcs and endosteal scalloping.</p>
+                            <div class="case-card-meta">
+                                <span>SITE: Proximal Femur</span>
+                                <span>PROJ: AP Plain Film</span>
+                            </div>
+                            <button type="button" class="btn-case-load">LOAD &amp; ANALYZE →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             12 / RESEARCH
+             ======================================================== -->
+        <section class="narrative-section section-research" id="scene-12-research">
+            <div class="research-cinematic-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 12 / RESEARCH ]</span>
+                    <span class="stage-tag">5-STAGE SCIENTIFIC ARCHITECTURE</span>
+                </div>
+
+                <h2 class="editorial-title">The science behind OsteoXAI.</h2>
+                <p class="editorial-lead">
+                    A frozen 25-checkpoint deep ensemble integrating first-order activation mapping, higher-order gradient backpropagation, superpixel linear surrogates, and game-theoretic Shapley attribution for musculoskeletal oncology research.
+                </p>
+
+                <div class="research-pillars-stack">
+                    <!-- Pillar 1 -->
+                    <div class="pillar-card">
+                        <div class="pillar-num font-mono">01</div>
+                        <div class="pillar-info">
+                            <h3 class="pillar-title">DATA CURATION &amp; MULTI-SIGNAL OOD GATE</h3>
+                            <p class="pillar-desc">MultiSignalEvidenceAccumulator screens incoming uploads to verify monochrome radiograph physics, rejecting color photography, text slides, and corrupted media before model execution.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="pillar-card">
+                        <div class="pillar-num font-mono">02</div>
+                        <div class="pillar-info">
+                            <h3 class="pillar-title">25-CHECKPOINT DEEP ENSEMBLE</h3>
+                            <p class="pillar-desc">5 distinct seeds &times; 5 patient-level stratified cross-validation folds = 25 frozen EfficientNet-B0 heads. Arithmetic soft-voting suppresses individual fold variance.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="pillar-card">
+                        <div class="pillar-num font-mono">03</div>
+                        <div class="pillar-info">
+                            <h3 class="pillar-title">MULTI-MODAL EXPLAINABILITY PIPELINE</h3>
+                            <p class="pillar-desc">Simultaneous computation of Standard Grad-CAM, Grad-CAM++ (higher-order gradients), Image LIME (local linear surrogates), and KernelSHAP (Shapley game theory).</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="pillar-card">
+                        <div class="pillar-num font-mono">04</div>
+                        <div class="pillar-info">
+                            <h3 class="pillar-title">PERTURBATION OCCLUSION SANITY AUDIT</h3>
+                            <p class="pillar-desc">Automated attribution sanity check: masking top 10% and 20% attributed regions with blurred baseline verifies targeted model confidence degradation vs random pixel masks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 5 -->
+                    <div class="pillar-card">
+                        <div class="pillar-num font-mono">05</div>
+                        <div class="pillar-info">
+                            <h3 class="pillar-title">CLINICAL AUDITING DOSSIER</h3>
+                            <p class="pillar-desc">Deterministic inference logging with cryptographic SHA-256 model weight digests, structured JSON export, and print-ready investigational report dossiers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             13 / CONCLUSION — THE RETURN
+             ======================================================== -->
+        <section class="narrative-section section-conclusion" id="scene-13-conclusion" data-alias="investigational-report-section">
+            <div class="cinematic-conclusion-card">
+                <div class="stage-kicker">
+                    <span class="stage-num">[ 13 / CONCLUSION — THE RETURN ]</span>
+                    <span class="stage-tag">RESEARCH EVIDENCE CULMINATION</span>
+                </div>
+
+                <h2 class="editorial-title">From images to understanding.</h2>
+                <p class="editorial-lead">
+                    Connecting deep neural representations with human anatomical reality. Review the complete analytical evidence package including 25-checkpoint ensemble distributions, active XAI attributions, and perturbation sanity metrics.
+                </p>
+
+                <!-- Metrics Strip -->
+                <div class="conclusion-metrics-strip">
+                    <div class="c-stat">
+                        <span class="cs-val">25</span>
+                        <span class="cs-lbl">FROZEN ENSEMBLE CKPTS</span>
+                    </div>
+                    <div class="c-stat">
+                        <span class="cs-val">5</span>
+                        <span class="cs-lbl">PHENOTYPIC CLASSES</span>
+                    </div>
+                    <div class="c-stat">
+                        <span class="cs-val">4</span>
+                        <span class="cs-lbl">EXPLAINABILITY ENGINES</span>
+                    </div>
+                    <div class="c-stat">
+                        <span class="cs-val">100%</span>
+                        <span class="cs-lbl">EPHEMERAL &amp; DETERMINISTIC</span>
+                    </div>
+                </div>
+
+                <div class="conclusion-actions-group">
+                    <button type="button" class="btn-cinematic-report-generate" id="btn-workstation-report">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <span>GENERATE INVESTIGATIONAL REPORT</span>
+                    </button>
+                    <button type="button" class="btn-cinematic-secondary" id="btn-restart-tour">
+                        <span>RESTART CINEMATIC TOUR ↺</span>
+                    </button>
+                </div>
+
+                <div class="regulatory-declaration-box">
+                    <strong>RESEARCH SYSTEM DECLARATION:</strong>
+                    OsteoXAI is an investigational research prototype for scientific evaluation only. It is NOT cleared for clinical diagnostic use. Attributions denote model-associated attention, not confirmed pathological margins.
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Contextual Spatial HUD Drawer -->
+    <aside class="spatial-hud-drawer" id="spatial-hud-drawer" aria-label="Anatomical & Diagnostic HUD">
+        <div class="drawer-header">
+            <div class="drawer-title-group">
+                <span class="drawer-title">DIAGNOSTIC & XAI HUD</span>
+                <span class="drawer-badge" id="hud-mode-badge">INVESTIGATIONAL</span>
+            </div>
+            <button type="button" class="btn-icon-close" id="btn-close-hud" title="Close HUD">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <!-- HUD Navigation Tabs -->
+        <div class="hud-nav-tabs" id="hud-nav-tabs">
+            <button type="button" class="hud-tab-btn active" data-tab="summary">AI SUMMARY</button>
+            <button type="button" class="hud-tab-btn" data-tab="features">FEATURE SIGNATURE</button>
+            <button type="button" class="hud-tab-btn" data-tab="similarity">SIMILARITY SPACE</button>
+            <button type="button" class="hud-tab-btn" data-tab="clipping">3D CLIPPING</button>
+        </div>
+
+        <div class="drawer-body">
+            <!-- TAB: 3D CLIPPING & CALIPERS -->
+            <div class="hud-tab-panel" id="panel-clipping">
+                <div class="panel-section-title">3D CROSS-SECTION CLIPPING & ANATOMICAL CALIPERS</div>
+                <p class="panel-lead-desc">Interactive multi-planar reformat planes through the musculoskeletal volume with two-point anatomical caliper verification.</p>
+
+                <!-- 3D Clipping Planes Controls -->
+                <div class="clipping-panel">
+                    <div class="clipping-header">
+                        <span class="clipping-title">3D CROSS-SECTION CLIPPING</span>
+                        <span class="drawer-badge" style="background:rgba(255,255,255,0.08); color:var(--bone);" id="clip-axis-label">AXIAL</span>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>PLANE POSITION</span>
+                            <span id="clip-mm-val">0.0 mm</span>
+                        </div>
+                        <input type="range" id="slider-clipping-plane" min="-1.5" max="1.5" step="0.02" value="0">
+                    </div>
+
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn-header" style="flex:1; justify-content:center;" id="btn-clip-axial">AXIAL</button>
+                        <button type="button" class="btn-header" style="flex:1; justify-content:center;" id="btn-clip-coronal">CORONAL</button>
+                        <button type="button" class="btn-header" style="flex:1; justify-content:center;" id="btn-clip-sagittal">SAGITTAL</button>
+                    </div>
+                </div>
+
+                <!-- Two-Point 3D Measurement & Annotation -->
+                <div class="metric-grid">
+                    <div class="metric-tile" id="tile-measurement-trigger" style="cursor:pointer;" title="Click to inspect calipers">
+                        <div class="metric-tile-label">3D MEASUREMENT</div>
+                        <div class="metric-tile-val" id="hud-measurement-val">42.8 mm SPAN</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-tile-label">SPATIAL ANNOTATIONS</div>
+                        <div class="metric-tile-val badge-dim">CALIPERS ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: FEATURE SIGNATURE -->
+            <div class="hud-tab-panel" id="panel-features">
+                <div class="panel-section-title">IMAGING / MODEL FEATURE SIGNATURE [SAMPLE REFERENCE]</div>
+                <p class="panel-lead-desc">Reference feature activation signatures demonstrating qualitative lesion morphology (Sample reference data • Not calibrated patient biomarker data).</p>
+
+                <div class="feature-signature-stack">
+                    <div class="feature-card">
+                        <div class="feature-meta">
+                            <span class="feature-name">Cortical Breakthrough / Lysis <span class="demo-tag-pill">SAMPLE</span></span>
+                            <span class="feature-score highlight-red">94.2%</span>
+                        </div>
+                        <div class="feature-bar"><div class="feature-fill" style="width: 94.2%; background: var(--red);"></div></div>
+                        <div class="feature-sub">High-attenuation cortical interruption along proximal anteromedial cortex</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-meta">
+                            <span class="feature-name">Periosteal Reaction (Codman Angle) <span class="demo-tag-pill">SAMPLE</span></span>
+                            <span class="feature-score highlight-red">88.5%</span>
+                        </div>
+                        <div class="feature-bar"><div class="feature-fill" style="width: 88.5%; background: var(--red-bright);"></div></div>
+                        <div class="feature-sub">Aggressive lamellated subperiosteal elevation with triangular cuff</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-meta">
+                            <span class="feature-name">Permeative Zone of Transition <span class="demo-tag-pill">SAMPLE</span></span>
+                            <span class="feature-score">96.0%</span>
+                        </div>
+                        <div class="feature-bar"><div class="feature-fill" style="width: 96.0%; background: var(--orange);"></div></div>
+                        <div class="feature-sub">Indistinct margin with wide transitional zone into cancellous trabeculae</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-meta">
+                            <span class="feature-name">Osteoid Matrix Mineralization <span class="demo-tag-pill">SAMPLE</span></span>
+                            <span class="feature-score">91.4%</span>
+                        </div>
+                        <div class="feature-bar"><div class="feature-fill" style="width: 91.4%; background: var(--yellow);"></div></div>
+                        <div class="feature-sub">Cloud-like amorphous osteoid tumor matrix density within metaphysis</div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-meta">
+                            <span class="feature-name">Extra-Osseous Soft Tissue Mass <span class="demo-tag-pill">SAMPLE</span></span>
+                            <span class="feature-score">76.3%</span>
+                        </div>
+                        <div class="feature-bar"><div class="feature-fill" style="width: 76.3%; background: var(--blue-bright);"></div></div>
+                        <div class="feature-sub">Soft tissue extension displacing medial musculofascial fat planes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SIMILARITY SPACE -->
+            <div class="hud-tab-panel" id="panel-similarity">
+                <div class="panel-section-title">SIMILARITY SPACE — REFERENCE MANIFOLD</div>
+                <p class="panel-lead-desc">2D manifold visualization demonstrating latent embedding clustering across 5 reference classes.</p>
+                <div class="similarity-manifold-stage">
+                    <svg viewBox="0 0 340 180" class="manifold-svg">
+                        <rect width="100%" height="100%" fill="rgba(6,9,14,0.7)" rx="8"></rect>
+                        <g opacity="0.45">
+                            <circle cx="50" cy="45" r="3.5" fill="#5ee7b7"></circle>
+                            <circle cx="65" cy="40" r="3.5" fill="#5ee7b7"></circle>
+                            <circle cx="55" cy="55" r="3.5" fill="#5ee7b7"></circle>
+                            <text x="45" y="26" fill="#5ee7b7" font-size="8" font-family="var(--font-mono)">NORMAL (n=120)</text>
+
+                            <circle cx="95" cy="130" r="3.5" fill="#fbbf24"></circle>
+                            <circle cx="110" cy="120" r="3.5" fill="#fbbf24"></circle>
+                            <circle cx="85" cy="140" r="3.5" fill="#fbbf24"></circle>
+                            <text x="80" y="160" fill="#fbbf24" font-size="8" font-family="var(--font-mono)">BENIGN (n=95)</text>
+
+                            <circle cx="260" cy="135" r="3.5" fill="#c084fc"></circle>
+                            <circle cx="275" cy="120" r="3.5" fill="#c084fc"></circle>
+                            <text x="235" y="165" fill="#c084fc" font-size="8" font-family="var(--font-mono)">EWING (n=85)</text>
+
+                            <circle cx="170" cy="35" r="3.5" fill="#38bdf8"></circle>
+                            <circle cx="185" cy="45" r="3.5" fill="#38bdf8"></circle>
+                            <text x="150" y="22" fill="#38bdf8" font-size="8" font-family="var(--font-mono)">CHONDRO (n=70)</text>
+
+                            <circle cx="220" cy="85" r="3.5" fill="#ff3b30"></circle>
+                            <circle cx="235" cy="75" r="3.5" fill="#ff3b30"></circle>
+                            <circle cx="210" cy="98" r="3.5" fill="#ff3b30"></circle>
+                            <text x="210" y="60" fill="#ff3b30" font-size="8" font-family="var(--font-mono)">OSTEO (n=110)</text>
+                        </g>
+                        <g transform="translate(225, 88)">
+                            <circle cx="0" cy="0" r="14" fill="none" stroke="#ff3b30" stroke-width="1.5" opacity="0.6">
+                                <animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="0" cy="0" r="5" fill="#ff3b30"></circle>
+                            <text x="10" y="3" fill="#ffffff" font-size="9" font-family="var(--font-mono)" font-weight="600">QUERY CASE [ACTIVE MANIFOLD]</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- TAB 4: AI SUMMARY & MEASUREMENT -->
+            <div class="hud-tab-panel active" id="panel-summary">
+                <div class="panel-section-title">AI-ASSISTED ANALYSIS & MODEL PREDICTION</div>
+                <p class="panel-lead-desc">Investigational inference output generated by the 25-checkpoint ensemble and multi-XAI engine.</p>
+
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <div class="summary-k">PRIMARY ENSEMBLE PREDICTION</div>
+                        <div class="summary-v highlight-red" id="summary-primary-pred">--</div>
+                    </div>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="s-label">ENSEMBLE AGREEMENT</span>
+                            <span class="s-val">25 / 25 Checkpoints (100%)</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="s-label">MALIGNANCY RISK (SECONDARY AGGREGATE)</span>
+                            <span class="s-val highlight-red" id="summary-malignant-risk">--</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="s-label">ANATOMICAL EPICENTER</span>
+                            <span class="s-val">Right Proximal Tibial Metaphysis</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="s-label">CALIPER DIMENSIONS</span>
+                            <span class="s-val">42.8 mm SPAN</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="s-label">IMAGE RESOLUTION</span>
+                            <span class="s-val">Native Radiograph Scale</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-disclaimer">
+                        <strong>RESEARCH SYSTEM DECLARATION:</strong>
+                        This report is synthesized by an experimental 5-class neural ensemble for research and educational investigation only. It is NOT cleared for clinical diagnostic use. Attributions denote model-associated attention, not confirmed pathological margins.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 25-Checkpoint Ensemble Manifest Modal -->
+    <div class="modal-backdrop" id="modal-manifest-backdrop" role="dialog" aria-modal="true" aria-labelledby="manifest-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="manifest-modal-title">OsteoXAI 25-Checkpoint Ensemble Manifest</h3>
+                <button type="button" class="btn-icon-close" id="btn-close-manifest-modal" title="Close Manifest">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 14px; font-size: 12px; color: var(--gray);">
+                    Architecture: <strong>5 seeds × 5 patient-level folds = 25 frozen checkpoints</strong> (investigational research use only, not clinical diagnostic use).
+                </p>
+                <table class="table-manifest">
+                    <thead>
+                        <tr>
+                            <th>SEED</th>
+                            <th>FOLD</th>
+                            <th>BACKBONE</th>
+                            <th>WEIGHT DIGEST</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manifest-table-rows">
+                        <!-- Populated dynamically via app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investigational Analysis Report Modal -->
+    <div class="modal-backdrop" id="modal-report-backdrop" role="dialog" aria-modal="true" aria-labelledby="report-modal-title-main">
+        <div class="modal-card modal-card-report">
+            <div class="modal-header">
+                <div class="report-modal-header-left">
+                    <span class="report-badge-pill">INVESTIGATIONAL ONLY • NOT CLINICALLY VALIDATED</span>
+                    <h3 class="modal-title" id="report-modal-title-main">INVESTIGATIONAL ANALYSIS REPORT</h3>
+                    <span id="report-modal-id" style="font-family: var(--font-mono); font-size: 10px; color: #94a3b8; letter-spacing: 0.04em;"></span>
+                </div>
+                <div class="report-modal-header-actions">
+                    <button type="button" class="btn-report-action" id="btn-report-download-json" title="Download Structured JSON Report">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>JSON</span>
+                    </button>
+                    <button type="button" class="btn-report-action" id="btn-report-print" title="Print or Save PDF">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        <span>Print</span>
+                    </button>
+                    <button type="button" class="btn-icon-close" id="btn-close-report-modal" title="Close Report">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body report-modal-body" id="report-modal-content">
+                <div class="report-loading-placeholder">GENERATING AUDIT REPORT FROM 25-CHECKPOINT ENSEMBLE...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Error Notice Modal -->
+    <div class="modal-backdrop" id="system-error-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+        <div class="modal-card modal-card-error">
+            <div class="modal-header">
+                <div class="error-header-title">
+                    <span class="error-badge-icon">⚠</span>
+                    <h3 class="modal-title" id="error-modal-title">ANALYSIS SERVICE UNAVAILABLE</h3>
+                </div>
+                <button type="button" class="btn-icon-close" id="btn-close-error-modal" title="Dismiss">✕</button>
+            </div>
+            <div class="modal-body error-modal-body">
+                <p id="error-modal-message" class="error-modal-desc">Unable to reach the investigational analysis service. Check that the backend is running and try again.</p>
+                <div class="error-action-row" style="margin-top: 18px; text-align: right;">
+                    <button type="button" class="btn-cinematic-secondary" id="btn-dismiss-error">DISMISS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Orchestrator Script -->
+    <script src="app.js?v=3.5.0"></script>
+</body>
+</html>

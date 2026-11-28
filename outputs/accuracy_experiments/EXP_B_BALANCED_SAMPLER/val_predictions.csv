@@ -1,0 +1,389 @@
+filename,rel_path,true_class_idx,true_class_name,pred_class_idx,pred_class_name,prob_osteosarcoma,prob_ewings_sarcoma,prob_chondrosarcoma,prob_benign_bone_lesion,prob_normal_bone,confidence,is_correct
+IMG000046.png,osteosarcoma/IMG000046.png,0,Osteosarcoma,0,Osteosarcoma,0.9379,0.0393,0.0018,0.0101,0.011,0.9379,True
+IMG000047.png,osteosarcoma/IMG000047.png,0,Osteosarcoma,0,Osteosarcoma,0.7963,0.0592,0.0038,0.0923,0.0483,0.7963,True
+IMG000083.png,osteosarcoma/IMG000083.png,0,Osteosarcoma,0,Osteosarcoma,0.9944,0.0038,0.0006,0.001,0.0002,0.9944,True
+IMG000084.png,osteosarcoma/IMG000084.png,0,Osteosarcoma,0,Osteosarcoma,0.9974,0.0018,0.0,0.0007,1e-04,0.9974,True
+IMG000160.png,osteosarcoma/IMG000160.png,0,Osteosarcoma,0,Osteosarcoma,0.9009,0.0018,1e-04,0.0914,0.0057,0.9009,True
+IMG000161.png,osteosarcoma/IMG000161.png,0,Osteosarcoma,0,Osteosarcoma,0.9645,0.0029,0.0095,0.0194,0.0038,0.9645,True
+IMG000002.png,osteosarcoma/IMG000002.png,0,Osteosarcoma,0,Osteosarcoma,0.8937,0.0439,0.0062,0.0468,0.0094,0.8937,True
+IMG000003.png,osteosarcoma/IMG000003.png,0,Osteosarcoma,0,Osteosarcoma,0.5329,0.1567,0.0162,0.2253,0.069,0.5329,True
+IMG000027.png,osteosarcoma/IMG000027.png,0,Osteosarcoma,0,Osteosarcoma,0.968,0.0029,0.0006,0.0275,0.001,0.968,True
+IMG000028.png,osteosarcoma/IMG000028.png,0,Osteosarcoma,0,Osteosarcoma,0.9172,0.0572,0.0005,0.0189,0.0061,0.9172,True
+IMG000029.png,osteosarcoma/IMG000029.png,0,Osteosarcoma,0,Osteosarcoma,0.8491,0.0245,0.0018,0.0449,0.0797,0.8491,True
+IMG000039.png,osteosarcoma/IMG000039.png,0,Osteosarcoma,0,Osteosarcoma,0.8639,0.1055,0.0002,0.0283,0.0021,0.8639,True
+IMG000061.png,osteosarcoma/IMG000061.png,0,Osteosarcoma,0,Osteosarcoma,0.4038,0.1616,0.0662,0.1368,0.2316,0.4038,True
+IMG000062.png,osteosarcoma/IMG000062.png,0,Osteosarcoma,0,Osteosarcoma,0.6285,0.158,0.0117,0.0964,0.1053,0.6285,True
+IMG000102.png,osteosarcoma/IMG000102.png,0,Osteosarcoma,0,Osteosarcoma,0.9913,0.0063,0.0,0.0022,0.0002,0.9913,True
+IMG000103.png,osteosarcoma/IMG000103.png,0,Osteosarcoma,0,Osteosarcoma,0.9857,0.0086,0.0002,0.0029,0.0025,0.9857,True
+IMG000104.png,osteosarcoma/IMG000104.png,0,Osteosarcoma,0,Osteosarcoma,0.9728,0.0055,0.001,0.0191,0.0017,0.9728,True
+IMG000105.png,osteosarcoma/IMG000105.png,0,Osteosarcoma,0,Osteosarcoma,0.9912,0.0045,1e-04,0.0035,0.0006,0.9912,True
+IMG000162.png,osteosarcoma/IMG000162.png,0,Osteosarcoma,0,Osteosarcoma,0.9163,0.0756,1e-04,0.0055,0.0024,0.9163,True
+IMG000163.png,osteosarcoma/IMG000163.png,0,Osteosarcoma,0,Osteosarcoma,0.9272,0.0645,0.0002,0.0071,0.001,0.9272,True
+IMG000164.png,osteosarcoma/IMG000164.png,0,Osteosarcoma,0,Osteosarcoma,0.9928,0.004,0.0,0.0028,0.0003,0.9928,True
+IMG000165.png,osteosarcoma/IMG000165.png,0,Osteosarcoma,0,Osteosarcoma,0.9779,0.0151,1e-04,0.0057,0.0013,0.9779,True
+IMG000115.png,osteosarcoma/IMG000115.png,0,Osteosarcoma,0,Osteosarcoma,0.953,0.0117,0.0007,0.0273,0.0074,0.953,True
+IMG000116.png,osteosarcoma/IMG000116.png,0,Osteosarcoma,0,Osteosarcoma,0.9438,0.014,0.0012,0.0317,0.0094,0.9438,True
+IMG000037.png,osteosarcoma/IMG000037.png,0,Osteosarcoma,0,Osteosarcoma,0.984,0.0058,0.0002,0.0065,0.0034,0.984,True
+IMG000038.png,osteosarcoma/IMG000038.png,0,Osteosarcoma,0,Osteosarcoma,0.6354,0.0798,0.0069,0.1345,0.1435,0.6354,True
+IMG000042.png,osteosarcoma/IMG000042.png,0,Osteosarcoma,0,Osteosarcoma,0.8011,0.1373,0.0002,0.0597,0.0017,0.8011,True
+IMG000043.png,osteosarcoma/IMG000043.png,0,Osteosarcoma,0,Osteosarcoma,0.9399,0.0324,0.0006,0.0227,0.0045,0.9399,True
+IMG000108.png,osteosarcoma/IMG000108.png,0,Osteosarcoma,0,Osteosarcoma,0.9458,0.0061,0.0024,0.0256,0.0201,0.9458,True
+IMG000109.png,osteosarcoma/IMG000109.png,0,Osteosarcoma,0,Osteosarcoma,0.9236,0.0154,0.0115,0.0413,0.0083,0.9236,True
+IMG000110.png,osteosarcoma/IMG000110.png,0,Osteosarcoma,0,Osteosarcoma,0.948,0.0053,0.0003,0.0363,0.0102,0.948,True
+IMG000111.png,osteosarcoma/IMG000111.png,0,Osteosarcoma,0,Osteosarcoma,0.9589,0.0151,0.0039,0.0182,0.004,0.9589,True
+IMG000158.png,osteosarcoma/IMG000158.png,0,Osteosarcoma,0,Osteosarcoma,0.9986,0.001,0.0,0.0004,0.0,0.9986,True
+IMG000159.png,osteosarcoma/IMG000159.png,0,Osteosarcoma,0,Osteosarcoma,0.9957,0.003,0.0,0.0012,1e-04,0.9957,True
+IMG000182.png,osteosarcoma/IMG000182.png,0,Osteosarcoma,0,Osteosarcoma,0.9977,0.002,0.0,0.0002,0.0,0.9977,True
+IMG000183.png,osteosarcoma/IMG000183.png,0,Osteosarcoma,0,Osteosarcoma,0.98,0.0187,0.0,0.0012,1e-04,0.98,True
+IMG000184.png,osteosarcoma/IMG000184.png,0,Osteosarcoma,0,Osteosarcoma,0.9471,0.0318,1e-04,0.0203,0.0007,0.9471,True
+IMG001379.png,ewings_sarcoma/IMG001379.png,1,Ewing's Sarcoma,1,Ewing's Sarcoma,0.211,0.319,0.0272,0.1854,0.2574,0.319,True
+IMG000030.png,ewings_sarcoma/IMG000030.png,1,Ewing's Sarcoma,1,Ewing's Sarcoma,0.0146,0.9611,0.0005,0.0183,0.0055,0.9611,True
+IMG000031.png,ewings_sarcoma/IMG000031.png,1,Ewing's Sarcoma,1,Ewing's Sarcoma,0.0012,0.9862,1e-04,0.0067,0.0058,0.9862,True
+IMG000011.png,chondrosarcoma/IMG000011.png,2,Chondrosarcoma,2,Chondrosarcoma,0.0056,0.0005,0.9647,0.0148,0.0143,0.9647,True
+IMG000012.png,chondrosarcoma/IMG000012.png,2,Chondrosarcoma,2,Chondrosarcoma,0.0106,0.0014,0.9656,0.0137,0.0088,0.9656,True
+IMG000693.png,benign_bone_lesion/IMG000693.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1336,0.0182,0.0278,0.6662,0.1543,0.6662,True
+IMG000247.png,benign_bone_lesion/IMG000247.png,3,Benign Bone Lesion,2,Chondrosarcoma,0.2033,0.1311,0.5652,0.0608,0.0397,0.5652,False
+IMG000248.png,benign_bone_lesion/IMG000248.png,3,Benign Bone Lesion,0,Osteosarcoma,0.3467,0.2126,0.3143,0.0941,0.0323,0.3467,False
+IMG000249.png,benign_bone_lesion/IMG000249.png,3,Benign Bone Lesion,0,Osteosarcoma,0.5582,0.146,0.0723,0.1651,0.0583,0.5582,False
+IMG000367.png,benign_bone_lesion/IMG000367.png,3,Benign Bone Lesion,4,Normal Bone,0.0469,0.0283,0.048,0.3301,0.5466,0.5466,False
+IMG000764.png,benign_bone_lesion/IMG000764.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0064,0.0009,0.0327,0.4816,0.4785,0.4816,True
+IMG000724.png,benign_bone_lesion/IMG000724.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0402,0.006,0.1193,0.5643,0.2702,0.5643,True
+IMG000408.png,benign_bone_lesion/IMG000408.png,3,Benign Bone Lesion,4,Normal Bone,0.0108,0.0013,0.1243,0.2092,0.6543,0.6543,False
+IMG000415.png,benign_bone_lesion/IMG000415.png,3,Benign Bone Lesion,4,Normal Bone,0.2423,0.0532,0.0093,0.2784,0.4168,0.4168,False
+IMG000497.png,benign_bone_lesion/IMG000497.png,3,Benign Bone Lesion,4,Normal Bone,0.2423,0.0532,0.0093,0.2784,0.4168,0.4168,False
+IMG000519.png,benign_bone_lesion/IMG000519.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0339,0.0091,0.0055,0.5165,0.435,0.5165,True
+IMG000906.png,benign_bone_lesion/IMG000906.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0066,0.008,0.0055,0.5296,0.4504,0.5296,True
+IMG000907.png,benign_bone_lesion/IMG000907.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0885,0.016,0.0151,0.657,0.2234,0.657,True
+IMG001046.png,benign_bone_lesion/IMG001046.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0769,0.0047,0.0198,0.8209,0.0778,0.8209,True
+IMG001228.png,benign_bone_lesion/IMG001228.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0008,0.0186,0.0094,0.9243,0.0468,0.9243,True
+IMG001229.png,benign_bone_lesion/IMG001229.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0057,0.0101,0.0042,0.966,0.014,0.966,True
+IMG001230.png,benign_bone_lesion/IMG001230.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0175,0.0374,0.0048,0.9345,0.0059,0.9345,True
+IMG000758.png,benign_bone_lesion/IMG000758.png,3,Benign Bone Lesion,4,Normal Bone,0.0203,0.0052,0.2265,0.1851,0.563,0.563,False
+IMG000759.png,benign_bone_lesion/IMG000759.png,3,Benign Bone Lesion,4,Normal Bone,0.0402,0.0059,0.0248,0.2565,0.6725,0.6725,False
+IMG001097.png,benign_bone_lesion/IMG001097.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0136,0.0054,0.0008,0.9699,0.0103,0.9699,True
+IMG000338.png,benign_bone_lesion/IMG000338.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0009,0.0049,0.0014,0.8453,0.1474,0.8453,True
+IMG000646.png,benign_bone_lesion/IMG000646.png,3,Benign Bone Lesion,4,Normal Bone,0.0027,0.0002,0.009,0.1242,0.8638,0.8638,False
+IMG000647.png,benign_bone_lesion/IMG000647.png,3,Benign Bone Lesion,4,Normal Bone,0.0118,0.0109,0.0068,0.1473,0.8233,0.8233,False
+IMG001343.png,benign_bone_lesion/IMG001343.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0021,0.0017,0.0089,0.9415,0.0457,0.9415,True
+IMG001632.png,benign_bone_lesion/IMG001632.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0014,0.0002,0.0012,0.6872,0.31,0.6872,True
+IMG001131.png,benign_bone_lesion/IMG001131.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0964,0.0771,0.0751,0.715,0.0364,0.715,True
+IMG001132.png,benign_bone_lesion/IMG001132.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0021,0.0054,0.009,0.9418,0.0418,0.9418,True
+IMG000339.png,benign_bone_lesion/IMG000339.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0532,0.0573,0.0058,0.6852,0.1985,0.6852,True
+IMG000643.png,benign_bone_lesion/IMG000643.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.063,0.0142,0.0707,0.6367,0.2153,0.6367,True
+IMG000835.png,benign_bone_lesion/IMG000835.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.086,0.0434,0.1937,0.6163,0.0607,0.6163,True
+IMG000853.png,benign_bone_lesion/IMG000853.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0221,0.0125,0.0088,0.8681,0.0885,0.8681,True
+IMG000854.png,benign_bone_lesion/IMG000854.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.001,0.0006,0.01,0.5538,0.4346,0.5538,True
+IMG000516.png,benign_bone_lesion/IMG000516.png,3,Benign Bone Lesion,4,Normal Bone,0.0002,0.003,0.006,0.101,0.8898,0.8898,False
+IMG000902.png,benign_bone_lesion/IMG000902.png,3,Benign Bone Lesion,3,Benign Bone Lesion,1e-04,1e-04,0.0002,0.988,0.0115,0.988,True
+IMG000913.png,benign_bone_lesion/IMG000913.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0022,0.0013,0.0027,0.9884,0.0054,0.9884,True
+IMG000914.png,benign_bone_lesion/IMG000914.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0091,0.0042,0.0015,0.9789,0.0063,0.9789,True
+IMG000915.png,benign_bone_lesion/IMG000915.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0026,0.0033,0.0033,0.9413,0.0495,0.9413,True
+IMG000916.png,benign_bone_lesion/IMG000916.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0429,0.0062,0.0027,0.8915,0.0567,0.8915,True
+IMG001111.png,benign_bone_lesion/IMG001111.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0026,0.0013,0.0019,0.8595,0.1347,0.8595,True
+IMG001227.png,benign_bone_lesion/IMG001227.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0013,0.0008,0.0064,0.9059,0.0855,0.9059,True
+IMG001386.png,benign_bone_lesion/IMG001386.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0388,0.0288,0.1459,0.5998,0.1867,0.5998,True
+IMG001387.png,benign_bone_lesion/IMG001387.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.2975,0.1664,0.0519,0.4085,0.0757,0.4085,True
+IMG001388.png,benign_bone_lesion/IMG001388.png,3,Benign Bone Lesion,0,Osteosarcoma,0.9512,0.0287,0.0004,0.0192,0.0005,0.9512,False
+IMG001389.png,benign_bone_lesion/IMG001389.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.3894,0.0795,0.0034,0.5116,0.016,0.5116,True
+IMG001391.png,benign_bone_lesion/IMG001391.png,3,Benign Bone Lesion,0,Osteosarcoma,0.5802,0.0523,0.0333,0.2779,0.0564,0.5802,False
+IMG001392.png,benign_bone_lesion/IMG001392.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.2308,0.0786,0.0129,0.5122,0.1655,0.5122,True
+IMG001393.png,benign_bone_lesion/IMG001393.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0087,0.0096,0.03,0.8058,0.1459,0.8058,True
+IMG001394.png,benign_bone_lesion/IMG001394.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.2013,0.0547,0.0051,0.5311,0.2079,0.5311,True
+IMG001508.png,benign_bone_lesion/IMG001508.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.2951,0.0721,0.0087,0.469,0.1551,0.469,True
+IMG001509.png,benign_bone_lesion/IMG001509.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.147,0.0492,0.0016,0.7364,0.0657,0.7364,True
+IMG001510.png,benign_bone_lesion/IMG001510.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0163,0.0028,0.0019,0.6662,0.3128,0.6662,True
+IMG001511.png,benign_bone_lesion/IMG001511.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0076,0.0119,0.0016,0.9405,0.0384,0.9405,True
+IMG001512.png,benign_bone_lesion/IMG001512.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0087,0.0537,0.0086,0.8801,0.0489,0.8801,True
+IMG001513.png,benign_bone_lesion/IMG001513.png,3,Benign Bone Lesion,4,Normal Bone,0.0188,0.1595,0.0094,0.3034,0.509,0.509,False
+IMG001514.png,benign_bone_lesion/IMG001514.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0298,0.0308,0.1137,0.5983,0.2274,0.5983,True
+IMG001515.png,benign_bone_lesion/IMG001515.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0614,0.0226,0.057,0.673,0.186,0.673,True
+IMG001516.png,benign_bone_lesion/IMG001516.png,3,Benign Bone Lesion,0,Osteosarcoma,0.3967,0.2099,0.0036,0.3229,0.0669,0.3967,False
+IMG001517.png,benign_bone_lesion/IMG001517.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0215,0.0329,0.0017,0.9157,0.0282,0.9157,True
+IMG001518.png,benign_bone_lesion/IMG001518.png,3,Benign Bone Lesion,0,Osteosarcoma,0.3973,0.2941,0.0033,0.2171,0.0883,0.3973,False
+IMG001519.png,benign_bone_lesion/IMG001519.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0621,0.0017,0.001,0.7872,0.1479,0.7872,True
+IMG001520.png,benign_bone_lesion/IMG001520.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0035,0.0062,0.0009,0.571,0.4184,0.571,True
+IMG001522.png,benign_bone_lesion/IMG001522.png,3,Benign Bone Lesion,4,Normal Bone,0.0245,0.0021,0.0098,0.3516,0.612,0.612,False
+IMG001523.png,benign_bone_lesion/IMG001523.png,3,Benign Bone Lesion,4,Normal Bone,0.0032,1e-04,0.0607,0.3984,0.5376,0.5376,False
+IMG001820.png,benign_bone_lesion/IMG001820.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0443,0.1276,0.0148,0.564,0.2493,0.564,True
+IMG001836.png,benign_bone_lesion/IMG001836.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0058,0.009,0.0014,0.5598,0.4241,0.5598,True
+IMG000238.png,benign_bone_lesion/IMG000238.png,3,Benign Bone Lesion,1,Ewing's Sarcoma,0.0084,0.4129,0.0074,0.1609,0.4105,0.4129,False
+IMG000239.png,benign_bone_lesion/IMG000239.png,3,Benign Bone Lesion,4,Normal Bone,0.0018,0.0387,0.0017,0.132,0.8258,0.8258,False
+IMG001250.png,benign_bone_lesion/IMG001250.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0029,0.0013,0.0206,0.8578,0.1174,0.8578,True
+IMG001719.png,benign_bone_lesion/IMG001719.png,3,Benign Bone Lesion,1,Ewing's Sarcoma,0.2954,0.3654,0.0076,0.1894,0.1422,0.3654,False
+IMG001720.png,benign_bone_lesion/IMG001720.png,3,Benign Bone Lesion,0,Osteosarcoma,0.3,0.1904,0.1175,0.2054,0.1866,0.3,False
+IMG001721.png,benign_bone_lesion/IMG001721.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0036,0.0331,0.024,0.7668,0.1724,0.7668,True
+IMG001722.png,benign_bone_lesion/IMG001722.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0058,0.009,0.0014,0.5598,0.4241,0.5598,True
+IMG000494.png,benign_bone_lesion/IMG000494.png,3,Benign Bone Lesion,4,Normal Bone,0.0209,0.01,0.025,0.3505,0.5936,0.5936,False
+IMG000495.png,benign_bone_lesion/IMG000495.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0675,0.0168,0.0494,0.5392,0.3272,0.5392,True
+IMG001190.png,benign_bone_lesion/IMG001190.png,3,Benign Bone Lesion,1,Ewing's Sarcoma,0.0797,0.4633,0.0087,0.4443,0.004,0.4633,False
+IMG001191.png,benign_bone_lesion/IMG001191.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0196,0.0243,0.0247,0.8929,0.0385,0.8929,True
+IMG001233.png,benign_bone_lesion/IMG001233.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0018,0.0106,0.0203,0.6529,0.3144,0.6529,True
+IMG001234.png,benign_bone_lesion/IMG001234.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0003,0.0004,0.0006,0.8223,0.1764,0.8223,True
+IMG001279.png,benign_bone_lesion/IMG001279.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.002,0.0012,0.0051,0.9656,0.0262,0.9656,True
+IMG001800.png,benign_bone_lesion/IMG001800.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1724,0.2598,0.0006,0.4898,0.0775,0.4898,True
+IMG001801.png,benign_bone_lesion/IMG001801.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.4,0.1193,0.0062,0.4697,0.0048,0.4697,True
+IMG001802.png,benign_bone_lesion/IMG001802.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0128,0.0546,0.1322,0.5281,0.2724,0.5281,True
+IMG000582.png,benign_bone_lesion/IMG000582.png,3,Benign Bone Lesion,4,Normal Bone,0.001,0.0002,0.0057,0.1499,0.8431,0.8431,False
+IMG000769.png,benign_bone_lesion/IMG000769.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0214,0.0371,0.0096,0.5128,0.4191,0.5128,True
+IMG000770.png,benign_bone_lesion/IMG000770.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.042,0.0558,0.0025,0.7085,0.1913,0.7085,True
+IMG000862.png,benign_bone_lesion/IMG000862.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.024,0.0955,0.0104,0.7832,0.0869,0.7832,True
+IMG000974.png,benign_bone_lesion/IMG000974.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0037,0.0121,0.0079,0.9704,0.0059,0.9704,True
+IMG000989.png,benign_bone_lesion/IMG000989.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0487,0.0632,0.0047,0.8717,0.0117,0.8717,True
+IMG000990.png,benign_bone_lesion/IMG000990.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0054,0.0099,0.0191,0.8791,0.0866,0.8791,True
+IMG001072.png,benign_bone_lesion/IMG001072.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0015,0.0006,0.0117,0.7513,0.2349,0.7513,True
+IMG001073.png,benign_bone_lesion/IMG001073.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0011,0.0017,0.0034,0.8287,0.165,0.8287,True
+IMG001140.png,benign_bone_lesion/IMG001140.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.3268,0.04,0.0195,0.4193,0.1944,0.4193,True
+IMG001013.png,benign_bone_lesion/IMG001013.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0489,0.04,0.0208,0.8477,0.0426,0.8477,True
+IMG001014.png,benign_bone_lesion/IMG001014.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0107,0.0084,0.0014,0.9637,0.0158,0.9637,True
+IMG001015.png,benign_bone_lesion/IMG001015.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0012,0.0103,0.0004,0.9844,0.0038,0.9844,True
+IMG001016.png,benign_bone_lesion/IMG001016.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0028,0.0019,0.0047,0.9713,0.0193,0.9713,True
+IMG001200.png,benign_bone_lesion/IMG001200.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0043,0.0006,0.0239,0.8429,0.1282,0.8429,True
+IMG001223.png,benign_bone_lesion/IMG001223.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0011,0.0007,0.0027,0.8908,0.1048,0.8908,True
+IMG001224.png,benign_bone_lesion/IMG001224.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0086,0.0038,0.0031,0.8926,0.0918,0.8926,True
+IMG001337.png,benign_bone_lesion/IMG001337.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0038,0.006,0.014,0.9123,0.0639,0.9123,True
+IMG000289.png,benign_bone_lesion/IMG000289.png,3,Benign Bone Lesion,4,Normal Bone,0.0202,0.0034,0.3029,0.1404,0.5331,0.5331,False
+IMG000290.png,benign_bone_lesion/IMG000290.png,3,Benign Bone Lesion,4,Normal Bone,0.0797,0.0347,0.0179,0.2587,0.609,0.609,False
+IMG000359.png,benign_bone_lesion/IMG000359.png,3,Benign Bone Lesion,4,Normal Bone,0.0012,0.0005,0.0028,0.3872,0.6084,0.6084,False
+IMG000567.png,benign_bone_lesion/IMG000567.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0145,0.0068,0.0201,0.4804,0.4781,0.4804,True
+IMG000609.png,benign_bone_lesion/IMG000609.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0182,0.0299,0.1997,0.5953,0.1569,0.5953,True
+IMG000610.png,benign_bone_lesion/IMG000610.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0271,0.0074,0.052,0.779,0.1345,0.779,True
+IMG000611.png,benign_bone_lesion/IMG000611.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0073,0.0086,0.0665,0.7344,0.1832,0.7344,True
+IMG000903.png,benign_bone_lesion/IMG000903.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0036,0.0012,0.0055,0.9091,0.0806,0.9091,True
+IMG000904.png,benign_bone_lesion/IMG000904.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0024,0.0067,0.0255,0.6895,0.2759,0.6895,True
+IMG000926.png,benign_bone_lesion/IMG000926.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.169,0.0778,0.2022,0.5173,0.0336,0.5173,True
+IMG000927.png,benign_bone_lesion/IMG000927.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0319,0.02,0.1785,0.7071,0.0623,0.7071,True
+IMG000994.png,benign_bone_lesion/IMG000994.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0015,0.0017,0.0034,0.9766,0.0167,0.9766,True
+IMG000995.png,benign_bone_lesion/IMG000995.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0033,0.0004,0.0241,0.9311,0.041,0.9311,True
+IMG001100.png,benign_bone_lesion/IMG001100.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0145,0.0289,0.033,0.8962,0.0274,0.8962,True
+IMG001101.png,benign_bone_lesion/IMG001101.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0347,0.0153,0.0398,0.7765,0.1337,0.7765,True
+IMG001102.png,benign_bone_lesion/IMG001102.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0318,0.0031,0.012,0.9399,0.0131,0.9399,True
+IMG001103.png,benign_bone_lesion/IMG001103.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0009,0.0009,0.0106,0.8951,0.0924,0.8951,True
+IMG001104.png,benign_bone_lesion/IMG001104.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1387,0.0279,0.0592,0.6465,0.1277,0.6465,True
+IMG001105.png,benign_bone_lesion/IMG001105.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0356,0.0106,0.0092,0.7786,0.166,0.7786,True
+IMG001106.png,benign_bone_lesion/IMG001106.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.151,0.0495,0.0143,0.7241,0.0611,0.7241,True
+IMG001107.png,benign_bone_lesion/IMG001107.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1471,0.009,0.0208,0.7806,0.0426,0.7806,True
+IMG001320.png,benign_bone_lesion/IMG001320.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0105,0.0035,0.0211,0.9479,0.017,0.9479,True
+IMG001321.png,benign_bone_lesion/IMG001321.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0063,0.0363,0.1175,0.7275,0.1125,0.7275,True
+IMG000886.png,benign_bone_lesion/IMG000886.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.001,0.0011,0.0037,0.9746,0.0195,0.9746,True
+IMG000887.png,benign_bone_lesion/IMG000887.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0011,0.0004,0.0099,0.6054,0.3833,0.6054,True
+IMG000981.png,benign_bone_lesion/IMG000981.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0357,0.005,0.1283,0.7416,0.0894,0.7416,True
+IMG001341.png,benign_bone_lesion/IMG001341.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0016,0.0008,0.0033,0.9732,0.0211,0.9732,True
+IMG001342.png,benign_bone_lesion/IMG001342.png,3,Benign Bone Lesion,4,Normal Bone,0.0002,1e-04,0.0011,0.4788,0.5199,0.5199,False
+IMG001794.png,benign_bone_lesion/IMG001794.png,3,Benign Bone Lesion,0,Osteosarcoma,0.8616,0.0202,0.0033,0.087,0.0279,0.8616,False
+IMG001407.png,benign_bone_lesion/IMG001407.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.2641,0.1294,0.0618,0.4732,0.0714,0.4732,True
+IMG001411.png,benign_bone_lesion/IMG001411.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1005,0.0813,0.0011,0.8013,0.0159,0.8013,True
+IMG001412.png,benign_bone_lesion/IMG001412.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.2937,0.2367,1e-04,0.4467,0.0228,0.4467,True
+IMG000996.png,benign_bone_lesion/IMG000996.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0211,0.0285,0.0312,0.8711,0.0481,0.8711,True
+IMG001022.png,benign_bone_lesion/IMG001022.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0004,0.0014,0.0021,0.5347,0.4614,0.5347,True
+IMG001023.png,benign_bone_lesion/IMG001023.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0103,0.0278,0.0219,0.746,0.1939,0.746,True
+IMG001136.png,benign_bone_lesion/IMG001136.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0186,0.0019,0.0061,0.8675,0.1059,0.8675,True
+IMG001170.png,benign_bone_lesion/IMG001170.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0003,0.0002,0.0731,0.547,0.3794,0.547,True
+IMG001171.png,benign_bone_lesion/IMG001171.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0016,0.001,0.1533,0.5743,0.2697,0.5743,True
+IMG001215.png,benign_bone_lesion/IMG001215.png,3,Benign Bone Lesion,0,Osteosarcoma,0.6281,0.0182,0.0167,0.3294,0.0075,0.6281,False
+IMG001216.png,benign_bone_lesion/IMG001216.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1609,0.0391,0.082,0.68,0.038,0.68,True
+IMG001711.png,benign_bone_lesion/IMG001711.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0528,0.0753,0.0212,0.8144,0.0363,0.8144,True
+IMG001712.png,benign_bone_lesion/IMG001712.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.1911,0.1579,0.0018,0.5869,0.0624,0.5869,True
+IMG001713.png,benign_bone_lesion/IMG001713.png,3,Benign Bone Lesion,0,Osteosarcoma,0.5297,0.0871,0.0109,0.3462,0.0261,0.5297,False
+IMG001714.png,benign_bone_lesion/IMG001714.png,3,Benign Bone Lesion,0,Osteosarcoma,0.6312,0.1026,0.017,0.2155,0.0337,0.6312,False
+IMG001715.png,benign_bone_lesion/IMG001715.png,3,Benign Bone Lesion,0,Osteosarcoma,0.779,0.0241,0.0029,0.1661,0.0279,0.779,False
+IMG001538.png,benign_bone_lesion/IMG001538.png,3,Benign Bone Lesion,4,Normal Bone,0.0132,0.0028,0.0727,0.2347,0.6766,0.6766,False
+IMG001539.png,benign_bone_lesion/IMG001539.png,3,Benign Bone Lesion,4,Normal Bone,0.0053,0.0023,0.0066,0.2101,0.7757,0.7757,False
+IMG001540.png,benign_bone_lesion/IMG001540.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0174,0.0042,0.0517,0.4896,0.4372,0.4896,True
+IMG001541.png,benign_bone_lesion/IMG001541.png,3,Benign Bone Lesion,4,Normal Bone,0.0066,0.0014,0.1137,0.3581,0.5202,0.5202,False
+IMG001542.png,benign_bone_lesion/IMG001542.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0058,0.0014,0.0514,0.5031,0.4382,0.5031,True
+IMG001543.png,benign_bone_lesion/IMG001543.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0956,0.1602,0.0125,0.6328,0.0988,0.6328,True
+IMG001544.png,benign_bone_lesion/IMG001544.png,3,Benign Bone Lesion,3,Benign Bone Lesion,0.0262,0.0407,0.0019,0.8373,0.0939,0.8373,True
+IMG002010.png,normal_bone/IMG002010.png,4,Normal Bone,4,Normal Bone,0.0051,0.0339,0.0191,0.063,0.8788,0.8788,True
+IMG002011.png,normal_bone/IMG002011.png,4,Normal Bone,4,Normal Bone,0.0036,0.0041,0.0923,0.1591,0.7408,0.7408,True
+IMG002012.png,normal_bone/IMG002012.png,4,Normal Bone,4,Normal Bone,0.0115,0.0315,0.0126,0.1382,0.8062,0.8062,True
+IMG002013.png,normal_bone/IMG002013.png,4,Normal Bone,4,Normal Bone,0.0072,0.0082,0.135,0.1498,0.6999,0.6999,True
+IMG002014.png,normal_bone/IMG002014.png,4,Normal Bone,4,Normal Bone,0.0005,0.0005,0.004,0.1349,0.86,0.86,True
+IMG002015.png,normal_bone/IMG002015.png,4,Normal Bone,4,Normal Bone,0.0096,0.0131,0.0079,0.1682,0.8011,0.8011,True
+IMG002016.png,normal_bone/IMG002016.png,4,Normal Bone,4,Normal Bone,0.0004,1e-04,0.0011,0.1557,0.8427,0.8427,True
+IMG002017.png,normal_bone/IMG002017.png,4,Normal Bone,4,Normal Bone,0.0006,0.0036,0.002,0.0271,0.9667,0.9667,True
+IMG002191.png,normal_bone/IMG002191.png,4,Normal Bone,4,Normal Bone,0.0027,0.0005,0.0186,0.4585,0.5197,0.5197,True
+IMG002192.png,normal_bone/IMG002192.png,4,Normal Bone,4,Normal Bone,0.0392,0.0153,0.0441,0.1828,0.7186,0.7186,True
+IMG002193.png,normal_bone/IMG002193.png,4,Normal Bone,4,Normal Bone,0.0016,0.0004,0.0437,0.0478,0.9065,0.9065,True
+IMG002194.png,normal_bone/IMG002194.png,4,Normal Bone,4,Normal Bone,0.0014,0.0736,0.0025,0.0983,0.8242,0.8242,True
+IMG002195.png,normal_bone/IMG002195.png,4,Normal Bone,4,Normal Bone,0.097,0.0173,0.0381,0.2045,0.643,0.643,True
+IMG002196.png,normal_bone/IMG002196.png,4,Normal Bone,4,Normal Bone,0.0135,0.0052,0.1041,0.2246,0.6525,0.6525,True
+IMG002197.png,normal_bone/IMG002197.png,4,Normal Bone,4,Normal Bone,0.0022,0.0006,0.0021,0.086,0.9091,0.9091,True
+IMG002198.png,normal_bone/IMG002198.png,4,Normal Bone,4,Normal Bone,0.0014,0.0017,0.0062,0.1376,0.8532,0.8532,True
+IMG002199.png,normal_bone/IMG002199.png,4,Normal Bone,4,Normal Bone,0.0008,0.001,0.0022,0.1261,0.8698,0.8698,True
+IMG002200.png,normal_bone/IMG002200.png,4,Normal Bone,4,Normal Bone,0.0071,0.0009,0.0413,0.2417,0.709,0.709,True
+IMG002201.png,normal_bone/IMG002201.png,4,Normal Bone,4,Normal Bone,0.001,0.0004,0.0155,0.0604,0.9227,0.9227,True
+IMG002415.png,normal_bone/IMG002415.png,4,Normal Bone,4,Normal Bone,0.056,0.0443,0.0357,0.2123,0.6516,0.6516,True
+IMG002416.png,normal_bone/IMG002416.png,4,Normal Bone,4,Normal Bone,0.0031,0.0034,0.0205,0.0915,0.8815,0.8815,True
+IMG002417.png,normal_bone/IMG002417.png,4,Normal Bone,4,Normal Bone,0.0144,0.004,0.0343,0.2705,0.6768,0.6768,True
+IMG002418.png,normal_bone/IMG002418.png,4,Normal Bone,4,Normal Bone,0.0106,0.0462,0.0056,0.2825,0.6552,0.6552,True
+IMG002419.png,normal_bone/IMG002419.png,4,Normal Bone,4,Normal Bone,0.0059,0.0006,0.0701,0.0921,0.8313,0.8313,True
+IMG002420.png,normal_bone/IMG002420.png,4,Normal Bone,4,Normal Bone,0.0182,0.0052,0.0993,0.3003,0.5771,0.5771,True
+IMG002421.png,normal_bone/IMG002421.png,4,Normal Bone,4,Normal Bone,0.0098,0.0034,0.0176,0.0661,0.9031,0.9031,True
+IMG002422.png,normal_bone/IMG002422.png,4,Normal Bone,4,Normal Bone,0.0037,0.0216,0.0175,0.0578,0.8995,0.8995,True
+IMG002423.png,normal_bone/IMG002423.png,4,Normal Bone,4,Normal Bone,0.061,0.0238,0.3528,0.1735,0.3889,0.3889,True
+IMG002424.png,normal_bone/IMG002424.png,4,Normal Bone,4,Normal Bone,0.0339,0.0086,0.0178,0.0938,0.8459,0.8459,True
+IMG002425.png,normal_bone/IMG002425.png,4,Normal Bone,4,Normal Bone,0.0006,0.0002,0.0017,0.073,0.9244,0.9244,True
+IMG002081.png,normal_bone/IMG002081.png,4,Normal Bone,1,Ewing's Sarcoma,0.092,0.619,0.0011,0.1748,0.1131,0.619,False
+IMG002082.png,normal_bone/IMG002082.png,4,Normal Bone,4,Normal Bone,0.03,0.0633,0.003,0.1299,0.7737,0.7737,True
+IMG002083.png,normal_bone/IMG002083.png,4,Normal Bone,4,Normal Bone,0.2702,0.0258,0.0572,0.2924,0.3544,0.3544,True
+IMG002084.png,normal_bone/IMG002084.png,4,Normal Bone,4,Normal Bone,0.0952,0.0602,0.0633,0.2853,0.496,0.496,True
+IMG003194.png,normal_bone/IMG003194.png,4,Normal Bone,4,Normal Bone,0.0009,0.0163,0.0989,0.1109,0.7731,0.7731,True
+IMG003195.png,normal_bone/IMG003195.png,4,Normal Bone,3,Benign Bone Lesion,0.0655,0.049,0.006,0.7499,0.1296,0.7499,False
+IMG003196.png,normal_bone/IMG003196.png,4,Normal Bone,4,Normal Bone,0.0711,0.0285,0.0103,0.2511,0.639,0.639,True
+IMG003197.png,normal_bone/IMG003197.png,4,Normal Bone,4,Normal Bone,0.0009,0.0006,0.0034,0.4194,0.5757,0.5757,True
+IMG003198.png,normal_bone/IMG003198.png,4,Normal Bone,4,Normal Bone,0.0314,0.0122,0.0145,0.2851,0.6568,0.6568,True
+IMG003199.png,normal_bone/IMG003199.png,4,Normal Bone,4,Normal Bone,0.1737,0.0208,0.0045,0.2333,0.5677,0.5677,True
+IMG003200.png,normal_bone/IMG003200.png,4,Normal Bone,4,Normal Bone,0.0378,0.0071,0.0039,0.1187,0.8325,0.8325,True
+IMG003201.png,normal_bone/IMG003201.png,4,Normal Bone,4,Normal Bone,0.0147,0.0174,0.0368,0.2561,0.675,0.675,True
+IMG003431.png,normal_bone/IMG003431.png,4,Normal Bone,3,Benign Bone Lesion,0.0011,0.0004,0.0467,0.821,0.1308,0.821,False
+IMG003432.png,normal_bone/IMG003432.png,4,Normal Bone,3,Benign Bone Lesion,0.001,0.0022,0.0309,0.8848,0.0811,0.8848,False
+IMG003433.png,normal_bone/IMG003433.png,4,Normal Bone,0,Osteosarcoma,0.3408,0.3334,0.093,0.1901,0.0427,0.3408,False
+IMG003434.png,normal_bone/IMG003434.png,4,Normal Bone,3,Benign Bone Lesion,0.003,0.0012,0.0053,0.9029,0.0876,0.9029,False
+IMG003479.png,normal_bone/IMG003479.png,4,Normal Bone,3,Benign Bone Lesion,0.185,0.0162,0.0077,0.4393,0.3517,0.4393,False
+IMG003562.png,normal_bone/IMG003562.png,4,Normal Bone,4,Normal Bone,0.0082,0.0076,0.0249,0.425,0.5343,0.5343,True
+IMG003563.png,normal_bone/IMG003563.png,4,Normal Bone,4,Normal Bone,0.0022,0.0022,0.0016,0.15,0.8439,0.8439,True
+IMG003564.png,normal_bone/IMG003564.png,4,Normal Bone,4,Normal Bone,0.0025,0.0007,0.0103,0.1416,0.8449,0.8449,True
+IMG003565.png,normal_bone/IMG003565.png,4,Normal Bone,0,Osteosarcoma,0.8094,0.0566,0.0086,0.072,0.0534,0.8094,False
+IMG003566.png,normal_bone/IMG003566.png,4,Normal Bone,4,Normal Bone,0.0006,0.002,0.0038,0.1165,0.877,0.877,True
+IMG003567.png,normal_bone/IMG003567.png,4,Normal Bone,3,Benign Bone Lesion,0.2348,0.0024,0.0103,0.5566,0.1959,0.5566,False
+IMG003568.png,normal_bone/IMG003568.png,4,Normal Bone,4,Normal Bone,0.1212,0.0034,0.0052,0.2734,0.5968,0.5968,True
+IMG003569.png,normal_bone/IMG003569.png,4,Normal Bone,3,Benign Bone Lesion,0.045,0.0036,0.0179,0.8529,0.0806,0.8529,False
+IMG003570.png,normal_bone/IMG003570.png,4,Normal Bone,4,Normal Bone,0.0064,0.0004,0.0019,0.3074,0.6839,0.6839,True
+IMG003571.png,normal_bone/IMG003571.png,4,Normal Bone,4,Normal Bone,0.0078,0.0011,0.0383,0.298,0.6548,0.6548,True
+IMG003572.png,normal_bone/IMG003572.png,4,Normal Bone,4,Normal Bone,0.0031,0.0004,0.0517,0.4309,0.5139,0.5139,True
+IMG003573.png,normal_bone/IMG003573.png,4,Normal Bone,4,Normal Bone,0.0023,0.0002,0.1208,0.2363,0.6403,0.6403,True
+IMG003574.png,normal_bone/IMG003574.png,4,Normal Bone,4,Normal Bone,0.0036,1e-04,0.0359,0.1242,0.8362,0.8362,True
+IMG003575.png,normal_bone/IMG003575.png,4,Normal Bone,4,Normal Bone,0.0016,1e-04,0.1114,0.2715,0.6154,0.6154,True
+IMG003576.png,normal_bone/IMG003576.png,4,Normal Bone,3,Benign Bone Lesion,0.2328,0.0368,0.0204,0.5544,0.1556,0.5544,False
+IMG003577.png,normal_bone/IMG003577.png,4,Normal Bone,3,Benign Bone Lesion,0.0229,0.0021,0.0155,0.666,0.2935,0.666,False
+IMG003578.png,normal_bone/IMG003578.png,4,Normal Bone,3,Benign Bone Lesion,0.1417,0.0286,0.004,0.7919,0.0337,0.7919,False
+IMG003579.png,normal_bone/IMG003579.png,4,Normal Bone,3,Benign Bone Lesion,0.006,0.0017,0.0596,0.4761,0.4565,0.4761,False
+IMG003580.png,normal_bone/IMG003580.png,4,Normal Bone,4,Normal Bone,0.0099,0.0064,0.0216,0.1151,0.847,0.847,True
+IMG003581.png,normal_bone/IMG003581.png,4,Normal Bone,4,Normal Bone,0.0039,0.004,0.0091,0.085,0.898,0.898,True
+IMG002275.png,normal_bone/IMG002275.png,4,Normal Bone,3,Benign Bone Lesion,0.0118,0.0026,0.005,0.912,0.0686,0.912,False
+IMG003264.png,normal_bone/IMG003264.png,4,Normal Bone,4,Normal Bone,0.2495,0.0712,0.0155,0.1386,0.5252,0.5252,True
+IMG003265.png,normal_bone/IMG003265.png,4,Normal Bone,4,Normal Bone,0.1393,0.3324,0.0087,0.1308,0.3889,0.3889,True
+IMG003727.png,normal_bone/IMG003727.png,4,Normal Bone,4,Normal Bone,0.0634,0.0018,0.1436,0.2056,0.5856,0.5856,True
+IMG003729.png,normal_bone/IMG003729.png,4,Normal Bone,2,Chondrosarcoma,0.0004,0.0014,0.8081,0.1841,0.0059,0.8081,False
+IMG002507.png,normal_bone/IMG002507.png,4,Normal Bone,3,Benign Bone Lesion,0.1407,0.1123,0.1363,0.3575,0.2531,0.3575,False
+IMG002508.png,normal_bone/IMG002508.png,4,Normal Bone,4,Normal Bone,0.0003,0.0003,0.0054,0.0541,0.94,0.94,True
+IMG002018.png,normal_bone/IMG002018.png,4,Normal Bone,4,Normal Bone,0.0427,0.0068,0.0222,0.2804,0.6479,0.6479,True
+IMG002019.png,normal_bone/IMG002019.png,4,Normal Bone,4,Normal Bone,0.0039,0.0224,0.0014,0.1024,0.8699,0.8699,True
+IMG002020.png,normal_bone/IMG002020.png,4,Normal Bone,4,Normal Bone,0.0083,0.0006,0.0136,0.0976,0.88,0.88,True
+IMG002021.png,normal_bone/IMG002021.png,4,Normal Bone,4,Normal Bone,0.0373,0.001,0.0427,0.0976,0.8213,0.8213,True
+IMG002022.png,normal_bone/IMG002022.png,4,Normal Bone,4,Normal Bone,0.06,0.0216,0.194,0.2922,0.4322,0.4322,True
+IMG002023.png,normal_bone/IMG002023.png,4,Normal Bone,4,Normal Bone,0.0061,0.0005,0.0489,0.0866,0.8578,0.8578,True
+IMG002447.png,normal_bone/IMG002447.png,4,Normal Bone,4,Normal Bone,0.0007,0.0012,0.0076,0.4454,0.5451,0.5451,True
+IMG002448.png,normal_bone/IMG002448.png,4,Normal Bone,4,Normal Bone,0.0013,0.0008,0.0114,0.2717,0.7148,0.7148,True
+IMG002449.png,normal_bone/IMG002449.png,4,Normal Bone,4,Normal Bone,0.0024,0.0051,0.0304,0.1476,0.8145,0.8145,True
+IMG003283.png,normal_bone/IMG003283.png,4,Normal Bone,3,Benign Bone Lesion,0.0041,0.0662,0.004,0.4852,0.4404,0.4852,False
+IMG003284.png,normal_bone/IMG003284.png,4,Normal Bone,4,Normal Bone,0.0049,0.0511,0.0158,0.1873,0.741,0.741,True
+IMG003285.png,normal_bone/IMG003285.png,4,Normal Bone,4,Normal Bone,0.0007,0.0,0.0662,0.177,0.756,0.756,True
+IMG003286.png,normal_bone/IMG003286.png,4,Normal Bone,4,Normal Bone,0.0008,0.0003,0.0155,0.0992,0.8842,0.8842,True
+IMG002008.png,normal_bone/IMG002008.png,4,Normal Bone,4,Normal Bone,0.0014,0.0008,0.0015,0.0791,0.9172,0.9172,True
+IMG002009.png,normal_bone/IMG002009.png,4,Normal Bone,4,Normal Bone,0.0116,0.0055,0.0063,0.0833,0.8933,0.8933,True
+IMG002361.png,normal_bone/IMG002361.png,4,Normal Bone,4,Normal Bone,0.0421,0.0483,0.0096,0.2325,0.6674,0.6674,True
+IMG002362.png,normal_bone/IMG002362.png,4,Normal Bone,4,Normal Bone,0.018,0.0283,0.0956,0.2779,0.5802,0.5802,True
+IMG002363.png,normal_bone/IMG002363.png,4,Normal Bone,4,Normal Bone,0.0,0.0,1e-04,0.0152,0.9846,0.9846,True
+IMG002426.png,normal_bone/IMG002426.png,4,Normal Bone,4,Normal Bone,0.003,0.0006,0.0602,0.1656,0.7707,0.7707,True
+IMG002427.png,normal_bone/IMG002427.png,4,Normal Bone,4,Normal Bone,0.1172,0.013,0.0088,0.3883,0.4727,0.4727,True
+IMG002428.png,normal_bone/IMG002428.png,4,Normal Bone,4,Normal Bone,0.0087,0.0019,0.022,0.1587,0.8086,0.8086,True
+IMG002429.png,normal_bone/IMG002429.png,4,Normal Bone,4,Normal Bone,0.0429,0.0212,0.0098,0.1849,0.7412,0.7412,True
+IMG002430.png,normal_bone/IMG002430.png,4,Normal Bone,4,Normal Bone,0.0108,0.0034,0.0094,0.1571,0.8194,0.8194,True
+IMG002431.png,normal_bone/IMG002431.png,4,Normal Bone,4,Normal Bone,1e-04,1e-04,0.0011,0.1034,0.8955,0.8955,True
+IMG002432.png,normal_bone/IMG002432.png,4,Normal Bone,4,Normal Bone,0.0201,0.0408,0.0102,0.2321,0.6969,0.6969,True
+IMG002433.png,normal_bone/IMG002433.png,4,Normal Bone,4,Normal Bone,0.0035,0.0038,0.019,0.1204,0.8533,0.8533,True
+IMG003556.png,normal_bone/IMG003556.png,4,Normal Bone,4,Normal Bone,0.0015,0.0061,0.0047,0.2161,0.7717,0.7717,True
+IMG002320.png,normal_bone/IMG002320.png,4,Normal Bone,4,Normal Bone,0.0007,0.0003,0.0018,0.0467,0.9506,0.9506,True
+IMG002321.png,normal_bone/IMG002321.png,4,Normal Bone,3,Benign Bone Lesion,0.0096,0.0008,0.0015,0.9015,0.0866,0.9015,False
+IMG002322.png,normal_bone/IMG002322.png,4,Normal Bone,4,Normal Bone,0.0005,0.0006,0.0117,0.0636,0.9235,0.9235,True
+IMG002323.png,normal_bone/IMG002323.png,4,Normal Bone,4,Normal Bone,0.0049,0.0013,0.0461,0.1581,0.7896,0.7896,True
+IMG002324.png,normal_bone/IMG002324.png,4,Normal Bone,4,Normal Bone,0.0031,0.001,0.0055,0.0305,0.9599,0.9599,True
+IMG002325.png,normal_bone/IMG002325.png,4,Normal Bone,4,Normal Bone,0.0065,0.0031,0.0135,0.215,0.7619,0.7619,True
+IMG002326.png,normal_bone/IMG002326.png,4,Normal Bone,4,Normal Bone,0.0231,0.003,0.0007,0.0565,0.9168,0.9168,True
+IMG002327.png,normal_bone/IMG002327.png,4,Normal Bone,4,Normal Bone,0.0019,0.0003,0.0029,0.1516,0.8432,0.8432,True
+IMG003108.png,normal_bone/IMG003108.png,4,Normal Bone,3,Benign Bone Lesion,0.0223,0.009,0.019,0.6417,0.308,0.6417,False
+IMG003109.png,normal_bone/IMG003109.png,4,Normal Bone,4,Normal Bone,0.1878,0.1199,0.1994,0.138,0.3549,0.3549,True
+IMG003110.png,normal_bone/IMG003110.png,4,Normal Bone,4,Normal Bone,0.0447,0.0318,0.0915,0.1621,0.6699,0.6699,True
+IMG003111.png,normal_bone/IMG003111.png,4,Normal Bone,3,Benign Bone Lesion,0.0053,0.0137,0.0032,0.8199,0.1579,0.8199,False
+IMG003112.png,normal_bone/IMG003112.png,4,Normal Bone,4,Normal Bone,0.0086,0.0028,0.0226,0.1104,0.8557,0.8557,True
+IMG003399.png,normal_bone/IMG003399.png,4,Normal Bone,3,Benign Bone Lesion,0.339,0.0847,0.0083,0.4131,0.155,0.4131,False
+IMG003400.png,normal_bone/IMG003400.png,4,Normal Bone,0,Osteosarcoma,0.3517,0.2049,0.017,0.348,0.0785,0.3517,False
+IMG002041.png,normal_bone/IMG002041.png,4,Normal Bone,4,Normal Bone,0.0148,0.0196,0.003,0.0807,0.8819,0.8819,True
+IMG002042.png,normal_bone/IMG002042.png,4,Normal Bone,4,Normal Bone,0.0474,0.0086,0.0039,0.173,0.7672,0.7672,True
+IMG002043.png,normal_bone/IMG002043.png,4,Normal Bone,4,Normal Bone,0.2934,0.1875,0.0035,0.1061,0.4095,0.4095,True
+IMG002044.png,normal_bone/IMG002044.png,4,Normal Bone,4,Normal Bone,0.0527,0.0781,0.1151,0.3128,0.4415,0.4415,True
+IMG002045.png,normal_bone/IMG002045.png,4,Normal Bone,4,Normal Bone,0.0017,0.0097,0.0035,0.1224,0.8627,0.8627,True
+IMG002046.png,normal_bone/IMG002046.png,4,Normal Bone,4,Normal Bone,0.0002,0.0002,0.0008,0.0355,0.9632,0.9632,True
+IMG002234.png,normal_bone/IMG002234.png,4,Normal Bone,4,Normal Bone,0.0008,0.0069,0.0042,0.1344,0.8538,0.8538,True
+IMG002906.png,normal_bone/IMG002906.png,4,Normal Bone,4,Normal Bone,0.1121,0.0178,0.004,0.1839,0.6821,0.6821,True
+IMG002907.png,normal_bone/IMG002907.png,4,Normal Bone,4,Normal Bone,0.0041,0.0005,0.0322,0.3502,0.613,0.613,True
+IMG002908.png,normal_bone/IMG002908.png,4,Normal Bone,3,Benign Bone Lesion,0.0161,0.0033,0.0048,0.6148,0.3611,0.6148,False
+IMG002909.png,normal_bone/IMG002909.png,4,Normal Bone,4,Normal Bone,0.0019,0.0002,0.0214,0.1401,0.8363,0.8363,True
+IMG002910.png,normal_bone/IMG002910.png,4,Normal Bone,3,Benign Bone Lesion,0.1471,0.1473,0.0103,0.4144,0.2809,0.4144,False
+IMG002911.png,normal_bone/IMG002911.png,4,Normal Bone,4,Normal Bone,0.0009,0.0004,0.0176,0.0845,0.8966,0.8966,True
+IMG002912.png,normal_bone/IMG002912.png,4,Normal Bone,4,Normal Bone,0.0058,0.0006,0.0171,0.232,0.7445,0.7445,True
+IMG002913.png,normal_bone/IMG002913.png,4,Normal Bone,4,Normal Bone,0.0015,0.0043,0.0018,0.1384,0.854,0.854,True
+IMG002914.png,normal_bone/IMG002914.png,4,Normal Bone,4,Normal Bone,0.0191,0.0728,0.0025,0.0718,0.8339,0.8339,True
+IMG002915.png,normal_bone/IMG002915.png,4,Normal Bone,4,Normal Bone,0.0031,0.0017,0.0177,0.2864,0.6911,0.6911,True
+IMG002916.png,normal_bone/IMG002916.png,4,Normal Bone,4,Normal Bone,0.0026,0.0038,0.001,0.13,0.8626,0.8626,True
+IMG002917.png,normal_bone/IMG002917.png,4,Normal Bone,4,Normal Bone,0.0345,0.1571,0.0057,0.0743,0.7285,0.7285,True
+IMG002918.png,normal_bone/IMG002918.png,4,Normal Bone,4,Normal Bone,0.0105,0.0136,0.0004,0.0503,0.9252,0.9252,True
+IMG002919.png,normal_bone/IMG002919.png,4,Normal Bone,4,Normal Bone,0.0011,0.0017,0.0072,0.09,0.9,0.9,True
+IMG002920.png,normal_bone/IMG002920.png,4,Normal Bone,4,Normal Bone,0.11,0.0111,0.0374,0.1211,0.7204,0.7204,True
+IMG002921.png,normal_bone/IMG002921.png,4,Normal Bone,4,Normal Bone,0.0017,0.003,0.0046,0.1259,0.8648,0.8648,True
+IMG002922.png,normal_bone/IMG002922.png,4,Normal Bone,4,Normal Bone,0.0127,0.0066,0.016,0.1692,0.7955,0.7955,True
+IMG002923.png,normal_bone/IMG002923.png,4,Normal Bone,3,Benign Bone Lesion,0.3563,0.0096,0.0016,0.4578,0.1747,0.4578,False
+IMG002924.png,normal_bone/IMG002924.png,4,Normal Bone,4,Normal Bone,0.0002,0.0002,0.0002,0.0734,0.926,0.926,True
+IMG002925.png,normal_bone/IMG002925.png,4,Normal Bone,4,Normal Bone,0.0009,0.01,0.0008,0.0228,0.9654,0.9654,True
+IMG002926.png,normal_bone/IMG002926.png,4,Normal Bone,4,Normal Bone,0.0018,0.0059,0.0017,0.0605,0.9301,0.9301,True
+IMG002927.png,normal_bone/IMG002927.png,4,Normal Bone,4,Normal Bone,0.0005,0.0,0.0451,0.2951,0.6593,0.6593,True
+IMG002928.png,normal_bone/IMG002928.png,4,Normal Bone,4,Normal Bone,0.0002,0.0012,1e-04,0.0409,0.9576,0.9576,True
+IMG002929.png,normal_bone/IMG002929.png,4,Normal Bone,4,Normal Bone,0.0261,0.0076,0.0633,0.3587,0.5443,0.5443,True
+IMG002930.png,normal_bone/IMG002930.png,4,Normal Bone,4,Normal Bone,0.0161,0.037,0.0888,0.2229,0.6352,0.6352,True
+IMG002931.png,normal_bone/IMG002931.png,4,Normal Bone,4,Normal Bone,0.0176,0.0246,0.0009,0.0471,0.9097,0.9097,True
+IMG003347.png,normal_bone/IMG003347.png,4,Normal Bone,3,Benign Bone Lesion,0.0221,0.0217,0.4628,0.4811,0.0123,0.4811,False
+IMG003348.png,normal_bone/IMG003348.png,4,Normal Bone,3,Benign Bone Lesion,0.0022,0.0025,0.0048,0.9191,0.0714,0.9191,False
+IMG003653.png,normal_bone/IMG003653.png,4,Normal Bone,4,Normal Bone,0.0124,0.0088,0.0109,0.0873,0.8805,0.8805,True
+IMG003654.png,normal_bone/IMG003654.png,4,Normal Bone,3,Benign Bone Lesion,0.0003,0.0003,0.0024,0.61,0.3869,0.61,False
+IMG003004.png,normal_bone/IMG003004.png,4,Normal Bone,4,Normal Bone,0.0228,0.0014,0.0928,0.2241,0.6589,0.6589,True
+IMG003005.png,normal_bone/IMG003005.png,4,Normal Bone,4,Normal Bone,0.0209,0.0766,0.0206,0.204,0.6779,0.6779,True
+IMG003006.png,normal_bone/IMG003006.png,4,Normal Bone,4,Normal Bone,0.0021,0.0104,0.0154,0.0434,0.9287,0.9287,True
+IMG003007.png,normal_bone/IMG003007.png,4,Normal Bone,4,Normal Bone,0.0018,0.0003,0.0039,0.0726,0.9214,0.9214,True
+IMG003008.png,normal_bone/IMG003008.png,4,Normal Bone,3,Benign Bone Lesion,0.0096,0.0041,0.0424,0.5518,0.3921,0.5518,False
+IMG003009.png,normal_bone/IMG003009.png,4,Normal Bone,4,Normal Bone,0.0163,0.0022,0.0266,0.1271,0.8277,0.8277,True
+IMG003010.png,normal_bone/IMG003010.png,4,Normal Bone,4,Normal Bone,0.0168,0.0673,0.0112,0.2322,0.6725,0.6725,True
+IMG003011.png,normal_bone/IMG003011.png,4,Normal Bone,4,Normal Bone,0.0003,0.0008,0.0014,0.1673,0.8302,0.8302,True
+IMG003012.png,normal_bone/IMG003012.png,4,Normal Bone,4,Normal Bone,0.0078,0.0037,0.0146,0.0489,0.925,0.925,True
+IMG003013.png,normal_bone/IMG003013.png,4,Normal Bone,4,Normal Bone,1e-04,1e-04,0.0007,0.0383,0.9608,0.9608,True
+IMG003014.png,normal_bone/IMG003014.png,4,Normal Bone,4,Normal Bone,0.0083,0.0566,0.0507,0.3923,0.4921,0.4921,True
+IMG001932.png,normal_bone/IMG001932.png,4,Normal Bone,4,Normal Bone,0.2527,0.0038,0.0176,0.2569,0.4689,0.4689,True
+IMG001933.png,normal_bone/IMG001933.png,4,Normal Bone,4,Normal Bone,0.1923,0.1702,0.0261,0.1653,0.4461,0.4461,True
+IMG001934.png,normal_bone/IMG001934.png,4,Normal Bone,4,Normal Bone,0.0056,0.0059,0.0057,0.0429,0.94,0.94,True
+IMG002130.png,normal_bone/IMG002130.png,4,Normal Bone,4,Normal Bone,0.0,0.0,0.0,0.0033,0.9967,0.9967,True
+IMG002131.png,normal_bone/IMG002131.png,4,Normal Bone,4,Normal Bone,0.0048,0.0055,0.0011,0.0243,0.9643,0.9643,True
+IMG002132.png,normal_bone/IMG002132.png,4,Normal Bone,4,Normal Bone,0.0052,0.0022,0.027,0.0473,0.9182,0.9182,True
+IMG002133.png,normal_bone/IMG002133.png,4,Normal Bone,4,Normal Bone,0.0003,0.0012,0.0029,0.0167,0.9789,0.9789,True
+IMG002836.png,normal_bone/IMG002836.png,4,Normal Bone,4,Normal Bone,0.0091,0.0047,0.0339,0.1226,0.8296,0.8296,True
+IMG002837.png,normal_bone/IMG002837.png,4,Normal Bone,4,Normal Bone,0.0005,1e-04,0.0413,0.36,0.5982,0.5982,True
+IMG002838.png,normal_bone/IMG002838.png,4,Normal Bone,4,Normal Bone,0.0068,0.0078,0.0154,0.1618,0.8081,0.8081,True
+IMG002839.png,normal_bone/IMG002839.png,4,Normal Bone,4,Normal Bone,0.0029,1e-04,0.0121,0.4414,0.5435,0.5435,True
+IMG003339.png,normal_bone/IMG003339.png,4,Normal Bone,4,Normal Bone,0.0042,0.0018,0.0146,0.4101,0.5693,0.5693,True
+IMG003340.png,normal_bone/IMG003340.png,4,Normal Bone,4,Normal Bone,0.0035,0.006,0.0036,0.1963,0.7906,0.7906,True
+IMG003341.png,normal_bone/IMG003341.png,4,Normal Bone,4,Normal Bone,0.0029,0.0005,0.0078,0.429,0.5598,0.5598,True
+IMG003151.png,normal_bone/IMG003151.png,4,Normal Bone,4,Normal Bone,0.0335,0.0194,0.0031,0.4254,0.5186,0.5186,True
+IMG003152.png,normal_bone/IMG003152.png,4,Normal Bone,4,Normal Bone,0.0,0.0,0.0,0.0213,0.9786,0.9786,True
+IMG003153.png,normal_bone/IMG003153.png,4,Normal Bone,3,Benign Bone Lesion,0.0355,0.0089,0.0293,0.6625,0.2638,0.6625,False
+IMG003154.png,normal_bone/IMG003154.png,4,Normal Bone,4,Normal Bone,0.0007,0.0002,0.0378,0.114,0.8475,0.8475,True
+IMG003418.png,normal_bone/IMG003418.png,4,Normal Bone,4,Normal Bone,0.0245,0.013,0.0101,0.1415,0.8109,0.8109,True
+IMG003419.png,normal_bone/IMG003419.png,4,Normal Bone,4,Normal Bone,0.0119,0.0014,0.0411,0.3787,0.5669,0.5669,True
+IMG003420.png,normal_bone/IMG003420.png,4,Normal Bone,4,Normal Bone,0.0376,0.0027,0.0068,0.2659,0.6869,0.6869,True
+IMG003421.png,normal_bone/IMG003421.png,4,Normal Bone,4,Normal Bone,0.0225,0.0046,0.0148,0.2036,0.7545,0.7545,True
+IMG003422.png,normal_bone/IMG003422.png,4,Normal Bone,4,Normal Bone,0.0035,0.0014,0.0011,0.0551,0.939,0.939,True
+IMG003423.png,normal_bone/IMG003423.png,4,Normal Bone,4,Normal Bone,0.0007,0.0003,0.0036,0.1062,0.8891,0.8891,True
+IMG001915.png,normal_bone/IMG001915.png,4,Normal Bone,4,Normal Bone,0.0092,0.0008,0.012,0.458,0.5201,0.5201,True
+IMG001916.png,normal_bone/IMG001916.png,4,Normal Bone,4,Normal Bone,0.0475,0.0099,0.0214,0.2888,0.6324,0.6324,True
+IMG001917.png,normal_bone/IMG001917.png,4,Normal Bone,4,Normal Bone,0.0027,0.0027,0.0436,0.1439,0.8071,0.8071,True
+IMG001918.png,normal_bone/IMG001918.png,4,Normal Bone,4,Normal Bone,0.0377,0.0667,0.1285,0.1619,0.6053,0.6053,True
+IMG003308.png,normal_bone/IMG003308.png,4,Normal Bone,4,Normal Bone,0.0012,0.0004,0.0047,0.1718,0.8218,0.8218,True
+IMG003309.png,normal_bone/IMG003309.png,4,Normal Bone,4,Normal Bone,0.0015,0.0027,0.0071,0.0582,0.9305,0.9305,True

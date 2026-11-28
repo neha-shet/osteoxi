@@ -1,0 +1,210 @@
+<USER_REQUEST>
+PHASE 38 — RARE-CLASS DATA EXPANSION & EXTERNAL GENERALIZATION
+PROJECT: OsteoXAI
+MODE: STRICT RESEARCH / DATA GOVERNANCE / NO BLIND RETRAINING
+
+============================================================
+MISSION
+============================================================
+
+Phase 37 is complete.
+
+The sealed Clean Reserve confirmation established:
+
+EXP_36_C3:
+- Reserve BAcc = 75.79%
+- Accuracy = 76.73%
+- Macro-F1 = 0.7422
+- Malignant sensitivity = 73.91%
+- Malignant→Benign = 9/46
+- ECE = 0.0467
+
+Frozen Phase 30 production:
+- Reserve BAcc = 78.85%
+- Accuracy = 78.50%
+- Macro-F1 = 0.7669
+- Malignant sensitivity = 82.61%
+- Malignant→Benign = 4/46
+- ECE = 0.1650
+
+McNemar:
+p = 0.3057
+
+Therefore:
+
+PRODUCTION = RETAINED
+
+C3 = RESEARCH CANDIDATE
+
+Phase 38 must NOT attempt to artificially improve current validation
+numbers through repeated hyperparameter tuning.
+
+The main scientific bottleneck is now:
+
+RARE-CLASS DATA REPRESENTATION + TRUE EXTERNAL GENERALIZATION.
+
+Primary focus:
+
+EWING'S SARCOMA
+CHONDROSARCOMA
+
+Secondary:
+
+OSTEOSARCOMA
+
+The goal is to establish a defensible pathway toward a stronger
+multi-center dataset and future retraining.
+
+============================================================
+1. ABSOLUTE PRODUCTION LOCK
+============================================================
+
+DO NOT MODIFY:
+
+backend/weights/bone_tumor_efficientnet.pth
+
+SHA:
+aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90
+
+backend/hybrid_classifier.py
+
+SHA:
+46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c
+
+Phase 30 checkpoint:
+
+models/3class/checkpoints/final_frozen_3class_candidate.pth
+
+SHA:
+d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f
+
+Original B2:
+
+models/3class/checkpoints/EXP_3C_B2.pth
+
+SHA:
+b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece
+
+Phase 36 C3:
+
+outputs/phase36/checkpoints/P36_C3_seed_42.pth
+
+DO NOT overwrite or modify any of these.
+
+
+============
+<truncated 15929 bytes>
+er fabricate a gate result.
+
+
+============================================================
+32. CRITICAL HONESTY RULE
+============================================================
+
+If no new data is actually available:
+
+SAY SO.
+
+Do not manufacture:
+
+patients
+images
+institutions
+pathology confirmation
+collaborations
+emails sent
+data agreements
+clinical outcomes
+
+
+============================================================
+33. GOVERNANCE
+============================================================
+
+Required final declarations:
+
+PHASE = 38
+
+MODE = DATA GOVERNANCE / RESEARCH
+
+PRODUCTION_MODEL_MODIFIED = FALSE
+
+PRODUCTION_CLASSIFIER_MODIFIED = FALSE
+
+PHASE36_C3_MODIFIED = FALSE
+
+LOCKED_TEST_ACCESSED = FALSE
+
+UNCONTROLLED_TUNING = FALSE
+
+EXTERNAL_TUNING = FALSE
+
+SYNTHETIC_PATIENTS_USED = FALSE
+
+FABRICATED_DATA = FALSE
+
+FABRICATED_INSTITUTIONAL_ACCESS = FALSE
+
+FABRICATED_PATHOLOGY = FALSE
+
+CLINICAL_VALIDITY = NOT_ESTABLISHED
+
+
+============================================================
+34. BEGIN PHASE 38
+============================================================
+
+FIRST:
+
+Audit all existing rare-class acquisition artifacts.
+
+SECOND:
+
+Determine the true current Ewing and Chondrosarcoma patient counts.
+
+THIRD:
+
+Determine pathology evidence tiers.
+
+FOURTH:
+
+Build the provenance and deduplication inventory.
+
+FIFTH:
+
+Build the institutional acquisition package.
+
+SIXTH:
+
+Build and run the rare-class readiness gate.
+
+SEVENTH:
+
+Audit any legitimate existing external cohort descriptively.
+
+EIGHTH:
+
+Create the future multi-center retraining plan.
+
+NINTH:
+
+Run software regression.
+
+TENTH:
+
+Generate Phase 38 report.
+
+STOP.
+
+DO NOT RETRAIN.
+
+DO NOT MODIFY PRODUCTION.
+
+DO NOT FABRICATE DATA.
+
+The objective is to make OsteoXAI genuinely better through better evidence,
+not merely a higher-looking validation number.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-15T23:31:08+05:30.
+</ADDITIONAL_METADATA>

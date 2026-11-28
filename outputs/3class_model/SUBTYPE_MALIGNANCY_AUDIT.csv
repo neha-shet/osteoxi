@@ -1,0 +1,13 @@
+source_subtype,n_val,pred_malignant,pred_benign,pred_normal,malignancy_recall,malignant_to_benign_rate,collapse_status
+Osteosarcoma,37,37,0,0,100.00%,0.00%,NO_COLLAPSE
+Ewing's Sarcoma,3,1,0,2,33.33%,0.00%,NO_COLLAPSE_TO_BENIGN
+Chondrosarcoma,2,2,0,0,100.00%,0.00%,NO_COLLAPSE
+TOTAL_MALIGNANT,42,40,0,2,95.24%,0.00%,ZERO_MALIGNANT_TO_BENIGN_COLLAPSE
+Candidate_B1_Osteosarcoma,37,35,2,0,94.59%,5.41%,COLLAPSE_PRESENT
+Candidate_B1_Ewing,3,2,1,0,66.67%,33.33%,COLLAPSE_PRESENT
+Candidate_B1_Chondrosarcoma,2,2,0,0,100.00%,0.00%,NO_COLLAPSE
+Candidate_B1_TOTAL,42,39,3,0,92.86%,7.14%,MALIGNANT_TO_BENIGN_COLLAPSE
+Candidate_B2_Osteosarcoma,37,37,0,0,100.00%,0.00%,NO_COLLAPSE
+Candidate_B2_Ewing,3,3,0,0,100.00%,0.00%,NO_COLLAPSE
+Candidate_B2_Chondrosarcoma,2,2,0,0,100.00%,0.00%,NO_COLLAPSE
+Candidate_B2_TOTAL,42,42,0,0,100.00%,0.00%,ZERO_MALIGNANT_TO_BENIGN_COLLAPSE

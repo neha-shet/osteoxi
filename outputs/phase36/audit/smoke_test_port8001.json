@@ -1,0 +1,199 @@
+{
+  "timestamp": "2026-09-19T22:25:53",
+  "base_url": "http://127.0.0.1:8001",
+  "endpoints_tested": [
+    {
+      "endpoint": "/investigational/5class/health",
+      "method": "GET",
+      "status_code": 200,
+      "latency_ms": 2.78,
+      "response": {
+        "status": "healthy",
+        "service": "OsteoXAI Investigational 5-Class Vision Inference API",
+        "mode": "INVESTIGATIONAL_ONLY / NOT_PRODUCTION_READY",
+        "clinical_clearance": false,
+        "taxonomy": {
+          "num_classes": 5,
+          "classes": [
+            "NORMAL",
+            "BENIGN",
+            "OSTEOSARCOMA",
+            "EWING",
+            "CHONDROSARCOMA"
+          ],
+          "indices": {
+            "0": "NORMAL",
+            "1": "BENIGN",
+            "2": "OSTEOSARCOMA",
+            "3": "EWING",
+            "4": "CHONDROSARCOMA"
+          }
+        },
+        "ensemble": {
+          "total_checkpoints_loaded": 25,
+          "seeds": [
+            42,
+            1337,
+            2026,
+            2027,
+            2028
+          ],
+          "folds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "aggregation": "Arithmetic Softmax Probability Averaging Across 25 Checkpoints"
+        },
+        "xai_engine": {
+          "method": "Standard Grad-CAM (Selvaraju et al., ICCV 2017)",
+          "target_layer": "model.features[8]",
+          "status": "TECHNICALLY_VALIDATED_FOR_RESEARCH_USE",
+          "modes_available": [
+            "seed42",
+            "ensemble"
+          ]
+        },
+        "firewall_status": "ISOLATED_FROM_PRODUCTION_3CLASS",
+        "disclaimer": "Research prototype only. Not cleared for clinical diagnostic use. This output must not be used as a substitute for professional medical evaluation."
+      }
+    },
+    {
+      "endpoint": "/investigational/5class/model-info",
+      "method": "GET",
+      "status_code": 200,
+      "latency_ms": 3.02,
+      "total_checkpoints": 25,
+      "manifest_sample": [
+        {
+          "seed": 42,
+          "fold": 0,
+          "checkpoint_filename": "cnn_seed42_fold0.pth",
+          "sha256": "b959fcde39c33be3488e360a8b685d9cfd06bc844b694dd166273c167dd050d1",
+          "architecture": "EfficientNet-B0 + BoneTumorHead5Class",
+          "in_features": 1280,
+          "num_classes": 5
+        },
+        {
+          "seed": 42,
+          "fold": 1,
+          "checkpoint_filename": "cnn_seed42_fold1.pth",
+          "sha256": "25a81e24326d1edfd5530f59606959638ac0bc4d6841ad19075fa77b8fdaf5aa",
+          "architecture": "EfficientNet-B0 + BoneTumorHead5Class",
+          "in_features": 1280,
+          "num_classes": 5
+        }
+      ]
+    },
+    {
+      "endpoint": "/investigational/5class/predict",
+      "method": "POST",
+      "status_code": 200,
+      "latency_ms": 78.64,
+      "response": {
+        "research_only": true,
+        "predicted_class": "CHONDROSARCOMA",
+        "predicted_class_index": 4,
+        "confidence": 0.38848453760147095,
+        "probabilities": {
+          "normal": 0.05759000405669212,
+          "benign": 0.23382730782032013,
+          "osteosarcoma": 0.07832007855176926,
+          "ewing": 0.24177801609039307,
+          "chondrosarcoma": 0.38848453760147095
+        },
+        "malignant_risk_research": 0.7085826396942139,
+        "secondary_risk_label": "SECONDARY RESEARCH RISK AGGREGATION",
+        "ensemble_metadata": {
+          "models_evaluated": 25,
+          "seeds": [
+            42,
+            1337,
+            2026,
+            2027,
+            2028
+          ],
+          "folds": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "aggregation_method": "Arithmetic Softmax Probability Averaging Across 25 Checkpoints"
+        },
+        "disclaimer": "Research prototype only. This output is not a clinical diagnosis and must not be used as a substitute for professional medical evaluation."
+      }
+    },
+    {
+      "endpoint": "/investigational/5class/explain",
+      "method": "POST",
+      "mode": "seed42",
+      "status_code": 200,
+      "latency_ms": 276.48,
+      "response": {
+        "research_only": true,
+        "disclaimer": "Model attention visualization; not tumor segmentation or anatomical ground truth.",
+        "warning": "Research prototype only. This output is not a clinical diagnosis and must not be used as a substitute for professional medical evaluation.",
+        "method": "Standard Grad-CAM (Selvaraju et al., ICCV 2017)",
+        "target_layer": "model.features[8]",
+        "mode": "seed42",
+        "target_class": "CHONDROSARCOMA",
+        "target_class_index": 4,
+        "cam_width": 224,
+        "cam_height": 224,
+        "cam_statistics": {
+          "min": 0.0,
+          "max": 0.9826368093490601,
+          "mean": 0.10405689477920532,
+          "std": 0.17990842461585999
+        },
+        "is_zero_variance": false,
+        "seed_count": 1,
+        "mode_details": {
+          "canonical_seed": 42,
+          "fold": 0
+        },
+        "overlay_base64_png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAADgCAIAAA...[TRUNCATED]",
+        "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION"
+      }
+    },
+    {
+      "endpoint": "/investigational/5class/explain",
+      "method": "POST",
+      "mode": "ensemble",
+      "status_code": 200,
+      "latency_ms": 1252.81,
+      "response": {
+        "research_only": true,
+        "disclaimer": "Model attention visualization; not tumor segmentation or anatomical ground truth.",
+        "warning": "Research prototype only. This output is not a clinical diagnosis and must not be used as a substitute for professional medical evaluation.",
+        "method": "Standard Grad-CAM (Selvaraju et al., ICCV 2017)",
+        "target_layer": "model.features[8]",
+        "mode": "ensemble",
+        "target_class": "CHONDROSARCOMA",
+        "target_class_index": 4,
+        "cam_width": 224,
+        "cam_height": 224,
+        "cam_statistics": {
+          "min": 1.8220137576463458e-07,
+          "max": 0.7212704420089722,
+          "mean": 0.13483358919620514,
+          "std": 0.1534971445798874
+        },
+        "is_zero_variance": false,
+        "seed_count": 5,
+        "mode_details": {
+          "spatial_std_mean": 0.09094547480344772,
+          "spatial_std_max": 0.38276830315589905,
+          "inter_seed_correlation": 0.5709644142394029,
+          "inter_seed_iou_top20": 0.4257503723537404
+        },
+        "overlay_base64_png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAADgCAIAAA...[TRUNCATED]",
+        "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION"
+      }
+    }
+  ]
+}

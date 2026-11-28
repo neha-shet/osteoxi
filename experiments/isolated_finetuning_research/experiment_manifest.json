@@ -1,0 +1,16 @@
+{
+  "experiment_workspace": "experiments/isolated_finetuning_research",
+  "created_at": "2026-10-11T21:56:00",
+  "production_baseline": "outputs/phase31/checkpoints/ensemble_deep",
+  "production_checkpoints_count": 25,
+  "production_checkpoints_status": "LOCKED_AND_PRESERVED",
+  "locked_test_split": "outputs/splits/test_split_LOCKED.csv",
+  "locked_test_status": "SEALED_AND_ISOLATED",
+  "locked_test_samples": 390,
+  "production_routes": [
+    "/investigational/5class/predict",
+    "/investigational/5class/explain",
+    "/investigational/5class/system_info"
+  ],
+  "production_routes_status": "UNTOUCHED"
+}

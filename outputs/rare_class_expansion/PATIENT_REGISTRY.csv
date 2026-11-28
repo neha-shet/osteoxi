@@ -1,0 +1,36 @@
+patient_group_id,diagnosis,verified_radiographs_count,anatomical_sites,projections,source_institution,source_dataset,pathology_status,deidentification_status,admission_status,retraining_gate_eligible
+CS_PATIENT_001,Chondrosarcoma,2,Bone shaft; Femur,AP; Cropped Patch,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_002,Chondrosarcoma,2,Pelvis / Ilium; Rib / Thorax,AP Pelvis; Oblique,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_003,Chondrosarcoma,1,Distal Femur / Knee,Bi-planar (AP + Lateral),Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_004,Chondrosarcoma,1,Distal Femur / Knee,Bi-planar (AP + Lateral),Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_005,Chondrosarcoma,1,Proximal Femur,AP Hip,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_006,Chondrosarcoma,1,Proximal Humerus,Bi-planar (AP + Lateral),Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_007,Chondrosarcoma,1,Proximal Humerus,Bi-planar (AP + Lateral),Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_008,Chondrosarcoma,1,Pelvis / Acetabulum,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_009,Chondrosarcoma,1,Femur,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_010,Chondrosarcoma,1,Phalanx / Hand,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_011,Chondrosarcoma,1,Pelvis,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_012,Chondrosarcoma,1,Tibia / Knee,Lateral,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_013,Chondrosarcoma,1,Proximal Humerus,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_014,Chondrosarcoma,1,Scapula / Shoulder,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_015,Chondrosarcoma,1,Femur (Proximal) / Pelvis,Anteroposterior (AP),Europe PMC Open Access Literature,EUROPE_PMC_PMC13552049-PAT01,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+CS_PATIENT_016,Chondrosarcoma,1,Pelvis / Ilium,Anteroposterior (AP),Europe PMC Open Access Literature,EUROPE_PMC_PMC12996726-PAT01,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_001,Ewing's Sarcoma,2,Diaphysis; Femur/knee,AP + Oblique; Cropped Patch,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_002,Ewing's Sarcoma,2,Long bone diaphysis/metaphysis; Tibia/fibula,AP; Multi-angle projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_003,Ewing's Sarcoma,2,Humerus/radius; Long bone diaphysis/metaphysis,Bi-planar (AP + Lat); Multi-angle projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_004,Ewing's Sarcoma,2,Humerus/radius; Long bone diaphysis/metaphysis,Bi-planar (AP + Lat); Multi-angle projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_005,Ewing's Sarcoma,2,Femoral shaft; Long bone diaphysis/metaphysis,AP + Lateral; Multi-angle projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_006,Ewing's Sarcoma,2,Femoral shaft; Long bone diaphysis/metaphysis,AP + Lateral; Multi-angle projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_007,Ewing's Sarcoma,2,Femur/pelvis; Pelvis/ilium,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_008,Ewing's Sarcoma,2,Lower extremity long bone; Tibia,AP; Bi-planar (AP + Lateral),Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_009,Ewing's Sarcoma,2,Long bone; Lower extremity long bone,AP + Oblique; Bi-planar (AP + Lateral),Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_010,Ewing's Sarcoma,2,Long bone,AP + Oblique; Paired projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_011,Ewing's Sarcoma,1,Long bone,Paired projections,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_012,Ewing's Sarcoma,1,Upper extremity/humerus,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_013,Ewing's Sarcoma,1,Long bone diaphysis,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_014,Ewing's Sarcoma,1,Fibula/tibia,AP,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_015,Ewing's Sarcoma,1,Lower extremity,Lateral,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_016,Ewing's Sarcoma,1,Femur/knee,AP + Oblique,Legacy Baseline Hospital Archive,LEGACY_BTXRD_BASELINE,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_017,Ewing's Sarcoma,1,Humerus (Proximal Shaft / Metaphysis),Anteroposterior (AP),Europe PMC Open Access Literature,EUROPE_PMC_PMC13552074-PAT01,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_018,Ewing's Sarcoma,1,Hand / First Metacarpal,Anteroposterior (AP),Europe PMC Open Access Literature,EUROPE_PMC_PMC13136729-PAT01,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True
+EW_PATIENT_019,Ewing's Sarcoma,2,Rib / Thoracic Skeleton; Spine / Cervical Vertebra C5,Anteroposterior (AP); Lateral (LAT),Europe PMC Open Access Literature,EUROPE_PMC_PMC12925086-PAT01; EUROPE_PMC_PMC13374990-PAT01,PATHOLOGY_CONFIRMED,COMPLIANT_ANONYMIZED,VERIFIED_COHORT_MEMBER,True

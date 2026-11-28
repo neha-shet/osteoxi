@@ -1,0 +1,107 @@
+[
+  {
+    "experiment_id": "EXP_36_BASE_S42",
+    "workstream": "A_Baseline",
+    "seed": 42,
+    "architecture": "LinearHeadSequential(1280->3)",
+    "fine_tuning_depth": "Frozen Backbone (1280D Conv GAP)",
+    "class_weights": [
+      0.8,
+      1.0,
+      2.5
+    ],
+    "loss": "CrossEntropy",
+    "metrics": {
+      "accuracy": 0.7475,
+      "balanced_accuracy": 0.7514,
+      "macro_f1": 0.7387,
+      "mal_sens": 0.7778,
+      "mal_to_ben": 7
+    },
+    "status": "COMPLETED"
+  },
+  {
+    "experiment_id": "EXP_36_BASE_S123",
+    "workstream": "A_Baseline",
+    "seed": 123,
+    "architecture": "LinearHeadSequential(1280->3)",
+    "fine_tuning_depth": "Frozen Backbone (1280D Conv GAP)",
+    "class_weights": [
+      0.8,
+      1.0,
+      2.5
+    ],
+    "loss": "CrossEntropy",
+    "metrics": {
+      "accuracy": 0.7435,
+      "balanced_accuracy": 0.7482,
+      "macro_f1": 0.7336,
+      "mal_sens": 0.7778,
+      "mal_to_ben": 7
+    },
+    "status": "COMPLETED"
+  },
+  {
+    "experiment_id": "EXP_36_BASE_S2026",
+    "workstream": "A_Baseline",
+    "seed": 2026,
+    "architecture": "LinearHeadSequential(1280->3)",
+    "fine_tuning_depth": "Frozen Backbone (1280D Conv GAP)",
+    "class_weights": [
+      0.8,
+      1.0,
+      2.5
+    ],
+    "loss": "CrossEntropy",
+    "metrics": {
+      "accuracy": 0.7475,
+      "balanced_accuracy": 0.7456,
+      "macro_f1": 0.7334,
+      "mal_sens": 0.7556,
+      "mal_to_ben": 8
+    },
+    "status": "COMPLETED"
+  },
+  {
+    "experiment_id": "EXP_36_BASE_S3407",
+    "workstream": "A_Baseline",
+    "seed": 3407,
+    "architecture": "LinearHeadSequential(1280->3)",
+    "fine_tuning_depth": "Frozen Backbone (1280D Conv GAP)",
+    "class_weights": [
+      0.8,
+      1.0,
+      2.5
+    ],
+    "loss": "CrossEntropy",
+    "metrics": {
+      "accuracy": 0.7455,
+      "balanced_accuracy": 0.7495,
+      "macro_f1": 0.7369,
+      "mal_sens": 0.7778,
+      "mal_to_ben": 7
+    },
+    "status": "COMPLETED"
+  },
+  {
+    "experiment_id": "EXP_36_BASE_S7777",
+    "workstream": "A_Baseline",
+    "seed": 7777,
+    "architecture": "LinearHeadSequential(1280->3)",
+    "fine_tuning_depth": "Frozen Backbone (1280D Conv GAP)",
+    "class_weights": [
+      0.8,
+      1.0,
+      2.5
+    ],
+    "loss": "CrossEntropy",
+    "metrics": {
+      "accuracy": 0.7376,
+      "balanced_accuracy": 0.7433,
+      "macro_f1": 0.7268,
+      "mal_sens": 0.7778,
+      "mal_to_ben": 7
+    },
+    "status": "COMPLETED"
+  }
+]

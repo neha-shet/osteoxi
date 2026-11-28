@@ -1,0 +1,417 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    7777
+  ],
+  "mean_balanced_accuracy": 0.7475,
+  "std_balanced_accuracy": 0.0062,
+  "mean_macro_f1": 0.7353,
+  "std_macro_f1": 0.0068,
+  "mean_malignant_sensitivity": 0.7733,
+  "std_malignant_sensitivity": 0.0218,
+  "seed_runs": [
+    {
+      "accuracy": 0.7336,
+      "balanced_accuracy": 0.741,
+      "macro_f1": 0.7242,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7835,
+          "recall": 0.7866,
+          "f1": 0.785,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.6888,
+          "recall": 0.6585,
+          "f1": 0.6733,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6604,
+          "recall": 0.7778,
+          "f1": 0.7143,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 8,
+        "malignant_to_benign_rate": 0.1778,
+        "malignant_to_normal_count": 2,
+        "malignant_to_normal_rate": 0.0444,
+        "benign_to_malignant_count": 17,
+        "benign_to_malignant_rate": 0.0829,
+        "benign_to_normal_count": 53,
+        "benign_to_normal_rate": 0.2585,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 53,
+        "normal_to_benign_rate": 0.2095
+      },
+      "ece": 0.0778,
+      "brier_score": 0.3619,
+      "confusion_matrix": [
+        [
+          199,
+          53,
+          1
+        ],
+        [
+          53,
+          135,
+          17
+        ],
+        [
+          2,
+          8,
+          35
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 34,
+          "recall": 0.85
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 1,
+          "recall": 0.3333,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        }
+      },
+      "seed": 42,
+      "checkpoint_path": "outputs\\phase35\\checkpoints\\B2_clean_seed_42.pth",
+      "checkpoint_sha256": "fd61102500d06b3d2100aee53f3948666fc0ed24914a29d4f6693553e387f220"
+    },
+    {
+      "accuracy": 0.7435,
+      "balanced_accuracy": 0.7406,
+      "macro_f1": 0.7416,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8077,
+          "recall": 0.747,
+          "f1": 0.7762,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.6756,
+          "recall": 0.7415,
+          "f1": 0.707,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.75,
+          "recall": 0.7333,
+          "f1": 0.7416,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 10,
+        "malignant_to_benign_rate": 0.2222,
+        "malignant_to_normal_count": 2,
+        "malignant_to_normal_rate": 0.0444,
+        "benign_to_malignant_count": 10,
+        "benign_to_malignant_rate": 0.0488,
+        "benign_to_normal_count": 43,
+        "benign_to_normal_rate": 0.2098,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 63,
+        "normal_to_benign_rate": 0.249
+      },
+      "ece": 0.0651,
+      "brier_score": 0.3593,
+      "confusion_matrix": [
+        [
+          189,
+          63,
+          1
+        ],
+        [
+          43,
+          152,
+          10
+        ],
+        [
+          2,
+          10,
+          33
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 32,
+          "recall": 0.8
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 1,
+          "recall": 0.3333,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        }
+      },
+      "seed": 123,
+      "checkpoint_path": "outputs\\phase35\\checkpoints\\B2_clean_seed_123.pth",
+      "checkpoint_sha256": "919a18b7e38275995171a74faa8f4e7267f6d8060d410059ba9cf3c7811ec686"
+    },
+    {
+      "accuracy": 0.7515,
+      "balanced_accuracy": 0.7553,
+      "macro_f1": 0.7424,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8,
+          "recall": 0.7905,
+          "f1": 0.7952,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.7079,
+          "recall": 0.6976,
+          "f1": 0.7027,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6863,
+          "recall": 0.7778,
+          "f1": 0.7292,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 7,
+        "malignant_to_benign_rate": 0.1556,
+        "malignant_to_normal_count": 3,
+        "malignant_to_normal_rate": 0.0667,
+        "benign_to_malignant_count": 15,
+        "benign_to_malignant_rate": 0.0732,
+        "benign_to_normal_count": 47,
+        "benign_to_normal_rate": 0.2293,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 52,
+        "normal_to_benign_rate": 0.2055
+      },
+      "ece": 0.0813,
+      "brier_score": 0.3603,
+      "confusion_matrix": [
+        [
+          200,
+          52,
+          1
+        ],
+        [
+          47,
+          143,
+          15
+        ],
+        [
+          3,
+          7,
+          35
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 34,
+          "recall": 0.85
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 1,
+          "recall": 0.3333,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        }
+      },
+      "seed": 2026,
+      "checkpoint_path": "outputs\\phase35\\checkpoints\\B2_clean_seed_2026.pth",
+      "checkpoint_sha256": "e88234cb8e07d257bdd0d481b71665ac5342bcd167f780f5ec4c03f5716ce797"
+    },
+    {
+      "accuracy": 0.7455,
+      "balanced_accuracy": 0.754,
+      "macro_f1": 0.7371,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7753,
+          "recall": 0.8182,
+          "f1": 0.7962,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.7213,
+          "recall": 0.6439,
+          "f1": 0.6804,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6792,
+          "recall": 0.8,
+          "f1": 0.7347,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 6,
+        "malignant_to_benign_rate": 0.1333,
+        "malignant_to_normal_count": 3,
+        "malignant_to_normal_rate": 0.0667,
+        "benign_to_malignant_count": 16,
+        "benign_to_malignant_rate": 0.078,
+        "benign_to_normal_count": 57,
+        "benign_to_normal_rate": 0.278,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 45,
+        "normal_to_benign_rate": 0.1779
+      },
+      "ece": 0.0851,
+      "brier_score": 0.3613,
+      "confusion_matrix": [
+        [
+          207,
+          45,
+          1
+        ],
+        [
+          57,
+          132,
+          16
+        ],
+        [
+          3,
+          6,
+          36
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 34,
+          "recall": 0.85
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 2,
+          "recall": 0.6667,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        }
+      },
+      "seed": 3407,
+      "checkpoint_path": "outputs\\phase35\\checkpoints\\B2_clean_seed_3407.pth",
+      "checkpoint_sha256": "d640a807583908afba1af27195090605738cb804f562dfddc92227f4ba41aaa0"
+    },
+    {
+      "accuracy": 0.7376,
+      "balanced_accuracy": 0.7467,
+      "macro_f1": 0.7311,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8025,
+          "recall": 0.7549,
+          "f1": 0.778,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.6808,
+          "recall": 0.7073,
+          "f1": 0.6938,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6731,
+          "recall": 0.7778,
+          "f1": 0.7216,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 7,
+        "malignant_to_benign_rate": 0.1556,
+        "malignant_to_normal_count": 3,
+        "malignant_to_normal_rate": 0.0667,
+        "benign_to_malignant_count": 16,
+        "benign_to_malignant_rate": 0.078,
+        "benign_to_normal_count": 44,
+        "benign_to_normal_rate": 0.2146,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 61,
+        "normal_to_benign_rate": 0.2411
+      },
+      "ece": 0.0795,
+      "brier_score": 0.3652,
+      "confusion_matrix": [
+        [
+          191,
+          61,
+          1
+        ],
+        [
+          44,
+          145,
+          16
+        ],
+        [
+          3,
+          7,
+          35
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 34,
+          "recall": 0.85
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 1,
+          "recall": 0.3333,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0,
+          "caveat": "Subtype-level observations are exploratory due to very small support."
+        }
+      },
+      "seed": 7777,
+      "checkpoint_path": "outputs\\phase35\\checkpoints\\B2_clean_seed_7777.pth",
+      "checkpoint_sha256": "45884f0ab18431850dd7d19397903587116c7c89d0e01302435025719127c523"
+    }
+  ]
+}

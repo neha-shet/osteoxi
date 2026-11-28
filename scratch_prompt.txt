@@ -1,0 +1,2329 @@
+<USER_REQUEST>
+============================================================
+OSTEOXAI — PREMIUM CINEMATIC 3D FRONTEND REDESIGN
+MASTER IMPLEMENTATION PROMPT
+============================================================
+
+You are working on my EXISTING OsteoXAI project.
+
+Your task is to completely redesign/upgrade the FRONTEND/UX into
+a premium, cinematic, interactive 3D medical-AI experience.
+
+IMPORTANT:
+
+This is NOT a request to create another dashboard.
+
+This is NOT a request to create a visual mockup.
+
+This is NOT a request to create a collection of cards.
+
+This is NOT a request to make a college-project-looking UI.
+
+The final result must be a genuinely interactive, high-fidelity
+3D medical visualization experience connected to my REAL
+OsteoXAI backend and existing functionality.
+
+============================================================
+0. NON-NEGOTIABLE PRODUCT VISION
+============================================================
+
+The final website should feel like:
+
+premium cinematic interactive website
++
+high-end Three.js/WebGL experience
++
+professional medical visualization
++
+research-grade explainable AI interface
++
+real OsteoXAI functionality.
+
+The experience should impress:
+
+- HOD
+- professors
+- hackathon judges
+- technical reviewers
+- medical AI researchers
+- frontend engineers.
+
+It must NOT look like:
+
+- Streamlit
+- Bootstrap
+- generic SaaS
+- admin dashboard
+- hospital management system
+- generic AI dashboard
+- college project template
+- card-grid website
+- static 3D demo
+- fake medical application.
+
+============================================================
+1. MOST IMPORTANT DESIGN PRINCIPLE
+============================================================
+
+THE 3D SKELETON IS THE PROTAGONIST.
+
+THE TUMOR/LESION IS THE DISCOVERY.
+
+THE XAI IS THE EXPLANATION.
+
+THE SCROLL IS THE NARRATIVE.
+
+THE CAMERA IS THE STORYTELLER.
+
+THE UI IS CONTEXTUAL.
+
+The website should feel like ONE continuous experience.
+
+Do not make the user navigate through disconnected dashboard
+screens to understand the system.
+
+The camera, anatomy, typography, X-ray imagery, XAI layers,
+controls and contextual information should transition naturally.
+
+============================================================
+2. VERY IMPORTANT — REFERENCE IMAGES ARE FEATURE REFERENCES
+============================================================
+
+I provided reference screenshots showing advanced medical
+visualization websites.
+
+DO NOT COPY THEIR WEBSITE LAYOUT.
+
+DO NOT recreate their:
+
+- sidebar
+- card-grid dashboard
+- page composition
+- navigation structure
+- typography
+- exact visual design
+- fake statistics
+- fake doctor profile
+- fake hospital logos
+- fake patient data
+- fake confidence values.
+
+USE THOSE REFERENCES ONLY TO UNDERSTAND THE FEATURE LEVEL.
+
+Extract useful capabilities such as:
+
+- realistic full-body anatomy
+- 360° skeleton interaction
+- individual bone selection
+- tibia/femur/patella/fibula interaction
+- anatomical labels
+- lesion discovery
+- lesion callouts
+- X-ray mode
+- transparent anatomy
+- cross-section
+- measurements
+- annotation
+- layers
+- contextual controls
+- timeline
+- feature-space visualization
+- similar-case visualization
+- anatomical context.
+
+Then integrate those capabilities into the ORIGINAL
+OsteoXAI cinematic UX defined in this prompt.
+
+The final website must still feel like an immersive
+Motion Sites-quality experience.
+
+============================================================
+3. STUDY DESIGN REFERENCES BEFORE IMPLEMENTATION
+============================================================
+
+Before coding, study the current interaction patterns and
+design language of:
+
+- Motion Sites
+- React Bits
+- Motion
+- Stitch
+- Figma
+- Three.js
+- React Three Fiber
+- GSAP / ScrollTrigger
+- beUI or equivalent premium UI inspiration.
+
+Use them for inspiration, not blind copying.
+
+Study specifically:
+
+- cinematic hero sections
+- scroll-driven storytelling
+- pinned sections
+- camera choreography
+- parallax
+- depth
+- text reveals
+- mask transitions
+- curtain/reveal interactions
+- image transformations
+- magnetic buttons
+- cursor interactions
+- spatial UI
+- interactive galleries
+- animated tabs
+- 3D interactions
+- loading sequences
+- horizontal storytelling
+- section transitions.
+
+Translate those patterns into OsteoXAI.
+
+DO NOT simply copy a template.
+
+============================================================
+4. TOOLCHAIN — USE EACH TOOL FOR THE CORRECT PURPOSE
+============================================================
+
+Use:
+
+MOTION SITES
+→ inspiration for choreography and premium motion language.
+
+STITCH
+→ visual exploration and layout experimentation.
+
+FIGMA
+→ design system / tokens / component source of truth.
+
+REACT BITS
+→ selectively use useful animated components.
+
+MOTION / FRAMER MOTION
+→ UI transitions, tabs, buttons, microinteractions,
+layout transitions and interaction states.
+
+GSAP + SCROLLTRIGGER
+→ major cinematic scroll timeline,
+camera choreography and 3D/DOM synchronization.
+
+THREE.JS / REACT THREE FIBER
+→ actual 3D anatomy, camera, lighting, raycasting,
+materials, clipping, labels, particles and spatial interaction.
+
+DO NOT use one library for everything.
+
+Use the right tool for the right problem.
+
+============================================================
+5. FIRST STEP — INSPECT BEFORE MODIFYING
+============================================================
+
+DO NOT immediately rewrite the frontend.
+
+First inspect the complete repository.
+
+Understand:
+
+- frontend
+- backend
+- routes
+- APIs
+- existing components
+- existing assets
+- existing image viewer
+- upload flow
+- inference
+- EfficientNet-B0
+- ensemble inference
+- Grad-CAM implementation
+- LIME implementation
+- KernelSHAP-style implementation
+- model-info endpoint
+- health endpoint
+- existing research presets
+- existing styles
+- existing JS/React architecture
+- current deployment assumptions.
+
+Identify:
+
+1. what can be reused,
+2. what should be redesigned,
+3. what should remain untouched,
+4. what APIs already exist,
+5. what functionality is missing.
+
+DO NOT rewrite working ML/backend logic simply because the UI
+is being redesigned.
+
+============================================================
+6. PROTECT THE EXISTING RESEARCH SYSTEM
+============================================================
+
+CRITICAL.
+
+The frontend redesign must NOT modify or break the ML pipeline.
+
+Preserve:
+
+- EfficientNet-B0
+- 5-class investigational system
+- 25-checkpoint ensemble
+- patient-level development split
+- existing real predictions
+- real probabilities
+- existing XAI implementations
+- existing image preprocessing
+- existing API behavior.
+
+The production 3-class system must remain isolated.
+
+DO NOT introduce references from:
+
+investigational_5class
+
+into the production 3-class inference path.
+
+Do not modify:
+
+- sealed test set
+- locked test files
+- production weights
+- production inference
+- production server
+- production classifier.
+
+The redesign is a PRESENTATION/UX upgrade, not a research
+pipeline rewrite.
+
+============================================================
+7. CURRENT SCIENTIFICALLY VALIDATED XAI TERMINOLOGY
+============================================================
+
+IMPORTANT.
+
+The current validated system has:
+
+- Standard Grad-CAM
+- Image LIME
+- sampled KernelSHAP-style superpixel attribution.
+
+Do NOT falsely label Standard Grad-CAM as Grad-CAM++.
+
+Do NOT display:
+
+GRAD-CAM++
+
+unless a genuine Grad-CAM++ implementation has been
+implemented and validated.
+
+Therefore the current UI should use:
+
+ORIGINAL
+STANDARD GRAD-CAM
+IMAGE LIME
+KERNELSHAP-STYLE
+COMBINED EVIDENCE
+
+If genuine Grad-CAM++ is later implemented and validated,
+it can be added as a separate stage.
+
+============================================================
+8. FINAL VISUAL IDENTITY
+============================================================
+
+The website color direction is LOCKED.
+
+Primary identity:
+
+BLACK
++
+WHITE
++
+RED
++
+restrained ELECTRIC BLUE.
+
+The visual reference direction is closer to premium
+black-and-white Motion Sites aesthetics.
+
+DO NOT make the entire website blue.
+
+DO NOT make it neon cyberpunk.
+
+DO NOT use glowing blue cards everywhere.
+
+The page should primarily read as:
+
+BLACK + WHITE
+
+with:
+
+BLUE = technology / interaction
+
+RED = lesion / diagnostic emphasis
+
+ORANGE/YELLOW = heatmap/XAI evidence.
+
+============================================================
+9. COLOR SYSTEM
+============================================================
+
+Use these design tokens as the starting system:
+
+--black:
+#050505
+
+--black-deep:
+#000000
+
+--surface:
+#0D0D0D
+
+--surface-secondary:
+#141414
+
+--glass:
+rgba(12,12,12,0.72)
+
+--white:
+#FFFFFF
+
+--bone:
+#DCE7EA
+
+--bone-highlight:
+#F7FCFF
+
+--gray:
+#B8B8B8
+
+--muted:
+#777777
+
+--blue:
+#168BFF
+
+--blue-bright:
+#38BDF8
+
+--red:
+#FF3B30
+
+--red-bright:
+#FF4D4D
+
+--orange:
+#FF8A32
+
+--yellow:
+#FFD84A
+
+--xai-purple:
+#8B5CF6
+
+--xai-violet:
+#C084FC
+
+--xai-cyan:
+#22D3EE
+
+--success:
+#5EE7B7
+
+--warning:
+#FBBF24
+
+--error:
+#FF4D5A
+
+Color hierarchy:
+
+~65-70% black/charcoal
+
+~20-25% white/grey/anatomical colors
+
+~5-8% red
+
+~2-5% blue
+
+Yellow/orange mainly for heatmaps.
+
+IMPORTANT:
+
+Red must become stronger around the lesion.
+
+Blue should remain secondary.
+
+============================================================
+10. BACKGROUND
+============================================================
+
+The main background should be almost black.
+
+Do NOT use a permanently blue background.
+
+Use:
+
+#000000
+#050505
+#0D0D0D
+
+with extremely subtle:
+
+- atmospheric fog
+- volumetric light
+- particles
+- depth
+- gradients
+- soft blue rim light.
+
+The environment should feel like a dark medical visualization
+laboratory.
+
+NOT a gaming environment.
+
+NOT a cyberpunk city.
+
+============================================================
+11. HERO — CINEMATIC OPENING
+============================================================
+
+The website must NOT start as a dashboard.
+
+Opening viewport:
+
+full-screen cinematic 3D environment.
+
+A realistic human skeleton slowly emerges from darkness.
+
+Minimal typography.
+
+Show:
+
+OSTEOXAI
+
+EXPLAINABLE AI
+FOR BONE CANCER IMAGING
+
+Supporting text:
+
+Explore anatomy.
+Investigate lesions.
+Understand the model.
+
+Then:
+
+SCROLL TO EXPLORE
+
+The skeleton should occupy a major portion of the screen.
+
+The user should immediately understand:
+
+"This is an interactive anatomical visualization."
+
+============================================================
+12. REALISTIC SKELETON — NON-NEGOTIABLE
+============================================================
+
+DO NOT create the skeleton from:
+
+- cylinders
+- spheres
+- primitive geometry
+- CSS
+- SVG stick figures
+- cartoon bones
+- low-poly placeholder shapes
+- procedural toy geometry.
+
+The final hero must use a REAL high-quality anatomical
+GLB/GLTF model.
+
+If an appropriate model already exists in the project:
+
+reuse it.
+
+If not:
+
+find an appropriately licensed high-quality anatomical
+skeleton asset.
+
+Document the asset source/license.
+
+DO NOT silently use an asset with unclear licensing.
+
+The skeleton must have realistic anatomical detail.
+
+At minimum:
+
+- skull
+- cervical spine
+- thoracic spine
+- lumbar spine
+- vertebrae
+- rib cage
+- sternum
+- clavicles
+- scapulae
+- humerus
+- radius
+- ulna
+- hands
+- pelvis
+- femur
+- patella
+- tibia
+- fibula
+- feet.
+
+Where possible, bones should be individually selectable.
+
+The right proximal tibia/knee must be separately addressable.
+
+============================================================
+13. SKELETON MATERIAL QUALITY
+============================================================
+
+The skeleton must NOT be a simple blue glowing mesh.
+
+Use realistic medical visualization materials.
+
+Bone:
+
+- ivory/white
+- subtle cool tone
+- realistic roughness
+- controlled translucency
+- subtle depth
+- soft edge illumination.
+
+Lighting:
+
+- cinematic key light
+- subtle rim light
+- controlled fill
+- volumetric atmosphere.
+
+Avoid excessive bloom.
+
+The skeleton should look like a premium medical visualization.
+
+============================================================
+14. 3D MODES
+============================================================
+
+Support:
+
+ANATOMICAL
+XRAY
+TRANSPARENT
+CROSS SECTION.
+
+Mode transitions must be animated.
+
+DO NOT instantly replace the model.
+
+Example:
+
+ANATOMICAL
+→ material transition
+→ opacity transition
+→ internal structures emerge
+→ XRAY.
+
+TRANSPARENT:
+
+bones become translucent.
+
+XRAY:
+
+internal anatomical structures become more visible.
+
+============================================================
+15. 360° INTERACTION
+============================================================
+
+The skeleton must actually support:
+
+- drag rotation
+- touch rotation
+- zoom
+- pinch
+- pan where appropriate
+- reset
+- optional auto-rotate.
+
+Use proper camera controls.
+
+Do not fake rotation with a static image.
+
+============================================================
+16. ANATOMY EXPLORATION
+============================================================
+
+As the user scrolls:
+
+FULL BODY
+↓
+ANATOMY
+↓
+LOWER LIMB
+↓
+RIGHT KNEE
+↓
+PROXIMAL TIBIA.
+
+Camera movement should be smooth and cinematic.
+
+Other anatomy gradually becomes less prominent.
+
+Spatial labels appear:
+
+FEMUR
+PATELLA
+TIBIA
+FIBULA.
+
+Labels should be connected with animated lines.
+
+Use actual 3D positions.
+
+Labels must track the anatomy during camera movement.
+
+============================================================
+17. CINEMATIC REVEAL FEATURE
+============================================================
+
+Include the reveal/curtain interaction inspired by the supplied
+Motion Sites-style reference.
+
+IMPORTANT:
+
+Do not make it a random decorative animation.
+
+Use it as part of the opening anatomy reveal.
+
+Sequence:
+
+1. Skeleton is partially concealed.
+2. Two dark panels/visual layers surround the skeleton.
+3. Scroll or interaction begins.
+4. Panels smoothly separate.
+5. Skeleton is revealed.
+6. Camera begins the anatomy journey.
+
+Use:
+
+- masks
+- clip-path
+- depth
+- easing
+- subtle blur
+- camera movement.
+
+It must feel cinematic.
+
+============================================================
+18. LESION DISCOVERY
+============================================================
+
+The lesion should NOT be visible immediately as a giant red
+object.
+
+It should be DISCOVERED.
+
+Sequence:
+
+FULL BODY
+↓
+LOWER LIMB
+↓
+KNEE
+↓
+TIBIA
+↓
+subtle attention
+↓
+lesion begins appearing
+↓
+red/orange/yellow activity
+↓
+DETECTED LESION.
+
+Use:
+
+red
+orange
+yellow
+
+with controlled volumetric glow.
+
+Do NOT make the entire skeleton red.
+
+============================================================
+19. LESION MUST BE A REAL INTERACTIVE 3D OBJECT
+============================================================
+
+Use R3F/Three.js raycasting or pointer events.
+
+On hover:
+
+- cursor changes
+- subtle glow
+- lesion outline
+- spatial label appears
+- ANALYZE LESION.
+
+On click:
+
+DO NOT open a boring modal.
+
+Instead:
+
+1. camera smoothly moves toward knee;
+2. surrounding bones fade;
+3. tibia becomes semi-transparent;
+4. lesion becomes dominant;
+5. spatial labels materialize;
+6. contextual UI appears;
+7. enter LESION ANALYSIS mode.
+
+This must be one of the signature moments of the website.
+
+============================================================
+20. LESION ANALYSIS MODE
+============================================================
+
+Create an immersive 3D analysis state.
+
+Center:
+
+proximal tibia / knee.
+
+Lesion:
+
+high-fidelity volumetric visualization.
+
+Possible visual layers:
+
+- irregular surface
+- emissive boundary
+- subtle internal particles
+- wireframe boundary
+- XAI heat
+- contour
+- clipping.
+
+DO NOT use a simple red sphere.
+
+Around the lesion, reveal contextual information:
+
+LOCATION
+SIZE
+SHAPE
+MARGIN
+DENSITY
+CORTICAL INVOLVEMENT
+PATTERN.
+
+ONLY display real values.
+
+If backend does not provide a value:
+
+NOT AVAILABLE
+
+If it is intentionally illustrative:
+
+DEMO / SAMPLE
+
+Never invent medical measurements.
+
+============================================================
+21. CONTEXTUAL SPATIAL UI
+============================================================
+
+Do NOT permanently display a giant dashboard.
+
+The interface should materialize around the anatomy when needed.
+
+Example:
+
+                 FEMUR
+                   |
+                   |
+                PATELLA
+                   |
+             DETECTED LESION
+                /   |   \
+               /    |    \
+          LOCATION SIZE MARGIN
+                   |
+                 TIBIA
+
+Use:
+
+- floating labels
+- thin connection lines
+- glass panels
+- spatial annotations
+- contextual controls.
+
+The UI should feel embedded in the 3D scene.
+
+============================================================
+22. 3D CONTROLS
+============================================================
+
+Provide elegant contextual controls:
+
+ROTATE
+ZOOM
+RESET
+ISOLATE BONE
+TRANSPARENT
+XRAY
+CROSS SECTION
+MEASURE
+ANNOTATE
+LAYERS
+
+Optional:
+
+AUTO ROTATE
+HEATMAP MODE.
+
+Do not keep a huge toolbar permanently visible.
+
+Controls should appear contextually.
+
+============================================================
+23. CROSS SECTION
+============================================================
+
+Implement actual Three.js clipping/slicing.
+
+Support:
+
+AXIAL
+CORONAL
+SAGITTAL.
+
+The slicing plane must visibly move through the anatomy.
+
+Do NOT fake this by instantly swapping screenshots.
+
+Show:
+
+SLICE POSITION
+SLICE INDEX
+
+and actual measurement only if supported.
+
+If imaging slice data is available, synchronize it.
+
+============================================================
+24. MEASUREMENT
+============================================================
+
+Implement two-point interaction.
+
+User selects:
+
+POINT A
+POINT B
+
+A line animates between them.
+
+Display:
+
+MEASUREMENT
+XX.X mm
+
+ONLY if actual calibration/data exists.
+
+Otherwise:
+
+DEMO MEASUREMENT
+
+Do not fabricate clinical measurements.
+
+============================================================
+25. ANNOTATION
+============================================================
+
+Allow the user to place spatial annotations.
+
+Example:
+
+ANNOTATION
+
+→ label attached to 3D position.
+
+Support:
+
+- create
+- move
+- remove
+- reset.
+
+Use elegant spatial markers.
+
+============================================================
+26. LAYERS
+============================================================
+
+Allow contextual visibility controls for available anatomical
+layers.
+
+Potential layers:
+
+BONE
+LESION
+LABELS
+XAI
+OTHER AVAILABLE STRUCTURES.
+
+Do not claim structures exist if they are not in the model.
+
+============================================================
+27. XAI MUST BE A VISUAL STORY
+============================================================
+
+DO NOT make:
+
+[GRAD-CAM CARD]
+[LIME CARD]
+[SHAP CARD]
+
+Instead create a visual transformation.
+
+Sequence:
+
+ORIGINAL
+↓
+STANDARD GRAD-CAM
+↓
+IMAGE LIME
+↓
+KERNELSHAP-STYLE
+↓
+COMBINED EVIDENCE.
+
+ORIGINAL:
+
+clean image.
+
+STANDARD GRAD-CAM:
+
+heatmap gradually emerges.
+
+IMAGE LIME:
+
+superpixel evidence appears.
+
+KERNELSHAP-STYLE:
+
+feature contribution visualization appears.
+
+COMBINED:
+
+available evidence layers converge.
+
+The user should understand:
+
+WHAT THE MODEL SAW
+
+WHERE THE MODEL LOOKED
+
+WHAT LOCAL REGIONS CONTRIBUTED
+
+HOW THE EXPLANATION METHODS RELATE.
+
+============================================================
+28. XAI UI
+============================================================
+
+Use:
+
+EXPLAINABLE AI
+
+[ ORIGINAL ]
+[ STANDARD GRAD-CAM ]
+[ IMAGE LIME ]
+[ KERNELSHAP-STYLE ]
+[ COMBINED EVIDENCE ]
+
+Animate the active indicator.
+
+Use Motion/React Bits selectively.
+
+Do not animate unnecessarily.
+
+============================================================
+29. MEDICAL IMAGE VIEWER
+============================================================
+
+Use the REAL uploaded radiograph.
+
+Support:
+
+- zoom
+- pan
+- fit
+- invert
+- brightness
+- contrast
+- overlay opacity
+- split view
+- wipe comparison
+- synchronized views.
+
+Views:
+
+Original
+Standard Grad-CAM
+Image LIME
+KernelSHAP-style
+Combined.
+
+Use REAL backend outputs.
+
+Never fake XAI.
+
+============================================================
+30. REAL BACKEND INTEGRATION
+============================================================
+
+Connect the frontend to the existing investigational API.
+
+Expected routes include:
+
+GET
+/investigational/5class/health
+
+GET
+/investigational/5class/model-info
+
+POST
+/investigational/5class/predict
+
+POST
+/investigational/5class/explain
+
+Use the project's actual API contract after inspecting it.
+
+Do NOT invent a new API contract if the existing one works.
+
+Handle:
+
+loading
+success
+errors
+timeouts
+invalid images
+backend unavailable.
+
+Create polished failure states.
+
+============================================================
+31. AI ANALYSIS
+============================================================
+
+Show actual project outputs.
+
+Use terminology:
+
+AI-ASSISTED ANALYSIS
+
+MODEL PREDICTION
+
+MODEL CONFIDENCE
+
+CLASS PROBABILITIES
+
+Current five classes:
+
+NORMAL
+BENIGN
+OSTEOSARCOMA
+EWING
+CHONDROSARCOMA.
+
+Do not imply clinical validation.
+
+Do not display fake confidence.
+
+Do not display fake diagnostic claims.
+
+============================================================
+32. MALIGNANT RISK
+============================================================
+
+If the existing backend provides malignant aggregation,
+display it only as a secondary research aggregation.
+
+Use clear terminology such as:
+
+RESEARCH MALIGNANCY AGGREGATION
+
+or equivalent scientifically appropriate wording.
+
+Do not make it look like a clinical diagnosis.
+
+============================================================
+33. CASE TIMELINE
+============================================================
+
+Create a cinematic timeline.
+
+Not a spreadsheet.
+
+Example:
+
+VISIT 01
+↓
+VISIT 02
+↓
+VISIT 03.
+
+Allow scrubbing.
+
+If real historical information exists:
+
+show:
+
+- image
+- measurement
+- lesion change
+- model output
+- XAI output.
+
+If unavailable:
+
+DEMO TIMELINE
+
+Do not fabricate patient history.
+
+============================================================
+34. LESION FEATURE SIGNATURE
+============================================================
+
+Create:
+
+LESION FEATURE SIGNATURE
+
+IMPORTANT:
+
+This does NOT mean biological DNA.
+
+It means visual/model feature representation.
+
+Possible visualization:
+
+- radial structure
+- particles
+- vectors
+- point cloud
+- animated relationships.
+
+Only use real feature values if they exist.
+
+Otherwise:
+
+DEMO / SAMPLE
+
+============================================================
+35. SIMILAR CASE SPACE
+============================================================
+
+Create a spatial constellation visualization.
+
+Current case:
+
+CENTER.
+
+Other cases:
+
+surrounding points.
+
+Support:
+
+- rotate
+- zoom
+- select
+- focus.
+
+Only use actual similarity data if available.
+
+Otherwise:
+
+DEMO / SAMPLE
+
+Never imply patient similarity when the backend does not
+actually calculate it.
+
+============================================================
+36. ANATOMICAL CONTEXT
+============================================================
+
+When lesion is selected, show relationships such as:
+
+LESION
+│
+├── PROXIMAL TIBIA
+├── KNEE JOINT
+├── CORTEX
+└── AVAILABLE SURROUNDING STRUCTURES.
+
+Use animated spatial callout lines.
+
+============================================================
+37. SCROLL STORY
+============================================================
+
+The primary scroll sequence should be:
+
+FULL BODY
+↓
+ANATOMY
+↓
+LOWER LIMB
+↓
+RIGHT KNEE
+↓
+PROXIMAL TIBIA
+↓
+LESION
+↓
+LESION ANALYSIS
+↓
+ORIGINAL X-RAY
+↓
+STANDARD GRAD-CAM
+↓
+IMAGE LIME
+↓
+KERNELSHAP-STYLE
+↓
+COMBINED EVIDENCE
+↓
+3D LESION
+↓
+CROSS SECTION
+↓
+MEASUREMENTS
+↓
+CASE TIMELINE
+↓
+LESION FEATURE SIGNATURE
+↓
+SIMILAR CASE SPACE
+↓
+AI-ASSISTED SUMMARY.
+
+Use GSAP + ScrollTrigger for the major sequence.
+
+Use pinned sections where useful.
+
+Do NOT implement dozens of independent scroll listeners.
+
+============================================================
+38. CAMERA CHOREOGRAPHY
+============================================================
+
+Camera movement should feel like a cinematic medical camera.
+
+Examples:
+
+FULL BODY
+→ slow reveal
+
+LOWER LIMB
+→ dolly downward
+
+KNEE
+→ controlled zoom
+
+TIBIA
+→ slight orbit
+
+LESION
+→ precision dolly
+
+ANALYSIS
+→ stable inspection camera.
+
+Use:
+
+- smooth interpolation
+- easing
+- subtle parallax
+- depth.
+
+Avoid motion sickness.
+
+Respect reduced-motion settings.
+
+============================================================
+39. TYPOGRAPHY
+============================================================
+
+Use premium cinematic typography.
+
+Primary:
+
+white.
+
+Large hero typography.
+
+Use:
+
+- word reveal
+- line reveal
+- mask transitions
+- blur-to-sharp
+- stagger
+- subtle depth.
+
+Do not simply fade every heading.
+
+Typography should feel editorial and cinematic.
+
+============================================================
+40. CURSOR
+============================================================
+
+Desktop:
+
+custom minimal cursor.
+
+When hovering:
+
+ANATOMY
+→ subtle interactive state.
+
+LESION
+→ ANALYZE LESION.
+
+BUTTON
+→ subtle magnetic response.
+
+Keep it elegant.
+
+Do not make a giant gaming cursor.
+
+On mobile:
+
+disable custom cursor.
+
+============================================================
+41. NAVIGATION
+============================================================
+
+Minimal navigation.
+
+Use:
+
+OSTEOXAI
+
+EXPLORE
+
+ANALYSIS
+
+XAI
+
+IMAGING
+
+Status:
+
+● AI SYSTEM READY
+
+Navigation should remain minimal.
+
+Do NOT copy the reference dashboard navigation.
+
+============================================================
+42. LOADING SEQUENCE
+============================================================
+
+Create cinematic loader.
+
+Example:
+
+INITIALIZING OSTEOXAI
+
+LOADING ANATOMICAL MODEL
+
+LOADING AI VISUALIZATION
+
+INITIALIZING XAI
+
+Then:
+
+REVEAL SKELETON.
+
+No generic spinner.
+
+Use:
+
+- typography
+- progress line
+- subtle particles
+- anatomical silhouette
+- mask/reveal.
+
+If GLB loading fails:
+
+show a polished error state and retry option.
+
+Do not silently substitute a primitive skeleton.
+
+============================================================
+43. NO DUMMY UI
+============================================================
+
+CRITICAL.
+
+Every visible major feature must either:
+
+A) actually work,
+
+B) connect to the real backend,
+
+C) be a real interaction framework awaiting an actual asset/data
+source and clearly indicate NOT AVAILABLE,
+
+or
+
+D) not be shown.
+
+Do NOT create beautiful fake buttons that do nothing.
+
+Do NOT create fake model confidence.
+
+Do NOT create fake measurements.
+
+Do NOT create fake patient timelines.
+
+Do NOT create fake similarity scores.
+
+Do NOT create fake clinical claims.
+
+Do NOT create fake hospital logos.
+
+Do NOT create fake research statistics.
+
+============================================================
+44. DATA INTEGRITY
+============================================================
+
+NEVER fabricate:
+
+- diagnosis
+- confidence
+- lesion dimensions
+- patient information
+- medical history
+- progression
+- similarity score
+- measurements
+- clinical outcomes
+- hospital affiliations.
+
+If data exists:
+
+show it.
+
+If data does not exist:
+
+NOT AVAILABLE
+
+or:
+
+DEMO / SAMPLE.
+
+Make the distinction visually obvious.
+
+============================================================
+45. RESPONSIVE DESIGN
+============================================================
+
+Desktop:
+
+full cinematic 3D.
+
+Tablet:
+
+reframed 3D.
+
+Mobile:
+
+still 3D.
+
+Do NOT simply shrink desktop.
+
+On mobile:
+
+- simplify HUD
+- convert contextual panels to bottom sheets
+- reduce particles
+- reduce postprocessing
+- reduce shadows
+- lower DPR
+- simplify effects
+- preserve skeleton interaction
+- preserve lesion interaction
+- preserve XAI.
+
+Touch:
+
+- drag rotate
+- pinch zoom
+- tap anatomy
+- tap lesion
+- swipe sheets.
+
+============================================================
+46. ACCESSIBILITY
+============================================================
+
+Support:
+
+- keyboard navigation
+- focus states
+- ARIA labels
+- semantic buttons
+- visible focus
+- reduced motion.
+
+If:
+
+prefers-reduced-motion
+
+is enabled:
+
+reduce:
+
+- camera movement
+- particle movement
+- transitions
+- parallax
+- continuous animation.
+
+Do not remove important information.
+
+============================================================
+47. PERFORMANCE
+============================================================
+
+This is a WebGL-heavy experience.
+
+Optimize:
+
+GLB
+textures
+draw calls
+materials
+particles
+DPR
+shadows
+postprocessing
+DOM overlays.
+
+Use where appropriate:
+
+- DRACO
+- lazy loading
+- preload critical assets
+- LOD
+- frustum culling
+- proper disposal
+- texture compression
+- adaptive quality
+- mobile quality presets.
+
+Do not create memory leaks.
+
+Dispose:
+
+- geometries
+- materials
+- textures
+- render targets
+- event listeners.
+
+Avoid unnecessary React rerenders.
+
+Keep DOM overlays synchronized efficiently.
+
+============================================================
+48. DESIGN SYSTEM
+============================================================
+
+Before implementing the entire experience, establish tokens for:
+
+- colors
+- typography
+- spacing
+- radius
+- shadows
+- borders
+- blur
+- motion durations
+- easing
+- z-index
+- responsive breakpoints.
+
+Create reusable components.
+
+Potential component system:
+
+CinematicLoader
+HeroScene
+AnatomyModel
+AnatomyLabel
+SpatialCallout
+LesionMarker
+LesionAnalysis
+ContextualHUD
+ModeSwitcher
+XAIViewer
+ImageViewer
+MeasurementTool
+CrossSectionTool
+Timeline
+FeatureSignature
+SimilaritySpace
+AISummary
+BottomSheet
+Navigation
+Cursor
+StatusIndicator.
+
+Do not create unnecessary abstraction.
+
+============================================================
+49. UI MATERIAL LANGUAGE
+============================================================
+
+UI should feel like:
+
+dark glass
++
+thin borders
++
+white typography
++
+restrained blue interaction
++
+red diagnostic emphasis.
+
+Example glass:
+
+background:
+rgba(12,12,12,.72)
+
+border:
+rgba(255,255,255,.10)
+
+active:
+rgba(22,139,255,.50)
+
+diagnostic:
+rgba(255,59,48,.55)
+
+Avoid thick cards.
+
+Avoid excessive rounded rectangles.
+
+Avoid generic SaaS shadows.
+
+============================================================
+50. MOTION HIERARCHY
+============================================================
+
+PRIMARY MOTION:
+
+3D camera
+anatomy
+lesion.
+
+SECONDARY:
+
+typography
+imagery
+XAI transitions.
+
+TERTIARY:
+
+buttons
+tabs
+microinteractions.
+
+Do NOT animate everything equally.
+
+The skeleton/camera must always remain the visual priority.
+
+============================================================
+51. FEATURE REFERENCES → FUNCTIONAL IMPLEMENTATION
+============================================================
+
+Implement useful reference capabilities:
+
+360° anatomy
+bone selection
+anatomical labels
+lesion discovery
+lesion focus
+X-ray
+transparent anatomy
+cross-section
+measurement
+annotation
+layers
+timeline
+feature signature
+similarity space
+XAI
+image comparison.
+
+But all must be integrated into the cinematic journey.
+
+Do NOT convert them into a dashboard.
+
+============================================================
+52. IMAGE UPLOAD
+============================================================
+
+Existing image upload must remain functional.
+
+Support:
+
+- drag/drop
+- file picker
+- existing sample cases
+- actual image preview.
+
+After upload:
+
+the cinematic interface should transition into analysis mode.
+
+Do not redirect the user to an ugly form page.
+
+============================================================
+53. EXISTING SAMPLE CASES
+============================================================
+
+Preserve the existing research sample workflow.
+
+Samples should be presented as:
+
+RESEARCH CASES
+
+rather than fake patient profiles.
+
+Selecting a case should:
+
+- load actual image
+- call actual backend
+- populate actual model result
+- populate actual XAI
+- update visualization.
+
+============================================================
+54. FAILURE STATES
+============================================================
+
+Design premium failure states.
+
+Examples:
+
+BACKEND OFFLINE
+
+AI MODEL UNAVAILABLE
+
+INVALID RADIOGRAPH
+
+ANATOMICAL MODEL FAILED TO LOAD
+
+XAI UNAVAILABLE
+
+NO MEASUREMENT DATA
+
+NO HISTORICAL DATA
+
+Do not show a generic browser error.
+
+Provide:
+
+status
+reason
+retry
+fallback where scientifically safe.
+
+============================================================
+55. TESTING
+============================================================
+
+Test all of:
+
+INITIAL LOAD
+LOADING SEQUENCE
+GLB LOAD
+SKELETON
+SCROLL
+CAMERA
+ANATOMY LABELS
+360 ROTATION
+ZOOM
+PAN
+RESET
+BONE SELECTION
+BONE ISOLATION
+TRANSPARENCY
+XRAY
+CROSS SECTION
+MEASUREMENT
+ANNOTATION
+LAYERS
+LESION HOVER
+LESION CLICK
+LESION TRANSITION
+IMAGE UPLOAD
+PREDICTION
+CLASS PROBABILITIES
+STANDARD GRAD-CAM
+IMAGE LIME
+KERNELSHAP-STYLE
+COMBINED
+TIMELINE
+FEATURE SIGNATURE
+SIMILARITY SPACE
+RESPONSIVE
+MOBILE
+TOUCH
+API FAILURE
+GLB FAILURE
+REFRESH
+REDUCED MOTION.
+
+Fix:
+
+TypeScript errors
+JavaScript errors
+React errors
+console errors
+WebGL errors
+layout overflow
+memory leaks
+event listener leaks
+performance issues.
+
+Do not declare completion while obvious errors remain.
+
+============================================================
+56. BROWSER QA
+============================================================
+
+Test at minimum:
+
+1920 × 1080
+1440 × 900
+1366 × 768
+1024 × 768
+768 × 1024
+412 × 915
+390 × 844.
+
+Check:
+
+- no horizontal overflow
+- no clipped HUD
+- no broken labels
+- no overlapping controls
+- no inaccessible buttons
+- no mobile overflow
+- no console errors.
+
+============================================================
+57. QUALITY BAR
+============================================================
+
+After implementation, inspect the website as:
+
+A HOD
+A professor
+A hackathon judge
+A medical AI researcher
+A frontend engineer.
+
+Ask:
+
+"Does this look like a normal college project?"
+
+If YES:
+
+REDESIGN.
+
+"Does this look like a generic AI dashboard?"
+
+If YES:
+
+REDESIGN.
+
+"Does the skeleton look like a real anatomical model?"
+
+If NO:
+
+FIX THE ASSET.
+
+"Does the skeleton have enough anatomical detail?"
+
+If NO:
+
+FIX THE ASSET/MATERIALS.
+
+"Does the skeleton feel like the protagonist?"
+
+If NO:
+
+REDESIGN THE COMPOSITION.
+
+"Does scrolling feel like controlling a cinematic experience?"
+
+If NO:
+
+REDESIGN THE SCROLLTIMELINE.
+
+"Can I discover the lesion naturally?"
+
+If NO:
+
+REDESIGN THE DISCOVERY SEQUENCE.
+
+"Can I actually click the lesion?"
+
+If NO:
+
+FIX RAYCASTING.
+
+"Does the lesion look integrated into the bone?"
+
+If NO:
+
+REDESIGN THE LESION VISUALIZATION.
+
+"Does XAI feel like an explanation rather than cards?"
+
+If NO:
+
+REDESIGN THE XAI TRANSITION.
+
+"Does the UI feel contextual rather than dashboard-like?"
+
+If NO:
+
+REMOVE PANELS AND MOVE INFORMATION INTO SPATIAL HUD.
+
+"Does every major control actually work?"
+
+If NO:
+
+IMPLEMENT IT OR REMOVE IT.
+
+============================================================
+58. FINAL DESIGN TEST
+============================================================
+
+The final product should communicate this story without
+requiring explanation:
+
+OPEN:
+
+BLACK VOID
+
+↓
+
+SKELETON EMERGES
+
+↓
+
+OSTEOXAI
+
+↓
+
+EXPLORE ANATOMY
+
+↓
+
+CAMERA DESCENDS
+
+↓
+
+KNEE
+
+↓
+
+TIBIA
+
+↓
+
+SUBTLE RED SIGNAL
+
+↓
+
+LESION DISCOVERED
+
+↓
+
+CLICK
+
+↓
+
+CAMERA ENTERS LESION
+
+↓
+
+ANATOMICAL ANALYSIS
+
+↓
+
+X-RAY
+
+↓
+
+STANDARD GRAD-CAM
+
+↓
+
+IMAGE LIME
+
+↓
+
+KERNELSHAP-STYLE
+
+↓
+
+COMBINED EVIDENCE
+
+↓
+
+3D LESION
+
+↓
+
+CROSS SECTION
+
+↓
+
+MEASUREMENT
+
+↓
+
+FEATURE SIGNATURE
+
+↓
+
+SIMILARITY SPACE
+
+↓
+
+AI-ASSISTED SUMMARY.
+
+The website should feel like one continuous cinematic
+investigation.
+
+============================================================
+59. IMPORTANT — DO NOT STOP AT A MOCKUP
+============================================================
+
+Do NOT finish by creating:
+
+- screenshots
+- static HTML mockups
+- fake cards
+- placeholder skeleton
+- dummy buttons.
+
+The final implementation must be a REAL interactive frontend.
+
+Use the actual project assets and backend.
+
+If something cannot be implemented because the required
+backend/data/asset genuinely does not exist:
+
+1. do not fabricate it;
+2. clearly mark it NOT AVAILABLE;
+3. keep the architecture ready for future integration;
+4. explain exactly what is missing.
+
+============================================================
+60. IMPLEMENTATION PHASES
+============================================================
+
+PHASE 1
+Repository inspection.
+
+PHASE 2
+Reference/design research.
+
+PHASE 3
+Design tokens and architecture.
+
+PHASE 4
+High-quality anatomical GLB/GLTF integration.
+
+PHASE 5
+Cinematic hero and reveal.
+
+PHASE 6
+3D camera choreography.
+
+PHASE 7
+Anatomy interaction.
+
+PHASE 8
+Real lesion interaction.
+
+PHASE 9
+Lesion analysis environment.
+
+PHASE 10
+Medical image viewer.
+
+PHASE 11
+Real XAI integration.
+
+PHASE 12
+Cross-section / measurement / annotation / layers.
+
+PHASE 13
+Timeline / feature signature / similarity space.
+
+PHASE 14
+AI-assisted summary.
+
+PHASE 15
+Responsive/mobile.
+
+PHASE 16
+Performance optimization.
+
+PHASE 17
+Accessibility.
+
+PHASE 18
+Full browser QA.
+
+PHASE 19
+Final visual quality review.
+
+Do not skip phases just to finish quickly.
+
+============================================================
+61. FINAL OUTPUT FROM YOU
+============================================================
+
+After implementation, provide:
+
+1. What you changed.
+2. Frontend architecture.
+3. 3D asset used and license/source.
+4. Major interactions implemented.
+5. Backend endpoints connected.
+6. XAI methods connected.
+7. Features that are fully functional.
+8. Features marked NOT AVAILABLE because real data is absent.
+9. Performance optimizations.
+10. Responsive testing results.
+11. Console/runtime/WebGL error status.
+12. Any remaining limitations.
+
+Most importantly:
+
+SHOW THE ACTUAL WORKING WEBSITE.
+
+Do not only provide screenshots or describe what you intended
+to build.
+
+============================================================
+FINAL COMMAND
+============================================================
+
+START BY INSPECTING THE EXISTING PROJECT.
+
+DO NOT ASK ME TO EXPLAIN THE ML PROJECT AGAIN.
+
+You already have the project context.
+
+Do not destroy existing functionality.
+
+Do not create a dashboard.
+
+Do not create a fake 3D skeleton.
+
+Do not create fake medical data.
+
+Do not falsely label Standard Grad-CAM as Grad-CAM++.
+
+Do not copy the reference websites.
+
+Use the references for feature inspiration only.
+
+Build:
+
+A PREMIUM BLACK-AND-WHITE CINEMATIC MEDICAL 3D EXPERIENCE
+
+with:
+
+REALISTIC ANATOMY
++
+RED DIAGNOSTIC VISUALIZATION
++
+RESTRAINED BLUE INTERACTION
++
+REAL OSTE0XAI ML OUTPUT
++
+REAL XAI
++
+CINEMATIC CAMERA
++
+SCROLL STORYTELLING
++
+SPATIAL UI
++
+HIGH-END MOTION.
+
+The final question is:
+
+"Does this feel like a sophisticated medical-AI research
+experience rather than a college project?"
+
+The answer MUST be:
+
+YES.  Do not implement the entire redesign blindly in one pass.
+
+First inspect the repository and existing frontend/backend architecture.
+
+Then create the implementation plan and identify:
+1. existing reusable components,
+2. existing API contracts,
+3. existing assets,
+4. missing 3D assets,
+5. components that must be replaced,
+6. components that must remain untouched.
+
+Then begin implementation.
+
+Do not stop at the planning stage.
+
+After each major phase, verify the actual running website before proceeding.
+
+The final result must be a working high-fidelity frontend, not a mockup.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-20T16:58:53+05:30.
+</ADDITIONAL_METADATA>

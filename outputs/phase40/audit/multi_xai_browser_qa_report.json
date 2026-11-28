@@ -1,0 +1,143 @@
+{
+  "phase": 40,
+  "timestamp": "2026-09-20T00:51:58",
+  "total_checks": 21,
+  "passed_checks": 21,
+  "overall_status": "PASS",
+  "screenshots": [
+    "multi_xai_gradcam.png",
+    "multi_xai_lime.png",
+    "multi_xai_shap.png",
+    "multi_xai_comparison.png",
+    "viewport_laptop_1366x768.png",
+    "viewport_tablet_768x1024.png"
+  ],
+  "checks": [
+    {
+      "check": "Page Title",
+      "passed": true,
+      "status": "PASS",
+      "details": "Title: 'OsteoXAI \u2022 PACS Investigational Research Workstation (5-Class Ensemble)'"
+    },
+    {
+      "check": "Regulatory Strip",
+      "passed": true,
+      "status": "PASS",
+      "details": "Mandatory regulatory notice active"
+    },
+    {
+      "check": "Multi-XAI Method Tabs Count",
+      "passed": true,
+      "status": "PASS",
+      "details": "Found 3 tabs (Grad-CAM, LIME, SHAP)"
+    },
+    {
+      "check": "Compare XAI CTA Button",
+      "passed": true,
+      "status": "PASS",
+      "details": "Compare XAI button present in header"
+    },
+    {
+      "check": "Ensemble Inference Result",
+      "passed": true,
+      "status": "PASS",
+      "details": "Predicted: CHONDROSARCOMA (85.3%)"
+    },
+    {
+      "check": "Grad-CAM View Metrics",
+      "passed": true,
+      "status": "PASS",
+      "details": "Target: CHONDROSARCOMA (72.3%), Peak: 0.991, Check: PASS (ACTIVE)"
+    },
+    {
+      "check": "Screenshot 1: multi_xai_gradcam.png",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\phase40\\audit\\multi_xai_gradcam.png"
+    },
+    {
+      "check": "LIME View Metrics",
+      "passed": true,
+      "status": "PASS",
+      "details": "Surrogate R2=0.3137, Superpixels=32, Samples=120"
+    },
+    {
+      "check": "LIME Dynamic Metric Label",
+      "passed": true,
+      "status": "PASS",
+      "details": "Label updated to: 'SURROGATE R\u00b2'"
+    },
+    {
+      "check": "Screenshot 2: multi_xai_lime.png",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\phase40\\audit\\multi_xai_lime.png"
+    },
+    {
+      "check": "SHAP View Metrics",
+      "passed": true,
+      "status": "PASS",
+      "details": "Exact Enum: FALSE (Sampled), Eff Error: 2.980e-8, Superpixels: 20"
+    },
+    {
+      "check": "SHAP Dynamic Metric Label",
+      "passed": true,
+      "status": "PASS",
+      "details": "Label updated to: 'EFFICIENCY RESIDUAL'"
+    },
+    {
+      "check": "Screenshot 3: multi_xai_shap.png",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\phase40\\audit\\multi_xai_shap.png"
+    },
+    {
+      "check": "Target vs Predicted Distinction",
+      "passed": true,
+      "status": "PASS",
+      "details": "Pred: 'CHONDROSARCOMA (72.3%)' | Target: 'NORMAL (4.0%)'"
+    },
+    {
+      "check": "Target Reset Button",
+      "passed": true,
+      "status": "PASS",
+      "details": "Target reset to predicted: 'CHONDROSARCOMA (72.3%)'"
+    },
+    {
+      "check": "Comparison Modal 3-Panel Render",
+      "passed": true,
+      "status": "PASS",
+      "details": "Badge: TARGET: CHONDROSARCOMA (P = 72.3%) \u2022 Total: 34580.8 ms | Grad-CAM: 156.7 ms, LIME: 14952.8 ms, SHAP: 18806.2 ms"
+    },
+    {
+      "check": "Screenshot 4: multi_xai_comparison.png",
+      "passed": true,
+      "status": "PASS",
+      "details": "Saved C:\\Users\\dell\\Downloads\\Bone_Cancer_Explainable_AI_OsteoXAI_Final\\osteo_xai_system\\outputs\\phase40\\audit\\multi_xai_comparison.png"
+    },
+    {
+      "check": "Comparison Modal Dismissal",
+      "passed": true,
+      "status": "PASS",
+      "details": "Modal dismissed"
+    },
+    {
+      "check": "Responsive Viewport: Laptop 1366x768",
+      "passed": true,
+      "status": "PASS",
+      "details": "Rendered without layout breakage"
+    },
+    {
+      "check": "Responsive Viewport: Tablet 768x1024",
+      "passed": true,
+      "status": "PASS",
+      "details": "Rendered single-column without overlap"
+    },
+    {
+      "check": "Zero Browser Page Errors",
+      "passed": true,
+      "status": "PASS",
+      "details": "Errors: []"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "experiment_name": "EXP_F_SEED_44",
+  "random_seed": 44,
+  "architecture": "BoneTumorEfficientNetB0",
+  "backbone_features": 1280,
+  "classification_head": "Dropout(0.2) -> Linear(1280, 5)",
+  "train_samples": 2980,
+  "validation_samples": 388,
+  "external_samples": 9,
+  "learning_rate": 0.001,
+  "epochs": 50,
+  "best_epoch": 39,
+  "batch_size": 64,
+  "optimizer": "AdamW",
+  "scheduler": "CosineAnnealingLR",
+  "loss_function": "CrossEntropyLoss",
+  "sampler": "WeightedRandomSampler",
+  "python_version": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "pytorch_version": "2.13.0+cpu",
+  "reproducibility": {
+    "seed": 44,
+    "deterministic": true,
+    "device": "cpu"
+  },
+  "strategy": "Class-Weighted CE + WeightedRandomSampler (Seed 44)",
+  "class_weights": [
+    0.2967729730794549,
+    2.300488482595774,
+    2.300488482595774,
+    0.05651653485684589,
+    0.045733526872150806
+  ]
+}

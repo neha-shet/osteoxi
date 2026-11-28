@@ -1,0 +1,79 @@
+{
+  "phase": 37,
+  "timestamp": "2026-09-20T00:52:58",
+  "total_tests": 10,
+  "passed_tests": 10,
+  "overall_status": "PASS",
+  "tests": [
+    {
+      "test_name": "Test 01: Root PACS UI Delivery (/)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 81.62,
+      "details": "Served index.html with 4-quadrant layout"
+    },
+    {
+      "test_name": "Test 02: PACS CSS Delivery (/ui/styles.css)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 4.37,
+      "details": "Styles loaded with clinical dark palette"
+    },
+    {
+      "test_name": "Test 03: PACS JS Logic Delivery (/ui/app.js)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 8.23,
+      "details": "Client script loaded with PACS controls"
+    },
+    {
+      "test_name": "Test 04: Preset Samples Manifest",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 45.22,
+      "details": "5 preset cases configured (['NORMAL', 'BENIGN', 'OSTEOSARCOMA', 'EWING', 'CHONDROSARCOMA'])"
+    },
+    {
+      "test_name": "Test 05: Preset Sample Images Delivery",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 29.01,
+      "details": "All 5 radiograph files accessible over HTTP"
+    },
+    {
+      "test_name": "Test 06: E2E Predict (Osteosarcoma Sample)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 96.39,
+      "details": "Classified as CHONDROSARCOMA (Conf: 0.8526, Malignant Risk: 0.9312)"
+    },
+    {
+      "test_name": "Test 07: E2E Explain Mode A (Seed 42)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 432.93,
+      "details": "Generated Mode A overlay (67974 chars)"
+    },
+    {
+      "test_name": "Test 08: E2E Explain Mode B (5-Seed Ensemble)",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 1163.15,
+      "details": "Generated Mode B overlay (Inter-seed r=0.9699)"
+    },
+    {
+      "test_name": "Test 09: Interactive Non-Top Class Targeting",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 278.26,
+      "details": "Successfully targeted BENIGN (Class 1) on demand"
+    },
+    {
+      "test_name": "Test 10: Production Firewall Invariance",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 764.93,
+      "details": "Zero production regression, all hashes matched"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+feature_name,mean_base_value,base_variance,mean_abs_delta,mean_rel_delta_pct,mean_cv_pct,spearman_rank_stability,stability_classification
+lesion_area_ratio,0.0279,0.000972,0.0016,5.48,10.35,0.9993,Stable (Low Sensitivity)
+lesion_circularity,0.6273,0.024728,0.0165,2.88,4.11,0.9973,Stable (Low Sensitivity)
+margin_spiculation_index,1.2327,0.015906,0.0139,1.1,1.51,0.9958,Stable (Low Sensitivity)
+lesion_solidity,0.9127,0.007425,0.0065,0.78,1.31,0.9948,Stable (Low Sensitivity)
+lesion_eccentricity,0.79,0.017335,0.0075,1.05,1.78,0.9959,Stable (Low Sensitivity)
+lesion_convexity,0.9127,0.007425,0.0065,0.78,1.31,0.9948,Stable (Low Sensitivity)
+cortical_disruption_index,0.5539,0.056518,0.0975,17.66,20.01,0.7583,Moderately Sensitive
+periosteal_reaction_score,0.1,0.0,0.0,0.0,0.0,0.0,Degenerate (Floor / Zero Variance)
+matrix_mineralization_density,0.3086,0.072736,0.0622,30.0,25.68,0.8434,Highly Sensitive (Unstable)
+zone_of_transition_width,0.5429,0.034725,0.0795,22.03,16.21,0.8014,Moderately Sensitive
+trabecular_disorganization_index,0.7732,0.009793,0.0217,3.07,3.4,0.9241,Stable (Low Sensitivity)
+lytic_to_sclerotic_ratio,2.2622,5.514767,0.5655,296.87,50.32,0.8313,Highly Sensitive (Unstable)

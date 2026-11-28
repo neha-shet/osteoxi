@@ -1,0 +1,170 @@
+[
+  {
+    "filename": "media_1791565337095_50137fdb.jpg",
+    "sha256": "a25a803afdd7708c2d1331048bcce7883b9fd9c873c18a96c463a957d79424e9",
+    "size": "320x106",
+    "aspect_ratio": 3.02,
+    "letterbox": {
+      "pred": "BENIGN",
+      "conf": 0.5654404759407043,
+      "probs": {
+        "NORMAL": 0.006210257299244404,
+        "BENIGN": 0.5654404759407043,
+        "OSTEOSARCOMA": 0.009618949145078659,
+        "EWING": 0.24797657132148743,
+        "CHONDROSARCOMA": 0.17075376212596893
+      }
+    },
+    "direct_resize": {
+      "pred": "EWING",
+      "conf": 0.7171143293380737,
+      "probs": {
+        "NORMAL": 0.002075806027278304,
+        "BENIGN": 0.22341591119766235,
+        "OSTEOSARCOMA": 0.0071060918271541595,
+        "EWING": 0.7171143293380737,
+        "CHONDROSARCOMA": 0.050287943333387375
+      }
+    }
+  },
+  {
+    "filename": "media_1791562800069_2926cd46.jpg",
+    "sha256": "f22d1c0bf76cca491da40ff1c5e924aa097c62399b03e3a501b5e767c7a6a707",
+    "size": "320x106",
+    "aspect_ratio": 3.02,
+    "letterbox": {
+      "pred": "BENIGN",
+      "conf": 0.5177543759346008,
+      "probs": {
+        "NORMAL": 0.008190098218619823,
+        "BENIGN": 0.5177543759346008,
+        "OSTEOSARCOMA": 0.007950467988848686,
+        "EWING": 0.22292765974998474,
+        "CHONDROSARCOMA": 0.24317742884159088
+      }
+    },
+    "direct_resize": {
+      "pred": "EWING",
+      "conf": 0.7306815385818481,
+      "probs": {
+        "NORMAL": 0.0020643663592636585,
+        "BENIGN": 0.20932932198047638,
+        "OSTEOSARCOMA": 0.00734407315030694,
+        "EWING": 0.7306815385818481,
+        "CHONDROSARCOMA": 0.05058068409562111
+      }
+    }
+  },
+  {
+    "filename": "media_1791618673700_52d6691b.jpg",
+    "sha256": "23256297492bb2c32821a807b29b812a7ec6d8a5f4a01b8f2d6ff9a4eaed2e86",
+    "size": "1024x576",
+    "aspect_ratio": 1.78,
+    "letterbox": {
+      "pred": "EWING",
+      "conf": 0.5582811832427979,
+      "probs": {
+        "NORMAL": 0.019960124045610428,
+        "BENIGN": 0.030814580619335175,
+        "OSTEOSARCOMA": 0.009149393066763878,
+        "EWING": 0.5582811832427979,
+        "CHONDROSARCOMA": 0.38179463148117065
+      }
+    },
+    "direct_resize": {
+      "pred": "EWING",
+      "conf": 0.5582811832427979,
+      "probs": {
+        "NORMAL": 0.019960124045610428,
+        "BENIGN": 0.030814580619335175,
+        "OSTEOSARCOMA": 0.009149393066763878,
+        "EWING": 0.5582811832427979,
+        "CHONDROSARCOMA": 0.38179463148117065
+      }
+    }
+  },
+  {
+    "filename": "media_1791571242384_15d4c228.jpg",
+    "sha256": "4e4e93281d474bd7d8cabde7cb8484c10e40505a3b10af826f34293c77e71732",
+    "size": "320x106",
+    "aspect_ratio": 3.02,
+    "letterbox": {
+      "pred": "EWING",
+      "conf": 0.9624762535095215,
+      "probs": {
+        "NORMAL": 0.0015695220790803432,
+        "BENIGN": 0.021421195939183235,
+        "OSTEOSARCOMA": 0.003782958723604679,
+        "EWING": 0.9624762535095215,
+        "CHONDROSARCOMA": 0.010749966837465763
+      }
+    },
+    "direct_resize": {
+      "pred": "EWING",
+      "conf": 0.5825424790382385,
+      "probs": {
+        "NORMAL": 0.0016773432726040483,
+        "BENIGN": 0.35710760951042175,
+        "OSTEOSARCOMA": 0.008572323247790337,
+        "EWING": 0.5825424790382385,
+        "CHONDROSARCOMA": 0.05010022222995758
+      }
+    }
+  },
+  {
+    "filename": "media_1791565332929_71f27160.jpg",
+    "sha256": "cc495517489c27be31539401019c214b2ee33226ec3a70d228b9d71ebe9e3681",
+    "size": "320x106",
+    "aspect_ratio": 3.02,
+    "letterbox": {
+      "pred": "EWING",
+      "conf": 0.9586530327796936,
+      "probs": {
+        "NORMAL": 0.0017700025346130133,
+        "BENIGN": 0.022596705704927444,
+        "OSTEOSARCOMA": 0.0041075050830841064,
+        "EWING": 0.9586530327796936,
+        "CHONDROSARCOMA": 0.012872741557657719
+      }
+    },
+    "direct_resize": {
+      "pred": "EWING",
+      "conf": 0.6537635922431946,
+      "probs": {
+        "NORMAL": 0.0015255059115588665,
+        "BENIGN": 0.29155203700065613,
+        "OSTEOSARCOMA": 0.008596990257501602,
+        "EWING": 0.6537635922431946,
+        "CHONDROSARCOMA": 0.04456191509962082
+      }
+    }
+  },
+  {
+    "filename": "media_1791562797990_a8559dea.jpg",
+    "sha256": "953bbd04105785c15d4aa125044243c79aa58fe5a0a33800fa3f51672c3855a6",
+    "size": "320x106",
+    "aspect_ratio": 3.02,
+    "letterbox": {
+      "pred": "EWING",
+      "conf": 0.9628075361251831,
+      "probs": {
+        "NORMAL": 0.0013501819921657443,
+        "BENIGN": 0.023029344156384468,
+        "OSTEOSARCOMA": 0.0036456945817917585,
+        "EWING": 0.9628075361251831,
+        "CHONDROSARCOMA": 0.0091672632843256
+      }
+    },
+    "direct_resize": {
+      "pred": "EWING",
+      "conf": 0.7122489213943481,
+      "probs": {
+        "NORMAL": 0.0014489436289295554,
+        "BENIGN": 0.23794808983802795,
+        "OSTEOSARCOMA": 0.008345798589289188,
+        "EWING": 0.7122489213943481,
+        "CHONDROSARCOMA": 0.04000826179981232
+      }
+    }
+  }
+]

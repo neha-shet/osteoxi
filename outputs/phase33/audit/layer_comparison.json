@@ -1,0 +1,50 @@
+{
+  "features[5]": {
+    "Layer": "features[5]",
+    "Spatial_Resolution": "(384, 384)",
+    "Channels": 112,
+    "Gradient_Norm": 0.05197986960411072,
+    "Activation_Norm": 770.5958251953125,
+    "Target_Corr_GradCAM": -0.28157355853311256,
+    "Target_Corr_GradCAMPlusPlus": 0.16052750050794992,
+    "GradCAM_vs_GradCAMPlusPlus_Corr": -0.06973157804743768,
+    "Heatmap_Variance_GradCAM": 0.03240618109703064,
+    "Heatmap_Variance_GradCAMPlusPlus": 0.004318142309784889
+  },
+  "features[6]": {
+    "Layer": "features[6]",
+    "Spatial_Resolution": "(384, 384)",
+    "Channels": 192,
+    "Gradient_Norm": 0.058540187776088715,
+    "Activation_Norm": 549.1043090820312,
+    "Target_Corr_GradCAM": 0.10680490323396043,
+    "Target_Corr_GradCAMPlusPlus": 0.11243578843167772,
+    "GradCAM_vs_GradCAMPlusPlus_Corr": 0.729855685303106,
+    "Heatmap_Variance_GradCAM": 0.03001963347196579,
+    "Heatmap_Variance_GradCAMPlusPlus": 0.06776084005832672
+  },
+  "features[7]": {
+    "Layer": "features[7]",
+    "Spatial_Resolution": "(384, 384)",
+    "Channels": 320,
+    "Gradient_Norm": 0.09425493329763412,
+    "Activation_Norm": 308.7960510253906,
+    "Target_Corr_GradCAM": -0.1793683144820823,
+    "Target_Corr_GradCAMPlusPlus": -0.0600934065519102,
+    "GradCAM_vs_GradCAMPlusPlus_Corr": 0.7707587813656099,
+    "Heatmap_Variance_GradCAM": 0.042219024151563644,
+    "Heatmap_Variance_GradCAMPlusPlus": 0.03911195322871208
+  },
+  "features[8]": {
+    "Layer": "features[8]",
+    "Spatial_Resolution": "(384, 384)",
+    "Channels": 1280,
+    "Gradient_Norm": 0.24031835794448853,
+    "Activation_Norm": 248.75424194335938,
+    "Target_Corr_GradCAM": -0.35576422700278343,
+    "Target_Corr_GradCAMPlusPlus": 0.98340044367673,
+    "GradCAM_vs_GradCAMPlusPlus_Corr": -0.4120936566583283,
+    "Heatmap_Variance_GradCAM": 0.03265656530857086,
+    "Heatmap_Variance_GradCAMPlusPlus": 0.03708285465836525
+  }
+}

@@ -1,0 +1,6 @@
+class_id,class_name,radiograph_count,unique_patient_group_count,multiview_radiographs,percentage_of_pool
+0,NORMAL,1684,1684,0,49.20%
+1,BENIGN,1361,1361,0,39.76%
+2,OSTEOSARCOMA,267,267,0,7.80%
+3,EWING,54,47,7,1.58%
+4,CHONDROSARCOMA,57,49,8,1.67%

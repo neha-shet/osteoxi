@@ -1,0 +1,233 @@
+{
+  "summary": {
+    "total_audited_radiographs": 7629,
+    "unique_sha256_images": 7585,
+    "duplicate_images_quarantined": 44,
+    "unique_patient_group_count_master": 3844,
+    "development_pool_tier_a": {
+      "radiograph_count": 3423,
+      "unique_patient_group_count": 3408
+    },
+    "external_holdout_tier_b": {
+      "radiograph_count": 8,
+      "unique_patient_group_count": 6
+    },
+    "locked_test_tier_c": {
+      "radiograph_count": 390,
+      "unique_patient_group_count": 390,
+      "status": "SEALED / NOT ACCESSED"
+    },
+    "quarantined_records_tier_d_to_i": {
+      "radiograph_count": 3808,
+      "unique_patient_group_count": 3787
+    }
+  },
+  "counts_by_class": {
+    "NORMAL": {
+      "radiograph_count": 1890,
+      "unique_patient_group_count": 1890
+    },
+    "BENIGN": {
+      "radiograph_count": 1527,
+      "unique_patient_group_count": 1527
+    },
+    "OSTEOSARCOMA": {
+      "radiograph_count": 298,
+      "unique_patient_group_count": 298
+    },
+    "EWING": {
+      "radiograph_count": 83,
+      "unique_patient_group_count": 62
+    },
+    "CHONDROSARCOMA": {
+      "radiograph_count": 83,
+      "unique_patient_group_count": 65
+    }
+  },
+  "counts_by_tier": {
+    "A": {
+      "radiograph_count": 3423,
+      "unique_patient_group_count": 3408
+    },
+    "C": {
+      "radiograph_count": 390,
+      "unique_patient_group_count": 390
+    },
+    "D": {
+      "radiograph_count": 3779,
+      "unique_patient_group_count": 3760
+    },
+    "B": {
+      "radiograph_count": 8,
+      "unique_patient_group_count": 6
+    },
+    "E": {
+      "radiograph_count": 21,
+      "unique_patient_group_count": 21
+    },
+    "F": {
+      "radiograph_count": 7,
+      "unique_patient_group_count": 7
+    },
+    "H": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    }
+  },
+  "counts_by_source_pool": {
+    "dataset": {
+      "radiograph_count": 3762,
+      "unique_patient_group_count": 3762
+    },
+    "holdout_v1": {
+      "radiograph_count": 8,
+      "unique_patient_group_count": 6
+    },
+    "expansion_v2": {
+      "radiograph_count": 52,
+      "unique_patient_group_count": 37
+    },
+    "verified_prev": {
+      "radiograph_count": 32,
+      "unique_patient_group_count": 31
+    },
+    "quarantined": {
+      "radiograph_count": 19,
+      "unique_patient_group_count": 19
+    },
+    "rejected": {
+      "radiograph_count": 8,
+      "unique_patient_group_count": 8
+    },
+    "medpix": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 2
+    },
+    "raw_btxrd": {
+      "radiograph_count": 3746,
+      "unique_patient_group_count": 3746
+    }
+  },
+  "counts_by_anatomical_site": {
+    "Unknown": {
+      "radiograph_count": 7577,
+      "unique_patient_group_count": 3819
+    },
+    "Iliac Bone / Pelvis": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Entire Femur": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Femur": {
+      "radiograph_count": 3,
+      "unique_patient_group_count": 2
+    },
+    "Thoracic Spine (T4-T6)": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Thoracic Spine": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Proximal Tibia": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Shoulder": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Hands / Pelvis": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Rib / Humerus": {
+      "radiograph_count": 3,
+      "unique_patient_group_count": 1
+    },
+    "Mandible": {
+      "radiograph_count": 4,
+      "unique_patient_group_count": 4
+    },
+    "Maxilla": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 2
+    },
+    "Proximal Humerus": {
+      "radiograph_count": 3,
+      "unique_patient_group_count": 3
+    },
+    "Proximal Femur": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 2
+    },
+    "Sternum": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Calcaneus": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Shoulder / Scapula": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Femur / Pelvis": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Pelvis (Ilium/Ischium)": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Femoral Head": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Pubis / Pelvis": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Distal Clavicle": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Femur / Hip / Thigh": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Distal Fibula": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Talus / Calcaneus": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Rib / Chest Wall": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Sacrum (S1)": {
+      "radiograph_count": 2,
+      "unique_patient_group_count": 1
+    },
+    "Femur / Scapula / Humerus": {
+      "radiograph_count": 4,
+      "unique_patient_group_count": 1
+    },
+    "Chest Wall / Femur": {
+      "radiograph_count": 1,
+      "unique_patient_group_count": 1
+    },
+    "Lumbosacral spine": {
+      "radiograph_count": 3,
+      "unique_patient_group_count": 1
+    }
+  }
+}

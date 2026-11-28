@@ -1,0 +1,40 @@
+{
+  "candidate_id": "D7_EXP_G1_HEAD_ONLY_CONTROL",
+  "checkpoint_file": "d7_head_frozen_seed42.pth",
+  "checkpoint_sha256": "ab7e4e7e06ff6d10286be2eff987e9588f6df2581941e895a9f7d9da5e78ea69",
+  "backbone": "torchvision.models.efficientnet_b0",
+  "backbone_status": "FROZEN_PRETRAINED",
+  "in_features": 1280,
+  "out_classes": 5,
+  "class_mapping": {
+    "0": "Osteosarcoma",
+    "1": "Ewing's Sarcoma",
+    "2": "Chondrosarcoma",
+    "3": "Benign Bone Lesion",
+    "4": "Normal Bone"
+  },
+  "class_weights": [
+    2.5833,
+    25.9091,
+    42.5714,
+    0.4906,
+    0.3958
+  ],
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "epochs": 30,
+  "batch_size": 32,
+  "seed": 42,
+  "ood_rejection_pipeline": {
+    "bone_mask_threshold": 0.18,
+    "min_tissue_ratio": 0.04,
+    "entropy_threshold_high_uncertainty": 0.85,
+    "min_max_softmax_prob": 0.4
+  },
+  "governance": {
+    "production_replacement": false,
+    "locked_test_evaluated": false,
+    "clinical_validity_established": false
+  }
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "pmcid": "12593570",
+    "class": "Ewing's Sarcoma",
+    "title": "A case of pelvic Ewing sarcoma misinterpreted as osteomyelitis: diagnostic and clinical implications",
+    "doi": "10.1016/j.radcr.2025.09.078",
+    "journal": "Radiology Case Reports",
+    "xray_figs": [
+      {
+        "label": "Fig. 1",
+        "caption": "(A) Left hip radiograph demonstrates sclerosis of the left inferior pubic ramus without evidence of ",
+        "href": "gr1.jpg",
+        "is_postop": false,
+        "is_multi": true,
+        "has_ct_mri": true
+      }
+    ]
+  },
+  {
+    "pmcid": "12626793",
+    "class": "Ewing's Sarcoma",
+    "title": "Case Report: Extra skeletal Ewing\u2019s sarcoma of mediastinum: clinical experience and literature review",
+    "doi": "10.3389/fonc.2025.1601648",
+    "journal": "Frontiers in Oncology",
+    "xray_figs": []
+  },
+  {
+    "pmcid": "12648448",
+    "class": "Ewing's Sarcoma",
+    "title": "Ewing\u2019s Sarcoma of the Calcaneus",
+    "doi": "10.7759/cureus.95412",
+    "journal": "Cureus",
+    "xray_figs": [
+      {
+        "label": "Figure 1",
+        "caption": "Plain radiograph of the right heel showing a well defined, expansile lytic lesion in the calcaneus.W",
+        "href": "cureus-0017-00000095412-i01.jpg",
+        "is_postop": false,
+        "is_multi": false,
+        "has_ct_mri": true
+      }
+    ]
+  },
+  {
+    "pmcid": "12672350",
+    "class": "Ewing's Sarcoma",
+    "title": "Case Report: Should IGF-1R targeted therapy be revisited in Ewing sarcoma? a report of long-term complete response and review of the literature",
+    "doi": "10.3389/fonc.2025.1667628",
+    "journal": "Frontiers in Oncology",
+    "xray_figs": []
+  },
+  {
+    "pmcid": "12748243",
+    "class": "Ewing's Sarcoma",
+    "title": "Pediatric thoracic spinal Ewing sarcoma/primitive neuroectodermal tumor: a case report and literature review",
+    "doi": "10.3389/fped.2025.1603099",
+    "journal": "Frontiers in Pediatrics",
+    "xray_figs": []
+  },
+  {
+    "pmcid": "12813534",
+    "class": "Ewing's Sarcoma",
+    "title": "Challenges in Diagnosing Primary Intracranial Ewing Sarcoma/Peripheral Primitive Neuroectodermal Tumor: A Case Report",
+    "doi": "10.2174/0115734056334823241216180031",
+    "journal": "Current Medical Imaging",
+    "xray_figs": []
+  },
+  {
+    "pmcid": "12832077",
+    "class": "Ewing's Sarcoma",
+    "title": "Ewing Sarcoma of the Maxilla: An Uncommon Anatomical Presentation in a Young Patient",
+    "doi": "10.7759/cureus.100129",
+    "journal": "Cureus",
+    "xray_figs": [
+      {
+        "label": "Figure 1",
+        "caption": "Initial panoramic radiographThe arrows indicate an extensive radiolucent lesion involving the anteri",
+        "href": "cureus-0017-00000100129-i01.jpg",
+        "is_postop": false,
+        "is_multi": false,
+        "has_ct_mri": true
+      }
+    ]
+  },
+  {
+    "pmcid": "12849512",
+    "class": "Ewing's Sarcoma",
+    "title": "Primary cardiac ewing sarcoma presenting as an infiltrative myocardial mass: a rare case with long-term survival",
+    "doi": "10.1186/s13019-025-03774-3",
+    "journal": "Journal of Cardiothoracic Surgery",
+    "xray_figs": []
+  },
+  {
+    "pmcid": "12925086",
+    "class": "Ewing's Sarcoma",
+    "title": "Cervical vertebra plana secondary to Ewing sarcoma: A case report",
+    "doi": "10.1016/j.radcr.2026.01.037",
+    "journal": "Radiology Case Reports",
+    "xray_figs": [
+      {
+        "label": "Fig. 1",
+        "caption": "Lateral cervical radiograph showing vertebra plana of the C5 vertebral body.",
+        "href": "gr1.jpg",
+        "is_postop": false,
+        "is_multi": false,
+        "has_ct_mri": false
+      }
+    ]
+  },
+  {
+    "pmcid": "12981788",
+    "class": "Ewing's Sarcoma",
+    "title": "Ewing sarcoma of the great toe: a rare case report",
+    "doi": "10.1097/RC9.0000000000000171",
+    "journal": "International Journal of Surgery Case Reports",
+    "xray_figs": [
+      {
+        "label": "Figure 2.",
+        "caption": "Anteroposterior X-ray of the left foot revealing an irregular and destructive lesion involving the d",
+        "href": "rc9-138-0478-g002.jpg",
+        "is_postop": false,
+        "is_multi": false,
+        "has_ct_mri": true
+      }
+    ]
+  },
+  {
+    "pmcid": "13051157",
+    "class": "Ewing's Sarcoma",
+    "title": "Primary Renal Ewing Sarcoma in a Child: Diagnostic Reliance on Immunohistochemistry in a Resource-Limited Setting",
+    "doi": "10.1177/30502225261436907",
+    "journal": "Sage Open Pediatrics",
+    "xray_figs": [
+      {
+        "label": "Figure 2.",
+        "caption": "Chest X-ray (posterior\u2013anterior view) performed during initial staging work-up, showing clear lung f",
+        "href": "10.1177_30502225261436907-fig2.jpg",
+        "is_postop": false,
+        "is_multi": false,
+        "has_ct_mri": false
+      }
+    ]
+  },
+  {
+    "pmcid": "13132070",
+    "class": "Ewing's Sarcoma",
+    "title": "Comparison of 18F-FDG and 18F-FAPI PET/CT Findings of Primary Extraskeletal Ewing Sarcoma",
+    "doi": "10.1097/RLU.0000000000006469",
+    "journal": "Clinical Nuclear Medicine",
+    "xray_figs": []
+  },
+  {
+    "pmcid": "13136729",
+    "class": "Ewing's Sarcoma",
+    "title": "Ewing sarcoma of the first metacarpal: a rare case report with thumb-sparing resection and fibular graft reconstruction",
+    "doi": "10.3389/fsurg.2026.1833919",
+    "journal": "Frontiers in Surgery",
+    "xray_figs": [
+      {
+        "label": "Figure\u00a01",
+        "caption": "Preoperative radiograph showing osteolytic lesion of the first metacarpal.",
+        "href": "fsurg-13-1833919-g001.jpg",
+        "is_postop": false,
+        "is_multi": false,
+        "has_ct_mri": false
+      },
+      {
+        "label": "Figure\u00a05",
+        "caption": "Postoperative radiograph (a) and at one-year follow-up (b).",
+        "href": "fsurg-13-1833919-g005.jpg",
+        "is_postop": true,
+        "is_multi": true,
+        "has_ct_mri": false
+      }
+    ]
+  }
+]

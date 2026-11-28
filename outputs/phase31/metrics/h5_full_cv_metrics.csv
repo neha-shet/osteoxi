@@ -1,0 +1,2 @@
+model,accuracy,balanced_accuracy,macro_f1,weighted_f1,malignant_sensitivity,malignant_to_benign_misses,malignant_to_normal_misses,benign_to_malignant_false_alarms,normal_to_malignant_false_alarms,ewing_recall,chondro_recall
+H5_Seed42_Full_CV,0.7443762781186094,0.6992534706757586,0.6047390020791583,0.7499222444526025,0.8941798941798942,36,4,176,71,0.4444444444444444,0.7017543859649122

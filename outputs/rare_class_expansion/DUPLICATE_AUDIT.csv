@@ -1,0 +1,36 @@
+patient_group_id,class,image_count,audit_check,classification,similarity_score,findings,action
+CS_PATIENT_001,Chondrosarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+CS_PATIENT_002,Chondrosarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+CS_PATIENT_003,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_004,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_005,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_006,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_007,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_008,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_009,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_010,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_011,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_012,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_013,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_014,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_015,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+CS_PATIENT_016,Chondrosarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_001,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_002,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_003,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_004,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_005,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_006,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_007,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_008,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_009,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_010,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL
+EW_PATIENT_011,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_012,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_013,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_014,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_015,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_016,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_017,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_018,Ewing's Sarcoma,1,SHA256_EXACT_AND_DHASH,UNIQUE,0.0,Single-view radiograph; zero exact duplicates or perceptual collisions across cohort.,RETAIN
+EW_PATIENT_019,Ewing's Sarcoma,2,SAME_PATIENT_MULTI_VIEW_ANALYSIS,POSSIBLE_RELATED_VIEW,0.82,Patient has 2 distinct radiographic projections/studies. Confirmed non-identical views of same patient.,GROUP_AT_PATIENT_LEVEL

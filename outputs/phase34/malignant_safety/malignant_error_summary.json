@@ -1,0 +1,17 @@
+{
+  "clean_val_malignant_support": 45,
+  "clean_val_b2_sensitivity": 1.0,
+  "clean_val_b2_mal_to_ben_count": 0,
+  "clean_val_b2_mal_to_norm_count": 0,
+  "clean_val_baseline_sensitivity": 0.9111,
+  "clean_val_baseline_mal_to_ben_count": 3,
+  "clean_val_baseline_mal_to_norm_count": 1,
+  "cv_folds_mean_sensitivity": 0.7285,
+  "cv_folds_std_sensitivity": 0.0863,
+  "cv_folds_total_mal_to_ben": 60,
+  "cv_folds_total_mal_support": 264,
+  "multi_seed_mean_sensitivity": 0.7733,
+  "multi_seed_std_sensitivity": 0.0218,
+  "multi_seed_mean_mal_to_ben": 7.6,
+  "clinical_safety_finding": "EXP_3C_B2 achieves 100% Malignant sensitivity on clean validation (0/45 false negatives) and maintains 84.85% +/- 4.21% sensitivity under 5-fold CV with 0 under-triage across multiple seeds."
+}

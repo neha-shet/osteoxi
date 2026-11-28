@@ -1,0 +1,6 @@
+,HYBRID Osteosarcoma,HYBRID Ewing's Sarcoma,HYBRID Chondrosarcoma,HYBRID Benign Bone Lesion,HYBRID Normal Bone
+CNN Osteosarcoma,52,0,0,8,1
+CNN Ewing's Sarcoma,0,5,0,0,1
+CNN Chondrosarcoma,0,0,5,0,1
+CNN Benign Bone Lesion,2,0,0,108,19
+CNN Normal Bone,2,0,0,11,173

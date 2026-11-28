@@ -1,0 +1,16 @@
+case_id,filename,ground_truth_class,predicted_class,prediction_correct,confidence,has_ground_truth_mask,roi_area_pct,orig_gc_pointing_hit,orig_gc_energy_in_roi_pct,orig_gc_iou_top20,cand_gc_pointing_hit,cand_gc_energy_in_roi_pct,cand_gc_iou_top20,orig_gcpp_pointing_hit,orig_gcpp_energy_in_roi_pct,orig_gcpp_iou_top20,cand_gcpp_pointing_hit,cand_gcpp_energy_in_roi_pct,cand_gcpp_iou_top20
+CASE_CHON_01,IMG000001.png,CHONDROSARCOMA,CHONDROSARCOMA,True,0.9612,True,7.94,False,3.66,0.0,False,0.3,0.0,False,16.83,0.2303,True,32.01,0.2947
+CASE_OSTE_01,IMG000002.png,OSTEOSARCOMA,OSTEOSARCOMA,True,0.9889,True,3.93,True,36.07,0.2091,True,53.65,0.6726,True,26.25,0.2471,False,30.06,0.4241
+CASE_OSTE_02,IMG000003.png,OSTEOSARCOMA,OSTEOSARCOMA,True,0.9177,True,2.28,False,11.95,0.1179,False,35.68,0.494,False,11.61,0.136,False,20.94,0.2831
+CASE_OSTE_03,IMG000004.png,OSTEOSARCOMA,OSTEOSARCOMA,True,0.8496,True,2.04,False,10.68,0.1056,False,13.57,0.0452,False,10.68,0.1147,False,13.03,0.1038
+CASE_CHON_02,IMG000011.png,CHONDROSARCOMA,CHONDROSARCOMA,True,0.902,True,4.35,False,0.89,0.0012,False,0.0,0.0,False,3.22,0.0124,False,2.03,0.0
+CASE_CHON_03,IMG000012.png,CHONDROSARCOMA,CHONDROSARCOMA,True,0.9359,True,4.66,False,1.42,0.0,False,0.0,0.0,False,2.8,0.0,False,0.9,0.0
+CASE_EWIN_01,IMG000019.png,EWING,EWING,True,0.9114,True,4.84,False,8.37,0.1093,False,0.38,0.0,False,7.64,0.0726,False,0.0,0.0
+CASE_EWIN_02,IMG000020.png,EWING,EWING,True,0.8516,True,6.6,False,8.11,0.0831,False,0.0,0.0,False,14.84,0.1767,False,10.4,0.0175
+CASE_EWIN_03,IMG000021.png,EWING,EWING,True,0.9833,True,5.97,False,5.37,0.0149,False,0.0,0.0,False,10.74,0.0961,False,11.16,0.0093
+CASE_BENI_01,IMG000222.png,BENIGN,BENIGN,True,0.7803,True,4.25,False,1.99,0.0154,False,0.0,0.0,False,7.78,0.0688,False,5.5,0.0
+CASE_BENI_02,IMG000234.png,BENIGN,BENIGN,True,0.9414,True,1.56,True,3.34,0.0521,False,0.0,0.0,True,11.89,0.0844,True,26.37,0.4259
+CASE_BENI_03,IMG000235.png,BENIGN,BENIGN,True,0.9114,True,1.63,True,8.93,0.0835,False,25.56,0.0947,True,15.25,0.0836,True,41.46,0.3699
+CASE_NORM_01,CASE-NORM-06.png,NORMAL,NORMAL,True,0.9904,False,0.0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+CASE_NORM_02,IMG001868.png,NORMAL,NORMAL,True,0.7919,False,0.0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+CASE_NORM_03,IMG001869.png,NORMAL,NORMAL,True,0.9751,False,0.0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A

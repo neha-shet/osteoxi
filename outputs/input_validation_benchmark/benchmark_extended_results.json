@@ -1,0 +1,295 @@
+{
+  "accuracy": 100.0,
+  "total_tested": 36,
+  "correct": 36,
+  "results": [
+    {
+      "case": "Blank Black",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "POOR_EXPOSURE_QUALITY",
+      "message": "Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph."
+    },
+    {
+      "case": "Blank White",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "POOR_EXPOSURE_QUALITY",
+      "message": "Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph."
+    },
+    {
+      "case": "Document / Flowchart",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "UNSUPPORTED_MODALITY_CROSS_SECTIONAL",
+      "message": "Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs."
+    },
+    {
+      "case": "Uniform Noise",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "NATURAL_PHOTO_LIGHTING",
+      "message": "Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields."
+    },
+    {
+      "case": "Color Photo / Meme",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "NON_MEDICAL_COLOR_IMAGE",
+      "message": "Scanning Failed: Non-medical color image or graphic detected. Plain bone radiographs are monochrome transmission studies."
+    },
+    {
+      "case": "Brain MRI (Axial)",
+      "is_valid": false,
+      "expected_valid": false,
+      "is_correct": true,
+      "error_code": "UNSUPPORTED_MODALITY_CROSS_SECTIONAL",
+      "message": "Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs."
+    },
+    {
+      "case": "Real osteosarcoma: CASE-OS-01.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real osteosarcoma: IMG000002.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real osteosarcoma: IMG000003.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real osteosarcoma: IMG000004.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real osteosarcoma: IMG000005.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real osteosarcoma: IMG000006.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real ewings_sarcoma: CASE-EW-02.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real ewings_sarcoma: IMG000019.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real ewings_sarcoma: IMG000020.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real ewings_sarcoma: IMG000021.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real ewings_sarcoma: IMG000022.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real ewings_sarcoma: IMG000023.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real chondrosarcoma: CASE-CS-03.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real chondrosarcoma: IMG000001.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real chondrosarcoma: IMG000011.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real chondrosarcoma: IMG000012.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real chondrosarcoma: IMG000032.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real chondrosarcoma: IMG000210.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real benign_bone_lesion: CASE-BEN-04.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real benign_bone_lesion: CASE-GCT-05.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real benign_bone_lesion: IMG000222.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real benign_bone_lesion: IMG000234.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real benign_bone_lesion: IMG000235.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real benign_bone_lesion: IMG000236.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real normal_bone: CASE-NORM-06.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real normal_bone: IMG001868.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real normal_bone: IMG001869.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real normal_bone: IMG001870.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real normal_bone: IMG001871.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    },
+    {
+      "case": "Real normal_bone: IMG001872.png",
+      "is_valid": true,
+      "expected_valid": true,
+      "is_correct": true,
+      "error_code": "VALID_BONE_RADIOGRAPH",
+      "message": "Valid plain bone radiograph confirmed."
+    }
+  ]
+}

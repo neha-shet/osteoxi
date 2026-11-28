@@ -1,0 +1,62 @@
+{
+  "suite": "OsteoXAI Phase 34 XAI Regression Tests",
+  "total_tests": 11,
+  "total_passed": 11,
+  "all_passed": true,
+  "test_results": {
+    "test_1_all_5_classes_supported": {
+      "status": "PASS",
+      "details": "Generated CAMs for all classes 0..4"
+    },
+    "test_2_deterministic_output": {
+      "status": "PASS",
+      "max_diff": 0.0
+    },
+    "test_3_numerical_hygiene": {
+      "status": "PASS",
+      "details": "Zero NaN/Inf in heatmaps and weights"
+    },
+    "test_4_normalization_bounds": {
+      "status": "PASS",
+      "min": 0.0,
+      "max": 0.9976450800895691,
+      "zero_var_handled": true
+    },
+    "test_5_gradient_specificity": {
+      "status": "PASS",
+      "cos_sim_class0_vs_class2": 0.019368009641766548
+    },
+    "test_6_target_layer_features8": {
+      "status": "PASS",
+      "activation_shape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "channels": 1280
+    },
+    "test_7_preservation_of_negative_weights": {
+      "status": "PASS",
+      "num_negative_channels": 677,
+      "min_weight": -0.0034054371062666178
+    },
+    "test_8_no_destructive_gaussian_blur": {
+      "status": "PASS",
+      "details": "Bilinear interpolation used exclusively"
+    },
+    "test_9_order_consistency": {
+      "status": "PASS",
+      "max_order_diff": 0.0
+    },
+    "test_10_ensemble_mean_correctness": {
+      "status": "PASS",
+      "diff_mean": 5.960464477539063e-08,
+      "max_std_identical": 5.960464477539063e-08
+    },
+    "test_11_protected_hashes_unchanged": {
+      "status": "PASS",
+      "verified_files": 5
+    }
+  }
+}

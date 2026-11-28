@@ -1,0 +1,81 @@
+{
+  "accuracy": 0.7784,
+  "balanced_accuracy": 0.8965,
+  "macro_f1": 0.7499,
+  "per_class": {
+    "Osteosarcoma": {
+      "precision": 0.6607,
+      "recall": 1.0,
+      "f1": 0.7957,
+      "support": 37
+    },
+    "Ewing's Sarcoma": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "support": 3
+    },
+    "Chondrosarcoma": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "support": 2
+    },
+    "Benign Bone Lesion": {
+      "precision": 0.7812,
+      "recall": 0.6579,
+      "f1": 0.7143,
+      "support": 152
+    },
+    "Normal Bone": {
+      "precision": 0.8205,
+      "recall": 0.8247,
+      "f1": 0.8226,
+      "support": 194
+    }
+  },
+  "overall_tumor_sensitivity": 0.8196,
+  "tumor_to_normal_errors": 35,
+  "normal_to_tumor_errors": 34,
+  "normal_specificity": 0.8247,
+  "ece": 0.088,
+  "brier_score": 0.3263,
+  "mean_confidence": 0.8546,
+  "confusion_matrix": [
+    [
+      37,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      14,
+      1,
+      2,
+      100,
+      35
+    ],
+    [
+      5,
+      1,
+      0,
+      28,
+      160
+    ]
+  ]
+}

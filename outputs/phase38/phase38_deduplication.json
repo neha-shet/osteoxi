@@ -1,0 +1,35 @@
+{
+  "methodology": {
+    "layer_1": "Exact SHA-256 byte-level hash comparison (detects identical image files)",
+    "layer_2": "Normalized pixel array hash (detects format/compression variations of identical image)",
+    "layer_3": "Perceptual dHash candidate generation (flags potential near-duplicates for manual verification, avoiding automated false-positive exclusions)",
+    "layer_4": "Patient/study-level grouping (aggregates multi-view radiographs [e.g. AP + Lateral] under a single patient identifier)"
+  },
+  "findings": {
+    "total_radiographs": 48,
+    "unique_sha256_hashes": 48,
+    "exact_duplicates_within_admitted_rare_class": 0,
+    "multi_view_patient_encounters": {
+      "patients_with_multiple_views": 13,
+      "total_multi_view_radiographs": 26,
+      "example_multi_view_cases": [
+        {
+          "patient_id": "EW_PATIENT_008",
+          "views": 2,
+          "projections": "Tibia AP + Bi-planar AP/Lat"
+        },
+        {
+          "patient_id": "EW_PATIENT_009",
+          "views": 2,
+          "projections": "Long bone AP/Oblique + Bi-planar AP/Lat"
+        },
+        {
+          "patient_id": "CS_PATIENT_006",
+          "views": 2,
+          "projections": "Distal Femur AP + Lateral"
+        }
+      ]
+    },
+    "cross_split_isolation_status": "Phase 32 clean partitioning successfully resolved historical Ewing patient overlap. All multi-view radiographs for each patient are strictly isolated within a single split (Phase 32 clean train, clean val, or clean reserve). Zero cross-split patient leakage exists in the active clean splits."
+  }
+}

@@ -1,0 +1,890 @@
+{
+  "description": "Progressive Model Randomization Sanity Check Audit (Adebayo et al. 2018)",
+  "timestamp": "2026-09-19 20:00:37",
+  "conditions": [
+    "Cond_A_Original",
+    "Cond_B_RandomHead",
+    "Cond_C_RandomBlock8_Head",
+    "Cond_D_RandomBlocks6_8_Head",
+    "Cond_E_FullyRandomized"
+  ],
+  "methods_evaluated": [
+    "StandardGradCAM",
+    "CorrectedGradCAMPlusPlus",
+    "LegacyGradCAMPlusPlus"
+  ],
+  "mean_summary": [
+    {
+      "method": "CorrectedGradCAMPlusPlus",
+      "condition": "Cond_A_Original",
+      "pearson_r": 1.0,
+      "mse": 0.0,
+      "cosine_sim": 0.9999999999999998
+    },
+    {
+      "method": "CorrectedGradCAMPlusPlus",
+      "condition": "Cond_B_RandomHead",
+      "pearson_r": 0.9876771081626092,
+      "mse": 0.0016475292782079701,
+      "cosine_sim": 0.9925816098361591
+    },
+    {
+      "method": "CorrectedGradCAMPlusPlus",
+      "condition": "Cond_C_RandomBlock8_Head",
+      "pearson_r": 0.0,
+      "mse": 0.09416136944895201,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "CorrectedGradCAMPlusPlus",
+      "condition": "Cond_D_RandomBlocks6_8_Head",
+      "pearson_r": 0.0,
+      "mse": 0.09416136944895201,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "CorrectedGradCAMPlusPlus",
+      "condition": "Cond_E_FullyRandomized",
+      "pearson_r": 0.0,
+      "mse": 0.09416136944895201,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "LegacyGradCAMPlusPlus",
+      "condition": "Cond_A_Original",
+      "pearson_r": 1.0,
+      "mse": 0.0,
+      "cosine_sim": 1.0
+    },
+    {
+      "method": "LegacyGradCAMPlusPlus",
+      "condition": "Cond_B_RandomHead",
+      "pearson_r": 0.9877554665976425,
+      "mse": 0.0017336750023522346,
+      "cosine_sim": 0.9926767400837002
+    },
+    {
+      "method": "LegacyGradCAMPlusPlus",
+      "condition": "Cond_C_RandomBlock8_Head",
+      "pearson_r": 0.0,
+      "mse": 0.10311808420590733,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "LegacyGradCAMPlusPlus",
+      "condition": "Cond_D_RandomBlocks6_8_Head",
+      "pearson_r": 0.0,
+      "mse": 0.10311808420590733,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "LegacyGradCAMPlusPlus",
+      "condition": "Cond_E_FullyRandomized",
+      "pearson_r": 0.0,
+      "mse": 0.10311808420590733,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "StandardGradCAM",
+      "condition": "Cond_A_Original",
+      "pearson_r": 0.8,
+      "mse": 0.0,
+      "cosine_sim": 0.8
+    },
+    {
+      "method": "StandardGradCAM",
+      "condition": "Cond_B_RandomHead",
+      "pearson_r": 0.0922042807114064,
+      "mse": 0.09922786857365673,
+      "cosine_sim": 0.30482949908166757
+    },
+    {
+      "method": "StandardGradCAM",
+      "condition": "Cond_C_RandomBlock8_Head",
+      "pearson_r": 0.0,
+      "mse": 0.0872507609337517,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "StandardGradCAM",
+      "condition": "Cond_D_RandomBlocks6_8_Head",
+      "pearson_r": 0.0,
+      "mse": 0.0872507609337517,
+      "cosine_sim": 0.0
+    },
+    {
+      "method": "StandardGradCAM",
+      "condition": "Cond_E_FullyRandomized",
+      "pearson_r": 0.0,
+      "mse": 0.0872507609337517,
+      "cosine_sim": 0.0
+    }
+  ],
+  "per_sample_details": [
+    {
+      "sample_idx": 0,
+      "filename": "IMG001868.png",
+      "class_idx": 0,
+      "class_name": "NORMAL",
+      "conditions": {
+        "Cond_A_Original": {
+          "StandardGradCAM": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.20376437902450562,
+            "act_norm": 230.78353881835938,
+            "score": 0.682175874710083,
+            "prob": 0.16186732053756714
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.20376437902450562,
+            "act_norm": 230.78353881835938,
+            "score": 0.682175874710083,
+            "prob": 0.16186732053756714
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.9999999999999998,
+            "mse": 0.0,
+            "cosine_sim": 0.9999999999999999,
+            "grad_norm": 0.20376437902450562,
+            "act_norm": 230.78353881835938,
+            "score": 0.682175874710083,
+            "prob": 0.16186732053756714
+          }
+        },
+        "Cond_B_RandomHead": {
+          "StandardGradCAM": {
+            "pearson_r": -0.46292116202274386,
+            "mse": 0.1921688260198573,
+            "cosine_sim": 0.21774155049932345,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 230.78353881835938,
+            "score": -0.7214245200157166,
+            "prob": 0.12118407338857651
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.9925925475642298,
+            "mse": 0.0010333602636815901,
+            "cosine_sim": 0.9958737877909818,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 230.78353881835938,
+            "score": -0.7214245200157166,
+            "prob": 0.12118407338857651
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.9926685778581047,
+            "mse": 0.001107797973309133,
+            "cosine_sim": 0.9959422160039816,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 230.78353881835938,
+            "score": -0.7214245200157166,
+            "prob": 0.12118407338857651
+          }
+        },
+        "Cond_C_RandomBlock8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.1151674111862942,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.12478820670782535,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.13678017069477444,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_D_RandomBlocks6_8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.1151674111862942,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.12478820670782535,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.13678017069477444,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_E_FullyRandomized": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.1151674111862942,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.12478820670782535,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.13678017069477444,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20290395617485046,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        }
+      }
+    },
+    {
+      "sample_idx": 1,
+      "filename": "CASE-BEN-04.png",
+      "class_idx": 1,
+      "class_name": "BENIGN",
+      "conditions": {
+        "Cond_A_Original": {
+          "StandardGradCAM": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0000000000000002,
+            "grad_norm": 0.20893080532550812,
+            "act_norm": 193.68487548828125,
+            "score": 1.2825630903244019,
+            "prob": 0.3527669608592987
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 0.9999999999999998,
+            "grad_norm": 0.20893080532550812,
+            "act_norm": 193.68487548828125,
+            "score": 1.2825630903244019,
+            "prob": 0.3527669608592987
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.20893080532550812,
+            "act_norm": 193.68487548828125,
+            "score": 1.2825630903244019,
+            "prob": 0.3527669608592987
+          }
+        },
+        "Cond_B_RandomHead": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.08330303546416243,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 193.68487548828125,
+            "score": -0.7003632187843323,
+            "prob": 0.09687279164791107
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.9856882517018916,
+            "mse": 0.0019975006291753326,
+            "cosine_sim": 0.9916213055877917,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 193.68487548828125,
+            "score": -0.7003632187843323,
+            "prob": 0.09687279164791107
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.9857878570143912,
+            "mse": 0.0021452456981171427,
+            "cosine_sim": 0.9917377947283093,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 193.68487548828125,
+            "score": -0.7003632187843323,
+            "prob": 0.09687279164791107
+          }
+        },
+        "Cond_C_RandomBlock8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.08330303546416243,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09463616367764628,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.10170051365010604,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_D_RandomBlocks6_8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.08330303546416243,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09463616367764628,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.10170051365010604,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_E_FullyRandomized": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.08330303546416243,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09463616367764628,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.10170051365010604,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.19651159644126892,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        }
+      }
+    },
+    {
+      "sample_idx": 2,
+      "filename": "CASE-OS-01.png",
+      "class_idx": 2,
+      "class_name": "OSTEOSARCOMA",
+      "conditions": {
+        "Cond_A_Original": {
+          "StandardGradCAM": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 0.9999999999999999,
+            "grad_norm": 0.24031835794448853,
+            "act_norm": 248.75424194335938,
+            "score": -0.16330231726169586,
+            "prob": 0.09621798247098923
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 0.9999999999999999,
+            "grad_norm": 0.24031835794448853,
+            "act_norm": 248.75424194335938,
+            "score": -0.16330231726169586,
+            "prob": 0.09621798247098923
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.24031835794448853,
+            "act_norm": 248.75424194335938,
+            "score": -0.16330231726169586,
+            "prob": 0.09621798247098923
+          }
+        },
+        "Cond_B_RandomHead": {
+          "StandardGradCAM": {
+            "pearson_r": 0.3716649240166267,
+            "mse": 0.057824089501678104,
+            "cosine_sim": 0.6117516732681861,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 248.75424194335938,
+            "score": 0.2615899443626404,
+            "prob": 0.2125065177679062
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.9936209300765235,
+            "mse": 0.0005085920825977122,
+            "cosine_sim": 0.9962134336809453,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 248.75424194335938,
+            "score": 0.2615899443626404,
+            "prob": 0.2125065177679062
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.9936484155370876,
+            "mse": 0.0005695806469122242,
+            "cosine_sim": 0.9962570300546378,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 248.75424194335938,
+            "score": 0.2615899443626404,
+            "prob": 0.2125065177679062
+          }
+        },
+        "Cond_C_RandomBlock8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.05968086673307765,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.06413820044917233,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.07523805042324072,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_D_RandomBlocks6_8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.05968086673307765,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.06413820044917233,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.07523805042324072,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_E_FullyRandomized": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.05968086673307765,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.06413820044917233,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.07523805042324072,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2017037570476532,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        }
+      }
+    },
+    {
+      "sample_idx": 3,
+      "filename": "CASE-EW-02.png",
+      "class_idx": 3,
+      "class_name": "EWING",
+      "conditions": {
+        "Cond_A_Original": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.0,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.22470787167549133,
+            "act_norm": 206.3199462890625,
+            "score": -2.059195041656494,
+            "prob": 0.013219867832958698
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 0.9999999999999998,
+            "grad_norm": 0.22470787167549133,
+            "act_norm": 206.3199462890625,
+            "score": -2.059195041656494,
+            "prob": 0.013219867832958698
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 0.9999999999999998,
+            "grad_norm": 0.22470787167549133,
+            "act_norm": 206.3199462890625,
+            "score": -2.059195041656494,
+            "prob": 0.013219867832958698
+          }
+        },
+        "Cond_B_RandomHead": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.06932913410835409,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 206.3199462890625,
+            "score": 0.14678384363651276,
+            "prob": 0.25248879194259644
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.9695698644262539,
+            "mse": 0.004298305741203275,
+            "cosine_sim": 0.9810641369210013,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 206.3199462890625,
+            "score": 0.14678384363651276,
+            "prob": 0.25248879194259644
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.9697322243566112,
+            "mse": 0.004383759078385281,
+            "cosine_sim": 0.9812836836351746,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 206.3199462890625,
+            "score": 0.14678384363651276,
+            "prob": 0.25248879194259644
+          }
+        },
+        "Cond_C_RandomBlock8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.0,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09893977886663846,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.10288627886051584,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_D_RandomBlocks6_8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.0,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09893977886663846,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.10288627886051584,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_E_FullyRandomized": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.0,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09893977886663846,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.10288627886051584,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.2016565352678299,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        }
+      }
+    },
+    {
+      "sample_idx": 4,
+      "filename": "CASE-CS-03.png",
+      "class_idx": 4,
+      "class_name": "CHONDROSARCOMA",
+      "conditions": {
+        "Cond_A_Original": {
+          "StandardGradCAM": {
+            "pearson_r": 0.9999999999999998,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.22234006226062775,
+            "act_norm": 245.77427673339844,
+            "score": 1.0973947048187256,
+            "prob": 0.34813833236694336
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.22234006226062775,
+            "act_norm": 245.77427673339844,
+            "score": 1.0973947048187256,
+            "prob": 0.34813833236694336
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 1.0,
+            "mse": 0.0,
+            "cosine_sim": 1.0,
+            "grad_norm": 0.22234006226062775,
+            "act_norm": 245.77427673339844,
+            "score": 1.0973947048187256,
+            "prob": 0.34813833236694336
+          }
+        },
+        "Cond_B_RandomHead": {
+          "StandardGradCAM": {
+            "pearson_r": 0.5522776415631492,
+            "mse": 0.09351425777423175,
+            "cosine_sim": 0.6946542716408283,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 245.77427673339844,
+            "score": -0.06837230920791626,
+            "prob": 0.15808241069316864
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.9969139470441473,
+            "mse": 0.00039988767438194203,
+            "cosine_sim": 0.998135385200075,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 245.77427673339844,
+            "score": -0.06837230920791626,
+            "prob": 0.15808241069316864
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.9969402582220175,
+            "mse": 0.0004619916150373923,
+            "cosine_sim": 0.9981629759963979,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 245.77427673339844,
+            "score": -0.06837230920791626,
+            "prob": 0.15808241069316864
+          }
+        },
+        "Cond_C_RandomBlock8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.17810249128522418,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.08830449754347763,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09898540740089963,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_D_RandomBlocks6_8_Head": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.17810249128522418,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.08830449754347763,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09898540740089963,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        },
+        "Cond_E_FullyRandomized": {
+          "StandardGradCAM": {
+            "pearson_r": 0.0,
+            "mse": 0.17810249128522418,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "CorrectedGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.08830449754347763,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          },
+          "LegacyGradCAMPlusPlus": {
+            "pearson_r": 0.0,
+            "mse": 0.09898540740089963,
+            "cosine_sim": 0.0,
+            "grad_norm": 0.20397603511810303,
+            "act_norm": 0.0,
+            "score": 0.0,
+            "prob": 0.20000000298023224
+          }
+        }
+      }
+    }
+  ]
+}

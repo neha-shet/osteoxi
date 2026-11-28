@@ -1,0 +1,36 @@
+{
+  "learning_curve": [
+    {
+      "training_size": 1000,
+      "actual_subset_size": 1000,
+      "mean_balanced_accuracy": 0.7417,
+      "std_balanced_accuracy": 0.0062,
+      "mean_macro_f1": 0.7299,
+      "mean_malignant_sensitivity": 0.7407
+    },
+    {
+      "training_size": 1500,
+      "actual_subset_size": 1500,
+      "mean_balanced_accuracy": 0.7405,
+      "std_balanced_accuracy": 0.0052,
+      "mean_macro_f1": 0.722,
+      "mean_malignant_sensitivity": 0.7704
+    },
+    {
+      "training_size": 2000,
+      "actual_subset_size": 2000,
+      "mean_balanced_accuracy": 0.7381,
+      "std_balanced_accuracy": 0.0056,
+      "mean_macro_f1": 0.7226,
+      "mean_malignant_sensitivity": 0.7704
+    },
+    {
+      "training_size": 2358,
+      "actual_subset_size": 2358,
+      "mean_balanced_accuracy": 0.7468,
+      "std_balanced_accuracy": 0.0028,
+      "mean_macro_f1": 0.7341,
+      "mean_malignant_sensitivity": 0.7778
+    }
+  ]
+}

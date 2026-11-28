@@ -1,0 +1,6 @@
+fold,val_samples,malignant_support,malignant_sensitivity,malignant_to_benign_count,malignant_to_benign_rate,malignant_to_normal_count,malignant_to_normal_rate,benign_to_malignant_count,benign_to_malignant_rate
+1,571,52,0.7885,10,0.1923,1,0.0192,14,0.0603
+2,571,54,0.6296,19,0.3519,1,0.0185,7,0.0303
+3,578,54,0.6667,10,0.1852,8,0.1481,20,0.0862
+4,570,52,0.6923,15,0.2885,1,0.0192,10,0.0431
+5,571,52,0.8654,6,0.1154,1,0.0192,16,0.0687

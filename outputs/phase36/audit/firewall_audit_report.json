@@ -1,0 +1,175 @@
+{
+  "phase": 36,
+  "purpose": "Production firewall and cryptographic invariance verification",
+  "protected_assets": {
+    "backend/weights/bone_tumor_efficientnet.pth": {
+      "status": "MATCH",
+      "expected_sha256": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+      "actual_sha256": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90"
+    },
+    "backend/hybrid_classifier.py": {
+      "status": "MATCH",
+      "expected_sha256": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+      "actual_sha256": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c"
+    },
+    "outputs/splits/test_split_LOCKED.csv": {
+      "status": "MATCH",
+      "expected_sha256": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b",
+      "actual_sha256": "b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b"
+    },
+    "outputs/cache/features_test_locked.npz": {
+      "status": "MATCH",
+      "expected_sha256": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842",
+      "actual_sha256": "d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842"
+    },
+    "models/3class/checkpoints/final_frozen_3class_candidate.pth": {
+      "status": "MATCH",
+      "expected_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+      "actual_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f"
+    },
+    "backend/server.py": {
+      "status": "MATCH",
+      "expected_sha256": "7e4c034f60b4a48f68063dc383a1415fede1503171b5b80b95ffbb81ab04e82d",
+      "actual_sha256": "7e4c034f60b4a48f68063dc383a1415fede1503171b5b80b95ffbb81ab04e82d"
+    },
+    "backend/investigational_5class/xai_gradcam.py": {
+      "status": "MATCH",
+      "expected_sha256": "5b8652c573f5d8a11aef8f367c77096ffb607a5ff69d68835ec76e7451f217d1",
+      "actual_sha256": "5b8652c573f5d8a11aef8f367c77096ffb607a5ff69d68835ec76e7451f217d1"
+    }
+  },
+  "ensemble_checkpoints": {
+    "cnn_seed42_fold0.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28845,
+      "sha256": "b959fcde39c33be3488e360a8b685d9cfd06bc844b694dd166273c167dd050d1"
+    },
+    "cnn_seed42_fold1.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28845,
+      "sha256": "25a81e24326d1edfd5530f59606959638ac0bc4d6841ad19075fa77b8fdaf5aa"
+    },
+    "cnn_seed42_fold2.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28845,
+      "sha256": "9fb12ee4d49de0076c3a5fd078489b0127d7955cd1b1248bbf5aea0b7075ac1b"
+    },
+    "cnn_seed42_fold3.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28845,
+      "sha256": "a87acefab7219b020654baf3c0284a026e866f4b08336082d3303360e2c553b6"
+    },
+    "cnn_seed42_fold4.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28845,
+      "sha256": "7367c768a7c1ba20b548c119a12fdf75fc6040c41d2bd26781297c7fc21e072c"
+    },
+    "cnn_seed1337_fold0.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "9081405580b604ece3803f4afa8bd85c5de1d43cbf0a5bd14348ef1c831de9d8"
+    },
+    "cnn_seed1337_fold1.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "cc6d0f8e10933dc3a2eaa2dcbef6c8115ad4a2b42ff7ea533295e284ed5a6482"
+    },
+    "cnn_seed1337_fold2.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "f96eb9793b2ebaedbef3e51f95fbe1e9dfc5392e78a308291666b83dd07b714a"
+    },
+    "cnn_seed1337_fold3.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "e48f20d5b80b9d852d25c63fe3958d32ae754c766e611379fe311977d929b4bf"
+    },
+    "cnn_seed1337_fold4.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "9501d0bf210a63bd4ab585bb5d2890196bc47b52fce5de0ff00527b1b9486aae"
+    },
+    "cnn_seed2026_fold0.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "9b9cb7dc013a95ddcf89f7b5b23255838b49d9f93603f223bba1cdb1d6fa239c"
+    },
+    "cnn_seed2026_fold1.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "397486fc6fb105e5e8c7e9b641dea0fc7ed5ecec6d4017fab76a17d1fb0ee6ed"
+    },
+    "cnn_seed2026_fold2.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "b1bb5e1573b0d8b5b09ac548db90ab4095f087ce47849a90f9a4d171d7dc28c5"
+    },
+    "cnn_seed2026_fold3.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "63a05923a93d5989fa5ea08c10e8547f48ccd8d9f9f1433ecebc1ab9b5e6cb15"
+    },
+    "cnn_seed2026_fold4.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "370035461272216b6d7ff26a507eb9f292e02378589a53aeb02f467f340db432"
+    },
+    "cnn_seed2027_fold0.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "57f9ff1997b766f9dc39c8968ada7898a01845f1f31a627f25f75c4e8f9982f3"
+    },
+    "cnn_seed2027_fold1.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "3fd21fdac07a4a6a26b8569eb4a427b10bf32735502cfdb62ba68059f7248421"
+    },
+    "cnn_seed2027_fold2.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "0176a350a161cb64456de8a19202d4bde2a4cee50f6c075c2d794912dc43ecd0"
+    },
+    "cnn_seed2027_fold3.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "07424644b59c58b439582e5c597582a45798f028c66f5a108a6eec2dc8cab5aa"
+    },
+    "cnn_seed2027_fold4.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "1a27c9db0eae19205e1fd4be6380c052b80e12625b13ac7815edb101230d033a"
+    },
+    "cnn_seed2028_fold0.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "a0174975321759298d843801dfaa8f7af1da27fdc1eadf4c4ab9084eb5680be2"
+    },
+    "cnn_seed2028_fold1.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "dc7a1c4aed64f5d8d231b2243ead1ae0cd5d48236101baf58bda81786a5ab385"
+    },
+    "cnn_seed2028_fold2.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "7c080519f2714f306c8775a3592896016e4244cffd613249c15b66cee814c334"
+    },
+    "cnn_seed2028_fold3.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "7d234bc9a9768c3829498cca8eee7051c65c8ea8e26ce9b8fddd6d020f6b63d0"
+    },
+    "cnn_seed2028_fold4.pth": {
+      "status": "EXISTS",
+      "size_bytes": 28861,
+      "sha256": "a39c51387f6a011aa6ab3d8e748d8cb949b184d368158a2e36b4f72dfd0c05f7"
+    }
+  },
+  "namespace_isolation": {
+    "server_py_isolated": true,
+    "hybrid_classifier_isolated": true,
+    "backend/investigational_5class/api.py_leakage": false,
+    "backend/investigational_5class/inference_5class.py_leakage": false
+  },
+  "overall_status": "PASS"
+}

@@ -1,0 +1,177 @@
+{
+  "b2_ece": 0.032,
+  "b2_brier": 0.2195,
+  "b2_mean_confidence": 0.8165,
+  "b2_mean_confidence_correct": 0.8452,
+  "b2_mean_confidence_incorrect": 0.6578,
+  "baseline_ece": 0.201,
+  "baseline_brier": 0.4317,
+  "baseline_mean_confidence": 0.9493,
+  "baseline_mean_confidence_correct": 0.9687,
+  "baseline_mean_confidence_incorrect": 0.8911,
+  "temperature_scaling_audit": "B2 does not use post-hoc temperature scaling; it relies on direct cross-entropy logits with moderated weights. This inherently preserves native probability sharpness and avoids calibration distortion.",
+  "b2_reliability_bins": [
+    {
+      "bin_lower": 0.0,
+      "bin_upper": 0.1,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.1,
+      "bin_upper": 0.2,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.2,
+      "bin_upper": 0.3,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.3,
+      "bin_upper": 0.4,
+      "count": 1,
+      "avg_confidence": 0.3972,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.3972
+    },
+    {
+      "bin_lower": 0.4,
+      "bin_upper": 0.5,
+      "count": 13,
+      "avg_confidence": 0.4602,
+      "avg_accuracy": 0.4615,
+      "calibration_gap": 0.0014
+    },
+    {
+      "bin_lower": 0.5,
+      "bin_upper": 0.6,
+      "count": 61,
+      "avg_confidence": 0.5456,
+      "avg_accuracy": 0.623,
+      "calibration_gap": 0.0773
+    },
+    {
+      "bin_lower": 0.6,
+      "bin_upper": 0.7,
+      "count": 53,
+      "avg_confidence": 0.6538,
+      "avg_accuracy": 0.6981,
+      "calibration_gap": 0.0443
+    },
+    {
+      "bin_lower": 0.7,
+      "bin_upper": 0.8,
+      "count": 66,
+      "avg_confidence": 0.7493,
+      "avg_accuracy": 0.7879,
+      "calibration_gap": 0.0385
+    },
+    {
+      "bin_lower": 0.8,
+      "bin_upper": 0.9,
+      "count": 92,
+      "avg_confidence": 0.8541,
+      "avg_accuracy": 0.8804,
+      "calibration_gap": 0.0263
+    },
+    {
+      "bin_lower": 0.9,
+      "bin_upper": 1.0,
+      "count": 217,
+      "avg_confidence": 0.9602,
+      "avg_accuracy": 0.977,
+      "calibration_gap": 0.0168
+    }
+  ],
+  "baseline_reliability_bins": [
+    {
+      "bin_lower": 0.0,
+      "bin_upper": 0.1,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.1,
+      "bin_upper": 0.2,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.2,
+      "bin_upper": 0.3,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.3,
+      "bin_upper": 0.4,
+      "count": 0,
+      "avg_confidence": 0.0,
+      "avg_accuracy": 0.0,
+      "calibration_gap": 0.0
+    },
+    {
+      "bin_lower": 0.4,
+      "bin_upper": 0.5,
+      "count": 8,
+      "avg_confidence": 0.4626,
+      "avg_accuracy": 0.5,
+      "calibration_gap": 0.0374
+    },
+    {
+      "bin_lower": 0.5,
+      "bin_upper": 0.6,
+      "count": 14,
+      "avg_confidence": 0.5561,
+      "avg_accuracy": 0.4286,
+      "calibration_gap": 0.1275
+    },
+    {
+      "bin_lower": 0.6,
+      "bin_upper": 0.7,
+      "count": 14,
+      "avg_confidence": 0.6448,
+      "avg_accuracy": 0.4286,
+      "calibration_gap": 0.2162
+    },
+    {
+      "bin_lower": 0.7,
+      "bin_upper": 0.8,
+      "count": 13,
+      "avg_confidence": 0.7743,
+      "avg_accuracy": 0.3846,
+      "calibration_gap": 0.3897
+    },
+    {
+      "bin_lower": 0.8,
+      "bin_upper": 0.9,
+      "count": 24,
+      "avg_confidence": 0.8489,
+      "avg_accuracy": 0.5417,
+      "calibration_gap": 0.3072
+    },
+    {
+      "bin_lower": 0.9,
+      "bin_upper": 1.0,
+      "count": 430,
+      "avg_confidence": 0.9919,
+      "avg_accuracy": 0.7977,
+      "calibration_gap": 0.1943
+    }
+  ]
+}

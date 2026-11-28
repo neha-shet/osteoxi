@@ -1,0 +1,48 @@
+{
+  "dataset": "locked_test",
+  "condition": "letterbox",
+  "classes": [
+    "NORMAL",
+    "BENIGN",
+    "OSTEOSARCOMA",
+    "EWING",
+    "CHONDROSARCOMA"
+  ],
+  "matrix": [
+    [
+      151,
+      39,
+      4,
+      0,
+      1
+    ],
+    [
+      24,
+      133,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      8,
+      22,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  ]
+}

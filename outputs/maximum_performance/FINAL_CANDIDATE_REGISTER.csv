@@ -1,0 +1,2 @@
+candidate_id,checkpoint_path,sha256,architecture,val_bacc,val_sens,val_mf1,ext_acc,status,deployment_approved,locked_test_sealed
+D7_EXP_G1_HEAD_ONLY_CONTROL,outputs/development_accuracy_investigation/checkpoints/d7_head_frozen_seed42.pth,ab7e4e7e06ff6d10286be2eff987e9588f6df2581941e895a9f7d9da5e78ea69,"EfficientNet-B0 + Dropout(0.2) + Linear(1280, 5)",0.7743,0.8608,0.7307,0.5556,FROZEN DEVELOPMENT CANDIDATE,False,True

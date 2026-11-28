@@ -1,0 +1,583 @@
+{
+  "os_table": [
+    {
+      "test_index": 0,
+      "filename": "IMG001532.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9989,
+      "candidate_P_OS": 0.9428,
+      "deep_P_OS": 0.9558,
+      "fusion_P_OS": 0.7481,
+      "final_P_OS": 0.9428,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 1,
+      "filename": "IMG001533.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 1.0,
+      "candidate_P_OS": 0.9999,
+      "deep_P_OS": 0.9948,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9999,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 2,
+      "filename": "IMG001534.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9392,
+      "candidate_P_OS": 0.4705,
+      "deep_P_OS": 0.637,
+      "fusion_P_OS": 0.1813,
+      "final_P_OS": 0.4705,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 3,
+      "filename": "IMG001535.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9975,
+      "candidate_P_OS": 0.9913,
+      "deep_P_OS": 0.957,
+      "fusion_P_OS": 0.9964,
+      "final_P_OS": 0.9913,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 4,
+      "filename": "IMG001486.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9996,
+      "candidate_P_OS": 0.9995,
+      "deep_P_OS": 0.9438,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9995,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 5,
+      "filename": "IMG001487.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9936,
+      "candidate_P_OS": 0.9964,
+      "deep_P_OS": 0.9568,
+      "fusion_P_OS": 0.9995,
+      "final_P_OS": 0.9964,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 6,
+      "filename": "IMG001458.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Benign Bone Lesion",
+      "baseline_P_OS": 0.9887,
+      "candidate_P_OS": 0.159,
+      "deep_P_OS": 0.7499,
+      "fusion_P_OS": 0.0107,
+      "final_P_OS": 0.159,
+      "baseline_correct": true,
+      "candidate_correct": false
+    },
+    {
+      "test_index": 7,
+      "filename": "IMG001459.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9999,
+      "candidate_P_OS": 0.9999,
+      "deep_P_OS": 0.9698,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9999,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 8,
+      "filename": "IMG001760.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9269,
+      "candidate_P_OS": 0.9944,
+      "deep_P_OS": 0.8889,
+      "fusion_P_OS": 0.9997,
+      "final_P_OS": 0.9944,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 9,
+      "filename": "IMG001761.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9964,
+      "candidate_P_OS": 0.979,
+      "deep_P_OS": 0.8387,
+      "fusion_P_OS": 0.9969,
+      "final_P_OS": 0.979,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 10,
+      "filename": "IMG000077.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9539,
+      "candidate_P_OS": 0.9489,
+      "deep_P_OS": 0.6668,
+      "fusion_P_OS": 0.9911,
+      "final_P_OS": 0.9489,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 11,
+      "filename": "IMG001521.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9492,
+      "candidate_P_OS": 0.9998,
+      "deep_P_OS": 0.9336,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9998,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 12,
+      "filename": "IMG001402.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9937,
+      "candidate_P_OS": 0.8457,
+      "deep_P_OS": 0.7805,
+      "fusion_P_OS": 0.8773,
+      "final_P_OS": 0.8457,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 13,
+      "filename": "IMG000099.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Normal Bone",
+      "baseline_P_OS": 0.943,
+      "candidate_P_OS": 0.1261,
+      "deep_P_OS": 0.6498,
+      "fusion_P_OS": 0.0091,
+      "final_P_OS": 0.1261,
+      "baseline_correct": true,
+      "candidate_correct": false
+    },
+    {
+      "test_index": 14,
+      "filename": "IMG000100.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9734,
+      "candidate_P_OS": 0.9722,
+      "deep_P_OS": 0.5524,
+      "fusion_P_OS": 0.9988,
+      "final_P_OS": 0.9722,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 15,
+      "filename": "IMG000175.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9736,
+      "candidate_P_OS": 0.9945,
+      "deep_P_OS": 0.9141,
+      "fusion_P_OS": 0.9993,
+      "final_P_OS": 0.9945,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 16,
+      "filename": "IMG000176.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9869,
+      "candidate_P_OS": 0.9728,
+      "deep_P_OS": 0.9264,
+      "fusion_P_OS": 0.9883,
+      "final_P_OS": 0.9728,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 17,
+      "filename": "IMG000067.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9945,
+      "candidate_P_OS": 0.7813,
+      "deep_P_OS": 0.7587,
+      "fusion_P_OS": 0.729,
+      "final_P_OS": 0.7813,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 18,
+      "filename": "IMG000068.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9997,
+      "candidate_P_OS": 0.9999,
+      "deep_P_OS": 0.9588,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9999,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 19,
+      "filename": "IMG000095.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9993,
+      "candidate_P_OS": 0.9999,
+      "deep_P_OS": 0.9811,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9999,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 20,
+      "filename": "IMG000096.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9999,
+      "candidate_P_OS": 0.9999,
+      "deep_P_OS": 0.9863,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9999,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 21,
+      "filename": "IMG000226.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Benign Bone Lesion",
+      "baseline_P_OS": 0.5535,
+      "candidate_P_OS": 0.1147,
+      "deep_P_OS": 0.4882,
+      "fusion_P_OS": 0.0153,
+      "final_P_OS": 0.1147,
+      "baseline_correct": true,
+      "candidate_correct": false
+    },
+    {
+      "test_index": 22,
+      "filename": "IMG000227.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.999,
+      "candidate_P_OS": 0.9994,
+      "deep_P_OS": 0.9327,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9994,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 23,
+      "filename": "IMG000230.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9927,
+      "candidate_P_OS": 0.9996,
+      "deep_P_OS": 0.8969,
+      "fusion_P_OS": 1.0,
+      "final_P_OS": 0.9996,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 24,
+      "filename": "IMG000231.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Benign Bone Lesion",
+      "baseline_P_OS": 0.9528,
+      "candidate_P_OS": 0.0156,
+      "deep_P_OS": 0.8146,
+      "fusion_P_OS": 0.0,
+      "final_P_OS": 0.0156,
+      "baseline_correct": true,
+      "candidate_correct": false
+    },
+    {
+      "test_index": 25,
+      "filename": "IMG000232.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Benign Bone Lesion",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.0587,
+      "candidate_P_OS": 0.7412,
+      "deep_P_OS": 0.2016,
+      "fusion_P_OS": 0.9678,
+      "final_P_OS": 0.7412,
+      "baseline_correct": false,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 26,
+      "filename": "IMG000233.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Benign Bone Lesion",
+      "candidate_pred": "Benign Bone Lesion",
+      "baseline_P_OS": 0.0718,
+      "candidate_P_OS": 0.0044,
+      "deep_P_OS": 0.1836,
+      "fusion_P_OS": 0.0001,
+      "final_P_OS": 0.0044,
+      "baseline_correct": false,
+      "candidate_correct": false
+    },
+    {
+      "test_index": 27,
+      "filename": "IMG001350.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.984,
+      "candidate_P_OS": 0.9324,
+      "deep_P_OS": 0.8338,
+      "fusion_P_OS": 0.9516,
+      "final_P_OS": 0.9324,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "test_index": 28,
+      "filename": "IMG001351.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Chondrosarcoma",
+      "candidate_pred": "Benign Bone Lesion",
+      "baseline_P_OS": 0.4069,
+      "candidate_P_OS": 0.0662,
+      "deep_P_OS": 0.4045,
+      "fusion_P_OS": 0.0057,
+      "final_P_OS": 0.0662,
+      "baseline_correct": false,
+      "candidate_correct": false
+    },
+    {
+      "test_index": 29,
+      "filename": "IMG001352.png",
+      "true_class": "Osteosarcoma",
+      "baseline_pred": "Osteosarcoma",
+      "candidate_pred": "Osteosarcoma",
+      "baseline_P_OS": 0.9989,
+      "candidate_P_OS": 0.8624,
+      "deep_P_OS": 0.9402,
+      "fusion_P_OS": 0.5303,
+      "final_P_OS": 0.8624,
+      "baseline_correct": true,
+      "candidate_correct": true
+    }
+  ],
+  "trans_A": [
+    [
+      6,
+      "IMG001458.png",
+      "Benign Bone Lesion"
+    ],
+    [
+      13,
+      "IMG000099.png",
+      "Normal Bone"
+    ],
+    [
+      21,
+      "IMG000226.png",
+      "Benign Bone Lesion"
+    ],
+    [
+      24,
+      "IMG000231.png",
+      "Benign Bone Lesion"
+    ]
+  ],
+  "trans_B": [
+    [
+      25,
+      "IMG000232.png",
+      "Benign Bone Lesion"
+    ]
+  ],
+  "trans_both_corr": [
+    [
+      0,
+      "IMG001532.png"
+    ],
+    [
+      1,
+      "IMG001533.png"
+    ],
+    [
+      2,
+      "IMG001534.png"
+    ],
+    [
+      3,
+      "IMG001535.png"
+    ],
+    [
+      4,
+      "IMG001486.png"
+    ],
+    [
+      5,
+      "IMG001487.png"
+    ],
+    [
+      7,
+      "IMG001459.png"
+    ],
+    [
+      8,
+      "IMG001760.png"
+    ],
+    [
+      9,
+      "IMG001761.png"
+    ],
+    [
+      10,
+      "IMG000077.png"
+    ],
+    [
+      11,
+      "IMG001521.png"
+    ],
+    [
+      12,
+      "IMG001402.png"
+    ],
+    [
+      14,
+      "IMG000100.png"
+    ],
+    [
+      15,
+      "IMG000175.png"
+    ],
+    [
+      16,
+      "IMG000176.png"
+    ],
+    [
+      17,
+      "IMG000067.png"
+    ],
+    [
+      18,
+      "IMG000068.png"
+    ],
+    [
+      19,
+      "IMG000095.png"
+    ],
+    [
+      20,
+      "IMG000096.png"
+    ],
+    [
+      22,
+      "IMG000227.png"
+    ],
+    [
+      23,
+      "IMG000230.png"
+    ],
+    [
+      27,
+      "IMG001350.png"
+    ],
+    [
+      29,
+      "IMG001352.png"
+    ]
+  ],
+  "trans_both_inc": [
+    [
+      26,
+      "IMG000233.png",
+      "Benign Bone Lesion",
+      "Benign Bone Lesion"
+    ],
+    [
+      28,
+      "IMG001351.png",
+      "Chondrosarcoma",
+      "Benign Bone Lesion"
+    ]
+  ],
+  "baseline": {
+    "correct": 284,
+    "errors": 106,
+    "norm_to_ben": 40,
+    "ben_to_norm": 31,
+    "norm_to_mal": 12,
+    "mal_to_norm": 0,
+    "other_err": 23,
+    "bn_errors": 71,
+    "bn_pct": 66.98
+  },
+  "candidate": {
+    "correct": 281,
+    "errors": 109,
+    "norm_to_ben": 47,
+    "ben_to_norm": 26,
+    "norm_to_mal": 10,
+    "mal_to_norm": 1,
+    "other_err": 25,
+    "bn_errors": 73,
+    "bn_pct": 66.97
+  }
+}

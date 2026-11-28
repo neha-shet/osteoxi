@@ -1,0 +1,210 @@
+{
+  "ewing": [
+    {
+      "pmcid": "PMC13526366",
+      "doi": "10.1093/jscr/rjag751",
+      "journal": "Journal of Surgical Case Reports",
+      "title": "Ewing sarcoma of the mandible in a child\u2014reconstruction using a chondrocostal graft",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by-nc/4.0/This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License (https://creativecommons.org/licens",
+      "candidates": [
+        {
+          "fig_id": "f3",
+          "label": "Figure 3",
+          "caption": "Panoramic dental radiograph revealing a radiolucent, expansile lesion in the right mandibular ramus with cortical thinning and no sclerotic margins, suggestive of malignancy.",
+          "href": "rjag751f3.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13157821",
+      "doi": "10.7759/cureus.106794",
+      "journal": "Cureus",
+      "title": "Sacral Ewing Sarcoma Presenting With Cauda Equina Syndrome: A Case Report and Radiological Review",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the Creative Commons Attribution License CC-BY 4.0., which permits unrestricted use, distribut",
+      "candidates": [
+        {
+          "fig_id": "FIG1",
+          "label": "Figure 1",
+          "caption": "Frontal (a) and lateral (b) radiographs of the sacrum showing vague increased sclerosis of the S1 vertebra (blue arrow).",
+          "href": "cureus-0018-00000106794-i01.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13552156",
+      "doi": "10.13107/jocr.2026.v16.i09.7986",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "title": "Limb Salvage for Entire Tibial Ewing Sarcoma in a 4-year-Old Child Using Extracorporeal Irradiation and Free Flap Reconstruction: A Case Report and Surgical Technique",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by-nc/4.0/This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by-nc/4.0",
+      "candidates": [
+        {
+          "fig_id": "F6",
+          "label": "Figure 6",
+          "caption": "Post-operative radiograph of the right tibia demonstrating internal fixation and limb reconstruction.",
+          "href": "58FF6.webp"
+        },
+        {
+          "fig_id": "F7",
+          "label": "Figure 7",
+          "caption": "Follow-up radiograph showing maintained alignment and stable hardware position.",
+          "href": "58FF7.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12778406",
+      "doi": "10.1002/ccr3.71824",
+      "journal": "Clinical Case Reports",
+      "title": "Primary Chest Wall Ewing Sarcoma With Diaphragmatic Invasion in an Adult: En\u2010Bloc Resection and Polypropylene Mesh Reconstruction",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by/4.0/This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction ",
+      "candidates": [
+        {
+          "fig_id": "ccr371824-fig-0001",
+          "label": "FIGURE 1",
+          "caption": "Posteroanterior chest radiograph. A pleural\u2010based opacity projects over the right lower hemithorax along the lateral chest wall (green arrow), suspicious for a rib\u2010origin lesion. Cardiomediastinal contours are preserved; no focal parenchymal consolidation is seen.",
+          "href": "CCR3-14-e71824-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12950571",
+      "doi": "10.3389/fonc.2026.1723340",
+      "journal": "Frontiers in Oncology",
+      "title": "Neoadjuvant chemotherapy-enabled tumor conversion and surgical resection in pediatric primary pulmonary Ewing sarcoma: a case report",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by/4.0/This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in oth",
+      "candidates": [
+        {
+          "fig_id": "f1",
+          "label": "Figure\u00a01",
+          "caption": "Serial chest radiographs and CT scans. Composite imaging illustrates the tumor\u2019s evolution. (A) Pre-chemotherapy posteroanterior chest radiograph showing a large opacity in the right lower lobe with bronchial obstruction, initially misdiagnosed as pneumonia. (B) Pre-chemotherapy lateral chest radiograph confirming the mass located posterior to the cardiac silhouette. (C) Post-chemotherapy (preoperative) chest radiograph demonstrating partial resolution of the opacity with improved aeration, indicating a partial therapeutic response and conversion to a resectable state. (D) Pre-chemotherapy axial CT (lung window) revealing a heterogeneous right lower lobe mass (33 \u00d7 32 \u00d7 27 mm) with calcification and bronchial compression. (E) Post-chemotherapy axial CT showing tumor shrinkage and relief of bronchial obstruction, highlighting the conversion effect. (F) One-month postoperative axial CT demonstrating a clear lung field without residual tumor, confirming successful surgical resection. These serial images underscore the role of diagnostic assessment, treatment response, and multidisciplinary management.",
+          "href": "fonc-16-1723340-g001.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11735376",
+      "doi": "10.1111/os.14279",
+      "journal": "Orthopaedic Surgery",
+      "title": "\n3D\u2010Printed Talus\u2010Calcaneus Prosthesis in Treating Ewing's Sarcoma: A Case Report",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by/4.0/This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction ",
+      "candidates": [
+        {
+          "fig_id": "os14279-fig-0001",
+          "label": "FIGURE 1",
+          "caption": "Preoperative radiograph (A), CT scan (B), MRI scan (C), and SPECT scan (D) of the patient with Ewing's sarcoma involving the talus, accompanied by suspected involvement of the calcaneus.",
+          "href": "OS-17-288-g006.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13051157",
+      "doi": "10.1177/30502225261436907",
+      "journal": "Sage Open Pediatrics",
+      "title": "Primary Renal Ewing Sarcoma in a Child: Diagnostic Reliance on Immunohistochemistry in a Resource-Limited Setting",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by-nc/4.0/This article is distributed under the terms of the Creative Commons Attribution-NonCommercial 4.0 License (https://creativecommons.org/licenses/by-nc/4.0",
+      "candidates": [
+        {
+          "fig_id": "fig2-30502225261436907",
+          "label": "Figure 2.",
+          "caption": "Chest X-ray (posterior\u2013anterior view) performed during initial staging work-up, showing clear lung fields with no evidence of pulmonary metastases or pleural effusion.The cardiac silhouette is within normal limits, and there are no signs of mediastinal lymphadenopathy.",
+          "href": "10.1177_30502225261436907-fig2.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12554943",
+      "doi": "10.1002/ccr3.71372",
+      "journal": "Clinical Case Reports",
+      "title": "Ewing Sarcoma of the Mandible in an Adult: A Rare Case With Distinctive Radiologic Features",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by/4.0/This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction ",
+      "candidates": [
+        {
+          "fig_id": "ccr371372-fig-0001",
+          "label": "FIGURE 1",
+          "caption": "Panoramic radiograph showing an ill\u2010defined lesion with an altered trabecular pattern in the right mandibular ramus, suggestive of an aggressive bone lesion.",
+          "href": "CCR3-13-e71372-g002.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12832077",
+      "doi": "10.7759/cureus.100129",
+      "journal": "Cureus",
+      "title": "Ewing Sarcoma of the Maxilla: An Uncommon Anatomical Presentation in a Young Patient",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by/4.0/This is an open access article distributed under the terms of the Creative Commons Attribution License CC-BY 4.0., which permits unrestricted use, distribut",
+      "candidates": [
+        {
+          "fig_id": "FIG1",
+          "label": "Figure 1",
+          "caption": "Initial panoramic radiographThe arrows indicate an extensive radiolucent lesion involving the anterior maxilla, extending across the midline, characterized by loss of the normal trabecular bone pattern and marked cortical thinning along the alveolar ridge, while the dentition remains intact. On panoramic radiography, no evidence of soft tissue involvement can be assessed. These findings are consistent with an expansile intraosseous lesion of the maxilla",
+          "href": "cureus-0017-00000100129-i01.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10667788",
+      "doi": "10.1016/j.ijscr.2023.108919",
+      "journal": "International Journal of Surgery Case Reports",
+      "title": "Extraskeletal Ewing's sarcoma of the thigh with lung and bone metastasis: Case report",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by-nc-nd/4.0/This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).",
+      "candidates": [
+        {
+          "fig_id": "f0010",
+          "label": "Fig. 2",
+          "caption": "PA chest X-ray at presentation showing bilateral asymmetric multiple nodules.",
+          "href": "gr2.jpg"
+        },
+        {
+          "fig_id": "f0015",
+          "label": "Fig. 3",
+          "caption": "Left hip AP X-rays showing soft tissue swelling, iliac bone irregularity and ipsilateral femur ill-defined cortical outline.",
+          "href": "gr3.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11043969",
+      "doi": "10.13107/jocr.2024.v14.i04.4350",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "title": "Management of Ewing Sarcoma of Distal Fibula in Child: A Case Report",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by-nc-sa/4.0/This is an open access journal, and articles are distributed under the terms of the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Unported",
+      "candidates": [
+        {
+          "fig_id": "F1",
+          "label": "Figure 1",
+          "caption": "(a and b) Radiograph of the left ankle. Type II osteolysis with soft-tissue involvement and Codman\u2019s triangle, located distal to the fibula.",
+          "href": "JOCR-14-35-g001.jpg"
+        }
+      ]
+    }
+  ],
+  "chondro": [
+    {
+      "pmcid": "PMC13552049",
+      "doi": "10.13107/jocr.2026.v16.i09.8076",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "title": "A Rare Case of Masquerading Chondrosarcoma with Pathological Fracture of Neck of Femur \u2013 A Case Report",
+      "is_cc_by": true,
+      "license_text": "https://creativecommons.org/licenses/by-nc/4.0/This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by-nc/4.0",
+      "candidates": [
+        {
+          "fig_id": "F1",
+          "label": "Figure 1",
+          "caption": "Radiograph of bilateral hip with pelvis of patient at presentation preoperatively showing a lytic lesion at right proximal femur with fracture neck of femur.",
+          "href": "315FF1.webp"
+        }
+      ]
+    }
+  ]
+}

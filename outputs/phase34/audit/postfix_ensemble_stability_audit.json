@@ -1,0 +1,306 @@
+{
+  "phase": "PHASE_34_PERTURBATION_AND_ENSEMBLE_STABILITY",
+  "timestamp": "2026-09-19 21:32:29",
+  "perturbation_means": {
+    "Brightness_plus20pct": {
+      "pearson_r": 0.7964280877423355,
+      "cosine_sim": 0.7981214130270163,
+      "mse": 0.0004761054064250718
+    },
+    "Contrast_plus20pct": {
+      "pearson_r": 0.7825510623237492,
+      "cosine_sim": 0.7917980937000103,
+      "mse": 0.004002067925176547
+    },
+    "Gaussian_Noise_sigma0.15": {
+      "pearson_r": 0.6031583019310012,
+      "cosine_sim": 0.6979887781973295,
+      "mse": 0.027499088972074516
+    },
+    "Horizontal_Flip_Symmetry": {
+      "pearson_r": 0.7482696627280403,
+      "cosine_sim": 0.773317131638467,
+      "mse": 0.007907781500001312
+    },
+    "Translation_4px": {
+      "pearson_r": 0.5672992058798352,
+      "cosine_sim": 0.6859986742208919,
+      "mse": 0.03206647558380172
+    }
+  },
+  "ensemble_stability": [
+    {
+      "class_idx": 0,
+      "class_name": "NORMAL",
+      "filename": "IMG001868.png",
+      "inter_seed_correlation": 0.8958259269075836,
+      "inter_seed_top20_iou": 0.563189974021393,
+      "cam_mean_spatial_mean": 0.21921785175800323,
+      "cam_std_spatial_mean": 0.05830572172999382,
+      "seed_stats": {
+        "42": {
+          "min": 0.0,
+          "max": 0.9872626662254333,
+          "mean": 0.2466178834438324,
+          "std": 0.2331245094537735,
+          "is_zero_variance": false
+        },
+        "1337": {
+          "min": 0.0,
+          "max": 0.9942448139190674,
+          "mean": 0.24573948979377747,
+          "std": 0.25108465552330017,
+          "is_zero_variance": false
+        },
+        "2026": {
+          "min": 0.0,
+          "max": 0.9921472668647766,
+          "mean": 0.24046199023723602,
+          "std": 0.2625536620616913,
+          "is_zero_variance": false
+        },
+        "2027": {
+          "min": 0.0,
+          "max": 0.9925772547721863,
+          "mean": 0.18232186138629913,
+          "std": 0.2219761610031128,
+          "is_zero_variance": false
+        },
+        "2028": {
+          "min": 0.0,
+          "max": 0.9878330230712891,
+          "mean": 0.18094804883003235,
+          "std": 0.19043971598148346,
+          "is_zero_variance": false
+        }
+      }
+    },
+    {
+      "class_idx": 1,
+      "class_name": "BENIGN",
+      "filename": "CASE-BEN-04.png",
+      "inter_seed_correlation": 0.9241166832228591,
+      "inter_seed_top20_iou": 0.7103343081603196,
+      "cam_mean_spatial_mean": 0.2159242033958435,
+      "cam_std_spatial_mean": 0.0607147179543972,
+      "seed_stats": {
+        "42": {
+          "min": 0.0,
+          "max": 0.9954046607017517,
+          "mean": 0.1792765110731125,
+          "std": 0.22619234025478363,
+          "is_zero_variance": false
+        },
+        "1337": {
+          "min": 0.0,
+          "max": 0.990251898765564,
+          "mean": 0.22456741333007812,
+          "std": 0.27283456921577454,
+          "is_zero_variance": false
+        },
+        "2026": {
+          "min": 0.0,
+          "max": 0.9960286617279053,
+          "mean": 0.19547346234321594,
+          "std": 0.2465563416481018,
+          "is_zero_variance": false
+        },
+        "2027": {
+          "min": 0.0,
+          "max": 0.9972254037857056,
+          "mean": 0.2648555338382721,
+          "std": 0.3013061583042145,
+          "is_zero_variance": false
+        },
+        "2028": {
+          "min": 7.871806701587047e-06,
+          "max": 0.9970732927322388,
+          "mean": 0.21544808149337769,
+          "std": 0.21630531549453735,
+          "is_zero_variance": false
+        }
+      }
+    },
+    {
+      "class_idx": 2,
+      "class_name": "OSTEOSARCOMA",
+      "filename": "CASE-OS-01.png",
+      "inter_seed_correlation": 0.4802004819828413,
+      "inter_seed_top20_iou": 0.34906440359816754,
+      "cam_mean_spatial_mean": 0.2902059853076935,
+      "cam_std_spatial_mean": 0.16755452752113342,
+      "seed_stats": {
+        "42": {
+          "min": 0.0,
+          "max": 0.993462085723877,
+          "mean": 0.16440188884735107,
+          "std": 0.18070107698440552,
+          "is_zero_variance": false
+        },
+        "1337": {
+          "min": 0.0,
+          "max": 0.995999813079834,
+          "mean": 0.3559691905975342,
+          "std": 0.3240653872489929,
+          "is_zero_variance": false
+        },
+        "2026": {
+          "min": 0.0,
+          "max": 0.9956274032592773,
+          "mean": 0.355020672082901,
+          "std": 0.2775591015815735,
+          "is_zero_variance": false
+        },
+        "2027": {
+          "min": 0.0,
+          "max": 0.9990042448043823,
+          "mean": 0.4302167296409607,
+          "std": 0.3693799376487732,
+          "is_zero_variance": false
+        },
+        "2028": {
+          "min": 0.0,
+          "max": 0.9865044355392456,
+          "mean": 0.1454213410615921,
+          "std": 0.1477823555469513,
+          "is_zero_variance": false
+        }
+      }
+    },
+    {
+      "class_idx": 3,
+      "class_name": "EWING",
+      "filename": "CASE-EW-02.png",
+      "inter_seed_correlation": 0.06203250052486834,
+      "inter_seed_top20_iou": 0.9999999999998007,
+      "cam_mean_spatial_mean": 0.020169740542769432,
+      "cam_std_spatial_mean": 0.03322039544582367,
+      "seed_stats": {
+        "42": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "is_zero_variance": true
+        },
+        "1337": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "is_zero_variance": true
+        },
+        "2026": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "is_zero_variance": true
+        },
+        "2027": {
+          "min": 0.0,
+          "max": 0.9990543127059937,
+          "mean": 0.08044890314340591,
+          "std": 0.21856163442134857,
+          "is_zero_variance": false
+        },
+        "2028": {
+          "min": 0.0,
+          "max": 0.9995900988578796,
+          "mean": 0.020399795845150948,
+          "std": 0.11722542345523834,
+          "is_zero_variance": false
+        }
+      }
+    },
+    {
+      "class_idx": 4,
+      "class_name": "CHONDROSARCOMA",
+      "filename": "CASE-CS-03.png",
+      "inter_seed_correlation": 0.9778029480427051,
+      "inter_seed_top20_iou": 0.7871816516015218,
+      "cam_mean_spatial_mean": 0.269620418548584,
+      "cam_std_spatial_mean": 0.036702364683151245,
+      "seed_stats": {
+        "42": {
+          "min": 0.0,
+          "max": 0.9967067837715149,
+          "mean": 0.29136088490486145,
+          "std": 0.3053053021430969,
+          "is_zero_variance": false
+        },
+        "1337": {
+          "min": 0.0,
+          "max": 0.9952043294906616,
+          "mean": 0.27254796028137207,
+          "std": 0.28402626514434814,
+          "is_zero_variance": false
+        },
+        "2026": {
+          "min": 0.0,
+          "max": 0.9946184158325195,
+          "mean": 0.2577325999736786,
+          "std": 0.2821587324142456,
+          "is_zero_variance": false
+        },
+        "2027": {
+          "min": 0.0,
+          "max": 0.9937564134597778,
+          "mean": 0.22929765284061432,
+          "std": 0.2602537274360657,
+          "is_zero_variance": false
+        },
+        "2028": {
+          "min": 0.0,
+          "max": 0.9953975081443787,
+          "mean": 0.2971629202365875,
+          "std": 0.302070677280426,
+          "is_zero_variance": false
+        }
+      }
+    }
+  ],
+  "ewing_forensic_investigation": {
+    "filename": "CASE-EW-02.png",
+    "inter_seed_correlation": 0.06203250052486834,
+    "inter_seed_top20_iou": 0.9999999999998007,
+    "seed_level_statistics": {
+      "42": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "is_zero_variance": true
+      },
+      "1337": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "is_zero_variance": true
+      },
+      "2026": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "is_zero_variance": true
+      },
+      "2027": {
+        "min": 0.0,
+        "max": 0.9990543127059937,
+        "mean": 0.08044890314340591,
+        "std": 0.21856163442134857,
+        "is_zero_variance": false
+      },
+      "2028": {
+        "min": 0.0,
+        "max": 0.9995900988578796,
+        "mean": 0.020399795845150948,
+        "std": 0.11722542345523834,
+        "is_zero_variance": false
+      }
+    },
+    "forensic_explanation": "CRITICAL AUDIT FINDING: The apparent high Top-20% IoU (1.0000) alongside low Pearson correlation (0.0620) is a mathematical artifact of near-zero activation maps on this sample. For model heads with low uncalibrated logit scores for Ewing on this radiograph, the activation map is nearly uniform zero. When an array is constant zero, the 80th percentile threshold matches all pixels (mask = all True), artificially producing a 100% intersection-over-union. The low Pearson correlation (0.0620) accurately reflects the lack of shared spatial signal. Clinicians and researchers MUST be warned that high IoU in diffuse or suppressed classes can mask severe lack of feature alignment."
+  }
+}

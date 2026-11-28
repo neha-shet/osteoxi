@@ -1,0 +1,61 @@
+{
+  "module_name": "OsteoXAI Investigational 5-Class Vision Inference Engine",
+  "version": "1.0.0-investigational",
+  "status": "RESEARCH_AND_DEVELOPMENT_ONLY",
+  "clinical_clearance": false,
+  "regulatory_notice": "NOT FOR CLINICAL DIAGNOSTIC USE. RESEARCH PROTOTYPE ONLY. This output must not be used as a substitute for professional medical evaluation.",
+  "xai_notice": "Model attention visualization; not tumor segmentation or anatomical ground truth.",
+  "taxonomy": {
+    "num_classes": 5,
+    "labels": ["NORMAL", "BENIGN", "OSTEOSARCOMA", "EWING", "CHONDROSARCOMA"],
+    "mapping": {
+      "0": "NORMAL",
+      "1": "BENIGN",
+      "2": "OSTEOSARCOMA",
+      "3": "EWING",
+      "4": "CHONDROSARCOMA"
+    }
+  },
+  "ensemble": {
+    "type": "5-Seed x 5-Fold CNN Soft-Voting Ensemble",
+    "total_checkpoints": 25,
+    "seeds": [42, 1337, 2026, 2027, 2028],
+    "folds": [0, 1, 2, 3, 4],
+    "aggregation": "Arithmetic Softmax Probability Averaging Across 25 Checkpoints",
+    "checkpoint_directory": "outputs/phase31/checkpoints/ensemble"
+  },
+  "backbone": {
+    "architecture": "EfficientNet-B0 (PyTorch torchvision base)",
+    "feature_dim": 1280,
+    "input_resolution": [224, 224],
+    "normalization": {
+      "mean": [0.485, 0.456, 0.406],
+      "std": [0.229, 0.224, 0.225]
+    }
+  },
+  "xai": {
+    "engine": "backend/investigational_5class/xai_gradcam.py",
+    "sha256": "5b8652c573f5d8a11aef8f367c77096ffb607a5ff69d68835ec76e7451f217d1",
+    "method": "Standard Grad-CAM (Selvaraju et al., ICCV 2017)",
+    "target_layer": "model.features[8]",
+    "negative_gradients": "PRESERVED (No relu(g) pre-truncation)",
+    "spatial_smoothing": "REMOVED (Pure bilinear upsampling)",
+    "terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+    "modes": {
+      "mode_a": "Canonical Single-Seed Grad-CAM (Seed 42, Fold 0)",
+      "mode_b": "5-Seed Ensemble Spatial Aggregation (Seeds 42, 1337, 2026, 2027, 2028)"
+    },
+    "legacy_status": "backend/gradcam_pp.py is DEPRECATED / NOT AUTHORITATIVE"
+  },
+  "secondary_risk": {
+    "label": "SECONDARY RESEARCH RISK AGGREGATION",
+    "formula": "P(OSTEOSARCOMA) + P(EWING) + P(CHONDROSARCOMA)",
+    "disclaimer": "Secondary research calculation only. Not clinical risk or diagnostic probability."
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 8001,
+    "max_upload_size_bytes": 26214400,
+    "allowed_formats": ["PNG", "JPEG", "JPG", "TIFF", "BMP"]
+  }
+}

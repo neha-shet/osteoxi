@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "phase": "PHASE_31",
+    "workstream": "WORKSTREAM_E",
+    "timestamp": "2026-09-14 13:31:13 UTC",
+    "cohort_size": 388,
+    "mean_stability_score": 0.9012,
+    "mean_flip_rate": 0.0988,
+    "runtime_seconds": 729.35
+  },
+  "perturbation_conditions": {
+    "Brightness 0.85x (-15%)": {
+      "perturbation_type": "brightness",
+      "perturbation_magnitude": 0.85,
+      "flip_count": 16,
+      "flip_rate": 0.0412,
+      "stability_score": 0.9588,
+      "prob_mae_drift": 0.0327,
+      "confidence_drift": 0.0033,
+      "malignant_under_triage_flips": 3,
+      "malignant_flip_rate": 0.0526,
+      "runtime_s": 60.69
+    },
+    "Brightness 1.15x (+15%)": {
+      "perturbation_type": "brightness",
+      "perturbation_magnitude": 1.15,
+      "flip_count": 21,
+      "flip_rate": 0.0541,
+      "stability_score": 0.9459,
+      "prob_mae_drift": 0.0367,
+      "confidence_drift": -0.01,
+      "malignant_under_triage_flips": 1,
+      "malignant_flip_rate": 0.0175,
+      "runtime_s": 61.64
+    },
+    "Contrast 0.85x (-15%)": {
+      "perturbation_type": "contrast",
+      "perturbation_magnitude": 0.85,
+      "flip_count": 16,
+      "flip_rate": 0.0412,
+      "stability_score": 0.9588,
+      "prob_mae_drift": 0.0331,
+      "confidence_drift": 0.0087,
+      "malignant_under_triage_flips": 8,
+      "malignant_flip_rate": 0.1404,
+      "runtime_s": 62.14
+    },
+    "Contrast 1.15x (+15%)": {
+      "perturbation_type": "contrast",
+      "perturbation_magnitude": 1.15,
+      "flip_count": 22,
+      "flip_rate": 0.0567,
+      "stability_score": 0.9433,
+      "prob_mae_drift": 0.0373,
+      "confidence_drift": -0.008,
+      "malignant_under_triage_flips": 1,
+      "malignant_flip_rate": 0.0175,
+      "runtime_s": 63.37
+    },
+    "Gaussian Blur (sigma=0.5)": {
+      "perturbation_type": "blur",
+      "perturbation_magnitude": 0.5,
+      "flip_count": 4,
+      "flip_rate": 0.0103,
+      "stability_score": 0.9897,
+      "prob_mae_drift": 0.004,
+      "confidence_drift": -0.0006,
+      "malignant_under_triage_flips": 2,
+      "malignant_flip_rate": 0.0351,
+      "runtime_s": 84.63
+    },
+    "Gaussian Blur (sigma=1.0)": {
+      "perturbation_type": "blur",
+      "perturbation_magnitude": 1.0,
+      "flip_count": 10,
+      "flip_rate": 0.0258,
+      "stability_score": 0.9742,
+      "prob_mae_drift": 0.0111,
+      "confidence_drift": -0.0011,
+      "malignant_under_triage_flips": 2,
+      "malignant_flip_rate": 0.0351,
+      "runtime_s": 85.39
+    },
+    "Gaussian Noise (sigma=0.02)": {
+      "perturbation_type": "noise",
+      "perturbation_magnitude": 0.02,
+      "flip_count": 205,
+      "flip_rate": 0.5284,
+      "stability_score": 0.4716,
+      "prob_mae_drift": 0.3618,
+      "confidence_drift": -0.1085,
+      "malignant_under_triage_flips": 38,
+      "malignant_flip_rate": 0.6667,
+      "runtime_s": 52.26
+    },
+    "Scale 0.95x (-5% zoom out)": {
+      "perturbation_type": "scale",
+      "perturbation_magnitude": 0.95,
+      "flip_count": 28,
+      "flip_rate": 0.0722,
+      "stability_score": 0.9278,
+      "prob_mae_drift": 0.0522,
+      "confidence_drift": -0.0058,
+      "malignant_under_triage_flips": 7,
+      "malignant_flip_rate": 0.1228,
+      "runtime_s": 77.16
+    },
+    "Scale 1.05x (+5% zoom in)": {
+      "perturbation_type": "scale",
+      "perturbation_magnitude": 1.05,
+      "flip_count": 23,
+      "flip_rate": 0.0593,
+      "stability_score": 0.9407,
+      "prob_mae_drift": 0.0427,
+      "confidence_drift": -0.0005,
+      "malignant_under_triage_flips": 3,
+      "malignant_flip_rate": 0.0526,
+      "runtime_s": 80.9
+    }
+  }
+}

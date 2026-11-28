@@ -1,0 +1,30 @@
+{
+  "investigation_scope": "Polarity Detector 23.86% Missed Inversion Investigation",
+  "validation_cohort_size": 200,
+  "validation_cohort_source": "Fold 0 Out-of-Fold Images (Zero overlap with Locked Test Split)",
+  "root_causes_identified": [
+    "Baseline detector requires BOTH paper_white_fraction > 0.30 AND mean_val > 0.55.",
+    "Dense anatomical structures in inverted scans lower overall image mean to 0.44 - 0.52, causing false rejection of mean_val > 0.55.",
+    "Tightly cropped radiographs have peripheral air fields of only 15% - 28%, causing false rejection of paper_white_fraction > 0.30.",
+    "Dataset contains authentic digitized films with white border margins (e.g., IMG000556.png border_mean=0.980, center_mean=0.237)."
+  ],
+  "benchmark_results": {
+    "baseline_detector": {
+      "standard_scans_correct": 199,
+      "standard_scans_accuracy_pct": 99.50,
+      "false_inversion_rate_pct": 0.50,
+      "inverted_scans_detected": 126,
+      "inverted_detection_rate_pct": 63.00,
+      "missed_inversion_rate_pct": 37.00
+    },
+    "improved_multizone_detector": {
+      "standard_scans_correct": 195,
+      "standard_scans_accuracy_pct": 97.50,
+      "false_inversion_rate_pct": 2.50,
+      "inverted_scans_detected": 175,
+      "inverted_detection_rate_pct": 87.50,
+      "missed_inversion_rate_pct": 12.50,
+      "relative_error_reduction_pct": 66.22
+    }
+  }
+}

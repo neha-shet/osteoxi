@@ -1,0 +1,7 @@
+candidate_dataset,exact_sha256_matches,perceptual_hash_matches,filename_stem_matches,overlap_type,affected_existing_classes,contamination_risk,action_required
+bone_cancer_detection_dataset,0,2446,2446,RESIZED_RECOMPRESSED_DUPLICATE,"osteosarcoma, benign_bone_lesion","CRITICAL (Benign osteochondroma cases scraped and labeled ""normal"")",QUARANTINE / DO NOT MERGE
+kaggle_bone_tumor_classification (Shukdev Datta / Kefaet03),1029,1029,1029,IDENTICAL_BTXRD_MIRROR,"osteosarcoma, benign_bone_lesion",HIGH (Circular reposting; rare classes unseparated),REJECT AS REDUNDANT
+primary_bone_tumor_884 (Hu et al.),0,884,884,DIRECT_PRECURSOR_PARENT,"osteosarcoma, benign_bone_lesion, rare_cohort",MEDIUM (Author release withheld rare sub-histologies),AWAIT AUTHOR UNPOOLING VIA PHASE 44 DISPATCH
+munich_freiburg_bone_tumor (von Schacky et al.),0,0,0,ZERO_OVERLAP_INDEPENDENT_COHORT,NONE,NONE (Independent German clinical PACS),FORMAL DTA REQUEST
+radiopaedia,0,0,0,INDEPENDENT_COMMUNITY_CASES,NONE,LEGAL / TERMS OF USE RESTRICTION,VALIDATION ONLY
+hibiscus,0,0,0,NON_IMAGING_REGISTRY,NONE,NONE (Clinical data only),NOT SUITABLE FOR X-RAY TRAINING

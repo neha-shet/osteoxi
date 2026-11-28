@@ -1,0 +1,15 @@
+{
+  "cosine_distances_between_class_centroids": {
+    "in_sample_subset_N434": {
+      "normal_vs_benign": 0.1321110725402832,
+      "normal_vs_malignant": 0.5126262903213501,
+      "benign_vs_malignant": 0.3030361533164978
+    },
+    "out_of_sample_subset_N69": {
+      "normal_vs_benign": 0.2251429557800293,
+      "normal_vs_malignant": 0.5620962977409363,
+      "benign_vs_malignant": 0.4926173686981201
+    }
+  },
+  "interpretation": "Feature distributions in the frozen backbone are consistent across both subsets. The primary driver of elevated accuracy on the N=434 subset is linear decision boundary over-fitting to in-sample training features."
+}

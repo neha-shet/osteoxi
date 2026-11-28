@@ -1,0 +1,6 @@
+cohort_segment,image_count,unique_patients,btxrd_status,contamination_risk,audit_finding,verdict
+Legacy Baseline Training Rare Cohort,37,27,ORIGINAL_BTXRD_BASELINE,NONE (Original Training Baseline),Constitutes the original baseline training set. Does not overlap with locked evaluation test split.,CONFIRMED_BASELINE
+Legacy Baseline Validation Rare Cohort,5,3,ORIGINAL_BTXRD_BASELINE,NONE (Original Validation Set),Constitutes original validation partition; distinct patient encounters from training.,CONFIRMED_BASELINE
+Europe PMC Admitted Assets (Phase 2 & Phase 3),6,5,INDEPENDENT_NON_BTXRD,ZERO (Independent Case Reports),Minimum dHash Hamming distance >= 18 bits against all BTXRD scans. Completely independent provenance.,CLEARED_NON_BTXRD
+Figshare BTXRD Archive (DOI 10.6084/m9.figshare.27865398),1500,0,ROOT_BTXRD_ARCHIVE,CRITICAL (Circular Contamination),Exact parent archive of baseline. Fully identified and disqualified from candidate expansion.,REJECTED_AS_INDEPENDENT_DATA
+Synthetic BTXRD Derivatives (farisd16 / StyleGAN2),800,0,SYNTHETIC_BTXRD_DERIVATIVE,CRITICAL (Synthetic & Circular),StyleGAN2 and Stable Diffusion models trained on BTXRD patches. Disqualified.,REJECTED_AS_INDEPENDENT_DATA

@@ -1,0 +1,34 @@
+{
+  "experiment_name": "five_class_accuracy_and_xai_repair",
+  "backbone": "EfficientNet-B0 (Frozen Features 1280-dim)",
+  "ensemble_size": 25,
+  "seeds": [
+    42,
+    1337,
+    2026,
+    2027,
+    2028
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "input_resolution": [
+    224,
+    224
+  ],
+  "candidate_temperature": 1.35,
+  "candidate_prior_adjustment": [
+    0.0,
+    0.0,
+    0.0,
+    0.45,
+    0.5
+  ],
+  "candidate_xai_layer": "model.features[8] (Final Conv Stage)",
+  "candidate_xai_gating_threshold": 0.2,
+  "air_mask_threshold": 0.03
+}

@@ -1,0 +1,29 @@
+{
+  "phase": 38,
+  "clean_development_cohort": {
+    "total_images": 3368,
+    "clean_train_images": 2358,
+    "clean_val_images": 503,
+    "clean_reserve_images": 507,
+    "osteosarcoma_images": 268,
+    "ewings_sarcoma_images": 26,
+    "chondrosarcoma_images": 16,
+    "normal_images": 1693,
+    "benign_images": 1365
+  },
+  "rare_class_repository_inventory": {
+    "total_verified_patients": 35,
+    "total_admitted_radiographs": 48,
+    "ewings_sarcoma": {
+      "unique_patients": 19,
+      "admitted_radiographs": 30,
+      "radiographs_per_patient": 1.58
+    },
+    "chondrosarcoma": {
+      "unique_patients": 16,
+      "admitted_radiographs": 18,
+      "radiographs_per_patient": 1.12
+    }
+  },
+  "bulk_dataset_patient_metadata_limitation": "The bulk BTXRD image corpus does NOT provide granular DICOM patient identifiers. Universal patient-level separation cannot be claimed across bulk images; separation is strictly verified where patient identities were available (rare-class cohort)."
+}

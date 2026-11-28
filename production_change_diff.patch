@@ -1,0 +1,58 @@
+--- a/backend/input_validator.py
++++ b/backend/input_validator.py
+@@ -203,17 +203,50 @@ class InputValidator:
+         paper_white_fraction = float(np.mean(gray_np > 0.86))
+         telemetry["paper_white_fraction"] = round(paper_white_fraction, 4)
+         
++        # Multi-Zone Spatial Contrast Gradient Polarity Analysis
++        mean_val = float(np.mean(gray_np))
++        
++        # Peripheral borders (8% outer band)
++        b_top = float(np.mean(gray_np[:int(H * 0.08), :]))
++        b_bot = float(np.mean(gray_np[-int(H * 0.08):, :]))
++        b_left = float(np.mean(gray_np[:, :int(W * 0.08)]))
++        b_right = float(np.mean(gray_np[:, -int(W * 0.08):]))
++        border_mean = (b_top + b_bot + b_left + b_right) / 4.0
++        
++        # Corner patches (12% x 12%)
++        ch, cw = int(H * 0.12), int(W * 0.12)
++        c1 = float(np.mean(gray_np[:ch, :cw]))
++        c2 = float(np.mean(gray_np[:ch, -cw:]))
++        c3 = float(np.mean(gray_np[-ch:, :cw]))
++        c4 = float(np.mean(gray_np[-ch:, -cw:]))
++        corners = sorted([c1, c2, c3, c4])
++        corner_high_2 = (corners[2] + corners[3]) / 2.0
++        
++        # Center anatomical box (central 40% region)
++        cy1, cy2 = int(H * 0.30), int(H * 0.70)
++        cx1, cx2 = int(W * 0.30), int(W * 0.70)
++        center_mean = float(np.mean(gray_np[cy1:cy2, cx1:cx2]))
++        gradient = border_mean - center_mean  # Positive in inverted (bright border, dark bone)
++        
+         is_inverted_radiograph = False
+-        if paper_white_fraction > 0.30 and float(np.mean(gray_np)) > 0.55:
+-            # Test if inverted polarity possesses bone-like structure
++        
++        # Criterion A: Classic wide ambient air field (adaptive threshold)
++        if paper_white_fraction > 0.22 and mean_val > 0.50:
+             inv_gray = 1.0 - gray_np
+-            inv_dark_air = float(np.mean(inv_gray < 0.22))
+-            if inv_dark_air >= 0.18:
++            if float(np.mean(inv_gray < 0.22)) >= 0.14:
+                 is_inverted_radiograph = True
+                 gray_np = inv_gray
+                 telemetry["is_inverted_radiograph"] = True
++        # Criterion B: Tightly collimated scan with white peripheral borders and darker center
++        elif border_mean > 0.55 and corner_high_2 > 0.62 and gradient > 0.04:
++            inv_gray = 1.0 - gray_np
++            if float(np.mean(inv_gray[:int(H * 0.08), :])) < 0.45:
++                is_inverted_radiograph = True
++                gray_np = inv_gray
++                telemetry["is_inverted_radiograph"] = True
+ 
+-        if paper_white_fraction > 0.30 and not is_inverted_radiograph:
++        # Reject non-radiographic white documents / charts
++        if paper_white_fraction > 0.28 and not is_inverted_radiograph:
+             return (
+                 False,
+                 self.CODE_DOCUMENT_OR_CHART,

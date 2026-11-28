@@ -1,0 +1,99 @@
+{
+  "total_validation_samples": 503,
+  "total_errors": 126,
+  "overall_error_rate": 0.2505,
+  "directional_confusion": {
+    "malignant_to_benign_count": 3,
+    "malignant_to_benign_rate": 0.0667,
+    "malignant_to_normal_count": 1,
+    "malignant_to_normal_rate": 0.0222,
+    "benign_to_malignant_count": 20,
+    "benign_to_malignant_rate": 0.0976,
+    "benign_to_normal_count": 67,
+    "benign_to_normal_rate": 0.3268,
+    "normal_to_malignant_count": 4,
+    "normal_to_malignant_rate": 0.0158,
+    "normal_to_benign_count": 31,
+    "normal_to_benign_rate": 0.1225
+  },
+  "critical_malignant_to_benign_errors": 3,
+  "per_class_errors": {
+    "NORMAL": {
+      "total_samples": 253,
+      "total_errors": 35,
+      "error_rate": 0.1383,
+      "misclassified_as": {
+        "BENIGN": 31,
+        "MALIGNANT": 4
+      }
+    },
+    "BENIGN": {
+      "total_samples": 205,
+      "total_errors": 87,
+      "error_rate": 0.4244,
+      "misclassified_as": {
+        "NORMAL": 67,
+        "MALIGNANT": 20
+      }
+    },
+    "MALIGNANT": {
+      "total_samples": 45,
+      "total_errors": 4,
+      "error_rate": 0.0889,
+      "misclassified_as": {
+        "BENIGN": 3,
+        "NORMAL": 1
+      }
+    }
+  },
+  "subtype_errors": {
+    "osteosarcoma": {
+      "total_samples": 40,
+      "errors": 1,
+      "misclassified_as": {
+        "BENIGN": 1
+      },
+      "sample_errors": [
+        {
+          "filename": "IMG000224.png",
+          "predicted_class_3c": "BENIGN",
+          "confidence": 0.9999
+        }
+      ]
+    },
+    "ewings_sarcoma": {
+      "total_samples": 3,
+      "errors": 1,
+      "misclassified_as": {
+        "BENIGN": 1
+      },
+      "sample_errors": [
+        {
+          "filename": "IMG001866.png",
+          "predicted_class_3c": "BENIGN",
+          "confidence": 0.9885
+        }
+      ]
+    },
+    "chondrosarcoma": {
+      "total_samples": 2,
+      "errors": 2,
+      "misclassified_as": {
+        "BENIGN": 1,
+        "NORMAL": 1
+      },
+      "sample_errors": [
+        {
+          "filename": "IMG000210.png",
+          "predicted_class_3c": "BENIGN",
+          "confidence": 1.0
+        },
+        {
+          "filename": "IMG000032.png",
+          "predicted_class_3c": "NORMAL",
+          "confidence": 0.4957
+        }
+      ]
+    }
+  }
+}

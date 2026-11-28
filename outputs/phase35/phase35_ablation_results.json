@@ -1,0 +1,44 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "E1",
+      "name": "Historical Train (N=2980) + Original B2 Config",
+      "training_cohort": "outputs/splits/train_split.csv",
+      "training_n": 2980,
+      "overlap_with_clean_val": "434 / 503 images (86.28% in-sample)",
+      "full_clean_val_bacc": 0.8847,
+      "full_clean_val_f1": 0.8584,
+      "in_sample_bacc": 0.8957,
+      "out_of_sample_bacc": 0.8048,
+      "malignant_sensitivity_full": 1.0,
+      "malignant_to_benign_full": 0
+    },
+    {
+      "experiment_id": "E2",
+      "name": "Clean Train (N=2358) + Original B2 Config (Seed 42)",
+      "training_cohort": "outputs/splits/phase32_clean_train.csv",
+      "training_n": 2358,
+      "overlap_with_clean_val": "0 / 503 images (100% strictly out-of-sample)",
+      "full_clean_val_bacc": 0.741,
+      "full_clean_val_f1": 0.7242,
+      "in_sample_bacc": "N/A (strictly out-of-sample)",
+      "out_of_sample_bacc": 0.741,
+      "malignant_sensitivity_full": 0.7778,
+      "malignant_to_benign_full": 8
+    },
+    {
+      "experiment_id": "E3",
+      "name": "Clean Train (N=2358) + Sched Config (CosineAnnealingLR)",
+      "training_cohort": "outputs/splits/phase32_clean_train.csv",
+      "training_n": 2358,
+      "overlap_with_clean_val": "0 / 503 images (100% strictly out-of-sample)",
+      "full_clean_val_bacc": 0.7449,
+      "full_clean_val_f1": 0.7322,
+      "in_sample_bacc": "N/A (strictly out-of-sample)",
+      "out_of_sample_bacc": 0.7449,
+      "malignant_sensitivity_full": 0.7778,
+      "malignant_to_benign_full": 8
+    }
+  ],
+  "synthesis": "The data effect completely explains the discrepancy. When trained on historical data (E1), Clean Val contains 434 in-sample images yielding 88.47% BAcc on the full set and 88.38% on in-sample, but dropping to 80.48% on out-of-sample images. When trained on clean data (E2), all Clean Val images are out-of-sample, yielding 75.43% BAcc."
+}

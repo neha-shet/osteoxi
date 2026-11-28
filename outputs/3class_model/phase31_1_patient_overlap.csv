@@ -1,0 +1,3 @@
+patient_id,class,train_image_id,train_path,train_projection,train_anatomical_site,val_image_id,val_path,val_projection,val_anatomical_site,dhash_hamming_distance,relationship
+EW_PATIENT_008,Ewing's Sarcoma,IMG001835.png,dataset/train/Ewing_sarcoma/IMG001835.png,AP,Tibia,IMG000030.png,dataset/val/Ewing_sarcoma/IMG000030.png,Bi-planar (AP + Lateral),Lower extremity long bone,41,PATIENT/GROUP SPLIT CONTAMINATION (Multi-View Plain Radiographs)
+EW_PATIENT_009,Ewing's Sarcoma,IMG001865.png,dataset/train/Ewing_sarcoma/IMG001865.png,AP + Oblique,Long bone,IMG000031.png,dataset/val/Ewing_sarcoma/IMG000031.png,Bi-planar (AP + Lateral),Lower extremity long bone,52,PATIENT/GROUP SPLIT CONTAMINATION (Multi-View Plain Radiographs)

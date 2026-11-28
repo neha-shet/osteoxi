@@ -1,0 +1,5 @@
+Configuration,Accuracy,Macro-F1,Balanced Acc,OS Recall,OS Cases Correct,Normal Specificity,Tumor->Normal Errors
+Configuration A (Current Auto ROI Pipeline),75.52,0.7168,88.15,97.3,36/37,80.93,38
+Configuration B (Ground-Truth ROI Diagnostic Oracle),72.16,0.707,86.43,97.3,36/37,80.93,57
+Configuration C (Perturbed GT ROI +/-10%),71.91,0.6917,86.3,97.3,36/37,80.93,57
+Configuration D (Vision-Only / No Radiomics),77.58,0.6952,89.64,100.0,37/37,80.41,30

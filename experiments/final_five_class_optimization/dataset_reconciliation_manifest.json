@@ -1,0 +1,30 @@
+{
+  "active_dataset_counts": {
+    "normal_bone": 1890,
+    "benign_bone_lesion": 1527,
+    "osteosarcoma": 298,
+    "ewings_sarcoma": 29,
+    "chondrosarcoma": 18
+  },
+  "active_dataset_total": 3762,
+  "locked_test_counts": {
+    "NORMAL": 30,
+    "BENIGN": 3,
+    "OSTEOSARCOMA": 2,
+    "EWING": 160,
+    "CHONDROSARCOMA": 195
+  },
+  "locked_test_total": 390,
+  "cached_cv_pool_counts": {
+    "NORMAL": 1684,
+    "BENIGN": 1361,
+    "OSTEOSARCOMA": 267,
+    "EWING": 54,
+    "CHONDROSARCOMA": 57
+  },
+  "cached_cv_pool_total": 3423,
+  "external_additions_in_cache": {
+    "ewing_external_count": 28,
+    "chondrosarcoma_external_count": 41
+  }
+}

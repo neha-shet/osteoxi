@@ -12,6 +12,9 @@ BTXRD.zip
 osteo_xai_system.zip
 raw_btxrd/
 dataset/
+*.npz
+*.bak*
+outputs/accuracy_experiments/cache/
 
 # IDE and Logs
 .vscode/

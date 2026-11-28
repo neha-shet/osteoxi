@@ -1,0 +1,11 @@
+{
+  "hashes": {
+    "backend\\deep_backbone.py": "35877c6eb1c8b321439c2f67a5c9bc8046d0f04e1a152acac5dd809245ce0ec7",
+    "backend\\weights\\bone_tumor_efficientnet.pth": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+    "backend\\investigational_5class\\api.py": "b5b7df9e419e0182eb779092d9a6486b4888a2c648f5052c905dad07c8586aef",
+    "backend\\investigational_5class\\inference_5class.py": "a5ff19f3b26566e5e00d017730782c1b3cc866af5d53fda8a9e25853ed71967c",
+    "backend\\investigational_5class\\xai_gradcam.py": "e353b22bd010851fd0bb2400d7e2bae77f5fac0de02de1280c8985c9bafa2b08",
+    "outputs\\phase31\\cache\\tier_a_deep_features.npz": "c4ed334a080d41f7c8abdec5208adc93f6802ddf18d6e2ed2836abf62702b7e9"
+  },
+  "ensemble_checkpoints_count": 25
+}

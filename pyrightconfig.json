@@ -1,0 +1,14 @@
+{
+  "venvPath": ".",
+  "venv": "venv",
+  "extraPaths": [
+    ".",
+    "backend",
+    "venv/Lib/site-packages"
+  ],
+  "exclude": [
+    "venv",
+    "raw_btxrd",
+    "osteo_xai_system"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "candidate": "EXP_36_C3 (Inverse-Frequency Weighted Head)",
+  "total_errors": 128,
+  "error_counts_by_direction": {
+    "NORMAL_to_BENIGN": 48,
+    "NORMAL_to_MALIGNANT": 2,
+    "BENIGN_to_NORMAL": 52,
+    "BENIGN_to_MALIGNANT": 17,
+    "MALIGNANT_to_NORMAL": 3,
+    "MALIGNANT_to_BENIGN": 6
+  },
+  "sample_errors": [
+    {
+      "filename": "IMG000010.png",
+      "rel_path": "osteosarcoma/IMG000010.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "BENIGN",
+      "confidence": 0.6252,
+      "subtype": "osteosarcoma",
+      "group_id": "UNLINKED_IMG_0017"
+    },
+    {
+      "filename": "IMG000224.png",
+      "rel_path": "osteosarcoma/IMG000224.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "BENIGN",
+      "confidence": 0.674,
+      "subtype": "osteosarcoma",
+      "group_id": "UNLINKED_IMG_0048"
+    },
+    {
+      "filename": "IMG000209.png",
+      "rel_path": "osteosarcoma/IMG000209.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "BENIGN",
+      "confidence": 0.6052,
+      "subtype": "osteosarcoma",
+      "group_id": "UNLINKED_IMG_0067"
+    },
+    {
+      "filename": "IMG001579.png",
+      "rel_path": "osteosarcoma/IMG001579.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "NORMAL",
+      "confidence": 0.4742,
+      "subtype": "osteosarcoma",
+      "group_id": "UNLINKED_IMG_0120"
+    },
+    {
+      "filename": "IMG000133.png",
+      "rel_path": "osteosarcoma/IMG000133.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "BENIGN",
+      "confidence": 0.8428,
+      "subtype": "osteosarcoma",
+      "group_id": "UNLINKED_IMG_0132"
+    },
+    {
+      "filename": "IMG000024.png",
+      "rel_path": "osteosarcoma/IMG000024.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "NORMAL",
+      "confidence": 0.3951,
+      "subtype": "osteosarcoma",
+      "group_id": "UNLINKED_IMG_0184"
+    },
+    {
+      "filename": "IMG001866.png",
+      "rel_path": "ewings_sarcoma/IMG001866.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "BENIGN",
+      "confidence": 0.834,
+      "subtype": "ewings_sarcoma",
+      "group_id": "PATIENT_GRP_EW_PATIENT_010"
+    },
+    {
+      "filename": "IMG000032.png",
+      "rel_path": "chondrosarcoma/IMG000032.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "NORMAL",
+      "confidence": 0.5413,
+      "subtype": "chondrosarcoma",
+      "group_id": "PATIENT_GRP_CS_PATIENT_005"
+    },
+    {
+      "filename": "IMG000210.png",
+      "rel_path": "chondrosarcoma/IMG000210.png",
+      "true_class": "MALIGNANT",
+      "predicted_class": "BENIGN",
+      "confidence": 0.9143,
+      "subtype": "chondrosarcoma",
+      "group_id": "PATIENT_GRP_CS_PATIENT_006"
+    },
+    {
+      "filename": "IMG000437.png",
+      "rel_path": "benign_bone_lesion/IMG000437.png",
+      "true_class": "BENIGN",
+      "predicted_class": "NORMAL",
+      "confidence": 0.7496,
+      "subtype": "benign_bone_lesion",
+      "group_id": "UNLINKED_IMG_0232"
+    }
+  ]
+}

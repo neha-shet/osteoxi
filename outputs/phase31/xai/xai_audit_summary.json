@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "case_id": "case_0_normal",
+      "image_path": "dataset/normal_bone/IMG001872.png",
+      "true_class": "NORMAL",
+      "predicted_class": "NORMAL",
+      "predicted_confidence": 0.5975022912025452,
+      "all_probabilities": {
+        "NORMAL": 0.5975022912025452,
+        "BENIGN": 0.18134187161922455,
+        "OSTEOSARCOMA": 0.011007568798959255,
+        "EWING": 0.14613176882266998,
+        "CHONDROSARCOMA": 0.0640164315700531
+      },
+      "panel_image": "outputs/phase31/xai/case_0_normal_xai_panel.png",
+      "clinical_findings": "Uniform cortical density, intact trabeculae, no periosteal disruption."
+    },
+    {
+      "case_id": "case_1_benign",
+      "image_path": "dataset/benign_bone_lesion/CASE-BEN-04.png",
+      "true_class": "BENIGN",
+      "predicted_class": "BENIGN",
+      "predicted_confidence": 0.6718579530715942,
+      "all_probabilities": {
+        "NORMAL": 0.10298614203929901,
+        "BENIGN": 0.6718579530715942,
+        "OSTEOSARCOMA": 0.007809956558048725,
+        "EWING": 0.11596868932247162,
+        "CHONDROSARCOMA": 0.1013772115111351
+      },
+      "panel_image": "outputs/phase31/xai/case_1_benign_xai_panel.png",
+      "clinical_findings": "Well-circumscribed osteolytic lesion with narrow sclerotic transition zone."
+    },
+    {
+      "case_id": "case_2_osteo",
+      "image_path": "dataset/osteosarcoma/IMG000006.png",
+      "true_class": "OSTEOSARCOMA",
+      "predicted_class": "OSTEOSARCOMA",
+      "predicted_confidence": 0.942748486995697,
+      "all_probabilities": {
+        "NORMAL": 0.0034561920911073685,
+        "BENIGN": 0.010507344268262386,
+        "OSTEOSARCOMA": 0.942748486995697,
+        "EWING": 0.03330313786864281,
+        "CHONDROSARCOMA": 0.009984957054257393
+      },
+      "panel_image": "outputs/phase31/xai/case_2_osteo_xai_panel.png",
+      "clinical_findings": "Dense osteoid matrix mineralization, aggressive cortical breach, Codman triangle."
+    },
+    {
+      "case_id": "case_3_ewing",
+      "image_path": "dataset/ewings_sarcoma/IMG001379.png",
+      "true_class": "EWING",
+      "predicted_class": "EWING",
+      "predicted_confidence": 0.8123980760574341,
+      "all_probabilities": {
+        "NORMAL": 0.043921131640672684,
+        "BENIGN": 0.056237172335386276,
+        "OSTEOSARCOMA": 0.0034804102033376694,
+        "EWING": 0.8123980760574341,
+        "CHONDROSARCOMA": 0.08396322280168533
+      },
+      "panel_image": "outputs/phase31/xai/case_3_ewing_xai_panel.png",
+      "clinical_findings": "Diaphyseal permeative \"moth-eaten\" bone destruction with laminated periosteal reaction."
+    },
+    {
+      "case_id": "case_4_chondro",
+      "image_path": "dataset/chondrosarcoma/IMG000011.png",
+      "true_class": "CHONDROSARCOMA",
+      "predicted_class": "CHONDROSARCOMA",
+      "predicted_confidence": 0.5656606554985046,
+      "all_probabilities": {
+        "NORMAL": 0.2113833874464035,
+        "BENIGN": 0.054862309247255325,
+        "OSTEOSARCOMA": 0.023902934044599533,
+        "EWING": 0.14419077336788177,
+        "CHONDROSARCOMA": 0.5656606554985046
+      },
+      "panel_image": "outputs/phase31/xai/case_4_chondro_xai_panel.png",
+      "clinical_findings": "Endosteal scalloping with cartilaginous \"rings-and-arcs\" punctate calcification."
+    },
+    {
+      "case_id": "case_holdout_ewing",
+      "image_path": "data/external/verified_rare_cases/ewing/EW_PMC13136729_Fig1.jpg",
+      "true_class": "EWING",
+      "predicted_class": "EWING",
+      "predicted_confidence": 0.43942439556121826,
+      "all_probabilities": {
+        "NORMAL": 0.05401611328125,
+        "BENIGN": 0.21366830170154572,
+        "OSTEOSARCOMA": 0.03529663011431694,
+        "EWING": 0.43942439556121826,
+        "CHONDROSARCOMA": 0.2575945556163788
+      },
+      "panel_image": "outputs/phase31/xai/case_holdout_ewing_xai_panel.png",
+      "clinical_findings": "External holdout verification case: Diaphyseal Ewing sarcoma."
+    }
+  ],
+  "counterfactuals": {
+    "ewing_to_benign_counterfactual": {
+      "baseline_sarcoma": "EWING (Class 3)",
+      "target_counterfactual": "BENIGN (Class 1)",
+      "critical_feature_deltas": [
+        {
+          "descriptor": "Permeative \"moth-eaten\" diaphyseal destruction",
+          "shift": "Resolved to well-marginated cortical boundary"
+        },
+        {
+          "descriptor": "Multi-laminated (\"onion-skin\") periosteal elevation",
+          "shift": "Absent periosteal reaction"
+        },
+        {
+          "descriptor": "Zone of transition",
+          "shift": "Transitions from wide (>15mm) to narrow (<2mm) sclerotic rim"
+        }
+      ],
+      "clinical_interpretation": "If periosteal laminations and permeative cortical destruction are surgically resected or absent, the residual bone architecture matches a benign active bone lesion (e.g. non-ossifying fibroma)."
+    },
+    "chondrosarcoma_to_benign_counterfactual": {
+      "baseline_sarcoma": "CHONDROSARCOMA (Class 4)",
+      "target_counterfactual": "BENIGN (Class 1)",
+      "critical_feature_deltas": [
+        {
+          "descriptor": "Rings-and-arcs chondroid matrix mineralization",
+          "shift": "Uniform trabecular matrix without punctate calcification"
+        },
+        {
+          "descriptor": "Deep endosteal scalloping (>2/3 cortical thickness)",
+          "shift": "Superficial (<1/3 thickness) or intact endosteal cortex"
+        },
+        {
+          "descriptor": "Soft-tissue expansion",
+          "shift": "Confined strictly intramedullary with intact periosteum"
+        }
+      ],
+      "clinical_interpretation": "The boundary between low-grade chondrosarcoma and enchondroma rests on endosteal scalloping depth (>2/3) and soft-tissue breach; reversing these markers collapses probability into benign enchondroma."
+    }
+  }
+}

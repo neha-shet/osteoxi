@@ -1,0 +1,967 @@
+<USER_REQUEST>
+PHASE 38 — RARE-CLASS DATA EXPANSION & EXTERNAL GENERALIZATION
+PROJECT: OsteoXAI
+MODE: STRICT RESEARCH / DATA GOVERNANCE / NO BLIND RETRAINING
+
+============================================================
+MISSION
+============================================================
+
+Phase 37 is complete.
+
+The sealed Clean Reserve confirmation established:
+
+EXP_36_C3:
+- Reserve BAcc = 75.79%
+- Accuracy = 76.73%
+- Macro-F1 = 0.7422
+- Malignant sensitivity = 73.91%
+- Malignant→Benign = 9/46
+- ECE = 0.0467
+
+Frozen Phase 30 production:
+- Reserve BAcc = 78.85%
+- Accuracy = 78.50%
+- Macro-F1 = 0.7669
+- Malignant sensitivity = 82.61%
+- Malignant→Benign = 4/46
+- ECE = 0.1650
+
+McNemar:
+p = 0.3057
+
+Therefore:
+
+PRODUCTION = RETAINED
+
+C3 = RESEARCH CANDIDATE
+
+Phase 38 must NOT attempt to artificially improve current validation
+numbers through repeated hyperparameter tuning.
+
+The main scientific bottleneck is now:
+
+RARE-CLASS DATA REPRESENTATION + TRUE EXTERNAL GENERALIZATION.
+
+Primary focus:
+
+EWING'S SARCOMA
+CHONDROSARCOMA
+
+Secondary:
+
+OSTEOSARCOMA
+
+The goal is to establish a defensible pathway toward a stronger
+multi-center dataset and future retraining.
+
+============================================================
+1. ABSOLUTE PRODUCTION LOCK
+============================================================
+
+DO NOT MODIFY:
+
+backend/weights/bone_tumor_efficientnet.pth
+
+SHA:
+aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90
+
+backend/hybrid_classifier.py
+
+SHA:
+46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c
+
+Phase 30 checkpoint:
+
+models/3class/checkpoints/final_frozen_3class_candidate.pth
+
+SHA:
+d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f
+
+Original B2:
+
+models/3class/checkpoints/EXP_3C_B2.pth
+
+SHA:
+b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece
+
+Phase 36 C3:
+
+outputs/phase36/checkpoints/P36_C3_seed_42.pth
+
+DO NOT overwrite or modify any of these.
+
+
+============================================================
+2. PHASE 38 IS NOT A RETRAINING PHASE
+============================================================
+
+DO NOT retrain models using newly discovered/acquired data during
+Phase 38 unless explicitly authorized by a separate future phase.
+
+Phase 38 focuses on:
+
+DATA ACQUISITION
+DATA GOVERNANCE
+DATA QUALITY
+PATIENT-LEVEL PROVENANCE
+EXTERNAL GENERALIZATION DESIGN
+RETRAINING READINESS
+
+No candidate becomes production.
+
+
+============================================================
+3. CURRENT DATA BASELINE
+============================================================
+
+Current clean development dataset:
+
+Total = 3368 images
+
+Clean Train = 2358
+Clean Validation = 503
+Clean Reserve = 507
+
+Current rare-class inventory:
+
+Ewing:
+26 images
+approximately 16 verified patient groups
+
+Chondrosarcoma:
+16 images
+approximately 14 verified patient groups
+
+Osteosarcoma:
+268 images
+
+Important:
+
+The bulk dataset does NOT provide complete patient identity metadata.
+
+Therefore:
+
+DO NOT claim universal patient-level separation for all images.
+
+Use:
+
+"verified patient/group separation where identity was available."
+
+
+============================================================
+4. CURRENT ACQUISITION STATUS
+============================================================
+
+Previous phases established:
+
+Ewing acquisition:
+19/30 admitted radiographs
+16/19? verified patient information according to prior reports
+USE THE CURRENT REPOSITORY ARTIFACTS AS THE SOURCE OF TRUTH.
+
+Chondrosarcoma acquisition:
+16/18 admitted radiographs
+USE CURRENT ARTIFACTS AS SOURCE OF TRUTH.
+
+Do not fabricate missing cases.
+
+First inspect existing Phase 14–38 acquisition artifacts.
+
+Determine:
+
+- current admitted Ewing count
+- current unique Ewing patient count
+- current admitted Chondrosarcoma count
+- current unique Chondrosarcoma patient count
+- pathology confirmation status
+- source institution
+- acquisition status
+- image availability
+- duplicate status
+
+Do not infer counts from old reports if repository artifacts provide newer
+verified values.
+
+
+============================================================
+5. CREATE PHASE 38 DIRECTORY
+============================================================
+
+Create:
+
+outputs/phase38/
+
+outputs/phase38/acquisition/
+
+outputs/phase38/provenance/
+
+outputs/phase38/quality/
+
+outputs/phase38/deduplication/
+
+outputs/phase38/external_validation/
+
+outputs/phase38/retraining_readiness/
+
+outputs/phase38/reports/
+
+
+============================================================
+6. ACQUISITION TARGETS
+============================================================
+
+Define governance targets.
+
+MINIMUM RESEARCH TARGET:
+
+Ewing:
+>= 50 unique patients
+
+Chondrosarcoma:
+>= 50 unique patients
+
+PREFERRED TARGET:
+
+Ewing:
+>= 100 unique patients
+
+Chondrosarcoma:
+>= 100 unique patients
+
+STRONG TARGET:
+
+>= 200 unique patients per rare class.
+
+These are PROJECT GOVERNANCE TARGETS.
+
+They are NOT clinical standards.
+
+Never state that 50 patients makes the model clinically valid.
+
+
+============================================================
+7. PATIENTS > IMAGES
+============================================================
+
+Do NOT count multiple radiographic views from the same patient as
+independent patients.
+
+For every acquired study record:
+
+patient_group_id
+study_id
+image_id
+institution
+country
+modality
+projection
+anatomical_site
+laterality
+pathology
+pathology_confirmation
+biopsy_confirmation
+surgery_confirmation
+report_source
+acquisition_date if available
+de-identification_status
+consent/permission status if available
+
+
+============================================================
+8. PATHOLOGY VERIFICATION
+============================================================
+
+Prioritize:
+
+Tier A:
+
+Pathology/biopsy confirmed.
+
+Tier B:
+
+Surgical/pathology report explicitly identifies diagnosis.
+
+Tier C:
+
+Radiology report diagnosis without pathology confirmation.
+
+Tier D:
+
+Dataset label only.
+
+For future retraining:
+
+Prefer Tier A/B.
+
+Do not silently combine uncertain labels with pathology-confirmed labels.
+
+Every case must retain its evidence tier.
+
+
+============================================================
+9. INSTITUTIONAL ACQUISITION
+============================================================
+
+Research legitimate institutional pathways.
+
+Previously identified leads may be used as starting points:
+
+Rizzoli Orthopaedic Institute
+Royal National Orthopaedic Hospital
+MD Anderson
+Memorial Sloan Kettering
+Technical University of Munich
+Colorado State University
+
+Use official institutional routes only.
+
+DO NOT:
+
+- impersonate researchers
+- send emails autonomously
+- fabricate institutional approval
+- claim collaboration exists
+- claim data access exists
+- claim IRB approval
+- claim ethics approval
+
+All outreach remains:
+
+USER_MUST_SEND
+
+
+============================================================
+10. OUTREACH PACKAGE
+============================================================
+
+Prepare a reusable institutional request package.
+
+Create:
+
+outputs/phase38/acquisition/institutional_data_request.md
+
+It should request:
+
+- de-identified plain radiographs
+- Ewing's sarcoma
+- Chondrosarcoma
+- Osteosarcoma if available
+- diagnosis/pathology evidence
+- patient/study grouping identifiers that permit patient-level splitting
+  without revealing direct identifiers
+- projection
+- anatomical site
+- laterality
+- acquisition metadata where permitted
+
+Explain:
+
+research-only purpose
+educational/prototyping status
+non-commercial student research if applicable
+data security
+de-identification
+no autonomous clinical diagnosis
+no redistribution
+institutional governance requirements
+
+Do not claim regulatory approval.
+
+
+============================================================
+11. DATA USE AGREEMENT CHECKLIST
+============================================================
+
+Create:
+
+outputs/phase38/acquisition/data_governance_checklist.md
+
+Include:
+
+institutional permission
+data use agreement
+IRB/ethics determination if required
+de-identification
+patient privacy
+data retention
+data deletion
+publication restrictions
+redistribution restrictions
+model sharing restrictions
+institutional attribution
+
+
+============================================================
+12. EXTERNAL DATA INTAKE
+============================================================
+
+Build an intake schema.
+
+Every external image must receive:
+
+external_case_id
+source_institution
+source_dataset
+patient_group_id
+study_id
+image_id
+class_3c
+subtype
+pathology_evidence_tier
+body_site
+projection
+laterality
+image_quality
+deidentification
+license/permission
+duplicate_status
+admission_status
+
+
+============================================================
+13. AUTOMATIC ADMISSION GATES
+============================================================
+
+Reject or quarantine:
+
+- CT
+- MRI
+- ultrasound
+- photographs
+- screenshots
+- collages
+- pathology slides
+- non-radiographic images
+- corrupted files
+- zero-byte files
+- duplicate files
+- images without required provenance
+- images with unresolved diagnosis conflicts
+
+
+============================================================
+14. DEDUPLICATION
+============================================================
+
+Implement:
+
+1. exact byte hash
+2. normalized image hash
+3. perceptual hash as candidate generation
+4. stronger image similarity confirmation
+5. patient/study grouping
+
+IMPORTANT:
+
+Do NOT automatically exclude images solely because dHash distance <=2.
+
+Phase 32 established that raw dHash produced substantial false matches.
+
+Use perceptual hashes only as candidate-generation signals.
+
+============================================================
+15. CROSS-DATASET LEAKAGE
+============================================================
+
+For every external candidate:
+
+Compare against:
+
+clean train
+clean validation
+clean reserve
+historical datasets
+existing external cohort
+
+But:
+
+DO NOT access sealed Clean Reserve content unless this phase's governance
+explicitly authorizes it.
+
+The Clean Reserve has already been consumed in Phase 37 and is now a
+completed confirmation cohort.
+
+DO NOT use it for external dataset acquisition tuning.
+
+For future retraining:
+
+reserve remains permanently unavailable for training.
+
+
+============================================================
+16. SITE DIVERSITY
+============================================================
+
+Track:
+
+institution
+country
+anatomical site
+projection
+age group if legitimately available
+sex if legitimately available
+scanner/vendor if available
+image format
+image preprocessing
+
+Avoid building a rare-class dataset where all images originate from a
+single institution or anatomical site.
+
+Report concentration.
+
+
+============================================================
+17. ANATOMICAL SITE DIVERSITY
+============================================================
+
+Specifically track:
+
+Ewing:
+long bones
+pelvis
+rib/chest
+spine
+upper limb
+lower limb
+other
+
+Chondrosarcoma:
+pelvis
+femur
+humerus
+rib
+spine
+other
+
+Do not fabricate missing categories.
+
+============================================================
+18. DATA QUALITY REPORT
+============================================================
+
+For every admitted cohort calculate:
+
+image dimensions
+aspect ratio
+bit depth
+dynamic range
+grayscale/RGB
+contrast statistics
+resolution
+duplicate status
+corruption
+blank-image detection
+
+Report exclusion reasons.
+
+
+============================================================
+19. PATIENT-LEVEL SPLIT PLAN
+============================================================
+
+Future retraining dataset must use:
+
+PATIENT/GROUP-LEVEL SPLITTING.
+
+Target:
+
+70% train
+15% validation
+15% test/reserve
+
+No patient may appear in multiple partitions.
+
+Multiple views from the same patient must remain in one partition.
+
+
+============================================================
+20. RARE CLASS SPLIT REQUIREMENTS
+============================================================
+
+Do NOT create a validation/test split where:
+
+Ewing validation = 1–3 patients
+
+or
+
+Chondrosarcoma validation = 1–3 patients
+
+if sufficient new patients become available.
+
+Future target:
+
+>=10 unique patients per rare-class evaluation partition.
+
+Preferred:
+
+>=15–20.
+
+
+============================================================
+21. RETRAINING READINESS GATE
+============================================================
+
+Create an automated:
+
+scripts/check_rare_class_gate.py
+
+The gate should return:
+
+RETRAINING_ELIGIBLE = TRUE/FALSE
+
+Required minimum:
+
+Ewing >= 50 unique patients
+Chondrosarcoma >= 50 unique patients
+
+plus:
+
+pathology evidence predominantly Tier A/B
+no unresolved patient overlap
+no unresolved duplicate conflict
+no cross-split leakage
+complete provenance
+legal/permission status acceptable
+de-identification verified
+data quality acceptable
+
+
+============================================================
+22. PREFERRED RETRAINING GATE
+============================================================
+
+Also calculate:
+
+PREFERRED_RETRAINING_ELIGIBLE
+
+TRUE only if:
+
+Ewing >=100 unique patients
+Chondrosarcoma >=100 unique patients
+
+with adequate site/institution diversity.
+
+Do not confuse this with minimum eligibility.
+
+
+============================================================
+23. EXTERNAL HOLDOUT
+============================================================
+
+Create an external validation design.
+
+External institutions must remain completely separate from training.
+
+Preferred future design:
+
+Institution A/B:
+training
+
+Institution C:
+validation
+
+Institution D:
+external test
+
+If institutional sample size is insufficient, report limitation honestly.
+
+
+============================================================
+24. FUTURE MODEL EXPERIMENT
+============================================================
+
+DO NOT execute retraining now.
+
+Instead create:
+
+outputs/phase38/retraining_readiness/future_retraining_plan.md
+
+Future retraining should compare:
+
+Production Phase 30
+C3
+Fresh clean baseline
+Rare-class-expanded model
+
+Use identical evaluation protocol.
+
+Primary metrics:
+
+Balanced Accuracy
+Malignant sensitivity
+Malignant→Benign
+Macro-F1
+
+Secondary:
+
+Normal recall
+Benign recall
+ECE
+Brier
+
+
+============================================================
+25. NO SYNTHETIC DATA
+============================================================
+
+Do NOT generate synthetic Ewing or Chondrosarcoma images and count them
+as real patients.
+
+Do NOT use generative augmentation as a substitute for patient
+acquisition.
+
+Augmentation may be studied separately later.
+
+
+============================================================
+26. NO GOOGLE-IMAGE TUNING
+============================================================
+
+Do not search random Google/Bing images and use them to improve the model.
+
+Any external image must have:
+
+provenance
+permission/license
+diagnostic evidence
+patient grouping
+quality assessment
+
+
+============================================================
+27. EXTERNAL GENERALIZATION PILOT
+============================================================
+
+If legitimate previously acquired external cases already exist in the
+repository, audit them.
+
+Do NOT tune on them.
+
+Do NOT change the model based on their errors.
+
+Produce descriptive metrics only.
+
+If N is too small:
+
+state:
+
+"Pilot external cohort is insufficient for reliable performance
+estimation."
+
+
+============================================================
+28. NO PRODUCTION DEPLOYMENT CHANGE
+============================================================
+
+Do not change:
+
+FastAPI production model
+frontend prediction logic
+production checkpoint
+production classifier
+XAI engine
+
+Phase 38 is research/data governance only.
+
+
+============================================================
+29. REQUIRED REPORTS
+============================================================
+
+Create:
+
+phase38_acquisition_inventory.json
+
+phase38_patient_provenance.json
+
+phase38_pathology_evidence.json
+
+phase38_deduplication.json
+
+phase38_data_quality.json
+
+phase38_site_diversity.json
+
+phase38_retraining_gate.json
+
+phase38_external_validation_design.json
+
+phase38_governance.json
+
+phase38_report.md
+
+
+============================================================
+30. FINAL REPORT
+============================================================
+
+# OSTEOXAI — PHASE 38
+# RARE-CLASS DATA EXPANSION & EXTERNAL GENERALIZATION
+
+## 1. Objective
+
+## 2. Existing Rare-Class Inventory
+
+## 3. Patient-Level Provenance
+
+## 4. Pathology Evidence
+
+## 5. Data Quality
+
+## 6. Deduplication
+
+## 7. Institution Diversity
+
+## 8. Anatomical-Site Diversity
+
+## 9. Acquisition Status
+
+## 10. External Validation Design
+
+## 11. Minimum Retraining Gate
+
+## 12. Preferred Retraining Gate
+
+## 13. Future Retraining Plan
+
+## 14. Governance
+
+## 15. Limitations
+
+## 16. Final Recommendation
+
+
+============================================================
+31. FINAL STATUS OPTIONS
+============================================================
+
+Choose exactly one based on evidence:
+
+A.
+
+"RARE-CLASS ACQUISITION INSUFFICIENT — RETRAINING NOT ELIGIBLE"
+
+B.
+
+"MINIMUM RARE-CLASS GATE REACHED — FUTURE CONTROLLED RETRAINING ELIGIBLE"
+
+C.
+
+"PREFERRED RARE-CLASS GATE REACHED — MULTI-CENTER RETRAINING PROGRAM
+ELIGIBLE"
+
+Never fabricate a gate result.
+
+
+============================================================
+32. CRITICAL HONESTY RULE
+============================================================
+
+If no new data is actually available:
+
+SAY SO.
+
+Do not manufacture:
+
+patients
+images
+institutions
+pathology confirmation
+collaborations
+emails sent
+data agreements
+clinical outcomes
+
+
+============================================================
+33. GOVERNANCE
+============================================================
+
+Required final declarations:
+
+PHASE = 38
+
+MODE = DATA GOVERNANCE / RESEARCH
+
+PRODUCTION_MODEL_MODIFIED = FALSE
+
+PRODUCTION_CLASSIFIER_MODIFIED = FALSE
+
+PHASE36_C3_MODIFIED = FALSE
+
+LOCKED_TEST_ACCESSED = FALSE
+
+UNCONTROLLED_TUNING = FALSE
+
+EXTERNAL_TUNING = FALSE
+
+SYNTHETIC_PATIENTS_USED = FALSE
+
+FABRICATED_DATA = FALSE
+
+FABRICATED_INSTITUTIONAL_ACCESS = FALSE
+
+FABRICATED_PATHOLOGY = FALSE
+
+CLINICAL_VALIDITY = NOT_ESTABLISHED
+
+
+============================================================
+34. BEGIN PHASE 38
+============================================================
+
+FIRST:
+
+Audit all existing rare-class acquisition artifacts.
+
+SECOND:
+
+Determine the true current Ewing and Chondrosarcoma patient counts.
+
+THIRD:
+
+Determine pathology evidence tiers.
+
+FOURTH:
+
+Build the provenance and deduplication inventory.
+
+FIFTH:
+
+Build the institutional acquisition package.
+
+SIXTH:
+
+Build and run the rare-class readiness gate.
+
+SEVENTH:
+
+Audit any legitimate existing external cohort descriptively.
+
+EIGHTH:
+
+Create the future multi-center retraining plan.
+
+NINTH:
+
+Run software regression.
+
+TENTH:
+
+Generate Phase 38 report.
+
+STOP.
+
+DO NOT RETRAIN.
+
+DO NOT MODIFY PRODUCTION.
+
+DO NOT FABRICATE DATA.
+
+The objective is to make OsteoXAI genuinely better through better evidence,
+not merely a higher-looking validation number.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-15T23:31:08+05:30.
+</ADDITIONAL_METADATA>

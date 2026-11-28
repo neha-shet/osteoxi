@@ -1,0 +1,1042 @@
+{
+  "ewing": [
+    {
+      "pmcid": "PMC13526366",
+      "title": "Ewing sarcoma of the mandible in a child\u2014reconstruction using a chondrocostal graft",
+      "doi": "10.1093/jscr/rjag751",
+      "journal": "Journal of Surgical Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 3",
+          "caption": "Panoramic dental radiograph revealing a radiolucent, expansile lesion in the right mandibular ramus with cortical thinning and no sclerotic margins, suggestive of malignancy.",
+          "href": "rjag751f3.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13552074",
+      "title": "Proximal Humerus Ewing Sarcoma: Technical Challenges and Strategies for Bone Defect Reconstruction",
+      "doi": "10.13107/jocr.2026.v16.i09.8072",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Anteroposterior radiograph of the left shoulder demonstrating an osteolytic lesion involving the proximal humerus.",
+          "href": "303FF1.webp"
+        },
+        {
+          "label": "Figure 7",
+          "caption": "Anteroposterior radiograph of the left shoulder at 30-month follow-up demonstrating good graft integration with no evidence of local tumor recurrence or hardware failure.",
+          "href": "303FF7.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13157821",
+      "title": "Sacral Ewing Sarcoma Presenting With Cauda Equina Syndrome: A Case Report and Radiological Review",
+      "doi": "10.7759/cureus.106794",
+      "journal": "Cureus",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Frontal (a) and lateral (b) radiographs of the sacrum showing vague increased sclerosis of the S1 vertebra (blue arrow).",
+          "href": "cureus-0018-00000106794-i01.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13552168",
+      "title": "Askin Tumor Presents with Ewing Sarcoma of the Femur in Young Female Patient: Case Report and Literature Review",
+      "doi": "10.13107/jocr.2026.v16.i09.8094",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Chest radiograph showing a homogeneous radiopacity in the right lung.",
+          "href": "361FF1.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12778406",
+      "title": "Primary Chest Wall Ewing Sarcoma With Diaphragmatic Invasion in an Adult: En\u2010Bloc Resection and Polypropylene Mesh Reconstruction",
+      "doi": "10.1002/ccr3.71824",
+      "journal": "Clinical Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "FIGURE 1",
+          "caption": "Posteroanterior chest radiograph. A pleural\u2010based opacity projects over the right lower hemithorax along the lateral chest wall (green arrow), suspicious for a rib\u2010origin lesion. Cardiomediastinal contours are preserved; no focal parenchymal consolidation is seen.",
+          "href": "CCR3-14-e71824-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12950571",
+      "title": "Neoadjuvant chemotherapy-enabled tumor conversion and surgical resection in pediatric primary pulmonary Ewing sarcoma: a case report",
+      "doi": "10.3389/fonc.2026.1723340",
+      "journal": "Frontiers in Oncology",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure\u00a01",
+          "caption": "Serial chest radiographs and CT scans. Composite imaging illustrates the tumor\u2019s evolution. (A) Pre-chemotherapy posteroanterior chest radiograph showing a large opacity in the right lower lobe with bronchial obstruction, initially misdiagnosed as pneumonia. (B) Pre-chemotherapy lateral chest radiograph confirming the mass located posterior to the cardiac silhouette. (C) Post-chemotherapy (preoperative) chest radiograph demonstrating partial resolution of the opacity with improved aeration, indicating a partial therapeutic response and conversion to a resectable state. (D) Pre-chemotherapy axial CT (lung window) revealing a heterogeneous right lower lobe mass (33 \u00d7 32 \u00d7 27 mm) with calcification and bronchial compression. (E) Post-chemotherapy axial CT showing tumor shrinkage and relief of bronchial obstruction, highlighting the conversion effect. (F) One-month postoperative axial CT demonstrating a clear lung field without residual tumor, confirming successful surgical resection. These serial images underscore the role of diagnostic assessment, treatment response, and multidisciplinary management.",
+          "href": "fonc-16-1723340-g001.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11735376",
+      "title": "\n3D\u2010Printed Talus\u2010Calcaneus Prosthesis in Treating Ewing's Sarcoma: A Case Report",
+      "doi": "10.1111/os.14279",
+      "journal": "Orthopaedic Surgery",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "FIGURE 1",
+          "caption": "Preoperative radiograph (A), CT scan (B), MRI scan (C), and SPECT scan (D) of the patient with Ewing's sarcoma involving the talus, accompanied by suspected involvement of the calcaneus.",
+          "href": "OS-17-288-g006.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13051157",
+      "title": "Primary Renal Ewing Sarcoma in a Child: Diagnostic Reliance on Immunohistochemistry in a Resource-Limited Setting",
+      "doi": "10.1177/30502225261436907",
+      "journal": "Sage Open Pediatrics",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 2.",
+          "caption": "Chest X-ray (posterior\u2013anterior view) performed during initial staging work-up, showing clear lung fields with no evidence of pulmonary metastases or pleural effusion.The cardiac silhouette is within normal limits, and there are no signs of mediastinal lymphadenopathy.",
+          "href": "10.1177_30502225261436907-fig2.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12554943",
+      "title": "Ewing Sarcoma of the Mandible in an Adult: A Rare Case With Distinctive Radiologic Features",
+      "doi": "10.1002/ccr3.71372",
+      "journal": "Clinical Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "FIGURE 1",
+          "caption": "Panoramic radiograph showing an ill\u2010defined lesion with an altered trabecular pattern in the right mandibular ramus, suggestive of an aggressive bone lesion.",
+          "href": "CCR3-13-e71372-g002.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11339479",
+      "title": "Ewing's Sarcoma of Mandible: A Case Report with Review of Literature",
+      "doi": "10.5005/jp-journals-10005-2723",
+      "journal": "International Journal of Clinical Pediatric Dentistry",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Fig. 4:",
+          "caption": "Orthopantomogram radiograph",
+          "href": "ijcpd-17-187-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12832077",
+      "title": "Ewing Sarcoma of the Maxilla: An Uncommon Anatomical Presentation in a Young Patient",
+      "doi": "10.7759/cureus.100129",
+      "journal": "Cureus",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Initial panoramic radiographThe arrows indicate an extensive radiolucent lesion involving the anterior maxilla, extending across the midline, characterized by loss of the normal trabecular bone pattern and marked cortical thinning along the alveolar ridge, while the dentition remains intact. On panoramic radiography, no evidence of soft tissue involvement can be assessed. These findings are consistent with an expansile intraosseous lesion of the maxilla",
+          "href": "cureus-0017-00000100129-i01.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10667788",
+      "title": "Extraskeletal Ewing's sarcoma of the thigh with lung and bone metastasis: Case report",
+      "doi": "10.1016/j.ijscr.2023.108919",
+      "journal": "International Journal of Surgery Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Fig. 2",
+          "caption": "PA chest X-ray at presentation showing bilateral asymmetric multiple nodules.",
+          "href": "gr2.jpg"
+        },
+        {
+          "label": "Fig. 3",
+          "caption": "Left hip AP X-rays showing soft tissue swelling, iliac bone irregularity and ipsilateral femur ill-defined cortical outline.",
+          "href": "gr3.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11043969",
+      "title": "Management of Ewing Sarcoma of Distal Fibula in Child: A Case Report",
+      "doi": "10.13107/jocr.2024.v14.i04.4350",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "(a and b) Radiograph of the left ankle. Type II osteolysis with soft-tissue involvement and Codman\u2019s triangle, located distal to the fibula.",
+          "href": "JOCR-14-35-g001.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13552156",
+      "title": "Limb Salvage for Entire Tibial Ewing Sarcoma in a 4-year-Old Child Using Extracorporeal Irradiation and Free Flap Reconstruction: A Case Report and Surgical Technique",
+      "doi": "10.13107/jocr.2026.v16.i09.7986",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Figure 6",
+          "caption": "Post-operative radiograph of the right tibia demonstrating internal fixation and limb reconstruction.",
+          "href": "58FF6.webp"
+        },
+        {
+          "label": "Figure 7",
+          "caption": "Follow-up radiograph showing maintained alignment and stable hardware position.",
+          "href": "58FF7.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13369217",
+      "title": "Imaging of ewing sarcoma: an updated analysis including presenting features, prognostic imaging biomarkers, and treatment response assessment",
+      "doi": "10.1007/s00256-026-05238-8",
+      "journal": "Skeletal Radiology",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Fig.\u00a01",
+          "caption": "17-year-old\u00a0male with Ewing sarcoma of the left femur. Anteroposterior (AP) (A) and lateral (B) radiographs demonstrate a permeative lytic lesion (arrows) with a combination of \"onion peel\" periosteal reaction (arrowheads) and Codman's triangle (curved arrows). A large extraosseous component can be extrapolated from marked adjacent soft tissue thickening (*)",
+          "href": "256_2026_5238_Fig1_HTML.jpg"
+        },
+        {
+          "label": "Fig.\u00a02",
+          "caption": "12-year-old\u00a0female with Ewing sarcoma of the right scapula. AP (A) and lateral (B) radiographs demonstrate a permeative lytic lesion (arrows). Coronal (C) and axial (D) proton density (PD) fat saturation (FS) MRI images show significantly more extensive involvement than suggested on x-ray, as well as a considerable extra-osseous extension (arrows)",
+          "href": "256_2026_5238_Fig2_HTML.jpg"
+        },
+        {
+          "label": "Fig.\u00a03",
+          "caption": "15-year-old\u00a0female with Ewing sarcoma of the left femur. AP (A) and lateral (B) radiographs demonstrate a subtle mixed sclerotic and lucent lesion (arrows) with a medial Codman's triangle (curved arrow) and anterior\u00a0\"sunburst\" periosteal reaction (arrowheads). Extra-osseous extension into the prefemoral space can be seen (*)",
+          "href": "256_2026_5238_Fig3_HTML.jpg"
+        },
+        {
+          "label": "Fig.\u00a010",
+          "caption": "17-year-old male with Ewing sarcoma of the distal humerus. Lateral radiograph (A) demonstrates a permeative lytic lesion (arrows) with periosteal reaction (arrowheads). Sagittal T1 MRI (B) better shows the full extent of the lesion (arrows). Sagittal reformation of SPECT-CT Tc99m-MDP bone scan (C) displays intense tracer uptake within the lesion. Pre-treatment sagittal reformation of 18F-FDG PET-CT (D) reveals intense metabolic activity with an SUVmax of 4.8. After completing 9\u00a0weeks of chemotherapy with vincristine, doxorubicin and cyclophosphamide, sagittal reformation of 18F-FDG PET-CT (E) demonstrates resolution of the previously seen metabolic activity, indicating excellent treatment response. The patient subsequently underwent limb salvage surgery with wide resection, with a lateral radiograph (F) showing modular endoprosthesis placement",
+          "href": "256_2026_5238_Fig10_HTML.jpg"
+        },
+        {
+          "label": "Fig.\u00a011",
+          "caption": "44-year-old female with pelvic Ewing sarcoma status post chemoradiation therapy. AP radiograph (A), coronal STIR MRI image (B) and coronal fused 18F-FDG PET-MRI image (C) demonstrate lytic/hyperintense left acetabular and superior pubic rami lesions (arrows) and small volume of fluid at the Girdlestone pseudoarthrosis (arrowheads) without significant metabolic activity, confirming treated disease",
+          "href": "256_2026_5238_Fig11_HTML.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13157956",
+      "title": "En bloc resection of the posterior musculature and spinal column for a malignant dorsal tumor: A technical report",
+      "doi": "10.25259/SNI_97_2026",
+      "journal": "Surgical Neurology International",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Figure 1:",
+          "caption": "(a) Posterior view of the back. Swelling is observed in the right back region. (Red arrow) (b) Anteroposterior plain radiograph. Irregularity of the spinous processes is observed from T12 to L2. (c) Sagittal contrast-enhanced T1-weighted Magnetic resonance imaging (MRI) image at initial presentation. (d) Axial contrast-enhanced T1-weighted MRI image at initial presentation A mass measuring 61 \u00d7 184 \u00d7 95 mm was observed from the right-dominant intramuscular region extending to the spine, showing heterogeneous enhancement and irregular margins.",
+          "href": "SNI-17-190-g001.jpg"
+        },
+        {
+          "label": "Figure 3:",
+          "caption": "(a) Preoperative resection plan. On the right side, all muscle groups were planned to be resected. On the left side, an incision was planned 3 cm from the midline, and at the L1\u2013L2 level, osteotomy was planned at the pedicles with tumor infiltration, including the transverse processes. (b) Intraoperative photograph. The soft tissues were elevated, and osteotomy of the vertebrae was performed. (c) Resected specimen. The soft tissues and spine were resected en bloc. (d) Intraoperative photograph. The dural sac and implants were covered using a pedicled left latissimus dorsi flap and a right gluteal fasciocutaneous flap. (e) Postoperative radiograph. Instrumentation was performed by placing implants only on the left side from T11 to L4.",
+          "href": "SNI-17-190-g003.jpg"
+        },
+        {
+          "label": "Figure 4:",
+          "caption": "(a) Anteroposterior plain radiograph after anterior fusion surgery (b) Lateral plain radiograph after anterior fusion surgery.",
+          "href": "SNI-17-190-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11723737",
+      "title": "Metastatic Neuroblastoma Masquerading as Ewing\u2019s Sarcoma on X-ray: An Imaging Puzzle in Pediatric Oncology",
+      "doi": "10.13107/jocr.2025.v15.i01.5166",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Anteroposterior (a) and lateral (b) X-ray left thigh shows a relatively defined expansile of tissue opacity noted surrounding the meta-diaphyseal region of the left femur with sunburst type of periosteal reaction. Black arrow \u2013 lamellated (onion peel appearance) periosteal reaction, black arrowhead \u2013 sunburst type of periosteal reaction, yellow star \u2013 soft tissue lesion.",
+          "href": "JOCR-15-171-g001.jpg"
+        },
+        {
+          "label": "Figure 7",
+          "caption": "(post-chemotherapy status) anteroposterior and lateral Xrays (a and b) show near complete resolution of soft tissue with only mild sclerotic area seen in the left femur bone metaphyseal region (white arrow). Ultrasonography images (c and d) of mild cortical irregularities (black arrow) in the metaphysis of the left femur without any obvious soft tissue.",
+          "href": "JOCR-15-171-g007.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12607454",
+      "title": "Current Position of Nuclear Medicine Imaging in Primary Bone Tumors",
+      "doi": "10.3390/diagnostics15212786",
+      "journal": "Diagnostics",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Figure 3",
+          "caption": "(A\u2013E) A 54-year-old male with atypical cartilaginous tumor (ACT) of the left distal femur. (A) Bone scintigraphy shows increased uptake in the distal metaphysis. (B) Radiograph demonstrates stippled calcifications suggestive of a chondroid tumor. (C) T2-weighted fat-suppressed magnetic resonance imaging (MRI) shows a lobulated intramedullary lesion with heterogeneous signal and equivocal cortical erosion. (D) Bone single-photon emission tomography (SPECT)/computed tomography (CT) demonstrates focal uptake in the distal femur, corresponding to a calcified chondroid mass. (E) [18F]FDG positron emission tomography (PET)/CT shows mild, elongated uptake (SUVmax 2.96) in the lesion with characteristic rings-and-arcs calcification on CT. Surgical excision confirmed ACT. (F\u2013J) A 49-year-old female with high-grade chondrosarcoma of the left acetabulum (F) Bone scintigraphy shows intense uptake. (G) Radiograph demonstrates a geographic radiolucent lesion. (H) T1-weighted fat-suppressed MRI reveals an infiltrative lesion with extraosseous and intra-articular extension, heterogeneous enhancement. (I) SPECT/CT reveals increased uptake in the acetabular region, corresponding to the infiltrative lesion with extraosseous extension. (J) [18F]FDG PET/CT demonstrates intense localized uptake in the left acetabulum with extension into the obturator internus muscle, especially pronounced at the site of extraosseous spread (SUVmax 8.4). Initial biopsy suggested grade I chondrosarcoma; however, wide excision confirmed dedifferentiated chondrosarcoma.",
+          "href": "diagnostics-15-02786-g003.jpg"
+        },
+        {
+          "label": "Figure 6",
+          "caption": "A 16-year-old female with osteochondroma of the right scapula. (A) Plain radiograph shows a protruding mixed sclerotic mass at the scapular cap. (B) T2-weighted fat-suppressed magnetic resonance imaging demonstrates a pedunculated, lobulated osseous lesion arising from the scapular cap, with continuity of the cortex and medulla and a thin, T2-bright enhancing cartilaginous cap. (C) Bone scintigraphy shows focal uptake at the lesion site. (D,E) Bone single-photon emission tomography/computed tomography demonstrates focal tracer uptake at the bone\u2013cartilage junction.",
+          "href": "diagnostics-15-02786-g006.jpg"
+        },
+        {
+          "label": "Figure 8",
+          "caption": "A 58-year-old male with enchondroma of the right humerus. (A) Plain radiograph shows popcorn-like calcifications at the humeral neck. (B) T2-weighted fat-suppressed magnetic resonance imaging demonstrates a lobulated intramedullary tumor in the proximal metaphysis, showing predominantly high signal intensity with focal low to intermediate signal areas. (C,E) Bone scintigraphy reveals mildly increased perfusion on the blood pool phase (arrow) and moderate uptake on the delayed phase at the lesion site. (D) Bone single-photon emission tomography/computed tomography demonstrates increased uptake at the proximal humeral metaphysis, corresponding to the calcified lesion.",
+          "href": "diagnostics-15-02786-g008.jpg"
+        },
+        {
+          "label": "Figure 9",
+          "caption": "A 45-year-old male with an aneurysmal bone cyst (ABC) of the left proximal fibula. (A) Plain radiograph shows a sharply defined, expansile, lucent lesion of the proximal fibula. (B) T2-weighted fat-suppressed magnetic resonance imaging demonstrates a multiloculated cystic mass with preserved cortical continuity but bulging deformity. Fluid\u2013fluid levels are present within the chambers, without solid enhancing components, and overlying soft-tissue swelling is noted. (C,D) Bone scintigraphy reveals mildly increased perfusion on the blood pool phase and focal uptake on the delayed phase (arrows). (E,F) Bone single-photon emission tomography/computed tomography demonstrates tracer uptake predominantly along the cystic lesion margin. The lesion was surgically excised and confirmed as ABC.",
+          "href": "diagnostics-15-02786-g009.jpg"
+        },
+        {
+          "label": "Figure 10",
+          "caption": "A 19-year-old female with a simple bone cyst of the right proximal humerus. (A) Plain radiograph demonstrates a well-defined lucent lesion. (B) T2-weighted fat-suppressed magnetic resonance imaging shows a lobulated, T2-bright cystic lesion at the metaphysis, adjacent to the physis, with thin rim enhancement and a T2 shine-through phenomenon. (C,D) Bone scintigraphy reveals no significant uptake in the right proximal humerus on either the blood pool or delayed phases. (E) Bone single-photon emission tomography/computed tomography similarly shows no significant tracer uptake at the lesion site. Growth plate shows mildly increased radiotracer uptake.",
+          "href": "diagnostics-15-02786-g010.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12537113",
+      "title": "Pediatric shoulder girdle tumors: Long-term oncologic and early functional outcomes",
+      "doi": "10.1097/MD.0000000000044879",
+      "journal": "Medicine",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Figure 2.",
+          "caption": "Ewing sarcoma of the scapula in a 17-yr-old patient: preoperative imaging and postoperative reconstruction. (A) Preoperative shoulder radiographs (anteroposterior views) demonstrating a scapular lesion. (B) Preoperative T2-weighted MR images of the scapula (sagittal and axial planes) showing a heterogeneous mass with soft tissue extension. (C) Postoperative anteroposterior radiograph following limb-sparing resection and reconstruction (partial shoulder arthroplasty) and immunohistochemical image of the tumor. AP\u2005=\u2005anteroposterior, MRI\u2005=\u2005magnetic resonance imaging, T2-WI\u2005=\u2005T2-weighted imaging.",
+          "href": "medi-104-e44879-g002.jpg"
+        },
+        {
+          "label": "Figure 3.",
+          "caption": "Osteosarcoma of the proximal humerus in a 17-yr-old patient: preoperative imaging and postoperative reconstruction. (A) Preoperative shoulder radiographs (anteroposterior and lateral views) showing an aggressive lesion of the proximal humerus with mixed lytic\u2013sclerotic appearance and cortical disruption. (B) Preoperative MR images (axial and coronal, fluid-sensitive sequences) demonstrating a heterogeneous marrow replacing mass with extraosseous soft tissue extension. (C) Immediate postoperative anteroposterior radiographs following limb-sparing wide resection and reconstruction with a proximal humeral tumor endoprosthesis (hemiarthroplasty), with soft tissue repair. (D) Immunohistochemical image of the tumor. AP\u2005=\u2005anteroposterior, MRI\u2005=\u2005magnetic resonance imaging.",
+          "href": "medi-104-e44879-g003.jpg"
+        },
+        {
+          "label": "Figure 4.",
+          "caption": "Osteochondroma of the proximal humerus in an 11-yr-old patient: imaging, intraoperative views, and postoperative fixation. (A) Preoperative shoulder radiographs (anteroposterior and lateral views) showing a pedunculated, exophytic lesion of the proximal humerus. (B) Preoperative MR images (coronal and axial, T2 sequences). (C) Immediate postoperative radiographs demonstrating prophylactic plate fixation following extraperiosteal excision. (D) Pre-incision clinical photograph illustrating the palpable prominence. (E) Intraoperative exposure of the osteochondroma prior to resection. (F) Intraoperative view of the resection bed after excision with soft tissue repair. (G) Gross specimen following excision, showing the pedunculated osteochondroma with cartilage cap (scalpel for scale). (H) Immunohistochemical image of the tumor. AP\u2005=\u2005anteroposterior, MRI\u2005=\u2005magnetic resonance imaging.",
+          "href": "medi-104-e44879-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9171444",
+      "title": "A challenging diagnosis: Lesson from case series of sacral Ewing sarcoma",
+      "doi": "10.1016/j.ijscr.2022.107073",
+      "journal": "International Journal of Surgery Case Reports",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Lumbosacral spine radiograph shows destructive lytic lesion, demonstrates classic findings of permeative bone destruction involving lumbosacral region.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 4",
+          "caption": "Lumbosacral spine radiograph showing destructive lytic lesion, demonstrating classic findings of permeative bone destruction involving lumbosacral region.",
+          "href": "gr4.jpg"
+        },
+        {
+          "label": "Fig. 7",
+          "caption": "Lumbosacral Spine radiograph shows destructive lytic lesion, demonstrating classic findings of permeative bone destruction involving the lumbosacral region.",
+          "href": "gr7.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11737114",
+      "title": "Triple Pelvic Osteotomy Provides Joint Stability and Acetabular Bone Stock Following Hip Hemiarthroplasty for Ewing Sarcoma",
+      "doi": "10.2106/JBJS.CC.24.00416",
+      "journal": "Jbjs Case Connector",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Fig. 2",
+          "caption": "Postoperative anteroposterior conventional radiographs showing initial management with hip hemiarthroplasty and proximal composite allograft for Ewing sarcoma: Follow-up radiographs at 3 months (Fig. 2-A), 9 months (Fig. 2-B + Fig. 2-C), and 3 years (Fig. 2-D + Fig. 2-E).",
+          "href": "jbjscc-15-e24.00416-g005.jpg"
+        },
+        {
+          "label": "Fig. 6",
+          "caption": "Pelvic anteroposterior radiograph following removal of the pelvic screws.",
+          "href": "jbjscc-15-e24.00416-g013.jpg"
+        },
+        {
+          "label": "Fig. 7",
+          "caption": "Whole body anteroposterior and lateral conventional radiograph (Electro-Optical-System) showing a reversible pelvic obliquity of approximately 3 cm as a result of the leg length difference, resulting in a functional spinal mal posture.",
+          "href": "jbjscc-15-e24.00416-g014.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10090420",
+      "title": "Innovative method with two-stage surgery for Ewing sarcoma with personalized distal clavicle reconstruction: A case report and diagnosis review",
+      "doi": "10.3389/fonc.2023.1134324",
+      "journal": "Frontiers in Oncology",
+      "disease": "Ewing sarcoma",
+      "figs": [
+        {
+          "label": "Figure\u00a01",
+          "caption": "Plain radiograph of the left clavicle showing an abnormal, enlarged osteolytic lesion with a moth-eaten, lamellated appearance, and focally disrupted aggressive periosteal reaction throughout the distal half of the clavicle, with a swollen overlying soft tissue.",
+          "href": "fonc-13-1134324-g001.jpg"
+        },
+        {
+          "label": "Figure\u00a03",
+          "caption": "Radiograph of the left clavicle at 1 month after surgery and reconstruction. The patient showed no signs of recurrence or disease progression.",
+          "href": "fonc-13-1134324-g003.jpg"
+        }
+      ]
+    }
+  ],
+  "chondrosarcoma": [
+    {
+      "pmcid": "PMC13552049",
+      "title": "A Rare Case of Masquerading Chondrosarcoma with Pathological Fracture of Neck of Femur \u2013 A Case Report",
+      "doi": "10.13107/jocr.2026.v16.i09.8076",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "CHONDROSARCOMA",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Radiograph of bilateral hip with pelvis of patient at presentation preoperatively showing a lytic lesion at right proximal femur with fracture neck of femur.",
+          "href": "315FF1.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12104684",
+      "title": "A journey with Maffucci syndrome: From skull base chondrosarcoma to multiorgan management: A case report and literature review",
+      "doi": "10.1016/j.radcr.2025.04.027",
+      "journal": "Radiology Case Reports",
+      "disease": "CHONDROSARCOMA",
+      "figs": [
+        {
+          "label": "Fig. 3",
+          "caption": "The scout X-ray (A) reveals extensive bilateral bony destruction involving the metacarpals, phalanges, and distal radii. There is irregular deformity and deviation of the distal radius, more pronounced on the right side, along with multiple expansile destructive bone lesions, consistent with enchondromas. The soft tissue window (B) demonstrates the presence of soft tissue components associated with the bony lesions. Additionally, multiple hemangiomas are noted within the surrounding soft tissues. The bone window (C) highlights extensive intramedullary expansile destructive lesions involving the metacarpals, phalanges, and distal radii/ulnae bilaterally. There is significant cortical thinning, with multifocal areas of cortical breakthrough, further supporting the diagnosis of multiple enchondromas with possible malignant transformation.",
+          "href": "gr3.jpg"
+        },
+        {
+          "label": "Fig. 4",
+          "caption": "The scout X-ray and pelvic radiograph (A) demonstrate multiple lytic lesions involving the pelvis, proximal femora, iliac bones, and distal femora. These lesions appear expansile and destructive, with cortical thinning and areas of cortical breakthrough, consistent with multiple enchondromas. The bone reconstruction image (B) provides a detailed visualization, confirming the presence of extensive intramedullary lytic lesions in the proximal and distal femur, iliac bones, and pelvic structures. There is significant bone remodeling and cortical destruction.",
+          "href": "gr4.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13348539",
+      "title": "Severe Deforming Ollier Disease with a Giant Proximal Humeral Benign Chondroid Lesion in an Adolescent Male: Case Report",
+      "doi": "10.13107/jocr.2026.v16.i07.7698",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Clinical photographs. (a) Frontal view demonstrating short stature and upper-limb deformity, with facial identifying details concealed, (b) Lateral view showing the giant left shoulder/proximal humeral swelling and upper-limb asymmetry, (c) Posterior view showing marked shoulder-girdle asymmetry, (d) Lower-limb photograph showing bilateral deformity and prominent peri-knee swellings.",
+          "href": "JOCR-16-7-383-g001.jpg"
+        },
+        {
+          "label": "Figure 2",
+          "caption": "Childhood skeletal survey and extremity radiographs. (a) Bilateral upper-limb and shoulder radiograph showing expansile chondroid lesions, (b) Pelvic radiograph showing bilateral pelvic and proximal femoral involvement, (c) Bilateral knee radiograph showing metaphyseal expansion and deformity, (d) Hand radiograph showing multiple expansile lesions involving the metacarpals, phalanges, and distal forearms.",
+          "href": "JOCR-16-7-383-g002.jpg"
+        },
+        {
+          "label": "Figure 3",
+          "caption": "Interval radiographs of the giant proximal humeral lesion. (a and b) Radiograph of left and right shoulder, respectively, showing a large expansile chondroid lesion with proximal humeral deformity. (c) One-year follow-up interval radiograph demonstrating persistent massive enlargement and no increase in size.",
+          "href": "JOCR-16-7-383-g003.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13348420",
+      "title": "Diagnostic Dilemma in a Distal Femoral Intramedullary Lesion: Enchondroma Mimicking Low-Grade Chondrosarcoma with Discordant Biopsy Findings: A Case Report",
+      "doi": "10.13107/jocr.2026.v16.i07.7570",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Initial plain radiograph of the right knee joint (anteroposterior and lateral views) showing no definite abnormality in the distal femur. The lesion was not clearly appreciable on radiographs.",
+          "href": "JOCR-16-7-12-g001.jpg"
+        },
+        {
+          "label": "Figure 5",
+          "caption": "Post-operative plain radiograph of the right femur (anteroposterior and lateral views) demonstrating the distal femoral cavity following intralesional curettage, filled with antibiotic-loaded polymethylmethacrylate bone cement. The cement occupies the tumor cavity with maintained cortical integrity and satisfactory post-operative alignment.",
+          "href": "JOCR-16-7-12-g005.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13380013",
+      "title": "Long-term clinical outcomes of modular endoprosthetic reconstruction for primary bone tumours of the proximal femur",
+      "doi": "10.1016/j.jbo.2026.100783",
+      "journal": "Journal of Bone Oncology",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Conventional anteroposterior (1\u00a0A) and lateral (1B) radiographs, taken four years after resection of 12\u00a0cm of the proximal femur for a grade 2 chondrosarcoma. The defect was reconstructed with an uncemented hydroxyapatite-coated MUTARS\u00ae proximal femoral replacement with a bipolar femoral head and an attachment tube. At review, the patient was free from complications and functioned well.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 3",
+          "caption": "3\u00a0A: Preoperative radiograph of a chondrosarcoma of the proximal femur in a 60-year old female patient. 3B: Postoperative radiograph one day after surgery, no complications reported. 3C: Periprosthetic fracture of the femur diaphysis ten years after surgery. 3D: Three months after revision of reconstruction with a cemented stem, resection of the fracture, and extension of MUTARS prosthesis.",
+          "href": "gr3.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12731371",
+      "title": "Malignant Transformation of Musculoskeletal Lesions with Imaging\u2013Pathology Correlation\u2014Part 1: Bone Lesions",
+      "doi": "10.3390/diagnostics15243120",
+      "journal": "Diagnostics",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Malignant transformation to secondary peripheral chondrosarcoma (grade 1) of a hereditary multiple exostoses in a 29-year-old man. (A) Radiograph of the ribs shows several osteochondromas involving ribs (arrows). (B) Axial CT scan of the ribs shows large soft-tissue mass (arrowheads) containing calcifications with cortical and marrow continuity (arrows in inset of sagittal image), representing secondary peripheral chondrosarcoma arising from the cartilage cap. (C) Microscopic examination of the rib mass shows a chondroid tumor with irregular lobular architecture, increased cellularity, mild nuclear atypia, and occasional binucleated chondrocyte (inset, original magnification \u00d7400) (H&E, \u00d720). (D) Higher magnification reveals foci of cortical destruction (asterisk) (H&E, original magnification \u00d7200), suggestive of low-grade chondrosarcoma.",
+          "href": "diagnostics-15-03120-g001.jpg"
+        },
+        {
+          "label": "Figure 2",
+          "caption": "Low-grade chondrosarcomatous transformation of enchondroma in an 81-year-old woman. (A) Radiograph of the humerus shows typical radiographic region of an enchondroma (arrow); combined with the features of chondrosarcoma (arrowheads), including (i) extensive endosteal scalloping and (ii) thinning of cortex. (B) Coronal MRI scan of enhanced T1 fat-suppressed image shows narrow scalloping (arrow); combined with the features of chondrosarcoma (arrowheads), including (i) extensive endosteal scalloping and (ii) thinning of cortex. Note that axial T2-weighted image at green arrow level shows thin and narrow endosteal scalloping (arrow), and axial image at yellow arrow level shows extensive endosteal scalloping with thin cortex (arrow). (C) Microscopic image of the proximal humerus reveals lobulated chondroid nodules (asterisk) in the medullary space, circumscribed by thin rims of bone (arrow) with occasional permeative foci (arrowhead) (H&E, \u00d7100). (D) Endosteal scalloping with cartilaginous matrix eroding the cortical bone (arrowhead) and associated cortical thinning and periosteal thickening (asterisk) (H&E, \u00d710). (E) Hyaline cartilage matrix shows increased chondrocyte cellularity, permeates (arrowhead), and entraps (arrow) host bone trabeculae (H&E, \u00d7400), findings compatible with low-grade chondrosarcoma.",
+          "href": "diagnostics-15-03120-g002.jpg"
+        },
+        {
+          "label": "Figure 4",
+          "caption": "Marjolin\u2019s ulcer in a 66-year-old man with a history of surgical management of chronic osteomyelitis 36 years ago. (A) Plain radiograph shows soft-tissue mass (arrow) at the lateral side of thigh. Extensive bone destruction is associated. (B) Coronal T1-weighted enhanced MRI shows an extensive ulcerating mass (arrow) spreading to adjacent areas of the meta-diaphysis (asterisk) with enhancement. (C) Gross cut surface of the left thigh shows an exophytic cutaneous mass (arrow) involving the dermis and subcutis, continuous via a cortex-breaking sinus tract (arrowhead) with a gray\u2013white cavitary lesion (asterisk) in the medullary space of the underlying bone. (D) Mid-power photomicrograph demonstrates squamous cell carcinoma arising along the skin sinus tract (asterisk), with invasive nests and keratinization (inset, \u00d7400), in a background of chronic inflammation (H&E, \u00d7200). (E) Medullary space is replaced by squamous carcinoma cells (arrowhead) with keratin pearls (asterisk) (H&E, \u00d7400).",
+          "href": "diagnostics-15-03120-g004.jpg"
+        },
+        {
+          "label": "Figure 7",
+          "caption": "Paget\u2019s disease of pelvis in a 73-year-old man. (A) Radiograph of the pelvis shows cortical thickening of the left iliopectineal line and ilioischial lines (arrows) with trabecular thickening, as compared to the right side. (B) High-power photomicrograph reveals woven bone trabeculae showing both osteoblastic (arrow) and osteoclastic (arrowhead) activity, forming areas of bone resorption (\u201cbite marks\u201d) (H&E, \u00d7400). (C) Osteolytic lacunae with irregular cement lines (arrowhead) demarcating lamellar bone, accompanied by increased peritrabecular fibrosis (asterisk), consistent with Paget\u2019s disease (H&E, \u00d7200). (D,E) Sagittal T1 non-contrast and contrast MR images show a salt-and-pepper pattern in the bone marrow, indicative of possible multiple myeloma involvement, confirmed as CRAB(+/\u2212/+/+), ISS I, IgG, \u03ba type.",
+          "href": "diagnostics-15-03120-g007.jpg"
+        },
+        {
+          "label": "Figure 8",
+          "caption": "High-grade dedifferentiation of a low-grade central osteosarcoma of ulnar shaft in a 52-year-old man. (A,B) Initial plain radiograph and axial T2-weighted fat-suppressed MR image show well-defined osteolytic lesion in the medullary part of ulnar shaft (arrows) with cortical involvement (arrowheads), initially diagnosed as fibrous dysplasia; however, a retrospective pathology review suggested the possibility of low-grade central osteosarcoma. (C,D) Post-operative plain radiograph and axial T2-weighted fat-suppressed MR image after extended curettage with internal fixation show cortical destruction (arrowheads) with extraosseous soft-tissue mass formation. (E) Initial curettage specimen shows branching trabeculae of woven bone within a bland fibrous stroma, diagnosed as fibrous dysplasia (H&E, \u00d7200). (F) Wide excision specimen of the recurrent ulnar mass obtained 7 months later demonstrates highly cellular, pleomorphic spindle cells with tumor necrosis (asterisk), and frequent mitoses (46/10 HPFs), including atypical forms (inset, arrowhead; original magnification \u00d7650) (H&E, \u00d7200). (G) Ki-67 proliferation index up to 99% (\u00d7200), consistent with high-grade sarcoma, diagnosed as fibroblastic osteosarcoma. A retrospective pathological review of the unusual course of this case suggests the possibility of underdiagnosis in the initial biopsy, with potential dedifferentiation from low-grade to high-grade osteosarcoma. This may have resulted from undersampling of low-grade osteosarcoma tissue during the initial curettage. Microscopically, distinguishing between fibrous dysplasia and low-grade osteosarcoma is challenging in the absence of clear evidence of bone permeation.",
+          "href": "diagnostics-15-03120-g008.jpg"
+        },
+        {
+          "label": "Figure 9",
+          "caption": "Dedifferentiated chondrosarcoma with multiple bone metastasis in spine and pelvic bone in a 54-year-old man. (A,B) Plain radiographs of right humerus show an extensive, poorly defined mixed lytic and sclerotic lesion in the proximal humerus with endosteal scalloping. Note the cartilaginous mineralization in the intramedullary cavity (arrows) and the densely osteoblastic mineralization of the surface (arrowheads). (C,D) Axial CT scans clearly depict the chondral-type mineralization (arrows) and the densely osteoblastic soft-tissue mass (arrowhead). (E) Humeral intramedullary mass composed of low-grade central chondrosarcoma (asterisk) and high-grade non-cartilaginous sarcoma (double asterisks) with abrupt juxtaposition (H&E, \u00d770). The high-grade component demonstrates (F) pleomorphic spindle cell proliferation and (G) delicate osteoid formation, consistent with conventional osteosarcoma (H&E, \u00d7200, respectively). (H) Pelvic metastatic lesion shows morphology comparable to the spindle cell component of the humeral mass (H&E, \u00d7100). Next-generation sequencing demonstrates an IDH2 mutation, supporting a diagnosis of metastatic dedifferentiated chondrosarcoma.",
+          "href": "diagnostics-15-03120-g009.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13348543",
+      "title": "Short-term Functional Outcomes of Shoulder Girdle Limb Salvage in Primary Bone Tumors: A 2-year Follow-up Study",
+      "doi": "10.13107/jocr.2026.v16.i07.7748",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Case of giant cell tumor (GCT) of lefe proximal humerus managed by tumor excision with endoprosthetic reconstruction. (a) Pre-operative anteroposterior (AP) X-ray of GCT of left proximal humerus. (b) Pre-operative lateral X-ray of GCT of left proximal humerus. (c) Post-operative AP X-ray of of endoprosthetic reconstruction of left proximal humerus. (d) Post-operative lateral X-ray of endoprosthetic reconstruction of left proximal humerus. (e) 2-year follow-up range of movement (external rotation) of left shoulder. (f) 2-year follow-up range of movement (internal rotation) of left shoulder.",
+          "href": "JOCR-16-7-559-g001.jpg"
+        },
+        {
+          "label": "Figure 2",
+          "caption": "Case of osteosarcoma of proximal humerus managed with tumor excision and shoulder arthrodesis with fibular grafting and locking compression plate (LCP). (a) Antero-posterior view of osteosarcoma of the left shoulder. (b) Antero-posterior view of tumor excision with tumor excision and shoulder arthrodesis with fibular grafting and LCP. (c) Lateral view of tumor excision with tumor excision and shoulder arthrodesis with fibular grafting and LCP.",
+          "href": "JOCR-16-7-559-g002.jpg"
+        },
+        {
+          "label": "Figure 3",
+          "caption": "Chondrosarcoma of left proximal humerus managed with wide tumor excision with primary shortening and plate fixation. (a) Antero-posterior X-ray of chondrosarcoma of left proximal humerus. (b) Lateral X-ray of chondrosarcoma of left proximal humerus. (c) Antero-posterior X-ray of chondrosarcoma of left proximal humerus managed with wide tumor excision with primary shortening and plate fixation. (d) Lateral X-ray of chondrosarcoma of left proximal humerus managed with wide tumor excision with primary shortening and plate fixation. (e) 2-year follw-up range of movements (internal rotation) of left shoulder. (f) 2-year follw-up range of movements (external rotation) of left shoulder.",
+          "href": "JOCR-16-7-559-g003.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13254151",
+      "title": "Investigating the association between koala retrovirus and primary bone neoplasia in koalas (Phascolarctos cinereus) using real-time PCR and a novel immunohistochemistry assay",
+      "doi": "10.1177/03009858251403173",
+      "journal": "Veterinary Pathology",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure 1.",
+          "caption": "Pathology of intracranial monostotic osteochondroma in sample koala 13. (a) Ventrodorsal radiograph. A well-defined, irregularly shaped expansile but non-infiltrative mass of mixed radio-opaque and lucent densities occupies most of the left frontal sinus and extends into the nasal sinus. (b) Right lateral view radiograph. The mass compresses and displaces the hard palate ventrally. (c) Gross examination, proptosis of the left eye with periocular secretion. (d) Sagittal section of the cranium in which a light tan, hard, well-demarcated mass (asterisk) obliterates the nasal cavity and extends to the rostral braincase and the hard palate. (e) The neoplasm has evidence of osteochondral ossification; its leading edge is formed by a discontinuous cap of cartilaginous tissue (asterisk) and underlying cancellous bone (arrow), as it occurs in the mature form of the tumor. Neoplastic chondrocytes commonly form cartilage tongues (arrowhead) that branch out of the cartilage cap and penetrate the tumor core (not displayed in the photomicrograph). Hematoxylin and eosin (HE). (f) The core of the mass is formed by well-differentiated anastomosing trabeculae of mature lamellar bone. HE. Panels (a) and (b) photo credits: Dr Julien Grosmaire, 2023.",
+          "href": "10.1177_03009858251403173-fig1.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12607454",
+      "title": "Current Position of Nuclear Medicine Imaging in Primary Bone Tumors",
+      "doi": "10.3390/diagnostics15212786",
+      "journal": "Diagnostics",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure 3",
+          "caption": "(A\u2013E) A 54-year-old male with atypical cartilaginous tumor (ACT) of the left distal femur. (A) Bone scintigraphy shows increased uptake in the distal metaphysis. (B) Radiograph demonstrates stippled calcifications suggestive of a chondroid tumor. (C) T2-weighted fat-suppressed magnetic resonance imaging (MRI) shows a lobulated intramedullary lesion with heterogeneous signal and equivocal cortical erosion. (D) Bone single-photon emission tomography (SPECT)/computed tomography (CT) demonstrates focal uptake in the distal femur, corresponding to a calcified chondroid mass. (E) [18F]FDG positron emission tomography (PET)/CT shows mild, elongated uptake (SUVmax 2.96) in the lesion with characteristic rings-and-arcs calcification on CT. Surgical excision confirmed ACT. (F\u2013J) A 49-year-old female with high-grade chondrosarcoma of the left acetabulum (F) Bone scintigraphy shows intense uptake. (G) Radiograph demonstrates a geographic radiolucent lesion. (H) T1-weighted fat-suppressed MRI reveals an infiltrative lesion with extraosseous and intra-articular extension, heterogeneous enhancement. (I) SPECT/CT reveals increased uptake in the acetabular region, corresponding to the infiltrative lesion with extraosseous extension. (J) [18F]FDG PET/CT demonstrates intense localized uptake in the left acetabulum with extension into the obturator internus muscle, especially pronounced at the site of extraosseous spread (SUVmax 8.4). Initial biopsy suggested grade I chondrosarcoma; however, wide excision confirmed dedifferentiated chondrosarcoma.",
+          "href": "diagnostics-15-02786-g003.jpg"
+        },
+        {
+          "label": "Figure 6",
+          "caption": "A 16-year-old female with osteochondroma of the right scapula. (A) Plain radiograph shows a protruding mixed sclerotic mass at the scapular cap. (B) T2-weighted fat-suppressed magnetic resonance imaging demonstrates a pedunculated, lobulated osseous lesion arising from the scapular cap, with continuity of the cortex and medulla and a thin, T2-bright enhancing cartilaginous cap. (C) Bone scintigraphy shows focal uptake at the lesion site. (D,E) Bone single-photon emission tomography/computed tomography demonstrates focal tracer uptake at the bone\u2013cartilage junction.",
+          "href": "diagnostics-15-02786-g006.jpg"
+        },
+        {
+          "label": "Figure 8",
+          "caption": "A 58-year-old male with enchondroma of the right humerus. (A) Plain radiograph shows popcorn-like calcifications at the humeral neck. (B) T2-weighted fat-suppressed magnetic resonance imaging demonstrates a lobulated intramedullary tumor in the proximal metaphysis, showing predominantly high signal intensity with focal low to intermediate signal areas. (C,E) Bone scintigraphy reveals mildly increased perfusion on the blood pool phase (arrow) and moderate uptake on the delayed phase at the lesion site. (D) Bone single-photon emission tomography/computed tomography demonstrates increased uptake at the proximal humeral metaphysis, corresponding to the calcified lesion.",
+          "href": "diagnostics-15-02786-g008.jpg"
+        },
+        {
+          "label": "Figure 9",
+          "caption": "A 45-year-old male with an aneurysmal bone cyst (ABC) of the left proximal fibula. (A) Plain radiograph shows a sharply defined, expansile, lucent lesion of the proximal fibula. (B) T2-weighted fat-suppressed magnetic resonance imaging demonstrates a multiloculated cystic mass with preserved cortical continuity but bulging deformity. Fluid\u2013fluid levels are present within the chambers, without solid enhancing components, and overlying soft-tissue swelling is noted. (C,D) Bone scintigraphy reveals mildly increased perfusion on the blood pool phase and focal uptake on the delayed phase (arrows). (E,F) Bone single-photon emission tomography/computed tomography demonstrates tracer uptake predominantly along the cystic lesion margin. The lesion was surgically excised and confirmed as ABC.",
+          "href": "diagnostics-15-02786-g009.jpg"
+        },
+        {
+          "label": "Figure 10",
+          "caption": "A 19-year-old female with a simple bone cyst of the right proximal humerus. (A) Plain radiograph demonstrates a well-defined lucent lesion. (B) T2-weighted fat-suppressed magnetic resonance imaging shows a lobulated, T2-bright cystic lesion at the metaphysis, adjacent to the physis, with thin rim enhancement and a T2 shine-through phenomenon. (C,D) Bone scintigraphy reveals no significant uptake in the right proximal humerus on either the blood pool or delayed phases. (E) Bone single-photon emission tomography/computed tomography similarly shows no significant tracer uptake at the lesion site. Growth plate shows mildly increased radiotracer uptake.",
+          "href": "diagnostics-15-02786-g010.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11496084",
+      "title": "Case report: Extraskeletal mesenchymal chondrosarcoma with a rare metastasis to the pancreas",
+      "doi": "10.3389/fonc.2024.1324732",
+      "journal": "Frontiers in Oncology",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Figure\u00a01",
+          "caption": "Plain X-ray, CT, MRI, and PET-CT images of the lesion in the left distal thigh (the lesion is indicated by the hollow arrow). Anteroposterior (A) and lateral (B) plain x-ray showed an oval soft tissue mass with spotty calcifications. Axial CT of soft tissue window images in the unenhanced (C) and enhanced (D) phases. Axial MRI images of the tumor mass on non-contrast T1-weighted (E), T2-weighted fat-suppression (F), and T1 enhanced (G) images. Axial PET-CT images of the lesions in the left distal thigh (H, I).",
+          "href": "fonc-14-1324732-g001.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11760296",
+      "title": "Chondrosarcoma proximal tibia secondary to chondromyxoid fibroma: A rare case report",
+      "doi": "10.1016/j.ijscr.2025.110842",
+      "journal": "International Journal of Surgery Case Reports",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Plain radiograph of left leg with knee showing eccentric, expansile, meta-diaphyseal lesion with intact cortex and periosteal thickening.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 2",
+          "caption": "Plain radiograph of left leg with knee showing lytic, eccentric, expansile solitary lesion in meta-diaphyseal region with cortical breach and sunburst periosteal reaction.",
+          "href": "gr2.jpg"
+        },
+        {
+          "label": "Fig. 5",
+          "caption": "Post-operative plain radiograph of left knee with leg showing anteroposterior (A) and lateral (B) view.",
+          "href": "gr5.jpg"
+        },
+        {
+          "label": "Fig. 6",
+          "caption": "Follow up plain radiograph of left knee with leg showing anteroposterior and lateral view.",
+          "href": "gr6.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11381859",
+      "title": "Multiple enchondromas in Ollier's disease: A case report",
+      "doi": "10.1016/j.radcr.2024.07.080",
+      "journal": "Radiology Case Reports",
+      "disease": "Chondrosarcoma",
+      "figs": [
+        {
+          "label": "Fig. 2",
+          "caption": "Multiple lytic lesions over (A) tibias with (B and C) lateral view of right tibia with narrow zone of transition. Some of them demonstrate internal chondroid matrix (arrows). There is no associated periosteal reaction, soft tissue component and pathological fracture.",
+          "href": "gr2.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13154571",
+      "id": "13154571",
+      "title": "Maxillary chondrosarcoma: a case report.",
+      "doi": "10.1186/s13256-026-05962-8",
+      "journal": "J Med Case Rep",
+      "figs": [
+        {
+          "label": "Fig.\u00a02",
+          "caption": "Cone beam computed tomography radiographic view. A Radiopaque lesion with ill-defined borders in the left maxilla, extending from the area of the upper left teeth 3\u20136, and vertically from the crest of the edentulous ridge to the inferior border of the nasal cavity. B The lesion caused expansion of the buccal and palatal plates",
+          "href": "13256_2026_5962_Fig2_HTML.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC12974376",
+      "id": "12974376",
+      "title": "Mandibular chondrosarcoma grade 2: a case report highlighting disease aggressiveness.",
+      "doi": "10.1097/RC9.0000000000000071",
+      "journal": "Int J Surg Case Rep",
+      "figs": [
+        {
+          "label": "Figure 3.",
+          "caption": "Dental panoramic X-ray showing a sun-burst image.",
+          "href": "rc9-138-250-g003.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC12000184",
+      "id": "12000184",
+      "title": "Rare presentation of primary synovial chondrosarcoma arising in the shoulder: a case report.",
+      "doi": "10.1007/s00256-024-04811-3",
+      "journal": "Skeletal Radiol",
+      "figs": [
+        {
+          "label": "Fig.\u00a01",
+          "caption": "Radiography and MRI taken 6\u00a0years prior to diagnosis. a Radiography reveals a expanding osteolytic lesion in the glenoid of the scapula (arrow). b, c MRI showed intra-articular masses with iso-intensity on T1WI and high-intensity on T2*WI. These masses caused erosion of the humeral head (arrows)",
+          "href": "256_2024_4811_Fig1_HTML.jpg"
+        },
+        {
+          "label": "Fig.\u00a02",
+          "caption": "Radiography and CT images taken in our hospital. a Radiography reveals irregular osteolytic lesions with sclerotic changes in both the scapular and proximal humerus (arrow). b, c CT images show intramedullary osteolytic lesions with focal cortical destruction (arrow)",
+          "href": "256_2024_4811_Fig2_HTML.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC11625115",
+      "id": "11625115",
+      "title": "Rare malignant primary spinal chondrosarcoma: A case report.",
+      "doi": "10.1016/j.radcr.2024.10.127",
+      "journal": "Radiol Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Clinical pictures of a 36-year-old man with complaints of swelling and pain. (A) Posterior right lateral view, (B) Posterior view lesion with post biopsy scar, (C) Left lateral view.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 2",
+          "caption": "Conventional x-ray examination of the thoracolumbar spine (X- ray Carestream DRX Ascend 2018 with (A) Anterior-posterior and (B) Lateral view revealed a lytic sclerotic expansile lesion on the right posterolateral aspect of the thoracic vertebrae 5-6 (yellow arrow).",
+          "href": "gr2.jpg"
+        },
+        {
+          "label": "Fig. 6",
+          "caption": "Postsurgery (A) Thoracolumbal X-ray imaging, the T5-T6 thoracic vertebrae bodies are not visualized due to corpectomy. (B) Thorax X-ray imaging, showed no complication from surgery.",
+          "href": "gr6.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC11471749",
+      "id": "11471749",
+      "title": "A total en bloc spondylectomy and reconstruction of vertebra thoracal IV-VI in primary large chondrosarcoma: A rare surgical case report.",
+      "doi": "10.1016/j.ijscr.2024.110391",
+      "journal": "Int J Surg Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Presentation of patients. (a) Right lateral, posterior, and left lateral views of the lesion. (b) Closed-up view of the lesions. Note the back sweling, deformity, gibbus, and post biopsy dry suture wound at the level of T4-T5 vertebrae.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 2",
+          "caption": "Preoperative thorax plain radiograph with (a) posteroanterior view (b) anteroposterior view. (c) Lateral view. Note the expansile sclerotic lesion at the right posterior aspect of T5\u20136 costae suggesting a primary bone tumor.",
+          "href": "gr2.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC11446496",
+      "id": "11446496",
+      "title": "Dedifferentiated Chondrosarcoma: A Report of a Rare and Intriguing Case.",
+      "doi": "10.7759/cureus.68452",
+      "journal": "Cureus",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "X-ray of the left hand showing sclerotic margins and a central diaphyseal lytic lesion in the proximal phalanx of the fourth finger (arrows)",
+          "href": "cureus-0016-00000068452-i01.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC11087689",
+      "id": "11087689",
+      "title": "Hereditary multiple exostoses with a giant osteochondroma degenerated into chondrosarcoma.",
+      "doi": "10.1016/j.radcr.2024.04.012",
+      "journal": "Radiol Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 3",
+          "caption": "Right leg plain film, anteroposterior projection. It showed an exostosis originating from the femoral neck and involving the metaphysis. The lesion was in continuity with the medullary cavity. Margins were irregular. There were no signs of fracture. Another exophytic exostosis originated from the lateral side of the proximal tibial epiphysis.",
+          "href": "gr3.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC10943964",
+      "id": "10943964",
+      "title": "Pathological fracture treated with total femoral replacement in a case of chondrosarcoma involving the entire-length femoral shaft.",
+      "doi": "10.1016/j.ijscr.2024.109413",
+      "journal": "Int J Surg Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Figure a) Antero-posterior (AP) view of both hips and thigh showing displaced pathological spiral fracture left shaft femur with an extensive medullary mixed type lesion showing internal calcifications and endosteal scalloping; figure b) Antero-posterior view of left knee and thigh; figure c) Lateral view of left thigh; figure d) stitched AP view of left thigh showing complete profile of femoral fracture and the lesion.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 7",
+          "caption": "Figure a, b) 18-month follow-up radiographs showing stable prosthetic hip and knee joints and the complete profile of total femoral endo-prosthesis.",
+          "href": "gr7.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC10887709",
+      "id": "10887709",
+      "title": "Chondrosarcoma of the Alveolar Process of the Mandible Initially Suspected to Be a Periodontal Lesion.",
+      "doi": "10.3390/diagnostics14040348",
+      "journal": "Diagnostics (Basel)",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "A 47-year-old woman presented with a discreet swelling of the frontal region of the mandible. The swelling was observed 6\u20138 weeks prior to the initial clinical examination, gradually increasing in size over this period but without any associated symptoms. The patient did not report any prior trauma or other significant bone-related, endocrinological, personal, or family medical history. A clinical exam reported a slight bulging of both the vestibular and lingual aspects of the alveolar process of the mandible in the region of the lower left canine and lateral incisor. The displacement of these teeth caused a visible diastema but without signs of supraeruption. The affected teeth were not mobile. Adherent mucosa appeared normal. Upon initial intraoral radiography, a uniform widening of the periodontal space of the affected teeth was detected, suggesting a periapical lesion. Given this discrepancy between the clinical and radiographic findings, a CBCT was indicated by the ordinating dentist. The CBCT showed thickening of the supporting bone between the lower left canine and lateral incisor and an altered bone structure with zones of ground-glass appearance (white arrows) (A). The periodontal space of these teeth appeared to be uniformly widened up to 1.2 mm in width (B). Hereupon, our radiological department was consulted. The vestibular and lingual cortex of the alveolar process were destroyed with an obvious bulging of the lesion and a periosteal reaction (white arrow) (C). A periosteal reaction was seen on both the vestibular and lingual cortexes, which was more prominent anterior to the canine (A,C). A malignant process was suspected, implying the secondary involvement of teeth instead of the initially suspected odontogenic nature of the lesion. Additionally, in this case, the affected teeth appeared normal; there were no signs of root canal infection; the periodontal space was uniformly widened (not just in the periapical region); and the lesion showed an expansive\u2013destructive pattern of growth. Malignant bone lesions in the jaws may lead to the loosening and displacement of the affected teeth and the widening of the periodontal space [1,2,3], all of which were evident in our patient as well.",
+          "href": "diagnostics-14-00348-g001.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC10519304",
+      "id": "10519304",
+      "title": "Extraskeletal Myxoid Chondrosarcoma Identified in a Traumatic Fracture of the Toe: A Case Report.",
+      "doi": "10.13107/jocr.2023.v13.i09.3858",
+      "journal": "J Orthop Case Rep",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Anteroposterior (a) and anteroposterior oblique internally rotated (b) radiographs of the left third proximal phalanx show a fractured lytic lesion with cortical erosion and soft-tissue shadowing.",
+          "href": "JOCR-13-14-g001.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC9082702",
+      "id": "9082702",
+      "title": "Dedifferentiated chondrosarcoma of the middle finger arising from a solitary enchondroma: A case report.",
+      "doi": "10.12998/wjcc.v10.i10.3297",
+      "journal": "World J Clin Cases",
+      "figs": [
+        {
+          "label": "Figure 2",
+          "caption": "Clinical photographs and X-ray of the finger 11 years after the primary surgery. A and B: Clinical photographs of the hand at 87 years of age. The left middle finger appears swollen and tense. The scar of the primary surgery is observed in the dorsal surface of the middle finger; A: Dorsal view; B: Palmar view; C and D: The X-ray shows residual artificial bone graft material and an expansive osteolytic lesion in the proximal phalanx of the middle finger; C: Anteroposterior view; D: Oblique view.",
+          "href": "WJCC-10-3297-g002.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC9018136",
+      "id": "9018136",
+      "title": "Rare presentation of intra-spinal extradural grade 1 chondrosarcoma: A case report.",
+      "doi": "10.1016/j.ijscr.2022.106985",
+      "journal": "Int J Surg Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Standing lateral flexion and extensions Plain radiographs showing Heterogenous ill-defined calcific shadow superimposing the spinal canal at L5.",
+          "href": "gr1.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC8802051",
+      "id": "8802051",
+      "title": "Enneking type III resection of pubic chondrosarcoma: A case report.",
+      "doi": "10.1016/j.amsu.2022.103270",
+      "journal": "Ann Med Surg (Lond)",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Anterior-posterior X-ray of the pelvis showing an osteolytic lesion of right superior pubic rami.",
+          "href": "gr1.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC8719253",
+      "id": "8719253",
+      "title": "Successful en bloc resection for femoral head clear cell chondrosarcoma without biopsy: A case report.",
+      "doi": "10.3892/mco.2021.2459",
+      "journal": "Mol Clin Oncol",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Plain radiography revealing an osteolytic lesion with chondroid matrix mineralisation in the right femoral head.",
+          "href": "mco-16-02-02459-g00.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC8319740",
+      "id": "8319740",
+      "title": "Chondrosarcoma arising in monostotic fibrous dysplasia treated with total femur resection and megaprothesis: A case report.",
+      "doi": "10.1016/j.ijscr.2021.106194",
+      "journal": "Int J Surg Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 2",
+          "caption": "Left femur X-ray: (A) Initial X-ray of patient before fracture; (B) pathological fracture of femoral diaphysis; (C) 3\u00a0years after open reduction and internal fixation; (D) post-operative X-ray.",
+          "href": "gr2.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC7522589",
+      "id": "7522589",
+      "title": "Gigantic secondary pelvic chondrosarcomas treated with pelvic resection type I and III: A case report.",
+      "doi": "10.1016/j.ijscr.2020.09.082",
+      "journal": "Int J Surg Case Rep",
+      "figs": [
+        {
+          "label": "Fig. 2",
+          "caption": "A plain radiograph revealed popcorn calcification.",
+          "href": "gr2.jpg"
+        },
+        {
+          "label": "Fig. 6",
+          "caption": "X-Ray of the pelvic had been taken after pelvic resection type I, III, and reconstruction.",
+          "href": "gr6.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC7082554",
+      "id": "7082554",
+      "title": "Heterogeneity of chondrosarcomas response to irradiations with X-rays and carbon ions: A comparative study on five cell lines.",
+      "doi": "10.1016/j.jbo.2020.100283",
+      "journal": "J Bone Oncol",
+      "figs": [
+        {
+          "label": "Fig. 1",
+          "caption": "Chondrosarcomas had different sensitivity to X-rays.Chondrosarcoma cells were irradiated with increasing doses of X-rays (0 to 10\u00a0Gy). Survival fractions were determined by clonogenicity assay (A) and by adherent cells counting (B). The results of three independent experiments are shown. Data are expressed as means\u00a0\u00b1\u00a0SEM.",
+          "href": "gr1.jpg"
+        },
+        {
+          "label": "Fig. 2",
+          "caption": "X-rays induced DNA damages in chondrosarcomas.Chondrosarcoma cells were irradiated with X-rays (6\u00a0Gy). Proteins were extracted before irradiation (NI) and 30\u00a0min or 3\u00a0h after X-rays. \u03b3H2AX was analyzed by Western blot. \u03b2-actin was used to compare protein loading.",
+          "href": "gr2.jpg"
+        },
+        {
+          "label": "Fig. 3",
+          "caption": "X-rays differentially induced apoptosis in chondrosarcomas.Chondrosarcoma cells were irradiated with X-rays (6\u00a0Gy). After 5 days of culture, they were fixed and DNA content was determined by flow cytometry (A). Apo 2.7 expression and PARP protein cleavage were analyzed by flow cytometry (B) or Western blot respectively (C).",
+          "href": "gr3.jpg"
+        },
+        {
+          "label": "Fig. 4",
+          "caption": "X-rays induced senescence in CH2879 and SW1353.Chondrosarcoma cells were irradiated with X-rays (6\u00a0Gy). After 5 days of culture, cells were observed by microscopy (A), or stained with senescence-associated \u03b2-galactosidase (B). Representative images are shown (magnification X100). p21 expression was evaluated by Western blot (C and D).",
+          "href": "gr4.jpg"
+        },
+        {
+          "label": "Fig. 5",
+          "caption": "Necrosis and autophagy were not induced in chondrosarcomas by X-rays.Chondrosarcoma cells were irradiated as previously, and RIP1 (A) and beclin-1 (B) expressions were analyzed by Western blot. \u03b2-actin was used to compare protein loading.",
+          "href": "gr5.jpg"
+        },
+        {
+          "label": "Fig. 6",
+          "caption": "Chronic hypoxia does not favor radioresistance of chondrosarcomas.Chondrosarcoma cells were maintained in normoxia (21% O2) or hypoxia (1% O2) for 7 days before being irradiated with increasing doses of X-rays. Five days later, adherent cells were counted. Values are normalized to number of non-irradiated cells for each condition. The results of three independent experiments are shown. Data are expressed as means\u00a0\u00b1\u00a0SEM (A). Five days after irradiation (6\u00a0Gy), apoptosis (B) and necrosis (C) were also assayed by Apo2.7 and senescence-associated \u03b2-galactosidase staining, respectively. Expression of HIF-1 and HIF-2 were also investigated by western-blot (D).",
+          "href": "gr6.jpg"
+        },
+        {
+          "label": "Fig. 7",
+          "caption": "Carbon ions are more effective than X-rays.Chondrosarcoma cells were irradiated with increasing doses of Carbon ions (0 to 4\u00a0Gy). Survival fractions were determined by clonogenicity assay (A) and by adherent cell counting (B). Data are expressed as means\u00a0\u00b1\u00a0SEM of three independent experiments.SW1353 chondrosarcomas were irradiated with Carbon ions or X-rays at 4\u00a0Gy (C). Proteins were extracted 15\u00a0h after irradiation and \u03b3H2AX expression were analyzed by Western blot. \u03b2-actin was used to compare protein loading.",
+          "href": "gr7.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC5354284",
+      "id": "5354284",
+      "title": "Dedifferentiated chondrosarcoma: Radiological features, prognostic factors and survival statistics in 23 patients.",
+      "doi": "10.1371/journal.pone.0173665",
+      "journal": "PLoS One",
+      "figs": [
+        {
+          "label": "Fig 2",
+          "caption": "Dedifferentiated chondrosarcoma of the left distal femur in a 73-year-old man (Case 4).(A,B). Anteroposterior and lateral radiographs demonstrated chondral matrix mineralization, showing a low-grade chondral tumor but no signs of cortical destruction. (C). CT showed permeating cortical destruction. (D). Fat-suppressed axial T2-weighted image showed extra-osseous soft tissue with reduced signal intensity, prompting a dedifferentiated component. (E). Enhanced MRI showed punctate, ring or septal enhancement in the intraosseous chondral tumor component and heterogeneous evident enhancement in the extra-osseous dedifferentiated component.(F). Photomicrograph (HE staining X40) showing the biphasic pattern of low grade chondrosarcoma and high grade osteosarcoma. This patient underwent preoperative and postoperative chemotherapy; however, tumor necrosis of the lesion was only approximately 60% on histology. One year later, the patient suffered from lung and multiple organ metastasis and died after five months.",
+          "href": "pone.0173665.g002.jpg"
+        },
+        {
+          "label": "Fig 3",
+          "caption": "Dedifferentiated chondrosarcoma of the left pelvis in a 59-year-old woman (Case 12).(A). Anteroposterior radiograph demonstrated unilaminar benign periosteal reaction and low-grade chondrosarcoma. (B).CT showed expansive osteolytic bone destruction with typical chondral matrix mineralization and extra-osseous unmineralized soft tissue a mass cluing dedifferentiated component. (C). Fat-suppressed coronal T2-weighted image showed clear demarcation between reduced signal intensity (dedifferentiated component) and chondral signal intensity. The preoperative needle biopsy was accurate based on MRI.",
+          "href": "pone.0173665.g003.jpg"
+        },
+        {
+          "label": "Fig 4",
+          "caption": "Dedifferentiated chondrosarcoma of the right pelvis in a 58-year-old man (Case 15).(A). Anteroposterior radiograph demonstrated osteolytic bone destruction and a soft tissue mass without chondral or osteoid matrix mineralization. (B). CT showed punctate chondral matrix mineralization in the intraosseous medullary cavity, which might be high-grade chondrosarcoma. (C). Fat-suppressed coronal T2-weighted image showed a clear demarcation between predominant reduced signal intensity (dedifferentiated component) and chondral signal intensity. (D). Pathological section (HE X40) showed feature of the low grade chondrosarcoma and high grade malignant fibrous histiocytoma.",
+          "href": "pone.0173665.g004.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    },
+    {
+      "pmcid": "PMC5288621",
+      "id": "5288621",
+      "title": "Extraskeletal Mesenchymal Chondrosarcoma of Shoulder: An Extremely Rare Case.",
+      "doi": "10.13107/jocr.2250-0685.560",
+      "journal": "J Orthop Case Rep",
+      "figs": [
+        {
+          "label": "Figure 2",
+          "caption": "Chest X-ray shows no obvious lung or bone involvement, no calcification, or cortical destruction.",
+          "href": "JOCR-6-35-g002.jpg"
+        },
+        {
+          "label": "Figure 3",
+          "caption": "Anteroposterior radiograph of left shoulder reveals no lytic sclerotic lesion, calcification, or cortical destruction.",
+          "href": "JOCR-6-35-g003.jpg"
+        }
+      ],
+      "disease": "CHONDROSARCOMA"
+    }
+  ]
+}

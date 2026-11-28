@@ -1,0 +1,7 @@
+Metric,EWING,CHONDROSARCOMA,TOTAL
+Active Baseline (dataset/),29,18,47
+External Holdout v1 (verified_rare_cases),4,4,8
+Newly Acquired v2 Purified (rare_class_expansion_v2),21,31,52
+Grand Total (Active + Holdout v1 + v2),54,53,107
+Target Count,50,50,100
+Target Reached,YES,YES,YES

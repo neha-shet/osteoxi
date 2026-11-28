@@ -1,0 +1,10 @@
+{
+  "checkpoint_file": "models/3class/checkpoints/EXP_3C_B2.pth",
+  "sha256": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece",
+  "source_script": "scratch/execute_phase27_complete.py",
+  "training_epochs": 35,
+  "checkpoint_saving_mechanism": "torch.save(model.state_dict(), ckpt_path) at completion of epoch 35",
+  "selection_rule": "final_epoch (Epoch 35)",
+  "validation_metric_monitoring": "Evaluated post-training on historical val N=388 (Achieved 82.6% BAcc, 79.9% Acc, 3 Mal->Ben errors)",
+  "status": "DETERMINISTIC FINAL-EPOCH CHECKPOINT"
+}

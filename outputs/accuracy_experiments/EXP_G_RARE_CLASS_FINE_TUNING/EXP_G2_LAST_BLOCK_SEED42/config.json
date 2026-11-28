@@ -1,0 +1,24 @@
+{
+  "experiment_name": "EXP_G2_LAST_BLOCK_SEED42",
+  "seed": 42,
+  "model_class": "EXP_G2_Model",
+  "head_lr": 0.001,
+  "backbone_lr": 0.0001,
+  "warmup_epochs": 5,
+  "total_epochs": 35,
+  "batch_size": 64,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "loss": "ClassWeightedCrossEntropy",
+  "class_weights": [
+    0.2967729730794549,
+    2.300488482595774,
+    2.300488482595774,
+    0.05651653485684589,
+    0.045733526872150806
+  ],
+  "unfrozen_layers": [
+    "features[8]",
+    "multiclass_classifier"
+  ]
+}

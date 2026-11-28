@@ -1,0 +1,89 @@
+{
+  "overall_accuracy": 0.7575226409582237,
+  "balanced_accuracy": 0.7215457669446117,
+  "macro_f1": 0.6332373569990044,
+  "confusion_matrix": [
+    [
+      1365,
+      261,
+      20,
+      20,
+      18
+    ],
+    [
+      287,
+      919,
+      81,
+      37,
+      37
+    ],
+    [
+      3,
+      19,
+      241,
+      4,
+      0
+    ],
+    [
+      0,
+      8,
+      5,
+      27,
+      14
+    ],
+    [
+      1,
+      6,
+      1,
+      8,
+      41
+    ]
+  ],
+  "per_class": {
+    "NORMAL": {
+      "support": 1684,
+      "tp": 1365,
+      "fp": 291,
+      "fn": 319,
+      "precision": 0.8243,
+      "recall": 0.8106,
+      "f1": 0.8174
+    },
+    "BENIGN": {
+      "support": 1361,
+      "tp": 919,
+      "fp": 294,
+      "fn": 442,
+      "precision": 0.7576,
+      "recall": 0.6752,
+      "f1": 0.7141
+    },
+    "OSTEOSARCOMA": {
+      "support": 267,
+      "tp": 241,
+      "fp": 107,
+      "fn": 26,
+      "precision": 0.6925,
+      "recall": 0.9026,
+      "f1": 0.7837
+    },
+    "EWING": {
+      "support": 54,
+      "tp": 27,
+      "fp": 69,
+      "fn": 27,
+      "precision": 0.2812,
+      "recall": 0.5,
+      "f1": 0.36
+    },
+    "CHONDROSARCOMA": {
+      "support": 57,
+      "tp": 41,
+      "fp": 69,
+      "fn": 16,
+      "precision": 0.3727,
+      "recall": 0.7193,
+      "f1": 0.491
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "multi_center_validation_paradigm": {
+    "tier_1_development_partition": {
+      "role": "Model training and internal cross-validation",
+      "target_institutions": "Institution A + Institution B (e.g. Rizzoli Orthopaedic Institute + MD Anderson)",
+      "patient_split_ratio": "70% Training, 15% Tuning/Validation"
+    },
+    "tier_2_external_holdout_partition": {
+      "role": "Independent multi-center generalization audit",
+      "target_institutions": "Institution C + Institution D (e.g. Royal National Orthopaedic Hospital + TU Munich)",
+      "patient_split_ratio": "15% Strictly External Test",
+      "minimum_required_patients_per_rare_class": 15,
+      "preferred_required_patients_per_rare_class": 25
+    }
+  },
+  "pilot_external_cohort_audit": {
+    "cohort_source": "Phase 24 Exploratory External Cohort (N=9)",
+    "sample_breakdown": "Chondrosarcoma N=5, Ewing's Sarcoma N=4",
+    "descriptive_observations": {
+      "chondrosarcoma_accuracy": "100.0% (5/5 correct)",
+      "ewings_sarcoma_accuracy": "0.0% (0/4 correct; predicted as Osteosarcoma and Benign)",
+      "overall_accuracy": "55.56% (5/9 correct)"
+    },
+    "governance_finding": "Pilot external cohort is insufficient for reliable performance estimation (N=9 total, 4 Ewing). Zero tuning was performed on these cases. This confirms that 100% development validation recall was a sample-size artifact and highlights the critical need for prospective multi-center institutional data."
+  }
+}

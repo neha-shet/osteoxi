@@ -1,0 +1,42 @@
+[
+  {
+    "id": "case-normal-01",
+    "label": "NORMAL",
+    "file": "normal_sample.png",
+    "site": "Knee / Distal Femur",
+    "projection": "AP",
+    "description": "Research preset radiograph — Normal (Non-Neoplastic reference)"
+  },
+  {
+    "id": "case-benign-01",
+    "label": "BENIGN",
+    "file": "benign_sample.png",
+    "site": "Proximal Humerus",
+    "projection": "AP",
+    "description": "Research preset radiograph — Benign bone neoplasm"
+  },
+  {
+    "id": "case-osteo-01",
+    "label": "OSTEOSARCOMA",
+    "file": "osteosarcoma_sample.png",
+    "site": "Distal Femur",
+    "projection": "AP",
+    "description": "Research preset radiograph — Osteosarcoma"
+  },
+  {
+    "id": "case-ewing-01",
+    "label": "EWING",
+    "file": "ewing_sample.jpg",
+    "site": "Femoral Diaphysis",
+    "projection": "AP",
+    "description": "Research preset radiograph — Ewing Sarcoma (PMC12648448 verified cohort)"
+  },
+  {
+    "id": "case-chondro-01",
+    "label": "CHONDROSARCOMA",
+    "file": "chondrosarcoma_sample.jpg",
+    "site": "Proximal Femur",
+    "projection": "AP",
+    "description": "Research preset radiograph — Chondrosarcoma (PMC12508602 verified cohort)"
+  }
+]

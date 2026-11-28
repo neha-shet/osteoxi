@@ -1,0 +1,40 @@
+{
+  "candidate_id": "D7_HEAD_FINE_TUNING_FROZEN",
+  "architecture": "BoneTumorEfficientNetB0 with Custom Classification Head",
+  "backbone": "EfficientNet-B0 (Global Average Pooling 1280D)",
+  "head_structure": "Dropout(p=0.2) -> Linear(in_features=1280, out_features=5)",
+  "frozen_layers": "All backbone convolution and batchnorm layers (features[0..8], avgpool)",
+  "trainable_layers": [
+    "multiclass_classifier.1.weight",
+    "multiclass_classifier.1.bias"
+  ],
+  "loss_function": "CrossEntropyLoss",
+  "class_weights": [
+    0.2967729730794549,
+    2.300488482595774,
+    2.300488482595774,
+    0.05651653485684589,
+    0.045733526872150806
+  ],
+  "class_weights_description": "Inverse class frequency capped at 20.0 and normalized to sum=5.0",
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "scheduler": "CosineAnnealingLR(T_max=50, eta_min=1e-6)",
+  "batch_size": 64,
+  "epochs": 50,
+  "selection_epoch": 5,
+  "selection_rule": "Composite Score: 0.6 * Balanced_Accuracy + 0.4 * Macro_F1",
+  "deterministic_seed": 42,
+  "seeds_evaluated": [
+    42,
+    43,
+    44
+  ],
+  "checkpoint_file": "outputs/development_accuracy_investigation/checkpoints/d7_head_frozen_seed42.pth",
+  "checkpoint_sha256": "ab7e4e7e06ff6d10286be2eff987e9588f6df2581941e895a9f7d9da5e78ea69",
+  "training_samples": 2980,
+  "validation_samples": 388,
+  "locked_test_status": "UNTOUCHED_ZERO_ACCESS",
+  "production_status": "NOT_DEPLOYED_FREEZE_ONLY"
+}

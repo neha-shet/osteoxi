@@ -1,0 +1,11 @@
+{
+  "architecture": "Asymmetric_Malignancy_Safeguarded_Fusion_M5",
+  "attenuation_strategy": "R3_ModerateAttenuation",
+  "tau_deep": 0.6,
+  "tau_norm": 0.55,
+  "temperature": 1.2,
+  "random_seed": 42,
+  "software_version": "OsteoXAI_Exp7_v1.0",
+  "config_hash": "250f1e30fa2b30b9a5d3ac9838c504eb145da6803580d9118f2d3b7bf32665b9",
+  "best_validation_composite_score": 3.2212
+}

@@ -1,0 +1,1016 @@
+{
+  "experiment_name": "Exp1_Baseline_Validation",
+  "total_val": 388,
+  "accuracy": 0.7603,
+  "macro_f1": 0.7199,
+  "balanced_accuracy": 0.8832,
+  "per_class": {
+    "Osteosarcoma": {
+      "precision": 0.6545,
+      "recall": 0.973,
+      "f1": 0.7826,
+      "support": 37
+    },
+    "Ewing's Sarcoma": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "support": 3
+    },
+    "Chondrosarcoma": {
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714,
+      "support": 2
+    },
+    "Benign Bone Lesion": {
+      "precision": 0.7581,
+      "recall": 0.6184,
+      "f1": 0.6812,
+      "support": 152
+    },
+    "Normal Bone": {
+      "precision": 0.804,
+      "recall": 0.8247,
+      "f1": 0.8142,
+      "support": 194
+    }
+  },
+  "normal_metrics": {
+    "recall": 0.8247,
+    "specificity": 0.799,
+    "fpr": 0.201,
+    "normal_to_tumor_errors": 34,
+    "tumor_to_normal_errors": 39
+  },
+  "confusion_matrix": [
+    [
+      36,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      15,
+      1,
+      3,
+      94,
+      39
+    ],
+    [
+      4,
+      1,
+      0,
+      29,
+      160
+    ]
+  ],
+  "failed_cases_count": 93,
+  "failed_cases": [
+    {
+      "filename": "IMG000160.png",
+      "rel_path": "osteosarcoma/IMG000160.png",
+      "true_class": "Osteosarcoma",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.7161,
+      "malignancy_score": 0.2786,
+      "true_idx": 0,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG000693.png",
+      "rel_path": "benign_bone_lesion/IMG000693.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Chondrosarcoma",
+      "confidence": 0.4878,
+      "malignancy_score": 0.8072,
+      "true_idx": 3,
+      "pred_idx": 2
+    },
+    {
+      "filename": "IMG000247.png",
+      "rel_path": "benign_bone_lesion/IMG000247.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Chondrosarcoma",
+      "confidence": 0.645,
+      "malignancy_score": 0.9978,
+      "true_idx": 3,
+      "pred_idx": 2
+    },
+    {
+      "filename": "IMG000248.png",
+      "rel_path": "benign_bone_lesion/IMG000248.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Chondrosarcoma",
+      "confidence": 0.68,
+      "malignancy_score": 0.8105,
+      "true_idx": 3,
+      "pred_idx": 2
+    },
+    {
+      "filename": "IMG000249.png",
+      "rel_path": "benign_bone_lesion/IMG000249.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.8411,
+      "malignancy_score": 0.8919,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG000764.png",
+      "rel_path": "benign_bone_lesion/IMG000764.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.48,
+      "malignancy_score": 0.5513,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG000408.png",
+      "rel_path": "benign_bone_lesion/IMG000408.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.7782,
+      "malignancy_score": 0.0095,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000415.png",
+      "rel_path": "benign_bone_lesion/IMG000415.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9986,
+      "malignancy_score": 0.9987,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG000497.png",
+      "rel_path": "benign_bone_lesion/IMG000497.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9986,
+      "malignancy_score": 0.9987,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG000758.png",
+      "rel_path": "benign_bone_lesion/IMG000758.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9236,
+      "malignancy_score": 0.0018,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000759.png",
+      "rel_path": "benign_bone_lesion/IMG000759.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9928,
+      "malignancy_score": 0.0016,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000646.png",
+      "rel_path": "benign_bone_lesion/IMG000646.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9936,
+      "malignancy_score": 0.0,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000647.png",
+      "rel_path": "benign_bone_lesion/IMG000647.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9764,
+      "malignancy_score": 0.0113,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001632.png",
+      "rel_path": "benign_bone_lesion/IMG001632.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.7358,
+      "malignancy_score": 0.0312,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000339.png",
+      "rel_path": "benign_bone_lesion/IMG000339.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.7466,
+      "malignancy_score": 0.0012,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001387.png",
+      "rel_path": "benign_bone_lesion/IMG001387.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.6698,
+      "malignancy_score": 0.7487,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001388.png",
+      "rel_path": "benign_bone_lesion/IMG001388.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9869,
+      "malignancy_score": 0.9872,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001389.png",
+      "rel_path": "benign_bone_lesion/IMG001389.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.6779,
+      "malignancy_score": 0.1084,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001391.png",
+      "rel_path": "benign_bone_lesion/IMG001391.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9924,
+      "malignancy_score": 0.9971,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001392.png",
+      "rel_path": "benign_bone_lesion/IMG001392.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9511,
+      "malignancy_score": 0.9513,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001394.png",
+      "rel_path": "benign_bone_lesion/IMG001394.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.931,
+      "malignancy_score": 0.0636,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001509.png",
+      "rel_path": "benign_bone_lesion/IMG001509.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.8025,
+      "malignancy_score": 0.0011,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001513.png",
+      "rel_path": "benign_bone_lesion/IMG001513.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.6076,
+      "malignancy_score": 0.0555,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001514.png",
+      "rel_path": "benign_bone_lesion/IMG001514.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9266,
+      "malignancy_score": 0.005,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001515.png",
+      "rel_path": "benign_bone_lesion/IMG001515.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9718,
+      "malignancy_score": 0.0233,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001516.png",
+      "rel_path": "benign_bone_lesion/IMG001516.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.8935,
+      "malignancy_score": 0.0032,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001518.png",
+      "rel_path": "benign_bone_lesion/IMG001518.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.7975,
+      "malignancy_score": 0.8006,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001519.png",
+      "rel_path": "benign_bone_lesion/IMG001519.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.8841,
+      "malignancy_score": 0.0195,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001520.png",
+      "rel_path": "benign_bone_lesion/IMG001520.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9727,
+      "malignancy_score": 0.0001,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001522.png",
+      "rel_path": "benign_bone_lesion/IMG001522.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9823,
+      "malignancy_score": 0.0002,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001523.png",
+      "rel_path": "benign_bone_lesion/IMG001523.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.6923,
+      "malignancy_score": 0.0001,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001836.png",
+      "rel_path": "benign_bone_lesion/IMG001836.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9986,
+      "malignancy_score": 0.0,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000238.png",
+      "rel_path": "benign_bone_lesion/IMG000238.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Ewing's Sarcoma",
+      "confidence": 0.8805,
+      "malignancy_score": 0.8848,
+      "true_idx": 3,
+      "pred_idx": 1
+    },
+    {
+      "filename": "IMG000239.png",
+      "rel_path": "benign_bone_lesion/IMG000239.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9928,
+      "malignancy_score": 0.0017,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001719.png",
+      "rel_path": "benign_bone_lesion/IMG001719.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.6864,
+      "malignancy_score": 0.7061,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001720.png",
+      "rel_path": "benign_bone_lesion/IMG001720.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9448,
+      "malignancy_score": 0.0235,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001721.png",
+      "rel_path": "benign_bone_lesion/IMG001721.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.6688,
+      "malignancy_score": 0.0007,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001722.png",
+      "rel_path": "benign_bone_lesion/IMG001722.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9986,
+      "malignancy_score": 0.0,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000494.png",
+      "rel_path": "benign_bone_lesion/IMG000494.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.8439,
+      "malignancy_score": 0.002,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001800.png",
+      "rel_path": "benign_bone_lesion/IMG001800.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.5414,
+      "malignancy_score": 0.0307,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001802.png",
+      "rel_path": "benign_bone_lesion/IMG001802.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.876,
+      "malignancy_score": 0.0065,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000582.png",
+      "rel_path": "benign_bone_lesion/IMG000582.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9576,
+      "malignancy_score": 0.0001,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000769.png",
+      "rel_path": "benign_bone_lesion/IMG000769.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9517,
+      "malignancy_score": 0.001,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000990.png",
+      "rel_path": "benign_bone_lesion/IMG000990.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.5445,
+      "malignancy_score": 0.0104,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG000290.png",
+      "rel_path": "benign_bone_lesion/IMG000290.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.4586,
+      "malignancy_score": 0.5207,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG000567.png",
+      "rel_path": "benign_bone_lesion/IMG000567.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9961,
+      "malignancy_score": 0.0,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001342.png",
+      "rel_path": "benign_bone_lesion/IMG001342.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.5141,
+      "malignancy_score": 0.0008,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001794.png",
+      "rel_path": "benign_bone_lesion/IMG001794.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9942,
+      "malignancy_score": 0.9945,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001407.png",
+      "rel_path": "benign_bone_lesion/IMG001407.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.5191,
+      "malignancy_score": 0.0376,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001022.png",
+      "rel_path": "benign_bone_lesion/IMG001022.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.7916,
+      "malignancy_score": 0.0023,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001023.png",
+      "rel_path": "benign_bone_lesion/IMG001023.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.6557,
+      "malignancy_score": 0.0361,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001170.png",
+      "rel_path": "benign_bone_lesion/IMG001170.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.5707,
+      "malignancy_score": 0.0002,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001215.png",
+      "rel_path": "benign_bone_lesion/IMG001215.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.6784,
+      "malignancy_score": 0.8094,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001712.png",
+      "rel_path": "benign_bone_lesion/IMG001712.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.5686,
+      "malignancy_score": 0.6333,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001714.png",
+      "rel_path": "benign_bone_lesion/IMG001714.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.556,
+      "malignancy_score": 0.5597,
+      "true_idx": 3,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG001538.png",
+      "rel_path": "benign_bone_lesion/IMG001538.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9805,
+      "malignancy_score": 0.0038,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001539.png",
+      "rel_path": "benign_bone_lesion/IMG001539.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9716,
+      "malignancy_score": 0.0003,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001541.png",
+      "rel_path": "benign_bone_lesion/IMG001541.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9486,
+      "malignancy_score": 0.0006,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG001542.png",
+      "rel_path": "benign_bone_lesion/IMG001542.png",
+      "true_class": "Benign Bone Lesion",
+      "predicted_class": "Normal Bone",
+      "confidence": 0.9221,
+      "malignancy_score": 0.0024,
+      "true_idx": 3,
+      "pred_idx": 4
+    },
+    {
+      "filename": "IMG002194.png",
+      "rel_path": "normal_bone/IMG002194.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.6492,
+      "malignancy_score": 0.0242,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002081.png",
+      "rel_path": "normal_bone/IMG002081.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Ewing's Sarcoma",
+      "confidence": 0.6078,
+      "malignancy_score": 0.9359,
+      "true_idx": 4,
+      "pred_idx": 1
+    },
+    {
+      "filename": "IMG003195.png",
+      "rel_path": "normal_bone/IMG003195.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.7166,
+      "malignancy_score": 0.058,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003199.png",
+      "rel_path": "normal_bone/IMG003199.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.6968,
+      "malignancy_score": 0.7102,
+      "true_idx": 4,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG003431.png",
+      "rel_path": "normal_bone/IMG003431.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9971,
+      "malignancy_score": 0.0,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003432.png",
+      "rel_path": "normal_bone/IMG003432.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9767,
+      "malignancy_score": 0.0001,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003433.png",
+      "rel_path": "normal_bone/IMG003433.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.6156,
+      "malignancy_score": 0.3809,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003434.png",
+      "rel_path": "normal_bone/IMG003434.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9473,
+      "malignancy_score": 0.0029,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003479.png",
+      "rel_path": "normal_bone/IMG003479.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.8157,
+      "malignancy_score": 0.0831,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003565.png",
+      "rel_path": "normal_bone/IMG003565.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.7011,
+      "malignancy_score": 0.2469,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003567.png",
+      "rel_path": "normal_bone/IMG003567.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5078,
+      "malignancy_score": 0.1037,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003569.png",
+      "rel_path": "normal_bone/IMG003569.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9259,
+      "malignancy_score": 0.001,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003571.png",
+      "rel_path": "normal_bone/IMG003571.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5775,
+      "malignancy_score": 0.0021,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003572.png",
+      "rel_path": "normal_bone/IMG003572.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5244,
+      "malignancy_score": 0.0001,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003575.png",
+      "rel_path": "normal_bone/IMG003575.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5467,
+      "malignancy_score": 0.0005,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003577.png",
+      "rel_path": "normal_bone/IMG003577.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.8728,
+      "malignancy_score": 0.0159,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003578.png",
+      "rel_path": "normal_bone/IMG003578.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.7398,
+      "malignancy_score": 0.0015,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002275.png",
+      "rel_path": "normal_bone/IMG002275.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9496,
+      "malignancy_score": 0.0008,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003729.png",
+      "rel_path": "normal_bone/IMG003729.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9905,
+      "malignancy_score": 0.0047,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002507.png",
+      "rel_path": "normal_bone/IMG002507.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9896,
+      "malignancy_score": 0.0006,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002008.png",
+      "rel_path": "normal_bone/IMG002008.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9267,
+      "malignancy_score": 0.0118,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002009.png",
+      "rel_path": "normal_bone/IMG002009.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5201,
+      "malignancy_score": 0.3414,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002321.png",
+      "rel_path": "normal_bone/IMG002321.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9329,
+      "malignancy_score": 0.0064,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003111.png",
+      "rel_path": "normal_bone/IMG003111.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.52,
+      "malignancy_score": 0.0005,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003399.png",
+      "rel_path": "normal_bone/IMG003399.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.8706,
+      "malignancy_score": 0.8708,
+      "true_idx": 4,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG003400.png",
+      "rel_path": "normal_bone/IMG003400.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.9597,
+      "malignancy_score": 0.9606,
+      "true_idx": 4,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG002043.png",
+      "rel_path": "normal_bone/IMG002043.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Osteosarcoma",
+      "confidence": 0.8671,
+      "malignancy_score": 0.8765,
+      "true_idx": 4,
+      "pred_idx": 0
+    },
+    {
+      "filename": "IMG002911.png",
+      "rel_path": "normal_bone/IMG002911.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9843,
+      "malignancy_score": 0.0001,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG002923.png",
+      "rel_path": "normal_bone/IMG002923.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9042,
+      "malignancy_score": 0.0177,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003347.png",
+      "rel_path": "normal_bone/IMG003347.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.6421,
+      "malignancy_score": 0.1046,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003348.png",
+      "rel_path": "normal_bone/IMG003348.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9849,
+      "malignancy_score": 0.0032,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG001932.png",
+      "rel_path": "normal_bone/IMG001932.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5745,
+      "malignancy_score": 0.409,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG003153.png",
+      "rel_path": "normal_bone/IMG003153.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.9996,
+      "malignancy_score": 0.0004,
+      "true_idx": 4,
+      "pred_idx": 3
+    },
+    {
+      "filename": "IMG001915.png",
+      "rel_path": "normal_bone/IMG001915.png",
+      "true_class": "Normal Bone",
+      "predicted_class": "Benign Bone Lesion",
+      "confidence": 0.5972,
+      "malignancy_score": 0.0909,
+      "true_idx": 4,
+      "pred_idx": 3
+    }
+  ]
+}

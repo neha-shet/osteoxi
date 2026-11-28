@@ -1,0 +1,267 @@
+{
+  "metadata": {
+    "phase": "PHASE_31_1",
+    "objective": "Near-Duplicate Leakage Forensic Verification",
+    "timestamp": "2026-09-14 14:16:18 UTC",
+    "runtime_seconds": 506.9
+  },
+  "manifest_audit": {
+    "train_rows": 2980,
+    "val_rows": 388,
+    "total_rows": 3368,
+    "train_unique_filenames": 2980,
+    "val_unique_filenames": 388,
+    "cross_split_filename_overlap": 0,
+    "disk_files_verified": 3368,
+    "missing_files": 0,
+    "columns_train": [
+      "filename",
+      "class_idx",
+      "class_name",
+      "rel_path",
+      "split"
+    ],
+    "columns_val": [
+      "filename",
+      "class_idx",
+      "class_name",
+      "rel_path",
+      "split"
+    ],
+    "classes_train": {
+      "normal_bone": 1499,
+      "benign_bone_lesion": 1213,
+      "osteosarcoma": 231,
+      "ewings_sarcoma": 23,
+      "chondrosarcoma": 14
+    },
+    "classes_val": {
+      "normal_bone": 194,
+      "benign_bone_lesion": 152,
+      "osteosarcoma": 37,
+      "ewings_sarcoma": 3,
+      "chondrosarcoma": 2
+    },
+    "patient_ids_in_splits": "NONE in split CSVs; available in MASTER_PATIENT_MANIFEST for 48 rare-class records",
+    "study_ids_in_splits": "NONE in split CSVs; available in MASTER_PATIENT_MANIFEST for 48 rare-class records",
+    "btxrd_metadata_status": "PATIENT_ID_UNAVAILABLE (bulk BTXRD Normal, Benign, Osteosarcoma lack published clinical IDs)"
+  },
+  "exact_duplicate_audit": {
+    "train_internal_groups": 13,
+    "train_internal_images": 26,
+    "val_internal_groups": 2,
+    "val_internal_images": 4,
+    "cross_split_exact_duplicates": 1,
+    "cross_split_exact_details": [
+      {
+        "sha256": "82f6f7f5c86dd2cbd0770625a78fe9008e2eb4f3a50c60645680b95e352a00ef",
+        "train_path": "benign_bone_lesion/IMG001799.png",
+        "train_filename": "IMG001799.png",
+        "train_class": "benign_bone_lesion",
+        "val_path": "benign_bone_lesion/IMG001721.png",
+        "val_filename": "IMG001721.png",
+        "val_class": "benign_bone_lesion",
+        "patient_id": "PATIENT_ID_UNAVAILABLE",
+        "study_id": "STUDY_ID_UNAVAILABLE",
+        "same_class": true
+      }
+    ]
+  },
+  "perceptual_duplicate_audit": {
+    "le_0": {
+      "threshold": 0,
+      "cross_pairs_count": 876,
+      "train_internal_pairs_count": 2403,
+      "val_internal_pairs_count": 80,
+      "unique_train_images_involved": 140,
+      "unique_val_images_involved": 37,
+      "val_cohort_percentage_involved": 9.54,
+      "same_class_pairs": 339,
+      "same_class_pct": 38.7,
+      "diff_class_pairs": 537,
+      "diff_class_pct": 61.3,
+      "known_same_patient_pairs": 0
+    },
+    "le_2": {
+      "threshold": 2,
+      "cross_pairs_count": 4591,
+      "train_internal_pairs_count": 12460,
+      "val_internal_pairs_count": 417,
+      "unique_train_images_involved": 464,
+      "unique_val_images_involved": 114,
+      "val_cohort_percentage_involved": 29.38,
+      "same_class_pairs": 1808,
+      "same_class_pct": 39.38,
+      "diff_class_pairs": 2783,
+      "diff_class_pct": 60.62,
+      "known_same_patient_pairs": 0
+    },
+    "le_4": {
+      "threshold": 4,
+      "cross_pairs_count": 13305,
+      "train_internal_pairs_count": 38840,
+      "val_internal_pairs_count": 1130,
+      "unique_train_images_involved": 875,
+      "unique_val_images_involved": 198,
+      "val_cohort_percentage_involved": 51.03,
+      "same_class_pairs": 5340,
+      "same_class_pct": 40.14,
+      "diff_class_pairs": 7965,
+      "diff_class_pct": 59.86,
+      "known_same_patient_pairs": 0
+    },
+    "le_8": {
+      "threshold": 8,
+      "cross_pairs_count": 57020,
+      "train_internal_pairs_count": 174088,
+      "val_internal_pairs_count": 4620,
+      "unique_train_images_involved": 1873,
+      "unique_val_images_involved": 319,
+      "val_cohort_percentage_involved": 82.22,
+      "same_class_pairs": 23014,
+      "same_class_pct": 40.36,
+      "diff_class_pairs": 34006,
+      "diff_class_pct": 59.64,
+      "known_same_patient_pairs": 0
+    }
+  },
+  "phase_31_claim_reproduction": {
+    "dhash_le_2_claimed": 4591,
+    "dhash_le_2_actual": 4591,
+    "dhash_le_2_reproduced": true,
+    "dhash_le_4_claimed": 13305,
+    "dhash_le_4_actual": 13305,
+    "dhash_le_4_reproduced": true,
+    "interpretation": "The pairwise counts of 4,591 and 13,305 are mathematically real as pairwise edge counts, BUT 60.6% connect DIFFERENT pathology classes (false perceptual matches due to 8x8 gradient collapse). Only 114 unique validation images (29.4%) and 464 unique training images are involved in dHash <= 2. They are NOT 4,591 leaked cases."
+  },
+  "group_level_analysis": {
+    "thresh_0": {
+      "total_multi_image_components": 74,
+      "cross_split_components_count": 19,
+      "unique_train_in_cross_groups": 140,
+      "unique_val_in_cross_groups": 37,
+      "val_cohort_pct_in_cross_groups": 9.54,
+      "max_group_size": 75,
+      "median_group_size": 4.0,
+      "mean_group_size": 9.32
+    },
+    "thresh_2": {
+      "total_multi_image_components": 117,
+      "cross_split_components_count": 22,
+      "unique_train_in_cross_groups": 619,
+      "unique_val_in_cross_groups": 116,
+      "val_cohort_pct_in_cross_groups": 29.9,
+      "max_group_size": 614,
+      "median_group_size": 2.0,
+      "mean_group_size": 33.41
+    },
+    "thresh_4": {
+      "total_multi_image_components": 95,
+      "cross_split_components_count": 18,
+      "unique_train_in_cross_groups": 1278,
+      "unique_val_in_cross_groups": 207,
+      "val_cohort_pct_in_cross_groups": 53.35,
+      "max_group_size": 1308,
+      "median_group_size": 3.0,
+      "mean_group_size": 82.5
+    }
+  },
+  "patient_manifest_overlap": {
+    "overlap_patient_ids": [
+      "EW_PATIENT_008",
+      "EW_PATIENT_009"
+    ],
+    "overlap_details": [
+      {
+        "patient_id": "EW_PATIENT_008",
+        "class": "Ewing's Sarcoma",
+        "train_image_id": "IMG001835.png",
+        "train_path": "dataset/train/Ewing_sarcoma/IMG001835.png",
+        "train_projection": "AP",
+        "train_anatomical_site": "Tibia",
+        "val_image_id": "IMG000030.png",
+        "val_path": "dataset/val/Ewing_sarcoma/IMG000030.png",
+        "val_projection": "Bi-planar (AP + Lateral)",
+        "val_anatomical_site": "Lower extremity long bone",
+        "dhash_hamming_distance": 41,
+        "relationship": "PATIENT/GROUP SPLIT CONTAMINATION (Multi-View Plain Radiographs)"
+      },
+      {
+        "patient_id": "EW_PATIENT_009",
+        "class": "Ewing's Sarcoma",
+        "train_image_id": "IMG001865.png",
+        "train_path": "dataset/train/Ewing_sarcoma/IMG001865.png",
+        "train_projection": "AP + Oblique",
+        "train_anatomical_site": "Long bone",
+        "val_image_id": "IMG000031.png",
+        "val_path": "dataset/val/Ewing_sarcoma/IMG000031.png",
+        "val_projection": "Bi-planar (AP + Lateral)",
+        "val_anatomical_site": "Lower extremity long bone",
+        "dhash_hamming_distance": 52,
+        "relationship": "PATIENT/GROUP SPLIT CONTAMINATION (Multi-View Plain Radiographs)"
+      }
+    ],
+    "ewing_validation_impact": "2 out of 3 validation Ewing Sarcoma cases (66.7%) have confirmed multi-view radiograph leakage from training set."
+  },
+  "radiographic_taxonomy_dist_le4": {
+    "G. False perceptual match": 7965,
+    "F. Unknown (BTXRD unlinked, same class)": 5001,
+    "B. Near-identical same image / High similarity": 338,
+    "A. Exact duplicate": 1
+  },
+  "validation_impact_by_class": {
+    "normal_bone": {
+      "total_val": 194,
+      "val_with_same_class_dhash_le2": 40,
+      "pct_affected": 20.62
+    },
+    "benign_bone_lesion": {
+      "total_val": 152,
+      "val_with_same_class_dhash_le2": 46,
+      "pct_affected": 30.26
+    },
+    "osteosarcoma": {
+      "total_val": 37,
+      "val_with_same_class_dhash_le2": 12,
+      "pct_affected": 32.43
+    },
+    "ewings_sarcoma": {
+      "total_val": 3,
+      "val_with_same_class_dhash_le2": 0,
+      "pct_affected": 0.0
+    },
+    "chondrosarcoma": {
+      "total_val": 2,
+      "val_with_same_class_dhash_le2": 0,
+      "pct_affected": 0.0
+    }
+  },
+  "cv_grouping_audit_summary": {
+    "script_path": "C:\\Users\\dell\\.gemini\\antigravity\\brain\\11d8158d-ed33-4e60-a3a8-82883081b494\\scratch\\run_phase31_cv_and_candidates.py",
+    "script_exists": true,
+    "claimed_method": "Patient/Group-Aware 5-Fold Cross-Validation",
+    "grouping_key": "patient_group_id from MASTER_PATIENT_MANIFEST for rare classes; BTXRD_IMG_{idx} for bulk images",
+    "patient_id_coverage": {
+      "total_development_samples": 3368,
+      "samples_with_verified_patient_id": 42,
+      "samples_with_pseudo_group": 3326,
+      "coverage_pct": 1.25
+    },
+    "study_id_usage": "NONE (Study IDs not modeled or tracked in grouping key)",
+    "fallback_behavior": "Individual image assigned unique group ID (BTXRD_IMG_{idx}), degenerating into standard image-level partitioning for 98.75% of cohort",
+    "exact_duplicate_handling": "Exact cross-split duplicate (IMG001799 in train, IMG001721 in val) was treated as two separate groups (BTXRD_IMG_x, BTXRD_IMG_y) and was NOT prevented from crossing folds",
+    "near_duplicate_handling": "Near-duplicate clusters were NOT grouped; allowed to cross folds",
+    "stratification_behavior": "Stratified by 3-class primary label across groups",
+    "audit_finding": "The Phase 31 CV successfully isolated the 42 verified rare-class patient encounters, but because 98.75% of the cohort lacked patient IDs, it degenerated to individual image random splitting for bulk Normal, Benign, and Osteosarcoma images. Known exact and near-duplicates were not grouped.",
+    "phase31_cv_grouping_status": "INVALID_OR_PARTIAL"
+  },
+  "findings_verdict": {
+    "train_val_exact_duplicate_leak": true,
+    "train_val_near_duplicate_leak": "PARTIAL",
+    "patient_group_overlap": true,
+    "multi_view_contamination": true,
+    "phase31_cv_grouping_valid": "INVALID_OR_PARTIAL",
+    "clean_development_split_required": true,
+    "recommendation": "REBUILD CLEAN DEVELOPMENT SPLIT"
+  }
+}

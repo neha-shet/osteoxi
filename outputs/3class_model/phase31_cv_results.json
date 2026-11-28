@@ -1,0 +1,346 @@
+{
+  "metadata": {
+    "phase": "PHASE_31",
+    "workstream": "WORKSTREAM_F",
+    "folds": 5,
+    "total_development_cohort": 3368,
+    "group_aware_status": "Strict patient-level grouping applied for all known rare-class patients; BTXRD bulk cases partitioned per image.",
+    "limitation": "Bulk BTXRD lacks clinical patient identifiers, preventing complete patient-level de-duplication for Normal/Benign cohorts."
+  },
+  "fold_results": [
+    {
+      "accuracy": 0.7393,
+      "balanced_accuracy": 0.7539,
+      "macro_f1": 0.7247,
+      "normal_recall": 0.8319,
+      "benign_recall": 0.6044,
+      "malignant_recall": 0.8254,
+      "normal_precision": 0.7663,
+      "benign_precision": 0.7366,
+      "malignant_precision": 0.6265,
+      "malignant_to_benign_count": 8,
+      "malignant_to_benign_rate": 0.127,
+      "malignant_to_normal_count": 3,
+      "malignant_to_normal_rate": 0.0476,
+      "benign_to_malignant_count": 25,
+      "benign_to_malignant_rate": 0.0916,
+      "normal_to_malignant_count": 6,
+      "normal_to_malignant_rate": 0.0177,
+      "osteosarcoma_recall": 0.8776,
+      "ewing_recall": 0.7778,
+      "chondrosarcoma_recall": 0.4,
+      "ece": 0.2134,
+      "brier_score": 0.4636,
+      "confusion_matrix": [
+        [
+          282,
+          51,
+          6
+        ],
+        [
+          83,
+          165,
+          25
+        ],
+        [
+          3,
+          8,
+          52
+        ]
+      ],
+      "fold": 1,
+      "n_val": 675
+    },
+    {
+      "accuracy": 0.7455,
+      "balanced_accuracy": 0.7657,
+      "macro_f1": 0.7316,
+      "normal_recall": 0.8319,
+      "benign_recall": 0.6154,
+      "malignant_recall": 0.85,
+      "normal_precision": 0.7663,
+      "benign_precision": 0.7568,
+      "malignant_precision": 0.622,
+      "malignant_to_benign_count": 3,
+      "malignant_to_benign_rate": 0.05,
+      "malignant_to_normal_count": 6,
+      "malignant_to_normal_rate": 0.1,
+      "benign_to_malignant_count": 25,
+      "benign_to_malignant_rate": 0.0916,
+      "normal_to_malignant_count": 6,
+      "normal_to_malignant_rate": 0.0177,
+      "osteosarcoma_recall": 0.875,
+      "ewing_recall": 0.0,
+      "chondrosarcoma_recall": 0.5,
+      "ece": 0.1969,
+      "brier_score": 0.4329,
+      "confusion_matrix": [
+        [
+          282,
+          51,
+          6
+        ],
+        [
+          80,
+          168,
+          25
+        ],
+        [
+          6,
+          3,
+          51
+        ]
+      ],
+      "fold": 2,
+      "n_val": 672
+    },
+    {
+      "accuracy": 0.7363,
+      "balanced_accuracy": 0.7416,
+      "macro_f1": 0.6999,
+      "normal_recall": 0.8525,
+      "benign_recall": 0.5788,
+      "malignant_recall": 0.7937,
+      "normal_precision": 0.7811,
+      "benign_precision": 0.756,
+      "malignant_precision": 0.5208,
+      "malignant_to_benign_count": 8,
+      "malignant_to_benign_rate": 0.127,
+      "malignant_to_normal_count": 5,
+      "malignant_to_normal_rate": 0.0794,
+      "benign_to_malignant_count": 39,
+      "benign_to_malignant_rate": 0.1429,
+      "normal_to_malignant_count": 7,
+      "normal_to_malignant_rate": 0.0206,
+      "osteosarcoma_recall": 0.8214,
+      "ewing_recall": 0.4,
+      "chondrosarcoma_recall": 1.0,
+      "ece": 0.2075,
+      "brier_score": 0.4608,
+      "confusion_matrix": [
+        [
+          289,
+          43,
+          7
+        ],
+        [
+          76,
+          158,
+          39
+        ],
+        [
+          5,
+          8,
+          50
+        ]
+      ],
+      "fold": 3,
+      "n_val": 675
+    },
+    {
+      "accuracy": 0.7177,
+      "balanced_accuracy": 0.7302,
+      "macro_f1": 0.708,
+      "normal_recall": 0.7959,
+      "benign_recall": 0.6044,
+      "malignant_recall": 0.7903,
+      "normal_precision": 0.7493,
+      "benign_precision": 0.6962,
+      "malignant_precision": 0.6364,
+      "malignant_to_benign_count": 9,
+      "malignant_to_benign_rate": 0.1452,
+      "malignant_to_normal_count": 4,
+      "malignant_to_normal_rate": 0.0645,
+      "benign_to_malignant_count": 22,
+      "benign_to_malignant_rate": 0.0806,
+      "normal_to_malignant_count": 6,
+      "normal_to_malignant_rate": 0.0178,
+      "osteosarcoma_recall": 0.8704,
+      "ewing_recall": 0.1667,
+      "chondrosarcoma_recall": 0.5,
+      "ece": 0.227,
+      "brier_score": 0.4924,
+      "confusion_matrix": [
+        [
+          269,
+          63,
+          6
+        ],
+        [
+          86,
+          165,
+          22
+        ],
+        [
+          4,
+          9,
+          49
+        ]
+      ],
+      "fold": 4,
+      "n_val": 673
+    },
+    {
+      "accuracy": 0.7519,
+      "balanced_accuracy": 0.7663,
+      "macro_f1": 0.7329,
+      "normal_recall": 0.8521,
+      "benign_recall": 0.6081,
+      "malignant_recall": 0.8387,
+      "normal_precision": 0.766,
+      "benign_precision": 0.783,
+      "malignant_precision": 0.6118,
+      "malignant_to_benign_count": 5,
+      "malignant_to_benign_rate": 0.0806,
+      "malignant_to_normal_count": 5,
+      "malignant_to_normal_rate": 0.0806,
+      "benign_to_malignant_count": 24,
+      "benign_to_malignant_rate": 0.0879,
+      "normal_to_malignant_count": 9,
+      "normal_to_malignant_rate": 0.0266,
+      "osteosarcoma_recall": 0.8868,
+      "ewing_recall": 0.5,
+      "chondrosarcoma_recall": 0.6667,
+      "ece": 0.1979,
+      "brier_score": 0.4194,
+      "confusion_matrix": [
+        [
+          288,
+          41,
+          9
+        ],
+        [
+          83,
+          166,
+          24
+        ],
+        [
+          5,
+          5,
+          52
+        ]
+      ],
+      "fold": 5,
+      "n_val": 673
+    }
+  ],
+  "cross_validation_summary": {
+    "accuracy": {
+      "mean": 0.7381,
+      "sd": 0.0129,
+      "ci_95_lower": 0.7221,
+      "ci_95_upper": 0.7542,
+      "fold_values": [
+        0.7393,
+        0.7455,
+        0.7363,
+        0.7177,
+        0.7519
+      ]
+    },
+    "balanced_accuracy": {
+      "mean": 0.7515,
+      "sd": 0.0156,
+      "ci_95_lower": 0.7321,
+      "ci_95_upper": 0.771,
+      "fold_values": [
+        0.7539,
+        0.7657,
+        0.7416,
+        0.7302,
+        0.7663
+      ]
+    },
+    "macro_f1": {
+      "mean": 0.7194,
+      "sd": 0.0147,
+      "ci_95_lower": 0.7011,
+      "ci_95_upper": 0.7377,
+      "fold_values": [
+        0.7247,
+        0.7316,
+        0.6999,
+        0.708,
+        0.7329
+      ]
+    },
+    "normal_recall": {
+      "mean": 0.8329,
+      "sd": 0.023,
+      "ci_95_lower": 0.8043,
+      "ci_95_upper": 0.8615,
+      "fold_values": [
+        0.8319,
+        0.8319,
+        0.8525,
+        0.7959,
+        0.8521
+      ]
+    },
+    "benign_recall": {
+      "mean": 0.6022,
+      "sd": 0.0138,
+      "ci_95_lower": 0.585,
+      "ci_95_upper": 0.6194,
+      "fold_values": [
+        0.6044,
+        0.6154,
+        0.5788,
+        0.6044,
+        0.6081
+      ]
+    },
+    "malignant_recall": {
+      "mean": 0.8196,
+      "sd": 0.0267,
+      "ci_95_lower": 0.7865,
+      "ci_95_upper": 0.8528,
+      "fold_values": [
+        0.8254,
+        0.85,
+        0.7937,
+        0.7903,
+        0.8387
+      ]
+    },
+    "malignant_to_benign_rate": {
+      "mean": 0.106,
+      "sd": 0.0394,
+      "ci_95_lower": 0.0571,
+      "ci_95_upper": 0.1548,
+      "fold_values": [
+        0.127,
+        0.05,
+        0.127,
+        0.1452,
+        0.0806
+      ]
+    },
+    "ece": {
+      "mean": 0.2085,
+      "sd": 0.0124,
+      "ci_95_lower": 0.1932,
+      "ci_95_upper": 0.2239,
+      "fold_values": [
+        0.2134,
+        0.1969,
+        0.2075,
+        0.227,
+        0.1979
+      ]
+    },
+    "brier_score": {
+      "mean": 0.4538,
+      "sd": 0.0285,
+      "ci_95_lower": 0.4184,
+      "ci_95_upper": 0.4892,
+      "fold_values": [
+        0.4636,
+        0.4329,
+        0.4608,
+        0.4924,
+        0.4194
+      ]
+    }
+  }
+}

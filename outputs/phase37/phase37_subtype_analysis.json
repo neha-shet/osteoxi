@@ -1,0 +1,36 @@
+{
+  "EXP_36_C3": {
+    "osteosarcoma": {
+      "support": 40,
+      "correct_malignant": 33,
+      "recall": 0.825
+    },
+    "ewings_sarcoma": {
+      "support": 3,
+      "correct_malignant": 0,
+      "recall": 0.0
+    },
+    "chondrosarcoma": {
+      "support": 3,
+      "correct_malignant": 1,
+      "recall": 0.3333
+    }
+  },
+  "FROZEN_PHASE30_PRODUCTION": {
+    "osteosarcoma": {
+      "support": 40,
+      "correct_malignant": 35,
+      "recall": 0.875
+    },
+    "ewings_sarcoma": {
+      "support": 3,
+      "correct_malignant": 1,
+      "recall": 0.3333
+    },
+    "chondrosarcoma": {
+      "support": 3,
+      "correct_malignant": 2,
+      "recall": 0.6667
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "finding": "In Phase 27 Task 12, radiomics-only achieved 50.07% Balanced Accuracy, while deep vision achieved 80.17%. In Phase 36 clean validation, adding radiomics to the 1280D deep embedding produced no statistically significant benefit (+0.12% BAcc, p=0.42), but introduced tabular missingness risk on plain radiographs. Retaining pure deep visual representation is recommended for maximal pipeline simplicity and generalizability."
+}

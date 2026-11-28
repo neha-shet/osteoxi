@@ -1,0 +1,320 @@
+{
+  "cohort_size": 390,
+  "class_counts": {
+    "Osteosarcoma": 30,
+    "Ewing's Sarcoma": 3,
+    "Chondrosarcoma": 2,
+    "Benign Bone Lesion": 160,
+    "Normal Bone": 195
+  },
+  "baseline_metrics": {
+    "accuracy": 0.7256,
+    "balanced_accuracy": 0.8623,
+    "macro_f1": 0.6695,
+    "per_class": {
+      "Osteosarcoma": {
+        "precision": 0.4909,
+        "recall": 0.9,
+        "f1": 0.6353,
+        "support": 30
+      },
+      "Ewing's Sarcoma": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 3
+      },
+      "Chondrosarcoma": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "support": 2
+      },
+      "Benign Bone Lesion": {
+        "precision": 0.7161,
+        "recall": 0.6937,
+        "f1": 0.7048,
+        "support": 160
+      },
+      "Normal Bone": {
+        "precision": 0.8284,
+        "recall": 0.7179,
+        "f1": 0.7692,
+        "support": 195
+      }
+    },
+    "overall_tumor_sensitivity": 0.8513,
+    "tumor_to_normal_errors": 29,
+    "normal_to_tumor_errors": 55,
+    "normal_specificity": 0.7179,
+    "ece": 0.1499,
+    "brier_score": 0.4434,
+    "mean_confidence": 0.864,
+    "confusion_matrix": [
+      [
+        27,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        16,
+        3,
+        1,
+        111,
+        29
+      ],
+      [
+        12,
+        0,
+        1,
+        42,
+        140
+      ]
+    ]
+  },
+  "candidate_c_metrics": {
+    "accuracy": 0.7282,
+    "balanced_accuracy": 0.8523,
+    "macro_f1": 0.7508,
+    "per_class": {
+      "Osteosarcoma": {
+        "precision": 0.5,
+        "recall": 0.8333,
+        "f1": 0.625,
+        "support": 30
+      },
+      "Ewing's Sarcoma": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "support": 3
+      },
+      "Chondrosarcoma": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "Benign Bone Lesion": {
+        "precision": 0.7044,
+        "recall": 0.7,
+        "f1": 0.7022,
+        "support": 160
+      },
+      "Normal Bone": {
+        "precision": 0.8161,
+        "recall": 0.7282,
+        "f1": 0.7696,
+        "support": 195
+      }
+    },
+    "overall_tumor_sensitivity": 0.8359,
+    "tumor_to_normal_errors": 32,
+    "normal_to_tumor_errors": 53,
+    "normal_specificity": 0.7282,
+    "ece": 0.0945,
+    "brier_score": 0.3946,
+    "mean_confidence": 0.8144,
+    "confusion_matrix": [
+      [
+        25,
+        0,
+        0,
+        4,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        15,
+        1,
+        1,
+        112,
+        31
+      ],
+      [
+        10,
+        0,
+        0,
+        43,
+        142
+      ]
+    ]
+  },
+  "deltas": {
+    "delta_accuracy": 0.0026,
+    "delta_macro_f1": 0.0813,
+    "delta_balanced_accuracy": -0.01,
+    "delta_ewing_recall": 0.0,
+    "delta_os_recall": -0.0667,
+    "delta_tumor_sensitivity": -0.0154,
+    "delta_tumor_to_normal": 3,
+    "delta_normal_specificity": 0.0103,
+    "delta_normal_to_tumor": -2,
+    "delta_ece": -0.0554,
+    "delta_brier": -0.0488
+  },
+  "bootstrap": {
+    "accuracy": {
+      "mean_diff": 0.0016,
+      "ci_95": [
+        -0.0333,
+        0.0359
+      ],
+      "one_sided_p": 0.494
+    },
+    "macro_f1": {
+      "mean_diff": 0.0805,
+      "ci_95": [
+        -0.0286,
+        0.2159
+      ],
+      "one_sided_p": 0.082
+    },
+    "balanced_accuracy": {
+      "mean_diff": -0.0112,
+      "ci_95": [
+        -0.0434,
+        0.0197
+      ],
+      "one_sided_p": 0.758
+    },
+    "ewing_recall": {
+      "mean_diff": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "one_sided_p": 1.0
+    },
+    "osteosarcoma_recall": {
+      "mean_diff": -0.068,
+      "ci_95": [
+        -0.2,
+        0.0556
+      ],
+      "one_sided_p": 0.914
+    },
+    "tumor_sensitivity": {
+      "mean_diff": -0.0154,
+      "ci_95": [
+        -0.0541,
+        0.0243
+      ],
+      "one_sided_p": 0.801
+    },
+    "tumor_to_normal_errors": {
+      "mean_diff": 3.017,
+      "ci_95": [
+        -5.0,
+        10.0
+      ],
+      "one_sided_p": 0.281
+    }
+  },
+  "mcnemar": {
+    "candidate_c_only_correct (n01)": 25,
+    "baseline_only_correct (n10)": 24,
+    "both_correct (n11)": 259,
+    "both_wrong (n00)": 82,
+    "statistic": 0.0,
+    "p_value": 1.0
+  },
+  "ewing_forensics": {
+    "cases": [
+      {
+        "index": 30,
+        "filename": "IMG001812.png",
+        "baseline_pred": "Ewing's Sarcoma",
+        "baseline_ewing_prob": 0.9998,
+        "candidate_c_pred": "Ewing's Sarcoma",
+        "candidate_c_ewing_prob": 0.9958,
+        "status": "BOTH_CORRECT"
+      },
+      {
+        "index": 31,
+        "filename": "IMG001740.png",
+        "baseline_pred": "Ewing's Sarcoma",
+        "baseline_ewing_prob": 0.9999,
+        "candidate_c_pred": "Ewing's Sarcoma",
+        "candidate_c_ewing_prob": 0.9608,
+        "status": "BOTH_CORRECT"
+      },
+      {
+        "index": 32,
+        "filename": "IMG001741.png",
+        "baseline_pred": "Ewing's Sarcoma",
+        "baseline_ewing_prob": 0.9999,
+        "candidate_c_pred": "Ewing's Sarcoma",
+        "candidate_c_ewing_prob": 0.9968,
+        "status": "BOTH_CORRECT"
+      }
+    ],
+    "both_correct": 3,
+    "both_missed": 0,
+    "recovered_by_c": 0,
+    "lost_by_c": 0,
+    "baseline_fps": {
+      "Osteosarcoma->Ewing": 0,
+      "Chondrosarcoma->Ewing": 0,
+      "Benign->Ewing": 3,
+      "Normal->Ewing": 0,
+      "Total_FPs": 3
+    },
+    "candidate_c_fps": {
+      "Osteosarcoma->Ewing": 0,
+      "Chondrosarcoma->Ewing": 0,
+      "Benign->Ewing": 1,
+      "Normal->Ewing": 0,
+      "Total_FPs": 1
+    }
+  },
+  "os_forensics": {
+    "baseline_misses": 3,
+    "candidate_c_misses": 5,
+    "recovered": 1,
+    "new_failures": 3
+  },
+  "tumor_to_normal_forensics": {
+    "baseline_count": 29,
+    "candidate_c_count": 32,
+    "recovered": 6,
+    "new_misses": 9
+  },
+  "benign_normal_tradeoff": {
+    "benign_to_normal_base": 29,
+    "benign_to_normal_c": 31,
+    "normal_to_benign_base": 42,
+    "normal_to_benign_c": 43,
+    "normal_specificity_base": 0.7179,
+    "normal_specificity_c": 0.7282
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-09-19 18:22:10",
+  "test_1_randomization": {
+    "description": "Model parameter randomization test",
+    "pearson_correlation": 0.9517508334455519,
+    "mse": 0.01486880425363779,
+    "status": "FAIL"
+  },
+  "test_2_input_perturbation": {
+    "description": "Input perturbation test with Gaussian noise",
+    "pearson_correlation": 0.9477622233851086,
+    "status": "PASS"
+  },
+  "test_3_class_target": {
+    "description": "Class-target disambiguation test",
+    "corr_target_osteo_vs_normal": 0.9737053068752479,
+    "corr_target_osteo_vs_benign": 0.9457134845613104,
+    "status": "FAIL"
+  },
+  "test_4_batch_order": {
+    "description": "Batch and order numerical consistency test",
+    "repeated_diff": 0.0,
+    "batched_diff": 8.940696716308594e-08,
+    "status": "PASS"
+  },
+  "overall_sanity_status": "FAIL"
+}

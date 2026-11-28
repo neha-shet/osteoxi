@@ -1,0 +1,22 @@
+{
+  "historical_train_N": 2980,
+  "clean_train_N": 2358,
+  "difference_N": 622,
+  "class_comparison": {
+    "NORMAL": {
+      "historical_train_count": 1499,
+      "clean_train_count": 1184,
+      "delta": -315
+    },
+    "BENIGN": {
+      "historical_train_count": 1213,
+      "clean_train_count": 955,
+      "delta": -258
+    },
+    "MALIGNANT": {
+      "historical_train_count": 268,
+      "clean_train_count": 219,
+      "delta": -49
+    }
+  }
+}

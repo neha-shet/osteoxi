@@ -1,0 +1,14 @@
+{
+  "locked_test_access": false,
+  "locked_test_re_evaluation": false,
+  "clean_reserve_accessed": false,
+  "historical_manifests_modified": false,
+  "production_model_modified": false,
+  "production_classifier_modified": false,
+  "uncontrolled_tuning": false,
+  "external_tuning": false,
+  "xai_preserved": true,
+  "software_regression": "PASSED",
+  "clinical_validity": "NOT_ESTABLISHED",
+  "recommendation": "FROZEN BASELINE RETAINED \u2014 NO DEVELOPMENT CANDIDATE SUPERIOR"
+}

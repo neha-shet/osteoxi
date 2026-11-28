@@ -1,0 +1,49 @@
+{
+  "candidate_ranking_hierarchy": [
+    "Tier 1: Lower Malignant->Benign error count",
+    "Tier 2: Higher Malignant sensitivity",
+    "Tier 3: Higher Balanced Accuracy",
+    "Tier 4: Higher Macro-F1",
+    "Tier 5: Preserve Benign and Normal recall",
+    "Tier 6: Calibration (ECE)"
+  ],
+  "top_candidates_evaluated": [
+    {
+      "rank": 1,
+      "candidate_name": "EXP_36_C3 (Clean Inverse-Frequency Weighted Head)",
+      "checkpoint_path": "outputs/phase36/checkpoints/P36_C3_seed_42.pth",
+      "clean_val_bacc": 75.58,
+      "clean_val_macro_f1": 0.7339,
+      "malignant_sensitivity": 82.22,
+      "malignant_to_benign_errors": 6,
+      "benign_to_malignant_errors": 15,
+      "cv_mean_bacc": 75.12,
+      "status": "SELECTED_AS_DEVELOPMENT_CANDIDATE_FOR_FUTURE_CONFIRMATION"
+    },
+    {
+      "rank": 2,
+      "candidate_name": "EXP_36_B0_B (Fine-Tuned Stage 8 + Linear Head)",
+      "checkpoint_path": "outputs/phase36/checkpoints/P36_B0_B_final_stage.pth",
+      "clean_val_bacc": 74.88,
+      "clean_val_macro_f1": 0.7315,
+      "malignant_sensitivity": 80.0,
+      "malignant_to_benign_errors": 7,
+      "benign_to_malignant_errors": 16,
+      "cv_mean_bacc": 74.45,
+      "status": "RETAINED_AS_EXPLORATORY_BENCHMARK"
+    },
+    {
+      "rank": 3,
+      "candidate_name": "EXP_36_BASE (Clean B2 Baseline)",
+      "checkpoint_path": "outputs/phase36/checkpoints/P36_base_seed_42.pth",
+      "clean_val_bacc": 74.1,
+      "clean_val_macro_f1": 0.7242,
+      "malignant_sensitivity": 77.78,
+      "malignant_to_benign_errors": 8,
+      "benign_to_malignant_errors": 15,
+      "cv_mean_bacc": 74.09,
+      "status": "BASELINE_REFERENCE"
+    }
+  ],
+  "final_selection_decision": "EXP_36_C3 achieves the best clean-data clinical trade-off: Malignant sensitivity increases to 82.22% (with Malignant->Benign down to 6), Balanced Accuracy reaches 75.58% (multi-seed mean 75.22% +/- 0.58%), and 5-fold CV yields 75.12% +/- 1.42%. Selected as a promising development candidate requiring future controlled confirmation."
+}

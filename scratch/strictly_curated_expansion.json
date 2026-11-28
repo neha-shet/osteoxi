@@ -1,0 +1,231 @@
+{
+  "ewing": [
+    {
+      "pmcid": "PMC13526366",
+      "title": "Ewing sarcoma of the mandible in a child\u2014reconstruction using a chondrocostal graft",
+      "doi": "10.1093/jscr/rjag751",
+      "journal": "Journal of Surgical Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 3",
+          "caption": "Panoramic dental radiograph revealing a radiolucent, expansile lesion in the right mandibular ramus with cortical thinning and no sclerotic margins, suggestive of malignancy.",
+          "href": "rjag751f3.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13552074",
+      "title": "Proximal Humerus Ewing Sarcoma: Technical Challenges and Strategies for Bone Defect Reconstruction",
+      "doi": "10.13107/jocr.2026.v16.i09.8072",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Anteroposterior radiograph of the left shoulder demonstrating an osteolytic lesion involving the proximal humerus.",
+          "href": "303FF1.webp"
+        },
+        {
+          "label": "Figure 7",
+          "caption": "Anteroposterior radiograph of the left shoulder at 30-month follow-up demonstrating good graft integration with no evidence of local tumor recurrence or hardware failure.",
+          "href": "303FF7.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13157821",
+      "title": "Sacral Ewing Sarcoma Presenting With Cauda Equina Syndrome: A Case Report and Radiological Review",
+      "doi": "10.7759/cureus.106794",
+      "journal": "Cureus",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Frontal (a) and lateral (b) radiographs of the sacrum showing vague increased sclerosis of the S1 vertebra (blue arrow).",
+          "href": "cureus-0018-00000106794-i01.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13552168",
+      "title": "Askin Tumor Presents with Ewing Sarcoma of the Femur in Young Female Patient: Case Report and Literature Review",
+      "doi": "10.13107/jocr.2026.v16.i09.8094",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Chest radiograph showing a homogeneous radiopacity in the right lung.",
+          "href": "361FF1.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12778406",
+      "title": "Primary Chest Wall Ewing Sarcoma With Diaphragmatic Invasion in an Adult: En\u2010Bloc Resection and Polypropylene Mesh Reconstruction",
+      "doi": "10.1002/ccr3.71824",
+      "journal": "Clinical Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "FIGURE 1",
+          "caption": "Posteroanterior chest radiograph. A pleural\u2010based opacity projects over the right lower hemithorax along the lateral chest wall (green arrow), suspicious for a rib\u2010origin lesion. Cardiomediastinal contours are preserved; no focal parenchymal consolidation is seen.",
+          "href": "CCR3-14-e71824-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12950571",
+      "title": "Neoadjuvant chemotherapy-enabled tumor conversion and surgical resection in pediatric primary pulmonary Ewing sarcoma: a case report",
+      "doi": "10.3389/fonc.2026.1723340",
+      "journal": "Frontiers in Oncology",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure\u00a01",
+          "caption": "Serial chest radiographs and CT scans. Composite imaging illustrates the tumor\u2019s evolution. (A) Pre-chemotherapy posteroanterior chest radiograph showing a large opacity in the right lower lobe with bronchial obstruction, initially misdiagnosed as pneumonia. (B) Pre-chemotherapy lateral chest radiograph confirming the mass located posterior to the cardiac silhouette. (C) Post-chemotherapy (preoperative) chest radiograph demonstrating partial resolution of the opacity with improved aeration, indicating a partial therapeutic response and conversion to a resectable state. (D) Pre-chemotherapy axial CT (lung window) revealing a heterogeneous right lower lobe mass (33 \u00d7 32 \u00d7 27 mm) with calcification and bronchial compression. (E) Post-chemotherapy axial CT showing tumor shrinkage and relief of bronchial obstruction, highlighting the conversion effect. (F) One-month postoperative axial CT demonstrating a clear lung field without residual tumor, confirming successful surgical resection. These serial images underscore the role of diagnostic assessment, treatment response, and multidisciplinary management.",
+          "href": "fonc-16-1723340-g001.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11735376",
+      "title": "\n3D\u2010Printed Talus\u2010Calcaneus Prosthesis in Treating Ewing's Sarcoma: A Case Report",
+      "doi": "10.1111/os.14279",
+      "journal": "Orthopaedic Surgery",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "FIGURE 1",
+          "caption": "Preoperative radiograph (A), CT scan (B), MRI scan (C), and SPECT scan (D) of the patient with Ewing's sarcoma involving the talus, accompanied by suspected involvement of the calcaneus.",
+          "href": "OS-17-288-g006.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC13051157",
+      "title": "Primary Renal Ewing Sarcoma in a Child: Diagnostic Reliance on Immunohistochemistry in a Resource-Limited Setting",
+      "doi": "10.1177/30502225261436907",
+      "journal": "Sage Open Pediatrics",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 2.",
+          "caption": "Chest X-ray (posterior\u2013anterior view) performed during initial staging work-up, showing clear lung fields with no evidence of pulmonary metastases or pleural effusion.The cardiac silhouette is within normal limits, and there are no signs of mediastinal lymphadenopathy.",
+          "href": "10.1177_30502225261436907-fig2.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12554943",
+      "title": "Ewing Sarcoma of the Mandible in an Adult: A Rare Case With Distinctive Radiologic Features",
+      "doi": "10.1002/ccr3.71372",
+      "journal": "Clinical Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "FIGURE 1",
+          "caption": "Panoramic radiograph showing an ill\u2010defined lesion with an altered trabecular pattern in the right mandibular ramus, suggestive of an aggressive bone lesion.",
+          "href": "CCR3-13-e71372-g002.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11339479",
+      "title": "Ewing's Sarcoma of Mandible: A Case Report with Review of Literature",
+      "doi": "10.5005/jp-journals-10005-2723",
+      "journal": "International Journal of Clinical Pediatric Dentistry",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Fig. 4:",
+          "caption": "Orthopantomogram radiograph",
+          "href": "ijcpd-17-187-g004.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12832077",
+      "title": "Ewing Sarcoma of the Maxilla: An Uncommon Anatomical Presentation in a Young Patient",
+      "doi": "10.7759/cureus.100129",
+      "journal": "Cureus",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Initial panoramic radiographThe arrows indicate an extensive radiolucent lesion involving the anterior maxilla, extending across the midline, characterized by loss of the normal trabecular bone pattern and marked cortical thinning along the alveolar ridge, while the dentition remains intact. On panoramic radiography, no evidence of soft tissue involvement can be assessed. These findings are consistent with an expansile intraosseous lesion of the maxilla",
+          "href": "cureus-0017-00000100129-i01.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10667788",
+      "title": "Extraskeletal Ewing's sarcoma of the thigh with lung and bone metastasis: Case report",
+      "doi": "10.1016/j.ijscr.2023.108919",
+      "journal": "International Journal of Surgery Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Fig. 2",
+          "caption": "PA chest X-ray at presentation showing bilateral asymmetric multiple nodules.",
+          "href": "gr2.jpg"
+        },
+        {
+          "label": "Fig. 3",
+          "caption": "Left hip AP X-rays showing soft tissue swelling, iliac bone irregularity and ipsilateral femur ill-defined cortical outline.",
+          "href": "gr3.jpg"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC11043969",
+      "title": "Management of Ewing Sarcoma of Distal Fibula in Child: A Case Report",
+      "doi": "10.13107/jocr.2024.v14.i04.4350",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "EWING",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "(a and b) Radiograph of the left ankle. Type II osteolysis with soft-tissue involvement and Codman\u2019s triangle, located distal to the fibula.",
+          "href": "JOCR-14-35-g001.jpg"
+        }
+      ]
+    }
+  ],
+  "chondrosarcoma": [
+    {
+      "pmcid": "PMC13552049",
+      "title": "A Rare Case of Masquerading Chondrosarcoma with Pathological Fracture of Neck of Femur \u2013 A Case Report",
+      "doi": "10.13107/jocr.2026.v16.i09.8076",
+      "journal": "Journal of Orthopaedic Case Reports",
+      "disease": "CHONDROSARCOMA",
+      "figs": [
+        {
+          "label": "Figure 1",
+          "caption": "Radiograph of bilateral hip with pelvis of patient at presentation preoperatively showing a lytic lesion at right proximal femur with fracture neck of femur.",
+          "href": "315FF1.webp"
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC12104684",
+      "title": "A journey with Maffucci syndrome: From skull base chondrosarcoma to multiorgan management: A case report and literature review",
+      "doi": "10.1016/j.radcr.2025.04.027",
+      "journal": "Radiology Case Reports",
+      "disease": "CHONDROSARCOMA",
+      "figs": [
+        {
+          "label": "Fig. 3",
+          "caption": "The scout X-ray (A) reveals extensive bilateral bony destruction involving the metacarpals, phalanges, and distal radii. There is irregular deformity and deviation of the distal radius, more pronounced on the right side, along with multiple expansile destructive bone lesions, consistent with enchondromas. The soft tissue window (B) demonstrates the presence of soft tissue components associated with the bony lesions. Additionally, multiple hemangiomas are noted within the surrounding soft tissues. The bone window (C) highlights extensive intramedullary expansile destructive lesions involving the metacarpals, phalanges, and distal radii/ulnae bilaterally. There is significant cortical thinning, with multifocal areas of cortical breakthrough, further supporting the diagnosis of multiple enchondromas with possible malignant transformation.",
+          "href": "gr3.jpg"
+        },
+        {
+          "label": "Fig. 4",
+          "caption": "The scout X-ray and pelvic radiograph (A) demonstrate multiple lytic lesions involving the pelvis, proximal femora, iliac bones, and distal femora. These lesions appear expansile and destructive, with cortical thinning and areas of cortical breakthrough, consistent with multiple enchondromas. The bone reconstruction image (B) provides a detailed visualization, confirming the presence of extensive intramedullary lytic lesions in the proximal and distal femur, iliac bones, and pelvic structures. There is significant bone remodeling and cortical destruction.",
+          "href": "gr4.jpg"
+        }
+      ]
+    }
+  ]
+}

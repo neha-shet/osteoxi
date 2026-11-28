@@ -1,0 +1,21 @@
+exp_id,class_name,precision,recall,f1,support
+D1,Osteosarcoma,0.6429,0.973,0.7742,37
+D1,Ewing's Sarcoma,0.6,1.0,0.75,3
+D1,Chondrosarcoma,0.4,1.0,0.5714,2
+D1,Benign Bone Lesion,0.748,0.625,0.681,152
+D1,Normal Bone,0.8051,0.8093,0.8072,194
+D5,Osteosarcoma,0.6727,1.0,0.8043,37
+D5,Ewing's Sarcoma,0.6,1.0,0.75,3
+D5,Chondrosarcoma,0.5,1.0,0.6667,2
+D5,Benign Bone Lesion,0.7463,0.6579,0.6993,152
+D5,Normal Bone,0.8247,0.8247,0.8247,194
+D7,Osteosarcoma,0.6491,1.0,0.7872,37
+D7,Ewing's Sarcoma,0.75,1.0,0.8571,3
+D7,Chondrosarcoma,0.5,1.0,0.6667,2
+D7,Benign Bone Lesion,0.837,0.7434,0.7875,152
+D7,Normal Bone,0.8777,0.8505,0.8639,194
+D10,Osteosarcoma,0.6667,0.973,0.7912,37
+D10,Ewing's Sarcoma,0.6,1.0,0.75,3
+D10,Chondrosarcoma,0.4,1.0,0.5714,2
+D10,Benign Bone Lesion,0.7591,0.6842,0.7197,152
+D10,Normal Bone,0.8663,0.8351,0.8504,194

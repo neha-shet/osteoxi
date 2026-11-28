@@ -1,0 +1,210 @@
+{
+  "test_image": "osteosarcoma_sample.png",
+  "target_class_idx": 4,
+  "target_class_label": "CHONDROSARCOMA",
+  "ensemble_prediction": {
+    "research_only": true,
+    "predicted_class": "CHONDROSARCOMA",
+    "predicted_class_index": 4,
+    "confidence": 0.8526014089584351,
+    "probabilities": {
+      "normal": 0.02768777683377266,
+      "benign": 0.04107309877872467,
+      "osteosarcoma": 0.037475164979696274,
+      "ewing": 0.041162680834531784,
+      "chondrosarcoma": 0.8526014089584351
+    },
+    "malignant_risk_research": 0.9312392473220825,
+    "secondary_risk_label": "SECONDARY RESEARCH RISK AGGREGATION",
+    "ensemble_metadata": {
+      "models_evaluated": 25,
+      "seeds": [
+        42,
+        1337,
+        2026,
+        2027,
+        2028
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "aggregation_method": "Arithmetic Softmax Probability Averaging Across 25 Checkpoints"
+    },
+    "disclaimer": "Research prototype only. This output is not a clinical diagnosis and must not be used as a substitute for professional medical evaluation."
+  },
+  "canonical_probs": {
+    "NORMAL": 0.04032125324010849,
+    "BENIGN": 0.08974265307188034,
+    "OSTEOSARCOMA": 0.09621793776750565,
+    "EWING": 0.05075434595346451,
+    "CHONDROSARCOMA": 0.7229638695716858
+  },
+  "canonical_logits": {
+    "NORMAL": -1.0330404043197632,
+    "BENIGN": -0.23297300934791565,
+    "OSTEOSARCOMA": -0.1633031964302063,
+    "EWING": -0.8029219508171082,
+    "CHONDROSARCOMA": 1.8534401655197144
+  },
+  "stages": [
+    {
+      "name": "01_original_upload",
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "uint8",
+      "min": 3.0,
+      "max": 255.0,
+      "mean": 66.82156032986111,
+      "std": 60.165582614781805,
+      "dimensions": [
+        384,
+        384
+      ],
+      "mode": "L"
+    },
+    {
+      "name": "02_preprocessed_model_input",
+      "shape": [
+        224,
+        224,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 11.0,
+      "max": 255.0,
+      "mean": 66.8290019132653,
+      "std": 59.643176397979985
+    },
+    {
+      "name": "03_model_input_tensor",
+      "shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "dtype": "float32",
+      "min": -1.9295316934585571,
+      "max": 2.640000104904175,
+      "mean": -0.8262938261032104,
+      "std": 1.044378399848938
+    },
+    {
+      "name": "04_target_layer_activation",
+      "shape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "dtype": "float32",
+      "min": -0.27846455574035645,
+      "max": 20.092458724975586,
+      "mean": 0.11635006219148636,
+      "std": 0.9864323735237122
+    },
+    {
+      "name": "05_raw_gradients",
+      "shape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "dtype": "float32",
+      "min": -0.004294689744710922,
+      "max": 0.003131552366539836,
+      "mean": 3.3228625397896394e-05,
+      "std": 0.0008871780592016876
+    },
+    {
+      "name": "06_raw_gradcam_unnormalized",
+      "shape": [
+        224,
+        224
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 0.2558855414390564,
+      "mean": 0.03987512364983559,
+      "std": 0.04946725815534592
+    },
+    {
+      "name": "07_normalized_gradcam",
+      "shape": [
+        224,
+        224
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.15583188831806183,
+      "std": 0.19331790506839752
+    },
+    {
+      "name": "08_final_overlay",
+      "shape": [
+        224,
+        224,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 6.0,
+      "max": 255.0,
+      "mean": 76.32954001913265,
+      "std": 65.01044159204514
+    }
+  ],
+  "weight_stats": {
+    "name": "channel_weights_alpha",
+    "shape": [
+      1,
+      1280,
+      1,
+      1
+    ],
+    "dtype": "float32",
+    "min": -0.004294689279049635,
+    "max": 0.0031315525993704796,
+    "mean": 3.3228625397896394e-05,
+    "std": 0.0008871781174093485
+  },
+  "raw_cam_stats": {
+    "name": "raw_linear_combination_CAM",
+    "shape": [
+      1,
+      1,
+      7,
+      7
+    ],
+    "dtype": "float32",
+    "min": -0.008029410615563393,
+    "max": 0.25815123319625854,
+    "mean": 0.03877824544906616,
+    "std": 0.05707860365509987
+  },
+  "relu_cam_stats": {
+    "name": "post_relu_CAM",
+    "shape": [
+      1,
+      1,
+      7,
+      7
+    ],
+    "dtype": "float32",
+    "min": 0.0,
+    "max": 0.25815123319625854,
+    "mean": 0.039875127375125885,
+    "std": 0.05626088008284569
+  },
+  "order_comparison": {
+    "max_abs_diff": 0.008776545524597168,
+    "mean_abs_diff": 0.001367673627100885
+  }
+}

@@ -1,8 +1,17 @@
 """
-Grad-CAM & Grad-CAM++ (Generalized Gradient-weighted Class Activation Mapping)
-Pure PyTorch implementation with exact higher-order partial derivative formulations,
-forward/backward activation hooking, and faithful spatial alignment.
-Reference: Chattopadhay et al., "Grad-CAM++: Generalized Gradient-based Visual Explanations for Deep Convolutional Networks", WACV 2018.
+================================================================================
+STATUS: DEPRECATED / NOT AUTHORITATIVE (PHASE 33/34 REGRESSION AUDIT)
+================================================================================
+NOTICE: This legacy Grad-CAM++ implementation is DEPRECATED and NOT AUTHORITATIVE.
+Forensic audits in Phase 33 established that this module fails the Adebayo et al.
+model parameter randomization sanity check (r = 0.9518) and class-target disambiguation
+(r = 0.9834) due to:
+  1. Destructive positive-gradient truncation via relu(g) prior to channel weighting.
+  2. Excessive spatial low-pass Gaussian smoothing (sigma = min(H, W) * 0.015).
+For authoritative 5-class explainability, use:
+  backend/investigational_5class/xai_gradcam.py
+Preserved strictly for archival, historical comparison, and regression verification.
+================================================================================
 """
 
 import numpy as np
@@ -266,7 +275,9 @@ class GradCAMPlusPlus:
 
         colored_cam = cmap(np.clip(cam, 0.0, 1.0))[:, :, :3]
 
-        blended = (1.0 - alpha) * base_rgb + alpha * colored_cam
+        norm_cam = np.clip(cam, 0.0, 1.0)
+        eff_alpha = (alpha * np.clip(norm_cam / 0.18, 0.0, 1.0))[:, :, None]
+        blended = (1.0 - eff_alpha) * base_rgb + eff_alpha * colored_cam
         blended = np.clip(blended, 0.0, 1.0)
         return (blended * 255).astype(np.uint8)
 
@@ -281,7 +292,8 @@ class GradCAMPlusPlus:
         
         colored = cmap(np.clip(heatmap, 0.0, 1.0)) # [H, W, 4]
         colored_rgba = (colored * 255).astype(np.uint8)
-        colored_rgba[:, :, 3] = 255
+        alpha_eff = (np.clip(heatmap / 0.18, 0.0, 1.0) * 255).astype(np.uint8)
+        colored_rgba[:, :, 3] = alpha_eff
         
         pil_img = Image.fromarray(colored_rgba, mode="RGBA")
         buf = io.BytesIO()

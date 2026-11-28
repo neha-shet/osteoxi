@@ -1,0 +1,195 @@
+{
+  "audit_timestamp": "2026-09-19 18:42:53",
+  "evaluated_image": "dataset/osteosarcoma/CASE-OS-01.png",
+  "true_class": "OSTEOSARCOMA",
+  "class_specific_statistics": {
+    "NORMAL": {
+      "target_index": 0,
+      "target_class": "NORMAL",
+      "logit": -1.0330394506454468,
+      "probability": 0.04032127931714058,
+      "gradcam_min": 0.0,
+      "gradcam_max": 0.9953263998031616,
+      "gradcam_mean": 0.11767604947090149,
+      "gradcam_variance": 0.05598878860473633,
+      "gradient_norm": 0.20376437902450562,
+      "activation_norm": 248.75424194335938
+    },
+    "BENIGN": {
+      "target_index": 1,
+      "target_class": "BENIGN",
+      "logit": -0.2329738885164261,
+      "probability": 0.08974254131317139,
+      "gradcam_min": 0.0,
+      "gradcam_max": 0.9952922463417053,
+      "gradcam_mean": 0.13213211297988892,
+      "gradcam_variance": 0.0590360090136528,
+      "gradient_norm": 0.20893080532550812,
+      "activation_norm": 248.75424194335938
+    },
+    "OSTEOSARCOMA": {
+      "target_index": 2,
+      "target_class": "OSTEOSARCOMA",
+      "logit": -0.16330231726169586,
+      "probability": 0.09621798247098923,
+      "gradcam_min": 0.0,
+      "gradcam_max": 0.9972749948501587,
+      "gradcam_mean": 0.16440296173095703,
+      "gradcam_variance": 0.03265656530857086,
+      "gradient_norm": 0.24031835794448853,
+      "activation_norm": 248.75424194335938
+    },
+    "EWING": {
+      "target_index": 3,
+      "target_class": "EWING",
+      "logit": -0.80292147397995,
+      "probability": 0.05075434595346451,
+      "gradcam_min": 0.0,
+      "gradcam_max": 0.9922850131988525,
+      "gradcam_mean": 0.054465923458337784,
+      "gradcam_variance": 0.024466456845402718,
+      "gradient_norm": 0.22470787167549133,
+      "activation_norm": 248.75424194335938
+    },
+    "CHONDROSARCOMA": {
+      "target_index": 4,
+      "target_class": "CHONDROSARCOMA",
+      "logit": 1.853440523147583,
+      "probability": 0.7229638695716858,
+      "gradcam_min": 0.0,
+      "gradcam_max": 0.9963601231575012,
+      "gradcam_mean": 0.15446288883686066,
+      "gradcam_variance": 0.03672291338443756,
+      "gradient_norm": 0.22234006226062775,
+      "activation_norm": 248.75424194335938
+    }
+  },
+  "pairwise_similarities": {
+    "NORMAL_vs_BENIGN": {
+      "Target_Pair": "NORMAL vs BENIGN",
+      "Class_A": "NORMAL",
+      "Class_B": "BENIGN",
+      "Gradient_Cosine_Sim": 0.12784402505748177,
+      "GradCAM_Pearson_Corr": 0.9769928540227512,
+      "GradCAM_Cosine_Sim": 0.98123376665774,
+      "GradCAM_MSE": 0.0028948113322257996,
+      "GradCAMPlusPlus_Pearson_Corr": 0.992626277601111,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9957692313734858,
+      "GradCAMPlusPlus_MSE": 0.0019136404152959585
+    },
+    "NORMAL_vs_OSTEOSARCOMA": {
+      "Target_Pair": "NORMAL vs OSTEOSARCOMA",
+      "Class_A": "NORMAL",
+      "Class_B": "OSTEOSARCOMA",
+      "Gradient_Cosine_Sim": 0.019368004923706897,
+      "GradCAM_Pearson_Corr": -0.3557642270027835,
+      "GradCAM_Cosine_Sim": 0.06403020893895375,
+      "GradCAM_MSE": 0.12125357240438461,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9834004436767299,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9904261269166166,
+      "GradCAMPlusPlus_MSE": 0.0024130165111273527
+    },
+    "NORMAL_vs_EWING": {
+      "Target_Pair": "NORMAL vs EWING",
+      "Class_A": "NORMAL",
+      "Class_B": "EWING",
+      "Gradient_Cosine_Sim": -0.11284124790536344,
+      "GradCAM_Pearson_Corr": -0.15662242859150718,
+      "GradCAM_Cosine_Sim": 0.013993846935465274,
+      "GradCAM_MSE": 0.09604440629482269,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9439467859943679,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9655244713904639,
+      "GradCAMPlusPlus_MSE": 0.006281871814280748
+    },
+    "NORMAL_vs_CHONDROSARCOMA": {
+      "Target_Pair": "NORMAL vs CHONDROSARCOMA",
+      "Class_A": "NORMAL",
+      "Class_B": "CHONDROSARCOMA",
+      "Gradient_Cosine_Sim": -0.19684612579717517,
+      "GradCAM_Pearson_Corr": 0.07160834415197687,
+      "GradCAM_Cosine_Sim": 0.3293672770854765,
+      "GradCAM_MSE": 0.08757095783948898,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9563395103234791,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9738004375479405,
+      "GradCAMPlusPlus_MSE": 0.004995519295334816
+    },
+    "BENIGN_vs_OSTEOSARCOMA": {
+      "Target_Pair": "BENIGN vs OSTEOSARCOMA",
+      "Class_A": "BENIGN",
+      "Class_B": "OSTEOSARCOMA",
+      "Gradient_Cosine_Sim": 0.06665202304099913,
+      "GradCAM_Pearson_Corr": -0.32964362807761416,
+      "GradCAM_Cosine_Sim": 0.10728142561148644,
+      "GradCAM_MSE": 0.12168198078870773,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9632945105498307,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9788927390949143,
+      "GradCAMPlusPlus_MSE": 0.007753839250653982
+    },
+    "BENIGN_vs_EWING": {
+      "Target_Pair": "BENIGN vs EWING",
+      "Class_A": "BENIGN",
+      "Class_B": "EWING",
+      "Gradient_Cosine_Sim": -0.20882603016630377,
+      "GradCAM_Pearson_Corr": -0.1659928464859949,
+      "GradCAM_Cosine_Sim": 0.019386723343822833,
+      "GradCAM_MSE": 0.10215172171592712,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9144269843112762,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9478981901623813,
+      "GradCAMPlusPlus_MSE": 0.013326182030141354
+    },
+    "BENIGN_vs_CHONDROSARCOMA": {
+      "Target_Pair": "BENIGN vs CHONDROSARCOMA",
+      "Class_A": "BENIGN",
+      "Class_B": "CHONDROSARCOMA",
+      "Gradient_Cosine_Sim": -0.10705081817280275,
+      "GradCAM_Pearson_Corr": 0.07663461339036506,
+      "GradCAM_Cosine_Sim": 0.3522257608653747,
+      "GradCAM_MSE": 0.08912113308906555,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9359616828018805,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9617885174623492,
+      "GradCAMPlusPlus_MSE": 0.010896865278482437
+    },
+    "OSTEOSARCOMA_vs_EWING": {
+      "Target_Pair": "OSTEOSARCOMA vs EWING",
+      "Class_A": "OSTEOSARCOMA",
+      "Class_B": "EWING",
+      "Gradient_Cosine_Sim": -0.14048054903055707,
+      "GradCAM_Pearson_Corr": -0.04554337061531249,
+      "GradCAM_Cosine_Sim": 0.1894773236659173,
+      "GradCAM_MSE": 0.0717838704586029,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9828739025378295,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9888702134843862,
+      "GradCAMPlusPlus_MSE": 0.0014265336794778705
+    },
+    "OSTEOSARCOMA_vs_CHONDROSARCOMA": {
+      "Target_Pair": "OSTEOSARCOMA vs CHONDROSARCOMA",
+      "Class_A": "OSTEOSARCOMA",
+      "Class_B": "CHONDROSARCOMA",
+      "Gradient_Cosine_Sim": -0.1032124670243768,
+      "GradCAM_Pearson_Corr": -0.4643424041644393,
+      "GradCAM_Cosine_Sim": 0.15489241084532512,
+      "GradCAM_MSE": 0.10163871943950653,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9884429664659715,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9928042263201284,
+      "GradCAMPlusPlus_MSE": 0.0009223161614499986
+    },
+    "EWING_vs_CHONDROSARCOMA": {
+      "Target_Pair": "EWING vs CHONDROSARCOMA",
+      "Class_A": "EWING",
+      "Class_B": "CHONDROSARCOMA",
+      "Gradient_Cosine_Sim": -0.4004754020514277,
+      "GradCAM_Pearson_Corr": 0.196755756129988,
+      "GradCAM_Cosine_Sim": 0.35103626615436384,
+      "GradCAM_MSE": 0.05939339101314545,
+      "GradCAMPlusPlus_Pearson_Corr": 0.9905349965140925,
+      "GradCAMPlusPlus_Cosine_Sim": 0.9940947771150558,
+      "GradCAMPlusPlus_MSE": 0.0007353790570050478
+    }
+  },
+  "scientific_conclusion": {
+    "gradients_are_class_sensitive": true,
+    "gradcam_is_class_sensitive": true,
+    "mean_gradcam_pearson_correlation": -0.01959173372425704,
+    "mean_gradcampp_pearson_correlation": 0.9651848060776569
+  }
+}

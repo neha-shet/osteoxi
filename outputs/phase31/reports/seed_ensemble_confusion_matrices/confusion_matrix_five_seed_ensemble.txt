@@ -1,0 +1,8 @@
+5x5 Confusion Matrix for Five_Seed_Ensemble (Pooled Out-of-Fold, N=3423)
+True \ Pred         Normal   Benign    Osteo    Ewing  Chondro    Total
+NORMAL             1365      261       20       20       18     1684
+BENIGN              287      919       81       37       37     1361
+OSTEOSARCOMA          3       19      241        4        0      267
+EWING                 0        8        5       27       14       54
+CHONDROSARCOMA        1        6        1        8       41       57
+Total Predicted    1656     1213      348       96      110     3423

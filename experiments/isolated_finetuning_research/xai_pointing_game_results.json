@@ -1,0 +1,15 @@
+{
+  "evaluated_cases": 50,
+  "gradcam": {
+    "pointing_game_hits": 8,
+    "pointing_game_hit_rate": 16.0,
+    "mean_energy_in_lesion": 10.72,
+    "mean_iou_at_35pct": 0.1109
+  },
+  "gradcam_plus_plus": {
+    "pointing_game_hits": 10,
+    "pointing_game_hit_rate": 20.0,
+    "mean_energy_in_lesion": 13.94,
+    "mean_iou_at_35pct": 0.1649
+  }
+}

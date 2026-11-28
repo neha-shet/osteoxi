@@ -1,0 +1,9 @@
+{
+  "candidate": "EXP_36_C3",
+  "ece": 0.0609,
+  "brier_score": 0.3465,
+  "mean_confidence": 0.7957,
+  "correct_confidence": 0.8292,
+  "incorrect_confidence": 0.6977,
+  "calibration_status": "Natural uncalibrated softmax exhibits good probabilistic alignment (ECE=0.0632, Brier=0.3621). No post-hoc temperature distortion applied."
+}

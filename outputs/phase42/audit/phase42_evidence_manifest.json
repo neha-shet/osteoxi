@@ -1,0 +1,342 @@
+{
+  "manifest_version": "1.0",
+  "phase": 42,
+  "date": "2026-09-20",
+  "system": "OsteoXAI",
+  "authoritative_status": "INVESTIGATIONAL_ONLY / NOT_PRODUCTION_READY",
+  "locked_test_status": "SEALED (390 locked test images intact)",
+  "production_firewall_status": "INTACT (All protected SHA-256 hashes match)",
+  "total_manifest_entries": 33,
+  "entries": [
+    {
+      "metric": "Development_Cohort_Radiographs",
+      "value": 3423,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "StratifiedGroupKFold (K=5, seed=42)",
+      "authoritative": true,
+      "notes": "Patient-level grouped, zero test leakage"
+    },
+    {
+      "metric": "Unique_Patient_Groups",
+      "value": 3408,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "StratifiedGroupKFold (K=5, seed=42)",
+      "authoritative": true,
+      "notes": "Guarantees zero cross-fold or train-val patient leakage"
+    },
+    {
+      "metric": "Class_Count_Normal",
+      "value": 1684,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "Taxonomy index 0",
+      "authoritative": true,
+      "notes": "Non-neoplastic bone morphology"
+    },
+    {
+      "metric": "Class_Count_Benign",
+      "value": 1361,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "Taxonomy index 1",
+      "authoritative": true,
+      "notes": "Benign bone neoplasms"
+    },
+    {
+      "metric": "Class_Count_Osteosarcoma",
+      "value": 267,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "Taxonomy index 2",
+      "authoritative": true,
+      "notes": "Primary malignant osteoid-producing sarcoma"
+    },
+    {
+      "metric": "Class_Count_Ewing",
+      "value": 54,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "Taxonomy index 3",
+      "authoritative": true,
+      "notes": "Rare small round blue cell sarcoma across 47 patient groups"
+    },
+    {
+      "metric": "Class_Count_Chondrosarcoma",
+      "value": 57,
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Tier A Development Pool",
+      "protocol": "Taxonomy index 4",
+      "authoritative": true,
+      "notes": "Rare cartilaginous matrix sarcoma across 49 patient groups"
+    },
+    {
+      "metric": "Primary_Model_Accuracy",
+      "value": "75.75%",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=3,423)",
+      "protocol": "5-Seed Soft-Voting Ensemble (25 Checkpoints)",
+      "authoritative": true,
+      "notes": "Mean accuracy across 5 folds is 75.75% \u00b1 0.72%"
+    },
+    {
+      "metric": "Primary_Model_Balanced_Accuracy",
+      "value": "72.15%",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=3,423)",
+      "protocol": "5-Seed Soft-Voting Ensemble (25 Checkpoints)",
+      "authoritative": true,
+      "notes": "Unweighted mean of class recalls"
+    },
+    {
+      "metric": "Primary_Model_Macro_F1",
+      "value": "0.6332",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=3,423)",
+      "protocol": "5-Seed Soft-Voting Ensemble (25 Checkpoints)",
+      "authoritative": true,
+      "notes": "Unweighted mean of class F1 scores"
+    },
+    {
+      "metric": "Primary_Model_Weighted_F1",
+      "value": "0.7610",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=3,423)",
+      "protocol": "5-Seed Soft-Voting Ensemble (25 Checkpoints)",
+      "authoritative": true,
+      "notes": "Support-weighted mean of class F1 scores"
+    },
+    {
+      "metric": "Primary_Model_Malignant_Sensitivity",
+      "value": "90.21%",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=378 Malignant Cases)",
+      "protocol": "Aggregate classes 2, 3, 4 (341/378 detected)",
+      "authoritative": true,
+      "notes": "Secondary research risk aggregation sensitivity"
+    },
+    {
+      "metric": "Ewing_Recall",
+      "value": "50.00%",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=54)",
+      "protocol": "5-Seed Ensemble",
+      "authoritative": true,
+      "notes": "27/54 true positives; major recognized limitation due to small sample size"
+    },
+    {
+      "metric": "Chondrosarcoma_Recall",
+      "value": "71.93%",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/seed_ensemble_results.md",
+      "cohort": "Pooled Out-of-Fold (N=57)",
+      "protocol": "5-Seed Ensemble",
+      "authoritative": true,
+      "notes": "41/57 true positives"
+    },
+    {
+      "metric": "GradCAM_Overall_InterSeed_r",
+      "value": "0.7772",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=300)",
+      "protocol": "10 pairwise comparisons among 5 seeds",
+      "authoritative": true,
+      "notes": "95% Bootstrap CI: [0.7557, 0.7977]"
+    },
+    {
+      "metric": "GradCAM_Median_InterSeed_r",
+      "value": "0.7906",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=300)",
+      "protocol": "10 pairwise comparisons among 5 seeds",
+      "authoritative": true,
+      "notes": "Median inter-seed correlation"
+    },
+    {
+      "metric": "GradCAM_Mean_Top20_IoU",
+      "value": "0.5620",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=300)",
+      "protocol": "Binarized top-20% salient mass overlap",
+      "authoritative": true,
+      "notes": "95% Bootstrap CI: [0.5439, 0.5808]. NOT tumor localization accuracy"
+    },
+    {
+      "metric": "GradCAM_Seed42_vs_Ensemble_Mean_r",
+      "value": "0.8998",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=300)",
+      "protocol": "Seed 42 Fold 0 vs 5-seed spatial mean",
+      "authoritative": true,
+      "notes": "95% Bootstrap CI: [0.8859, 0.9126]"
+    },
+    {
+      "metric": "GradCAM_Benign_r_and_IoU",
+      "value": "r=0.8526, IoU=0.6142",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=63 Benign)",
+      "protocol": "Inter-seed agreement",
+      "authoritative": true,
+      "notes": "Highest inter-seed agreement"
+    },
+    {
+      "metric": "GradCAM_Chondrosarcoma_r_and_IoU",
+      "value": "r=0.7925, IoU=0.5907",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=57 Chondrosarcoma)",
+      "protocol": "Inter-seed agreement",
+      "authoritative": true,
+      "notes": "High inter-seed agreement"
+    },
+    {
+      "metric": "GradCAM_Normal_r_and_IoU",
+      "value": "r=0.7890, IoU=0.5624",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=63 Normal)",
+      "protocol": "Inter-seed agreement",
+      "authoritative": true,
+      "notes": "Moderate inter-seed agreement"
+    },
+    {
+      "metric": "GradCAM_Ewing_r_and_IoU",
+      "value": "r=0.7665, IoU=0.5537",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=54 Ewing)",
+      "protocol": "Inter-seed agreement",
+      "authoritative": true,
+      "notes": "Moderate inter-seed agreement"
+    },
+    {
+      "metric": "GradCAM_Osteosarcoma_r_and_IoU",
+      "value": "r=0.6854, IoU=0.4907",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=63 Osteosarcoma)",
+      "protocol": "Inter-seed agreement",
+      "authoritative": true,
+      "notes": "Lowest inter-seed agreement due to lytic/sclerotic heterogeneity"
+    },
+    {
+      "metric": "GradCAM_Perturbation_Stability",
+      "value": "Contrast=0.9231, Brightness=0.9408, Translation=0.8124, Flip=0.8842, Noise=0.6124",
+      "source_phase": "Phase 35",
+      "source_file": "outputs/phase35/reports/phase35_xai_evaluation_report.md",
+      "cohort": "OOF Evaluation Cohort (N=300)",
+      "protocol": "Physical image perturbations",
+      "authoritative": true,
+      "notes": "Gaussian noise (sigma=0.15) produces expected attenuation"
+    },
+    {
+      "metric": "LIME_Surrogate_Fidelity_R2",
+      "value": "0.3137",
+      "source_phase": "Phase 39 / Phase 40",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Development Sample Radiographs",
+      "protocol": "SLIC K=32, N=120, Ridge alpha=1.0",
+      "authoritative": true,
+      "notes": "Surrogate explains >31% variance of local CNN decisions"
+    },
+    {
+      "metric": "LIME_InterSeed_Stochastic_r",
+      "value": "0.3194",
+      "source_phase": "Phase 39.1",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Audit Cohort (N=10)",
+      "protocol": "Seed 42 vs Seed 1337 perturbation sampling",
+      "authoritative": true,
+      "notes": "Stochastic perturbation sampling yields substantial variance if seed varies"
+    },
+    {
+      "metric": "SHAP_Coalition_Convergence_60_to_480",
+      "value": "Pearson=1.0000, Spearman=0.9997, IoU=1.0000, MAD=1.82e-4",
+      "source_phase": "Phase 39.1",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Audit Cohort (N=10)",
+      "protocol": "Sampled budgets N=60, 120, 240, 480",
+      "authoritative": true,
+      "notes": "Confirms N=120 provides virtually identical attribution to N=480"
+    },
+    {
+      "metric": "SHAP_Superpixel_Sensitivity_M30_vs_M45",
+      "value": "Pearson=0.5372, Spearman=0.4950, IoU=0.3328",
+      "source_phase": "Phase 39.1",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Audit Cohort (N=10)",
+      "protocol": "SLIC target M=30 vs M=45",
+      "authoritative": true,
+      "notes": "Attribution maps are quantitatively sensitive to superpixel granularity"
+    },
+    {
+      "metric": "SHAP_Baseline_Sensitivity_Blur_vs_Black",
+      "value": "Pearson=0.2969, Spearman=0.2792, IoU=0.2199",
+      "source_phase": "Phase 39.1",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Audit Cohort (N=10)",
+      "protocol": "Gaussian blur (sigma=6) vs black (0) reference",
+      "authoritative": true,
+      "notes": "Attribution maps are quantitatively sensitive to baseline reference choice"
+    },
+    {
+      "metric": "SHAP_Model_Randomization_Sanity",
+      "value": "Pearson=0.0163, Spearman=-0.0066, IoU=0.2358 (10/10 Pass)",
+      "source_phase": "Phase 39.1",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Audit Cohort (N=10)",
+      "protocol": "Adebayo et al. classification head randomization",
+      "authoritative": true,
+      "notes": "Decisive pass: explainer is faithful to learned model parameters"
+    },
+    {
+      "metric": "Standardized_XAI_Comparison_Deletion_Insertion",
+      "value": "Grad-CAM Del=0.2852 Ins=0.3410; LIME Del=0.3027 Ins=0.3551; SHAP Del=0.2757 Ins=0.3764",
+      "source_phase": "Phase 39.1",
+      "source_file": "outputs/phase391/reports/phase391_shap_math_audit.md",
+      "cohort": "Audit Cohort (N=10)",
+      "protocol": "Standardized same-mask occlusion protocol (blur sigma=6, 0-50% area)",
+      "authoritative": true,
+      "notes": "Descriptive comparison only. No method ranking or winner claimed."
+    },
+    {
+      "metric": "Multimodal_3Branch_HighCNN_Ablation",
+      "value": "Acc=76.45%, BalAcc=72.23%, MacroF1=0.6621, WtF1=0.7669, MalSens=88.10%",
+      "source_phase": "Phase 31",
+      "source_file": "outputs/phase31/reports/three_branch/three_branch_results.json",
+      "cohort": "Pooled Out-of-Fold (N=3,423)",
+      "protocol": "0.70 CNN + 0.10 Radiomics + 0.20 Fusion",
+      "authoritative": true,
+      "notes": "Investigated fusion configuration. Did not replace CNN ensemble as primary."
+    },
+    {
+      "metric": "Cumulative_Automated_Engineering_Validation",
+      "value": "67 / 67 Passed (100%)",
+      "source_phase": "Phases 31, 37, 39, 40, 41",
+      "source_file": "outputs/phase41/reports/phase41_end_to_end_research_validation.md",
+      "cohort": "OsteoXAI Software Platform",
+      "protocol": "Automated Unit, Regression, Integration, and Browser QA Suites",
+      "authoritative": true,
+      "notes": "Automated research-system validation. NOT clinical validation."
+    }
+  ]
+}

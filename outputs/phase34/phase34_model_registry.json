@@ -1,0 +1,39 @@
+[
+  {
+    "candidate_name": "EXP_3C_B2 (Linear Weighted Head)",
+    "checkpoint_path": "models/3class/checkpoints/EXP_3C_B2.pth",
+    "checkpoint_sha256": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece",
+    "architecture": "nn.Sequential(nn.Dropout(0.2), nn.Linear(1280, 3))",
+    "clean_val_metrics": {
+      "accuracy": 0.8469,
+      "balanced_accuracy": 0.8847,
+      "macro_f1": 0.8584,
+      "malignant_sensitivity": 1.0,
+      "malignant_to_benign_count": 0,
+      "benign_to_malignant_rate": 0.039,
+      "normal_recall": 0.8735,
+      "benign_recall": 0.7805,
+      "ece": 0.032,
+      "brier_score": 0.2195
+    },
+    "cv_5fold_metrics": {
+      "mean_balanced_accuracy": 0.7409,
+      "std_balanced_accuracy": 0.0249,
+      "ci95_balanced_accuracy": [
+        0.7194,
+        0.7625
+      ],
+      "mean_malignant_sensitivity": 0.7285,
+      "std_malignant_sensitivity": 0.0863,
+      "mean_macro_f1": 0.7353,
+      "mean_ece": 0.0742
+    },
+    "seed_metrics": {
+      "mean_balanced_accuracy": 0.7475,
+      "std_balanced_accuracy": 0.0062,
+      "mean_malignant_sensitivity": 0.7733
+    },
+    "governance_status": "FROZEN DEVELOPMENT CANDIDATE FOR FUTURE CONTROLLED VALIDATION",
+    "production_status": "FROZEN BASELINE RETAINED IN PRODUCTION"
+  }
+]

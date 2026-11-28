@@ -1,0 +1,6 @@
+{
+  "total_audited": 105,
+  "suspicious_inversions": 0,
+  "severe_crop_lost_area": 1,
+  "clahe_mean_contrast_gain": 1.0075
+}

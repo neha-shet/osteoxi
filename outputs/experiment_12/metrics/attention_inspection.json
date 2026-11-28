@@ -1,0 +1,68 @@
+{
+  "disclaimer": "MODEL ATTENTION: Attention maps reflect areas of the image that contributed most strongly to the model's prediction. They do not constitute a definitive tumor boundary, pathological margins, or diagnostic confirmation.",
+  "cases": [
+    {
+      "filename": "IMG001379.png",
+      "original_size": [
+        1099,
+        2766
+      ],
+      "eval_size": [
+        238,
+        600
+      ],
+      "target_class": "Ewing's Sarcoma (idx=1)",
+      "bone_region_energy_ratio": 0.9704,
+      "top_20pct_focal_concentration": 0.4522,
+      "peak_attention_coordinate_original": [
+        531,
+        2125
+      ],
+      "localization_assessment": "Plausible focal anatomical localization to bone structure (no diffuse background leakage)",
+      "mean_cam_pp_bone": 0.405,
+      "mean_cam_pp_background": 0.0466
+    },
+    {
+      "filename": "IMG000030.png",
+      "original_size": [
+        3056,
+        2544
+      ],
+      "eval_size": [
+        600,
+        499
+      ],
+      "target_class": "Ewing's Sarcoma (idx=1)",
+      "bone_region_energy_ratio": 0.8309,
+      "top_20pct_focal_concentration": 0.6529,
+      "peak_attention_coordinate_original": [
+        1166,
+        1218
+      ],
+      "localization_assessment": "Plausible focal anatomical localization to bone structure (no diffuse background leakage)",
+      "mean_cam_pp_bone": 0.1879,
+      "mean_cam_pp_background": 0.053
+    },
+    {
+      "filename": "IMG000031.png",
+      "original_size": [
+        3056,
+        2544
+      ],
+      "eval_size": [
+        600,
+        499
+      ],
+      "target_class": "Ewing's Sarcoma (idx=1)",
+      "bone_region_energy_ratio": 0.896,
+      "top_20pct_focal_concentration": 0.6846,
+      "peak_attention_coordinate_original": [
+        1120,
+        1243
+      ],
+      "localization_assessment": "Plausible focal anatomical localization to bone structure (no diffuse background leakage)",
+      "mean_cam_pp_bone": 0.3038,
+      "mean_cam_pp_background": 0.0439
+    }
+  ]
+}

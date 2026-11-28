@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "model_name": "Baseline Checkpoint (Legacy)",
+    "accuracy": 0.7282,
+    "macro_f1": 0.6714,
+    "balanced_accuracy": 0.8629,
+    "confusion_matrix": [
+      [
+        27,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        16,
+        3,
+        1,
+        109,
+        31
+      ],
+      [
+        11,
+        0,
+        1,
+        40,
+        143
+      ]
+    ],
+    "per_class": {
+      "Osteosarcoma": {
+        "precision": 0.5,
+        "recall": 0.9,
+        "f1": 0.6429,
+        "support": 30
+      },
+      "Ewing's Sarcoma": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 3
+      },
+      "Chondrosarcoma": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714,
+        "support": 2
+      },
+      "Benign Bone Lesion": {
+        "precision": 0.7219,
+        "recall": 0.6813,
+        "f1": 0.701,
+        "support": 160
+      },
+      "Normal Bone": {
+        "precision": 0.8218,
+        "recall": 0.7333,
+        "f1": 0.7751,
+        "support": 195
+      }
+    },
+    "normal_metrics": {
+      "recall": 0.7333,
+      "specificity": 0.841,
+      "fpr": 0.159,
+      "normal_to_tumor_errors": 52,
+      "tumor_to_normal_errors": 31
+    }
+  },
+  "candidate": {
+    "accuracy": 0.7179,
+    "macro_f1": 0.6944,
+    "balanced_accuracy": 0.843,
+    "brier_score": 0.4192,
+    "osteosarcoma_recall": 0.8,
+    "osteosarcoma_precision": 0.4706,
+    "osteosarcoma_f1": 0.5926,
+    "ewings_recall": 1.0,
+    "ewings_f1": 0.75,
+    "chondrosarcoma_recall": 1.0,
+    "chondrosarcoma_f1": 0.6667,
+    "benign_recall": 0.7125,
+    "benign_f1": 0.6972,
+    "normal_recall": 0.7026,
+    "normal_f1": 0.7654,
+    "normal_specificity": 0.8667,
+    "tumor_to_normal_errors": 26,
+    "confusion_matrix": [
+      [
+        24,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        17,
+        2,
+        2,
+        114,
+        25
+      ],
+      [
+        10,
+        0,
+        0,
+        48,
+        137
+      ]
+    ]
+  },
+  "decision": "KEEP BASELINE",
+  "decision_rationale": "Candidate failed one or more critical criteria (e.g. Osteosarcoma recall or Balanced Accuracy), requiring strict baseline retention.",
+  "criteria_eval": {
+    "os_recall_passed": false,
+    "macro_f1_passed": true,
+    "balanced_accuracy_passed": false,
+    "specificity_passed": true,
+    "tumor_to_normal_passed": true
+  }
+}

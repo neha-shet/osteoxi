@@ -1,0 +1,163 @@
+{
+  "candidate_b2": {
+    "accuracy": 0.8469,
+    "balanced_accuracy": 0.8847,
+    "macro_f1": 0.8584,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.8566,
+        "recall": 0.8735,
+        "f1": 0.865,
+        "support": 253
+      },
+      "BENIGN": {
+        "precision": 0.8421,
+        "recall": 0.7805,
+        "f1": 0.8101,
+        "support": 205
+      },
+      "MALIGNANT": {
+        "precision": 0.8182,
+        "recall": 1.0,
+        "f1": 0.9,
+        "support": 45
+      }
+    },
+    "directional_errors": {
+      "malignant_to_benign_count": 0,
+      "malignant_to_benign_rate": 0.0,
+      "malignant_to_normal_count": 0,
+      "malignant_to_normal_rate": 0.0,
+      "benign_to_malignant_count": 8,
+      "benign_to_malignant_rate": 0.039,
+      "benign_to_normal_count": 37,
+      "benign_to_normal_rate": 0.1805,
+      "normal_to_malignant_count": 2,
+      "normal_to_malignant_rate": 0.0079,
+      "normal_to_benign_count": 30,
+      "normal_to_benign_rate": 0.1186
+    },
+    "ece": 0.032,
+    "brier_score": 0.2195,
+    "confusion_matrix": [
+      [
+        221,
+        30,
+        2
+      ],
+      [
+        37,
+        160,
+        8
+      ],
+      [
+        0,
+        0,
+        45
+      ]
+    ],
+    "subtypes": {
+      "osteosarcoma": {
+        "total": 40,
+        "correct_malignant": 40,
+        "recall": 1.0
+      },
+      "ewings_sarcoma": {
+        "total": 3,
+        "correct_malignant": 3,
+        "recall": 1.0,
+        "caveat": "Subtype-level observations are exploratory due to very small support."
+      },
+      "chondrosarcoma": {
+        "total": 2,
+        "correct_malignant": 2,
+        "recall": 1.0,
+        "caveat": "Subtype-level observations are exploratory due to very small support."
+      }
+    },
+    "candidate_name": "EXP_3C_B2 (Linear Weighted Head)",
+    "checkpoint_path": "models\\3class\\checkpoints\\EXP_3C_B2.pth",
+    "checkpoint_sha256": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece"
+  },
+  "frozen_baseline": {
+    "accuracy": 0.7495,
+    "balanced_accuracy": 0.7828,
+    "macro_f1": 0.7385,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.7622,
+        "recall": 0.8617,
+        "f1": 0.8089,
+        "support": 253
+      },
+      "BENIGN": {
+        "precision": 0.7763,
+        "recall": 0.5756,
+        "f1": 0.6611,
+        "support": 205
+      },
+      "MALIGNANT": {
+        "precision": 0.6308,
+        "recall": 0.9111,
+        "f1": 0.7455,
+        "support": 45
+      }
+    },
+    "directional_errors": {
+      "malignant_to_benign_count": 3,
+      "malignant_to_benign_rate": 0.0667,
+      "malignant_to_normal_count": 1,
+      "malignant_to_normal_rate": 0.0222,
+      "benign_to_malignant_count": 20,
+      "benign_to_malignant_rate": 0.0976,
+      "benign_to_normal_count": 67,
+      "benign_to_normal_rate": 0.3268,
+      "normal_to_malignant_count": 4,
+      "normal_to_malignant_rate": 0.0158,
+      "normal_to_benign_count": 31,
+      "normal_to_benign_rate": 0.1225
+    },
+    "ece": 0.201,
+    "brier_score": 0.4317,
+    "confusion_matrix": [
+      [
+        218,
+        31,
+        4
+      ],
+      [
+        67,
+        118,
+        20
+      ],
+      [
+        1,
+        3,
+        41
+      ]
+    ],
+    "subtypes": {
+      "osteosarcoma": {
+        "total": 40,
+        "correct_malignant": 39,
+        "recall": 0.975
+      },
+      "ewings_sarcoma": {
+        "total": 3,
+        "correct_malignant": 2,
+        "recall": 0.6667,
+        "caveat": "Subtype-level observations are exploratory due to very small support."
+      },
+      "chondrosarcoma": {
+        "total": 2,
+        "correct_malignant": 0,
+        "recall": 0.0,
+        "caveat": "Subtype-level observations are exploratory due to very small support."
+      }
+    },
+    "candidate_name": "EXP_3C_H (Frozen Baseline)",
+    "checkpoint_path": "models\\3class\\checkpoints\\final_frozen_3class_candidate.pth",
+    "checkpoint_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f"
+  },
+  "reproduction_match": true
+}

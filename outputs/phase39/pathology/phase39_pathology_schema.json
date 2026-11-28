@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OsteoXAI Pathology Evidence Tier Schema",
+  "type": "object",
+  "required": [
+    "tier",
+    "definition",
+    "retraining_admission_policy"
+  ],
+  "properties": {
+    "tier": {
+      "type": "string",
+      "enum": [
+        "Tier_A",
+        "Tier_B",
+        "Tier_C",
+        "Tier_D",
+        "Tier_E"
+      ]
+    },
+    "definition": {
+      "type": "string"
+    },
+    "subtypes_recognized": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "histopathological_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retraining_admission_policy": {
+      "type": "string",
+      "enum": [
+        "HIGHLY_PREFERRED",
+        "ACCEPTABLE_FOR_SECONDARY_EXPANSION",
+        "CONDITIONAL_REVIEW",
+        "EXCLUDED"
+      ]
+    }
+  },
+  "evidence_tiers_codified": {
+    "Tier_A": {
+      "level": "Core needle or incisional biopsy histopathology report with immunohistochemistry / cytogenetics",
+      "criteria": [
+        "CD99 / NKX2.2 positive + EWSR1 fusion for Ewing",
+        "Chondroid matrix with atypical chondrocytes / IDH1/2 mutation for Chondrosarcoma"
+      ],
+      "retraining_policy": "HIGHLY_PREFERRED (Target >=80% of rare-class retraining cohort)"
+    },
+    "Tier_B": {
+      "level": "Post-resection definitive surgical pathology examination report",
+      "criteria": [
+        "En bloc or limb-sparing gross and microscopic resection confirmation"
+      ],
+      "retraining_policy": "HIGHLY_PREFERRED"
+    },
+    "Tier_C": {
+      "level": "Multidisciplinary bone tumor board consensus diagnosis (radiology + clinical course + cytology)",
+      "criteria": [
+        "Formal tumor board documentation without direct histology PDF attachment"
+      ],
+      "retraining_policy": "ACCEPTABLE_FOR_SECONDARY_EXPANSION"
+    },
+    "Tier_D": {
+      "level": "Curated academic hospital registry or public academic dataset label",
+      "criteria": [
+        "Institutional diagnostic assignment in certified repository"
+      ],
+      "retraining_policy": "CONDITIONAL_REVIEW (Permitted in research development pool, capped in preferred gate)"
+    },
+    "Tier_E": {
+      "level": "Unverified web/crowdsourced or uncorroborated public search result",
+      "criteria": [
+        "Absence of verified institutional origin or clinical documentation"
+      ],
+      "retraining_policy": "EXCLUDED (Strict admission rejection)"
+    }
+  }
+}

@@ -1,0 +1,442 @@
+<USER_REQUEST>
+START EXPERIMENT 8 — LESION LOCALIZATION & RADIOMICS INTEGRITY AUDIT
+
+The Experiment 7 decision is FINAL:
+
+PRODUCTION DECISION = KEEP BASELINE.
+
+Do NOT replace or overwrite the production checkpoint.
+
+Do NOT modify:
+backend/weights/bone_tumor_efficientnet.pth
+
+Do NOT modify:
+outputs/splits/test_split_LOCKED.csv
+
+Do NOT use locked-test results for tuning, feature selection,
+threshold selection, or model development.
+
+============================================================
+OBJECTIVE
+============================================================
+
+Investigate whether inaccurate lesion localization / lesion-region
+extraction is causing unreliable radiomics and subsequently damaging
+multimodal classification.
+
+Core hypothesis:
+
+incorrect localization
+        ↓
+incorrect lesion ROI
+        ↓
+incorrect radiomics
+        ↓
+misleading fusion evidence
+        ↓
+possible diagnostic downgrade
+
+This is a FORENSIC STUDY first.
+
+Do NOT immediately train a new production model.
+
+============================================================
+PHASE 1 — REPOSITORY & PIPELINE AUDIT
+============================================================
+
+Audit the actual source code for:
+
+backend/radiomics_engine.py
+backend/hybrid_classifier.py
+backend/deep_backbone.py
+backend/server.py
+evaluate_localization.py
+localization-related modules
+annotation loading code
+preprocessing.py
+
+Trace the complete pipeline:
+
+INPUT IMAGE
+→ preprocessing
+→ bone detection
+→ lesion localization
+→ ROI generation
+→ radiomics extraction
+→ deep embedding
+→ fusion
+→ final prediction
+
+Create:
+
+outputs/experiment_8/PIPELINE_TRACE.md
+
+Document the exact implementation.
+
+Do not rely on documentation when source code differs.
+
+============================================================
+PHASE 2 — GROUND-TRUTH LOCALIZATION AUDIT
+============================================================
+
+Use ONLY images for which genuine ground-truth lesion annotations
+exist.
+
+Determine:
+
+total annotated images
+number of valid annotations
+number of missing annotations
+annotation format
+bounding boxes vs polygons
+annotation dimensions
+annotation/image coordinate relationship
+
+Do NOT invent ground truth.
+
+Do NOT infer a ground-truth lesion simply from the classifier label.
+
+============================================================
+PHASE 3 — LOCALIZATION METRICS
+============================================================
+
+Compare predicted lesion regions against ground truth.
+
+Calculate where possible:
+
+IoU
+Dice
+precision
+recall
+localization success rate
+
+Evaluate multiple IoU thresholds:
+
+0.10
+0.25
+0.50
+0.75
+
+Also report:
+
+median IoU
+mean IoU
+IQR
+failure percentage
+
+Create:
+
+outputs/experiment_8/LOCALIZATION_METRICS.csv
+outputs/experiment_8/LOCALIZATION_AUDIT.md
+
+============================================================
+PHASE 4 — ROI FAILURE TAXONOMY
+============================================================
+
+For failed/poor localizations classify the failure as:
+
+A. lesion missed
+B. lesion partially captured
+C. ROI includes excessive normal cortex
+D. ROI includes joint space
+E. ROI includes soft tissue/background
+F. ROI captures unrelated bone
+G. ROI too small
+H. ROI too large
+I. multiple candidate regions
+J. annotation mismatch
+K. preprocessing/resizing problem
+L. unknown
+
+Do not claim a root cause without evidence.
+
+============================================================
+PHASE 5 — OSTEOSARCOMA INVESTIGATION
+============================================================
+
+Use the previously identified Osteosarcoma failure cases as a
+FORENSIC reference only.
+
+Do NOT tune the model using them.
+
+For each relevant case compare:
+
+original image
+ground-truth lesion annotation
+predicted localization
+ROI overlay
+deep prediction
+fusion prediction
+radiomics vector
+
+Determine whether poor localization plausibly explains the
+radiomics/fusion failure.
+
+Especially inspect:
+
+cortical_disruption_index
+periosteal_reaction_score
+matrix_mineralization_density
+zone_of_transition_width
+margin_spiculation_index
+lesion_area_ratio
+
+Create:
+
+outputs/experiment_8/OSTEOSARCOMA_LOCALIZATION_AUDIT.md
+
+Separate:
+
+CONFIRMED
+STRONGLY SUGGESTED
+HYPOTHESIS
+UNKNOWN
+
+============================================================
+PHASE 6 — RADIOMICS ROI SENSITIVITY
+============================================================
+
+On TRAIN/VALIDATION only, evaluate how radiomics change when the ROI
+is perturbed.
+
+Use controlled perturbations:
+
+ROI shrink 10%
+ROI expand 10%
+ROI shift ±5%
+ROI shift ±10%
+small rotation
+small crop perturbation
+
+For every radiomic feature calculate:
+
+absolute change
+relative change
+coefficient of variation
+rank stability
+
+Identify features that are highly sensitive to tiny localization
+changes.
+
+Do NOT remove them yet.
+
+Create:
+
+outputs/experiment_8/RADIOMICS_ROI_SENSITIVITY.csv
+outputs/experiment_8/RADIOMICS_ROI_SENSITIVITY.md
+
+============================================================
+PHASE 7 — LOCALIZATION QUALITY → CLASSIFICATION
+============================================================
+
+On TRAIN/VALIDATION ONLY, stratify cases by localization quality:
+
+HIGH IoU
+MEDIUM IoU
+LOW IoU
+FAILED
+
+For each group calculate:
+
+classification accuracy
+Macro-F1
+Osteosarcoma recall
+Normal specificity
+tumor→Normal errors
+
+Determine whether poor localization correlates with classification
+failure.
+
+IMPORTANT:
+
+Correlation is not automatically causation.
+
+Use careful scientific language.
+
+============================================================
+PHASE 8 — RADIOLOGY / RADIOMICS CONSISTENCY TEST
+============================================================
+
+Determine whether radiomics values are physiologically plausible
+and spatially grounded.
+
+For every oncology feature determine:
+
+Does it actually measure the intended ROI?
+Does it change when ROI changes?
+Does it remain stable when localization is correct?
+Does it collapse to a floor?
+Does it respond to normal cortical edges?
+Does it respond to background?
+
+Pay special attention to:
+
+periosteal_reaction_score
+
+The previous forensic audit found this feature nearly constant/floor
+dominated.
+
+Verify whether this is caused by:
+
+algorithm implementation
+image preprocessing
+ROI localization
+feature definition
+parameter choice
+dataset characteristics
+
+Do not assume the cause.
+
+============================================================
+PHASE 9 — LOCALIZATION ABLATION
+============================================================
+
+ONLY IF the infrastructure permits a leakage-free validation study,
+compare:
+
+A. Current automatic ROI
+B. Ground-truth ROI
+C. Slightly perturbed ground-truth ROI
+D. No radiomics
+
+Use TRAIN/VALIDATION ONLY.
+
+Measure:
+
+Accuracy
+Macro-F1
+Balanced Accuracy
+Osteosarcoma recall
+Normal specificity
+Tumor→Normal errors
+
+This experiment is particularly important.
+
+If ground-truth ROI dramatically improves classification while
+automatic ROI performs poorly, localization becomes a high-priority
+development target.
+
+If performance does NOT improve, do not assume localization is the
+main bottleneck.
+
+============================================================
+PHASE 10 — NO PRODUCTION MODEL CHANGE
+============================================================
+
+Do NOT train a replacement production model during this phase.
+
+Do NOT modify:
+
+EfficientNet weights
+production fusion head
+production thresholds
+input validator
+locked test
+
+The goal is diagnosis, not optimization.
+
+============================================================
+PHASE 11 — OPTIONAL NEXT-EXPERIMENT RECOMMENDATION
+============================================================
+
+Based strictly on the evidence, determine which of these is most
+justified:
+
+OPTION A
+Improve lesion localization.
+
+OPTION B
+Redesign radiomic feature extraction.
+
+OPTION C
+Improve radiomic reliability handling.
+
+OPTION D
+Improve Normal anatomical diversity.
+
+OPTION E
+Improve deep backbone.
+
+OPTION F
+No change; current bottleneck remains uncertain.
+
+Choose ONLY ONE as the highest-impact next direction.
+
+Explain why.
+
+============================================================
+PHASE 12 — REGRESSION TEST
+============================================================
+
+Run:
+
+test_system.py
+
+Verify:
+
+Grad-CAM
+Grad-CAM++
+Saliency
+SHAP
+LIME
+Counterfactuals
+Localization
+HTML report
+FastAPI
+
+No existing feature may be removed.
+
+============================================================
+FINAL REPORT
+============================================================
+
+Create:
+
+outputs/experiment_8/
+    PIPELINE_TRACE.md
+    LOCALIZATION_AUDIT.md
+    LOCALIZATION_METRICS.csv
+    OSTEOSARCOMA_LOCALIZATION_AUDIT.md
+    RADIOMICS_ROI_SENSITIVITY.md
+    RADIOMICS_ROI_SENSITIVITY.csv
+    EXP8_RESULTS.md
+    EXP8_MODEL_DEVELOPMENT_RECOMMENDATION.md
+
+The final report must answer:
+
+1. Is lesion localization accurate enough?
+2. How often does the ROI contain the true lesion?
+3. How often does it capture normal cortex instead?
+4. Are radiomic features stable under realistic ROI perturbations?
+5. Is periosteal_reaction_score technically usable?
+6. Is cortical_disruption_index trustworthy?
+7. Does localization quality correlate with classification performance?
+8. Does ground-truth localization improve classification?
+9. Is localization the primary bottleneck?
+10. What ONE experiment should happen next?
+
+============================================================
+FINAL SAFETY RULE
+============================================================
+
+DO NOT optimize for a desired answer.
+
+If localization is not the bottleneck, say so.
+
+If radiomics is not the bottleneck, say so.
+
+If evidence is inconclusive, say:
+
+"ROOT CAUSE NOT ESTABLISHED."
+
+Do not manufacture an improvement.
+
+Production remains:
+
+KEEP BASELINE
+
+until a future candidate independently proves superiority.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-12T17:26:48+05:30.
+</ADDITIONAL_METADATA>

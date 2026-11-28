@@ -1,0 +1,91 @@
+{
+  "project": "OsteoXAI Phase 31",
+  "task": "5-Class Bone Tumor Radiograph Classification",
+  "classes": {
+    "0": "NORMAL",
+    "1": "BENIGN",
+    "2": "OSTEOSARCOMA",
+    "3": "EWING",
+    "4": "CHONDROSARCOMA"
+  },
+  "single_best_candidate": {
+    "checkpoint": "outputs/phase31/checkpoints/best_phase31_5class_candidate.pth",
+    "architecture": "EfficientNet-B0 + BoneTumorHead5Class",
+    "training_strategy": "EXP31_H5 Two-Stage Discriminative Fine-Tuning",
+    "metrics_fold0": {
+      "balanced_accuracy": 0.7762,
+      "macro_f1": 0.6658,
+      "malignant_sensitivity": 0.9610,
+      "ewing_recall": 0.6364,
+      "chondrosarcoma_recall": 0.7500,
+      "critical_malignant_to_benign_misses": 3
+    }
+  },
+  "five_seed_cnn_ensemble": {
+    "aggregation": "Uniform Softmax Probability Averaging",
+    "seeds": [42, 1337, 2026, 2027, 2028],
+    "checkpoints": [
+      "outputs/phase31/checkpoints/cnn_seed42.pth",
+      "outputs/phase31/checkpoints/cnn_seed1337.pth",
+      "outputs/phase31/checkpoints/cnn_seed2026.pth",
+      "outputs/phase31/checkpoints/cnn_seed2027.pth",
+      "outputs/phase31/checkpoints/cnn_seed2028.pth"
+    ],
+    "weights": [0.2, 0.2, 0.2, 0.2, 0.2],
+    "metrics_fold0": {
+      "balanced_accuracy": 0.7773,
+      "macro_f1": 0.6988,
+      "malignant_sensitivity": 0.9351,
+      "ewing_recall": 0.6364,
+      "chondrosarcoma_recall": 0.7500,
+      "ece": 0.1366,
+      "brier": 0.3530
+    }
+  },
+  "three_way_multimodal_branch_ensemble": {
+    "aggregation": "Weighted Soft Probability Averaging",
+    "branches": [
+      {
+        "name": "CNN-only",
+        "checkpoint": "outputs/phase31/checkpoints/single_best.pth",
+        "weight": 0.50
+      },
+      {
+        "name": "Radiomics-only",
+        "checkpoint": "outputs/phase31/checkpoints/radiomics_best.pth",
+        "features": 28,
+        "weight": 0.20
+      },
+      {
+        "name": "Multimodal-Fusion",
+        "checkpoint": "outputs/phase31/checkpoints/fusion_best.pth",
+        "weight": 0.30
+      }
+    ],
+    "metrics_fold0": {
+      "raw_accuracy": 0.7956,
+      "weighted_f1": 0.7923,
+      "balanced_accuracy": 0.6996,
+      "macro_f1": 0.6359,
+      "malignant_sensitivity": 0.8571,
+      "critical_malignant_to_benign_misses": 9,
+      "notes": "Accuracy paradox: Highest raw accuracy but collapsed rare-class recall due to majority-class bias."
+    }
+  },
+  "tta_configuration": {
+    "enabled": false,
+    "views": [
+      {"name": "original", "weight": 0.6},
+      {"name": "rotation_pos_5deg", "weight": 0.2},
+      {"name": "contrast_jitter_1.05", "weight": 0.2}
+    ],
+    "inference_function": "predict_with_tta",
+    "metrics_fold0": {
+      "balanced_accuracy": 0.7758,
+      "macro_f1": 0.6841,
+      "malignant_sensitivity": 0.9610
+    }
+  },
+  "dataset_manifest_sha256": "outputs/phase31/manifests/MASTER_DEVELOPMENT_MANIFEST.csv",
+  "locked_test_status": "SEALED / NOT ACCESSED"
+}

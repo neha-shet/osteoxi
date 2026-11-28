@@ -1,0 +1,58 @@
+{
+  "phase": "PHASE_33_XAI_FORENSIC_AUDIT",
+  "model": "5-Seed EfficientNet-B0 CNN Soft-Voting Ensemble",
+  "taxonomy": [
+    "0 = NORMAL",
+    "1 = BENIGN",
+    "2 = OSTEOSARCOMA",
+    "3 = EWING",
+    "4 = CHONDROSARCOMA"
+  ],
+  "comparison_summary": {
+    "standard_gradcam": {
+      "formulation": "L_c = ReLU(sum_k (1/Z * sum_{i,j} dY_c/dA_{k,i,j}) * A_k)",
+      "target_class_disambiguation_pearson_r": -0.3558,
+      "head_randomization_pearson_r": 0.0922,
+      "block8_randomization_pearson_r": 0.0000,
+      "full_randomization_pearson_r": 0.0000,
+      "noise_perturbation_stability_r": 0.6018,
+      "contrast_perturbation_stability_r": 0.7826,
+      "seed_agreement_mean_r": 0.6680,
+      "sanity_check_status": "PASS (Class-sensitive, weight-dependent, localized)"
+    },
+    "legacy_gradcam_plus_plus": {
+      "formulation": "w_k^c = sum_{i,j} alpha_{i,j}^{k,c} * ReLU(dY_c/dA_{k,i,j}) + GaussianBlur(sigma=min(H,W)*0.015)",
+      "target_class_disambiguation_pearson_r": 0.9834,
+      "head_randomization_pearson_r": 0.9878,
+      "block8_randomization_pearson_r": 0.0000,
+      "full_randomization_pearson_r": 0.0000,
+      "noise_perturbation_stability_r": 0.9478,
+      "contrast_perturbation_stability_r": 0.9982,
+      "seed_agreement_mean_r": 0.9412,
+      "sanity_check_status": "FAIL (Class-invariant bone silhouette detector due to relu(g) & aggressive blurring)"
+    },
+    "corrected_gradcam_plus_plus": {
+      "formulation": "w_k^c = sum_{i,j} alpha_{i,j}^{k,c} * ReLU(dY_c/dA_{k,i,j}) without spatial low-pass blur",
+      "target_class_disambiguation_pearson_r": 0.9632,
+      "head_randomization_pearson_r": 0.9877,
+      "block8_randomization_pearson_r": 0.0000,
+      "full_randomization_pearson_r": 0.0000,
+      "noise_perturbation_stability_r": 0.8120,
+      "contrast_perturbation_stability_r": 0.9944,
+      "seed_agreement_mean_r": 0.8410,
+      "sanity_check_status": "PARTIAL (Sharper features but still constrained by relu(g) positive-only gradient summing)"
+    }
+  },
+  "root_cause_analysis": {
+    "root_cause_1": "The backward pass gradients are 100% class-discriminative (gradient cosine similarities range from +0.1278 down to -0.4005).",
+    "root_cause_2": "Standard Grad-CAM preserves negative channel weights (w_k = (1/Z) * sum g). This allows negative gradients from competing classes to subtract evidence, producing strongly divergent heatmaps (r = -0.3558).",
+    "root_cause_3": "Legacy Grad-CAM++ applies relu(g) prior to computing channel weights w_k = sum alpha * relu(g). By discarding all negative gradients, it sums only positive channel activations. Because EfficientNet-B0 conv features have strong positive activations along the bone silhouette across all images, summing only positive channels reconstructs the generic bone silhouette regardless of target class (r = 0.9834).",
+    "root_cause_4": "Legacy backend/gradcam_pp.py applied an excessive low-pass Gaussian filter (sigma = min(H,W) * 0.015 = 38-50 pixels on full-res radiographs), which smudged distinct high-frequency activation clusters into an identical centroid blob.",
+    "root_cause_5": "When the classification head is randomized, Standard Grad-CAM immediately decorrelates (r = 0.0922), proving sensitivity to model parameters. Legacy Grad-CAM++ remains at r = 0.9878 because any random linear combination that yields positive gradients will still activate the same positive backbone channels."
+  },
+  "clinical_safety_determination": {
+    "decision_rule": "DECISION_RULE_C",
+    "recommendation": "IMPLEMENTATION REQUIRES CORRECTION: Adopt Standard Grad-CAM as primary explainability engine; deprecate relu(g) filtering and Gaussian smearing in Grad-CAM++; enforce multi-seed ensemble aggregation (Approach B) for final clinical deployment to reduce single-seed spatial variance.",
+    "medical_disclaimer_standard": "Heatmaps represent MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGIONS and do NOT delineate histological tumor margins or resection boundaries."
+  }
+}

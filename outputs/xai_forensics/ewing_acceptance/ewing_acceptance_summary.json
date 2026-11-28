@@ -1,0 +1,83 @@
+{
+  "test_image": "ewing_sample.jpg",
+  "native_dimensions": [
+    750,
+    492
+  ],
+  "ensemble_prediction": {
+    "research_only": true,
+    "predicted_class": "BENIGN",
+    "predicted_class_index": 1,
+    "confidence": 0.5559226274490356,
+    "probabilities": {
+      "normal": 0.13922375440597534,
+      "benign": 0.5559226274490356,
+      "osteosarcoma": 0.13781245052814484,
+      "ewing": 0.14261819422245026,
+      "chondrosarcoma": 0.024422921240329742
+    },
+    "malignant_risk_research": 0.30485355854034424,
+    "secondary_risk_label": "SECONDARY RESEARCH RISK AGGREGATION",
+    "ensemble_metadata": {
+      "models_evaluated": 25,
+      "seeds": [
+        42,
+        1337,
+        2026,
+        2027,
+        2028
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "aggregation_method": "Arithmetic Softmax Probability Averaging Across 25 Checkpoints"
+    },
+    "disclaimer": "Research prototype only. This output is not a clinical diagnosis and must not be used as a substitute for professional medical evaluation."
+  },
+  "canonical_logits": {
+    "NORMAL": 1.345833659172058,
+    "BENIGN": 1.9698978662490845,
+    "OSTEOSARCOMA": 0.9842345118522644,
+    "EWING": -0.12162265926599503,
+    "CHONDROSARCOMA": -0.5869195461273193
+  },
+  "canonical_probs": {
+    "NORMAL": 0.25391536951065063,
+    "BENIGN": 0.4739326536655426,
+    "OSTEOSARCOMA": 0.17686767876148224,
+    "EWING": 0.058530308306217194,
+    "CHONDROSARCOMA": 0.036754023283720016
+  },
+  "target_class_index": 3,
+  "target_class_name": "EWING",
+  "gradcam_statistics": {
+    "min": 0.0,
+    "max": 0.11042796820402145,
+    "mean": 0.012477153912186623,
+    "std": 0.024140428751707077,
+    "is_diffuse": false,
+    "concentration_ratio": 0.08363143631436315
+  },
+  "occlusion_test": {
+    "top_10pct": {
+      "target_logit_drop": 0.13797958940267563,
+      "target_prob_drop": 0.010583281517028809,
+      "random_mean_prob_drop": -0.07702016904950142,
+      "random_std_prob_drop": 0.027887142562135866,
+      "ratio_target_to_random": 10583.281517028809
+    },
+    "top_20pct": {
+      "target_logit_drop": -0.09760718047618866,
+      "target_prob_drop": -0.017495661973953247,
+      "random_mean_prob_drop": -0.08946600243449211,
+      "random_std_prob_drop": 0.03314900980757824,
+      "ratio_target_to_random": -17495.661973953247
+    }
+  },
+  "lime_r2": 0.30481815338134766,
+  "shap_efficiency_error": 0.0
+}

@@ -1,0 +1,392 @@
+{
+  "metadata": {
+    "phase": "PHASE_31",
+    "workstream": "WORKSTREAM_G",
+    "timestamp": "2026-09-14 13:34:39 UTC",
+    "selection_hierarchy": [
+      "TIER 1: Lowest MALIGNANT -> BENIGN rate",
+      "TIER 2: Highest MALIGNANT sensitivity",
+      "TIER 3: Highest Balanced Accuracy & Macro-F1",
+      "TIER 4: Normal/Benign recall preservation",
+      "TIER 5: Lowest ECE"
+    ],
+    "disqualification_rule": "BENIGN -> MALIGNANT > 25% triggers disqualification for runaway false positives.",
+    "recommendation": "KEEP FROZEN BASELINE FOR APPLICATION / DEVELOPMENT CANDIDATE ONLY"
+  },
+  "candidates": [
+    {
+      "experiment_id": "EXP_3C_H",
+      "description": "Frozen Cosine Margin Baseline (s=30, m=0.35)",
+      "architecture": "CosineMarginHead3Class",
+      "hyperparameters": {
+        "s": 30.0,
+        "m": 0.35,
+        "loss": "Weighted Cross-Entropy",
+        "weights": [
+          0.8,
+          1.0,
+          2.5
+        ]
+      },
+      "checkpoint_path": "models\\3class\\checkpoints\\final_frozen_3class_candidate.pth",
+      "checkpoint_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+      "validation_metrics": {
+        "accuracy": 0.8093,
+        "balanced_accuracy": 0.8395,
+        "macro_f1": 0.8047,
+        "normal_recall": 0.8557,
+        "benign_recall": 0.7105,
+        "malignant_recall": 0.9524,
+        "normal_precision": 0.83,
+        "benign_precision": 0.8244,
+        "malignant_precision": 0.7018,
+        "malignant_to_benign_count": 0,
+        "malignant_to_benign_rate": 0.0,
+        "malignant_to_normal_count": 2,
+        "malignant_to_normal_rate": 0.0476,
+        "benign_to_malignant_count": 12,
+        "benign_to_malignant_rate": 0.0789,
+        "normal_to_malignant_count": 5,
+        "normal_to_malignant_rate": 0.0258,
+        "osteosarcoma_recall": 1.0,
+        "ewing_recall": 0.3333,
+        "chondrosarcoma_recall": 1.0,
+        "ece": 0.1478,
+        "brier_score": 0.324,
+        "confusion_matrix": [
+          [
+            166,
+            23,
+            5
+          ],
+          [
+            32,
+            108,
+            12
+          ],
+          [
+            2,
+            0,
+            40
+          ]
+        ]
+      },
+      "tier_status": "REFERENCE_BASELINE",
+      "disqualification_status": "QUALIFIED",
+      "tier_1_mal_to_ben_rate": 0.0,
+      "tier_2_mal_recall": 0.9524,
+      "tier_3_balanced_accuracy": 0.8395,
+      "tier_4_ben_to_mal_rate": 0.0789,
+      "tier_5_ece": 0.1478
+    },
+    {
+      "experiment_id": "EXP_31_LIN",
+      "description": "Linear Softmax Classification Head + Weighted CE",
+      "architecture": "LinearHead3Class",
+      "hyperparameters": {
+        "dropout": 0.2,
+        "loss": "Weighted Cross-Entropy",
+        "weights": [
+          0.8,
+          1.0,
+          2.5
+        ]
+      },
+      "checkpoint_path": "models\\3class\\checkpoints\\dev_phase31_candidates\\exp_31_lin_head.pth",
+      "checkpoint_sha256": "a6bb40bcc8795e55a182cf641fa84d05f6f0051ddcb0052de95b36e844ca83c5",
+      "validation_metrics": {
+        "accuracy": 0.7887,
+        "balanced_accuracy": 0.7932,
+        "macro_f1": 0.7895,
+        "normal_recall": 0.7938,
+        "benign_recall": 0.7763,
+        "malignant_recall": 0.8095,
+        "normal_precision": 0.8415,
+        "benign_precision": 0.7284,
+        "malignant_precision": 0.7907,
+        "malignant_to_benign_count": 7,
+        "malignant_to_benign_rate": 0.1667,
+        "malignant_to_normal_count": 1,
+        "malignant_to_normal_rate": 0.0238,
+        "benign_to_malignant_count": 6,
+        "benign_to_malignant_rate": 0.0395,
+        "normal_to_malignant_count": 3,
+        "normal_to_malignant_rate": 0.0155,
+        "osteosarcoma_recall": 0.8649,
+        "ewing_recall": 0.0,
+        "chondrosarcoma_recall": 1.0,
+        "ece": 0.0664,
+        "brier_score": 0.3046,
+        "confusion_matrix": [
+          [
+            154,
+            37,
+            3
+          ],
+          [
+            28,
+            118,
+            6
+          ],
+          [
+            1,
+            7,
+            34
+          ]
+        ]
+      },
+      "disqualification_status": "QUALIFIED",
+      "tier_1_mal_to_ben_rate": 0.1667,
+      "tier_2_mal_recall": 0.8095,
+      "tier_3_balanced_accuracy": 0.7932,
+      "tier_4_ben_to_mal_rate": 0.0395,
+      "tier_5_ece": 0.0664
+    },
+    {
+      "experiment_id": "EXP_31_FOCAL",
+      "description": "Linear Head + Multiclass Focal Loss (gamma=2.0)",
+      "architecture": "LinearHead3Class",
+      "hyperparameters": {
+        "gamma": 2.0,
+        "weights": [
+          0.8,
+          1.0,
+          2.5
+        ]
+      },
+      "checkpoint_path": "models\\3class\\checkpoints\\dev_phase31_candidates\\exp_31_focal_head.pth",
+      "checkpoint_sha256": "e7083c4e68c15819a345e5915101708a81987d8ade75d5ab2ade9818da54b6fd",
+      "validation_metrics": {
+        "accuracy": 0.7552,
+        "balanced_accuracy": 0.7785,
+        "macro_f1": 0.7694,
+        "normal_recall": 0.7062,
+        "benign_recall": 0.7961,
+        "malignant_recall": 0.8333,
+        "normal_precision": 0.8457,
+        "benign_precision": 0.6648,
+        "malignant_precision": 0.7955,
+        "malignant_to_benign_count": 7,
+        "malignant_to_benign_rate": 0.1667,
+        "malignant_to_normal_count": 0,
+        "malignant_to_normal_rate": 0.0,
+        "benign_to_malignant_count": 6,
+        "benign_to_malignant_rate": 0.0395,
+        "normal_to_malignant_count": 3,
+        "normal_to_malignant_rate": 0.0155,
+        "osteosarcoma_recall": 0.8649,
+        "ewing_recall": 0.3333,
+        "chondrosarcoma_recall": 1.0,
+        "ece": 0.0595,
+        "brier_score": 0.3438,
+        "confusion_matrix": [
+          [
+            137,
+            54,
+            3
+          ],
+          [
+            25,
+            121,
+            6
+          ],
+          [
+            0,
+            7,
+            35
+          ]
+        ]
+      },
+      "disqualification_status": "QUALIFIED",
+      "tier_1_mal_to_ben_rate": 0.1667,
+      "tier_2_mal_recall": 0.8333,
+      "tier_3_balanced_accuracy": 0.7785,
+      "tier_4_ben_to_mal_rate": 0.0395,
+      "tier_5_ece": 0.0595
+    },
+    {
+      "experiment_id": "EXP_31_COS_M20",
+      "description": "Cosine Margin Head with relaxed margin (m=0.20)",
+      "architecture": "CosineMarginHead3Class",
+      "hyperparameters": {
+        "s": 30.0,
+        "m": 0.2,
+        "weights": [
+          0.8,
+          1.0,
+          2.5
+        ]
+      },
+      "checkpoint_path": "models\\3class\\checkpoints\\dev_phase31_candidates\\exp_31_cos_m20_head.pth",
+      "checkpoint_sha256": "e0f944d0cb6015897a7d5682a97825016ab615f27a1119221a697f27308d2f20",
+      "validation_metrics": {
+        "accuracy": 0.8299,
+        "balanced_accuracy": 0.8686,
+        "macro_f1": 0.8307,
+        "normal_recall": 0.8557,
+        "benign_recall": 0.75,
+        "malignant_recall": 1.0,
+        "normal_precision": 0.8646,
+        "benign_precision": 0.8201,
+        "malignant_precision": 0.7368,
+        "malignant_to_benign_count": 0,
+        "malignant_to_benign_rate": 0.0,
+        "malignant_to_normal_count": 0,
+        "malignant_to_normal_rate": 0.0,
+        "benign_to_malignant_count": 12,
+        "benign_to_malignant_rate": 0.0789,
+        "normal_to_malignant_count": 3,
+        "normal_to_malignant_rate": 0.0155,
+        "osteosarcoma_recall": 1.0,
+        "ewing_recall": 1.0,
+        "chondrosarcoma_recall": 1.0,
+        "ece": 0.118,
+        "brier_score": 0.296,
+        "confusion_matrix": [
+          [
+            166,
+            25,
+            3
+          ],
+          [
+            26,
+            114,
+            12
+          ],
+          [
+            0,
+            0,
+            42
+          ]
+        ]
+      },
+      "disqualification_status": "QUALIFIED",
+      "tier_1_mal_to_ben_rate": 0.0,
+      "tier_2_mal_recall": 1.0,
+      "tier_3_balanced_accuracy": 0.8686,
+      "tier_4_ben_to_mal_rate": 0.0789,
+      "tier_5_ece": 0.118
+    },
+    {
+      "experiment_id": "EXP_31_COS_M50",
+      "description": "Cosine Margin Head with aggressive margin (m=0.50)",
+      "architecture": "CosineMarginHead3Class",
+      "hyperparameters": {
+        "s": 30.0,
+        "m": 0.5,
+        "weights": [
+          0.8,
+          1.0,
+          2.5
+        ]
+      },
+      "checkpoint_path": "models\\3class\\checkpoints\\dev_phase31_candidates\\exp_31_cos_m50_head.pth",
+      "checkpoint_sha256": "b7f2a4ff1e9b36a0da8f56eb62ab84c6fcc370bd19975a8a3e32cd0178f9c7dc",
+      "validation_metrics": {
+        "accuracy": 0.8093,
+        "balanced_accuracy": 0.8381,
+        "macro_f1": 0.8017,
+        "normal_recall": 0.8711,
+        "benign_recall": 0.6908,
+        "malignant_recall": 0.9524,
+        "normal_precision": 0.8244,
+        "benign_precision": 0.84,
+        "malignant_precision": 0.6897,
+        "malignant_to_benign_count": 0,
+        "malignant_to_benign_rate": 0.0,
+        "malignant_to_normal_count": 2,
+        "malignant_to_normal_rate": 0.0476,
+        "benign_to_malignant_count": 13,
+        "benign_to_malignant_rate": 0.0855,
+        "normal_to_malignant_count": 5,
+        "normal_to_malignant_rate": 0.0258,
+        "osteosarcoma_recall": 1.0,
+        "ewing_recall": 0.3333,
+        "chondrosarcoma_recall": 1.0,
+        "ece": 0.1599,
+        "brier_score": 0.3466,
+        "confusion_matrix": [
+          [
+            169,
+            20,
+            5
+          ],
+          [
+            34,
+            105,
+            13
+          ],
+          [
+            2,
+            0,
+            40
+          ]
+        ]
+      },
+      "disqualification_status": "QUALIFIED",
+      "tier_1_mal_to_ben_rate": 0.0,
+      "tier_2_mal_recall": 0.9524,
+      "tier_3_balanced_accuracy": 0.8381,
+      "tier_4_ben_to_mal_rate": 0.0855,
+      "tier_5_ece": 0.1599
+    },
+    {
+      "experiment_id": "EXP_31_TEMP",
+      "description": "Post-hoc Temperature-Scaled Baseline (T=1.846)",
+      "architecture": "CosineMarginHead3Class + TemperatureScaling",
+      "hyperparameters": {
+        "temperature": 1.8456
+      },
+      "checkpoint_path": "models\\3class\\checkpoints\\final_frozen_3class_candidate.pth",
+      "checkpoint_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+      "validation_metrics": {
+        "accuracy": 0.8093,
+        "balanced_accuracy": 0.8395,
+        "macro_f1": 0.8047,
+        "normal_recall": 0.8557,
+        "benign_recall": 0.7105,
+        "malignant_recall": 0.9524,
+        "normal_precision": 0.83,
+        "benign_precision": 0.8244,
+        "malignant_precision": 0.7018,
+        "malignant_to_benign_count": 0,
+        "malignant_to_benign_rate": 0.0,
+        "malignant_to_normal_count": 2,
+        "malignant_to_normal_rate": 0.0476,
+        "benign_to_malignant_count": 12,
+        "benign_to_malignant_rate": 0.0789,
+        "normal_to_malignant_count": 5,
+        "normal_to_malignant_rate": 0.0258,
+        "osteosarcoma_recall": 1.0,
+        "ewing_recall": 0.3333,
+        "chondrosarcoma_recall": 1.0,
+        "ece": 0.1109,
+        "brier_score": 0.3034,
+        "confusion_matrix": [
+          [
+            166,
+            23,
+            5
+          ],
+          [
+            32,
+            108,
+            12
+          ],
+          [
+            2,
+            0,
+            40
+          ]
+        ],
+        "temperature": 1.8456
+      },
+      "disqualification_status": "QUALIFIED",
+      "tier_1_mal_to_ben_rate": 0.0,
+      "tier_2_mal_recall": 0.9524,
+      "tier_3_balanced_accuracy": 0.8395,
+      "tier_4_ben_to_mal_rate": 0.0789,
+      "tier_5_ece": 0.1109
+    }
+  ]
+}

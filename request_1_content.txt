@@ -1,0 +1,430 @@
+<USER_REQUEST>
+URGENT CLASSIFICATION FORENSIC AUDIT — EWING'S SARCOMA → BENIGN
+
+We have discovered a potential real-world classification failure.
+
+A user-supplied long-bone radiograph that is independently known/expected
+to represent Ewing's Sarcoma is being classified by the OsteoXAI application
+as:
+
+Benign Bone Lesion
+
+DO NOT immediately retrain, tune, modify weights, or change the production
+classifier.
+
+The current production model is FROZEN.
+
+This is a FORENSIC DEBUGGING TASK FIRST.
+
+============================================================
+1. ABSOLUTE FREEZE
+============================================================
+
+DO NOT modify:
+
+backend/weights/bone_tumor_efficientnet.pth
+backend/hybrid_classifier.py
+
+DO NOT access:
+
+outputs/splits/test_split_LOCKED.csv
+outputs/cache/features_test_locked.npz
+
+Do NOT:
+- retrain
+- tune thresholds
+- modify classifier coefficients
+- modify class mapping
+- modify radiomics
+- modify preprocessing
+- modify inference behavior
+
+until the root cause has been identified.
+
+============================================================
+2. REPRODUCE THE FAILURE
+============================================================
+
+Use ONLY the supplied non-locked Ewing radiograph / an equivalent
+user-provided Ewing radiograph.
+
+Record the COMPLETE actual API inference response.
+
+Capture:
+
+- predicted_class
+- confidence
+- all 5 class probabilities
+- deep model probabilities if exposed
+- hybrid probabilities if exposed
+- normal probability
+- radiomics contribution if exposed
+- localization result
+- validation result
+- preprocessing dimensions
+- preprocessing mode
+- any image transformations
+
+Do not only record the final label.
+
+============================================================
+3. VERIFY CLASS INDEX MAPPING
+============================================================
+
+Authoritative class order is:
+
+0 = Osteosarcoma
+1 = Ewing's Sarcoma
+2 = Chondrosarcoma
+3 = Benign Bone Lesion
+4 = Normal Bone
+
+Trace this mapping through:
+
+model output
+→ DeepBackbone
+→ HybridClassifier
+→ API
+→ server response
+→ frontend JavaScript
+→ displayed label
+
+Verify that index 1 can NEVER accidentally be rendered as
+Benign Bone Lesion.
+
+Search the entire repository for:
+
+class_names
+CLASS_NAMES
+class_map
+label_map
+idx_to_class
+class_indices
+Benign
+Ewing
+prediction
+
+Report every relevant mapping.
+
+============================================================
+4. VERIFY IMAGE PREPROCESSING
+============================================================
+
+Trace the exact preprocessing applied to the uploaded image.
+
+Check:
+
+- grayscale conversion
+- image dimensions
+- aspect-ratio handling
+- letterboxing
+- resizing
+- normalization
+- channel conversion
+- intensity scaling
+- inversion/photonegative handling
+- orientation
+- crop
+- padding
+- interpolation
+
+Compare this preprocessing against the preprocessing expected by the
+trained production checkpoint.
+
+IMPORTANT:
+
+Do NOT change preprocessing yet.
+
+Only identify whether the current production inference pipeline is
+consistent with the training/inference contract.
+
+============================================================
+5. TRACE THE RAW MODEL OUTPUT
+============================================================
+
+For this SAME image, expose the raw 5-class output before any hybrid
+post-processing.
+
+Record:
+
+Osteosarcoma: XX
+Ewing's Sarcoma: XX
+Chondrosarcoma: XX
+Benign Bone Lesion: XX
+Normal Bone: XX
+
+Then record the final hybrid output.
+
+We need to determine:
+
+A) CNN itself predicts Benign
+
+OR
+
+B) CNN predicts Ewing but hybrid fusion changes it to Benign
+
+OR
+
+C) API correctly predicts Ewing but frontend displays Benign
+
+OR
+
+D) preprocessing/input validation changes the effective input
+
+OR
+
+E) some other mapping/logic problem.
+
+============================================================
+6. IMPORTANT HYBRID FUSION FORENSICS
+============================================================
+
+If the raw CNN prediction is Ewing but the final prediction is Benign:
+
+DO NOT modify the classifier.
+
+Instead produce a forensic explanation showing:
+
+deep probabilities
++
+radiomics features
++
+fusion contribution
++
+final logits/probabilities
+
+Identify exactly which component changes:
+
+Ewing → Benign
+
+Also check whether the existing normal anchoring rule is involved.
+
+Do not change it.
+
+============================================================
+7. RADIOGRAPH VALIDATION
+============================================================
+
+Confirm that the image is accepted as a valid plain bone radiograph.
+
+Record all validator signals.
+
+Do not claim the image is clinically diagnostic based on visual appearance.
+
+Use:
+
+INPUT VALIDATION: ACCEPTED
+
+if the validator accepts it.
+
+============================================================
+8. LOCALIZATION / XAI
+============================================================
+
+Generate existing:
+
+- Grad-CAM
+- Grad-CAM++
+- Saliency
+
+for forensic inspection.
+
+Do NOT interpret these as ground-truth tumor segmentation.
+
+Use:
+
+MODEL ATTENTION
+
+"Highlights image regions that contributed to the model's classification.
+Not a confirmed tumor boundary."
+
+We are checking whether the model is attending to the expected radiographic
+region or irrelevant background.
+
+============================================================
+9. CHECK FOR UI-ONLY FAILURE
+============================================================
+
+Directly query the API and compare its response with what the browser
+displays.
+
+If API says:
+
+Ewing's Sarcoma
+
+but UI says:
+
+Benign Bone Lesion
+
+then this is a FRONTEND CLASS-MAPPING BUG.
+
+Fix ONLY the UI mapping.
+
+If API itself says Benign, continue forensic analysis.
+
+============================================================
+10. DO NOT USE LOCKED TEST DATA
+============================================================
+
+Absolutely no access to:
+
+test_split_LOCKED.csv
+features_test_locked.npz
+
+Do not use Experiment 10 cases.
+
+Do not calculate new locked-test metrics.
+
+============================================================
+11. DO NOT OVERFIT TO ONE IMAGE
+============================================================
+
+One failed Ewing image is evidence of a failure case, not sufficient
+evidence to justify changing the production model.
+
+After identifying the cause, inspect whether the problem is:
+
+- isolated case
+- class-wide Ewing weakness
+- preprocessing problem
+- mapping bug
+- hybrid fusion problem
+- input distribution problem
+
+Use only permissible non-locked development/validation material.
+
+Do NOT silently change the model.
+
+============================================================
+12. Ewing CLASS IMBALANCE CHECK
+============================================================
+
+Using only permitted training/validation metadata, report the available
+Ewing sample counts.
+
+Determine whether Ewing's Sarcoma is severely underrepresented relative
+to:
+
+Osteosarcoma
+Chondrosarcoma
+Benign
+Normal
+
+Do not use the locked test set.
+
+Do not train anything.
+
+============================================================
+13. REQUIRED FINAL REPORT
+============================================================
+
+Return a concise forensic report:
+
+------------------------------------------------
+EWING MISCLASSIFICATION FORENSIC REPORT
+
+Input:
+User-supplied non-locked Ewing radiograph
+
+Validator:
+PASS/FAIL
+
+Raw CNN prediction:
+...
+
+Raw CNN probabilities:
+...
+
+Hybrid prediction:
+...
+
+Hybrid probabilities:
+...
+
+Frontend prediction:
+...
+
+Class mapping:
+PASS/FAIL
+
+Preprocessing contract:
+PASS/FAIL
+
+CNN → Hybrid change:
+YES/NO
+
+Root cause:
+...
+
+Model modification:
+NONE
+
+Locked test accessed:
+NO
+
+Production assets modified:
+NO
+------------------------------------------------
+
+Then classify the root cause as exactly one of:
+
+ROOT CAUSE A — FRONTEND LABEL/MAPPING BUG
+ROOT CAUSE B — API LABEL/MAPPING BUG
+ROOT CAUSE C — PREPROCESSING/INPUT PIPELINE BUG
+ROOT CAUSE D — HYBRID FUSION ERROR
+ROOT CAUSE E — GENUINE MODEL MISCLASSIFICATION
+ROOT CAUSE F — INSUFFICIENT EVIDENCE
+
+============================================================
+14. ONLY AFTER ROOT CAUSE
+============================================================
+
+If A/B/C:
+fix the software bug without modifying the model.
+
+If D:
+DO NOT modify production classifier.
+Prepare a separate experimental proposal only.
+
+If E:
+DO NOT modify production model yet.
+Report it as a genuine model error and quantify the issue using only
+permitted training/validation data.
+
+If F:
+request additional non-locked evidence.
+
+============================================================
+15. FINAL REGRESSION
+============================================================
+
+After any software-only fix:
+
+python test_system.py
+
+Then verify the four protected SHA-256 hashes remain unchanged.
+
+Expected:
+
+Weights:
+aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90
+
+Classifier:
+46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c
+
+Locked CSV:
+b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b
+
+Locked NPZ:
+d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842
+
+STOP after the forensic diagnosis.
+
+Do NOT implement model improvements until I explicitly approve a
+separate experiment.
+
+START THE FORENSIC AUDIT NOW.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-09-13T01:54:57+05:30.
+</ADDITIONAL_METADATA>

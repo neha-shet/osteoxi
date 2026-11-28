@@ -1,0 +1,5 @@
+ground_truth,pred_normal,pred_benign,pred_malignant,total,class_recall
+NORMAL,166,23,5,194,85.57%
+BENIGN,32,108,12,152,71.05%
+MALIGNANT,2,0,40,42,95.24%
+TOTAL,200,131,57,388,80.93%

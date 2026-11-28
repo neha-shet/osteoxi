@@ -1,0 +1,176 @@
+{
+  "accuracy": 0.8196,
+  "balanced_accuracy": 0.9199,
+  "macro_f1": 0.8427,
+  "weighted_f1": 0.8205,
+  "per_class": {
+    "Osteosarcoma": {
+      "precision": 0.7115,
+      "recall": 1.0,
+      "f1": 0.8315,
+      "support": 37
+    },
+    "Ewing's Sarcoma": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "support": 3
+    },
+    "Chondrosarcoma": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "Benign Bone Lesion": {
+      "precision": 0.7702,
+      "recall": 0.8158,
+      "f1": 0.7923,
+      "support": 152
+    },
+    "Normal Bone": {
+      "precision": 0.9048,
+      "recall": 0.7835,
+      "f1": 0.8398,
+      "support": 194
+    }
+  },
+  "ewing_metrics": {
+    "precision": 0.6,
+    "recall": 1.0,
+    "recall_ratio": "3/3",
+    "f1": 0.75,
+    "support": 3,
+    "caveat": "Small sample cohort (N=3 validation images from ~2 patient encounters); high recall reflects cohort sample size constraint, not generalized certainty."
+  },
+  "chondrosarcoma_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "recall_ratio": "2/2",
+    "f1": 1.0,
+    "support": 2,
+    "caveat": "Small sample cohort (N=2 validation images from 1 patient encounter); high recall reflects cohort sample size constraint, not generalized certainty."
+  },
+  "osteosarcoma_metrics": {
+    "precision": 0.7115,
+    "recall": 1.0,
+    "f1": 0.8315,
+    "support": 37
+  },
+  "overall_tumor_sensitivity": 0.9175,
+  "normal_specificity": 0.7835,
+  "tumor_to_normal_errors": 16,
+  "normal_to_tumor_errors": 42,
+  "ece": 0.0525,
+  "brier_score": 0.2851,
+  "confusion_matrix": [
+    [
+      37,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      11,
+      1,
+      0,
+      124,
+      16
+    ],
+    [
+      4,
+      1,
+      0,
+      37,
+      152
+    ]
+  ],
+  "best_epoch": 6,
+  "composite_score": 0.889,
+  "classification_label": "PROMISING CNN CANDIDATE",
+  "external_probe": {
+    "ewing_accuracy": "0/4 (0.0%)",
+    "chondro_accuracy": "4/5 (80.0%)",
+    "overall_accuracy": "4/9 (44.4%)",
+    "cases": [
+      {
+        "image": "EXT_CS_01_pelvis_chondrosarcoma.jpg",
+        "expected": "Chondrosarcoma",
+        "predicted": "Chondrosarcoma",
+        "confidence": 0.385,
+        "is_correct": true
+      },
+      {
+        "image": "EXT_CS_02_proximal_femur.jpg",
+        "expected": "Chondrosarcoma",
+        "predicted": "Chondrosarcoma",
+        "confidence": 0.7116,
+        "is_correct": true
+      },
+      {
+        "image": "EXT_CS_03_femur_sin.jpg",
+        "expected": "Chondrosarcoma",
+        "predicted": "Benign Bone Lesion",
+        "confidence": 0.6259,
+        "is_correct": false
+      },
+      {
+        "image": "EXT_CS_04_hand_cs.jpg",
+        "expected": "Chondrosarcoma",
+        "predicted": "Chondrosarcoma",
+        "confidence": 0.8386,
+        "is_correct": true
+      },
+      {
+        "image": "EXT_CS_05_humerus_cs.jpg",
+        "expected": "Chondrosarcoma",
+        "predicted": "Chondrosarcoma",
+        "confidence": 0.8365,
+        "is_correct": true
+      },
+      {
+        "image": "EXT_EW_01_tibia_child.jpg",
+        "expected": "Ewing's Sarcoma",
+        "predicted": "Benign Bone Lesion",
+        "confidence": 0.4784,
+        "is_correct": false
+      },
+      {
+        "image": "EXT_EW_02_tibia_cropped.jpg",
+        "expected": "Ewing's Sarcoma",
+        "predicted": "Benign Bone Lesion",
+        "confidence": 0.6694,
+        "is_correct": false
+      },
+      {
+        "image": "EXT_EW_03_arm_ewing.jpg",
+        "expected": "Ewing's Sarcoma",
+        "predicted": "Chondrosarcoma",
+        "confidence": 0.8256,
+        "is_correct": false
+      },
+      {
+        "image": "EXT_EW_04_chest_rib_ewing.jpg",
+        "expected": "Ewing's Sarcoma",
+        "predicted": "Chondrosarcoma",
+        "confidence": 0.7313,
+        "is_correct": false
+      }
+    ]
+  }
+}

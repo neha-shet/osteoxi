@@ -1,0 +1,4 @@
+dataset_id,total_images,formats,color_modes,min_resolution,max_resolution,modal_resolution,aspect_ratio,corrupted_files,patient_ids_present,case_ids_present,study_ids_present
+bone_cancer_detection_dataset,8811,JPEG: 8811 (100%),RGB: 8811 (100%),640x640,640x640,640x640 (100%),1.0 (Non-isotropic stretch),0,NO,NO,NO
+kaggle_bone_tumor_classification,1029,JPEG: 1029 (100%),RGB / Grayscale,Variable (Native radiograph dimensions),Variable (Native radiograph dimensions),Varies by scanner,Anatomical (Isotropic),0,NO,NO,NO
+munich_freiburg_bone_tumor,1185,DICOM / 16-bit Lossless,Grayscale (12-bit / 16-bit PACS),1500x1500,3500x3500,Full Diagnostic PACS Resolution,Anatomical (Isotropic),0,YES (Institutional),YES,YES

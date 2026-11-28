@@ -1,0 +1,245 @@
+{
+  "representation_experiments": [
+    {
+      "accuracy": 0.7475,
+      "balanced_accuracy": 0.7514,
+      "macro_f1": 0.7387,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7891,
+          "recall": 0.7984,
+          "f1": 0.7937,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.7092,
+          "recall": 0.678,
+          "f1": 0.6933,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6863,
+          "recall": 0.7778,
+          "f1": 0.7292,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 7,
+        "malignant_to_benign_rate": 0.1556,
+        "malignant_to_normal_count": 3,
+        "malignant_to_normal_rate": 0.0667,
+        "benign_to_malignant_count": 15,
+        "benign_to_malignant_rate": 0.0732,
+        "benign_to_normal_count": 51,
+        "benign_to_normal_rate": 0.2488,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 50,
+        "normal_to_benign_rate": 0.1976
+      },
+      "ece": 0.0568,
+      "brier_score": 0.3435,
+      "mean_confidence": 0.7974,
+      "correct_confidence": 0.83,
+      "incorrect_confidence": 0.7006,
+      "confusion_matrix": [
+        [
+          202,
+          50,
+          1
+        ],
+        [
+          51,
+          139,
+          15
+        ],
+        [
+          3,
+          7,
+          35
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 34,
+          "recall": 0.85
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 1,
+          "recall": 0.3333
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0
+        }
+      },
+      "seed": 42,
+      "checkpoint_path": "outputs\\phase36\\checkpoints\\P36_base_seed_42.pth",
+      "checkpoint_sha256": "41a9945c21bb17cb164b34ffc0e8c20ce736d724cb259b1d1f8c153cdb51489f"
+    },
+    {
+      "accuracy": 0.7555,
+      "balanced_accuracy": 0.7649,
+      "macro_f1": 0.7472,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8182,
+          "recall": 0.7826,
+          "f1": 0.8,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.7019,
+          "recall": 0.7122,
+          "f1": 0.707,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6792,
+          "recall": 0.8,
+          "f1": 0.7347,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 8,
+        "malignant_to_benign_rate": 0.1778,
+        "malignant_to_normal_count": 1,
+        "malignant_to_normal_rate": 0.0222,
+        "benign_to_malignant_count": 16,
+        "benign_to_malignant_rate": 0.078,
+        "benign_to_normal_count": 43,
+        "benign_to_normal_rate": 0.2098,
+        "normal_to_malignant_count": 1,
+        "normal_to_malignant_rate": 0.004,
+        "normal_to_benign_count": 54,
+        "normal_to_benign_rate": 0.2134
+      },
+      "ece": 0.1321,
+      "brier_score": 0.3614,
+      "mean_confidence": 0.8876,
+      "correct_confidence": 0.9187,
+      "incorrect_confidence": 0.7914,
+      "confusion_matrix": [
+        [
+          198,
+          54,
+          1
+        ],
+        [
+          43,
+          146,
+          16
+        ],
+        [
+          1,
+          8,
+          36
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 34,
+          "recall": 0.85
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 1,
+          "recall": 0.3333
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 1,
+          "recall": 0.5
+        }
+      },
+      "checkpoint_path": "outputs\\phase36\\checkpoints\\P36_fusion_mlp.pth",
+      "checkpoint_sha256": "6aa61af5152576944a74672465b1584fee8f74882d572016e7c6a32c364662b2"
+    },
+    {
+      "accuracy": 0.7416,
+      "balanced_accuracy": 0.7678,
+      "macro_f1": 0.728,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.779,
+          "recall": 0.8221,
+          "f1": 0.8,
+          "support": 253
+        },
+        "BENIGN": {
+          "precision": 0.7326,
+          "recall": 0.6146,
+          "f1": 0.6684,
+          "support": 205
+        },
+        "MALIGNANT": {
+          "precision": 0.6094,
+          "recall": 0.8667,
+          "f1": 0.7156,
+          "support": 45
+        }
+      },
+      "directional_errors": {
+        "malignant_to_benign_count": 5,
+        "malignant_to_benign_rate": 0.1111,
+        "malignant_to_normal_count": 1,
+        "malignant_to_normal_rate": 0.0222,
+        "benign_to_malignant_count": 21,
+        "benign_to_malignant_rate": 0.1024,
+        "benign_to_normal_count": 58,
+        "benign_to_normal_rate": 0.2829,
+        "normal_to_malignant_count": 4,
+        "normal_to_malignant_rate": 0.0158,
+        "normal_to_benign_count": 41,
+        "normal_to_benign_rate": 0.1621
+      },
+      "ece": 0.1877,
+      "brier_score": 0.4088,
+      "mean_confidence": 0.9268,
+      "correct_confidence": 0.9562,
+      "incorrect_confidence": 0.8426,
+      "confusion_matrix": [
+        [
+          208,
+          41,
+          4
+        ],
+        [
+          58,
+          126,
+          21
+        ],
+        [
+          1,
+          5,
+          39
+        ]
+      ],
+      "subtypes": {
+        "osteosarcoma": {
+          "total": 40,
+          "correct_malignant": 37,
+          "recall": 0.925
+        },
+        "ewings_sarcoma": {
+          "total": 3,
+          "correct_malignant": 2,
+          "recall": 0.6667
+        },
+        "chondrosarcoma": {
+          "total": 2,
+          "correct_malignant": 0,
+          "recall": 0.0
+        }
+      },
+      "checkpoint_path": "outputs\\phase36\\checkpoints\\P36_fusion_cosine.pth",
+      "checkpoint_sha256": "d3a404d971c14d03002771d95716b2e17186c554d74978c78b9f868746c32c7e"
+    }
+  ]
+}

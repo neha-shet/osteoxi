@@ -1,0 +1,114 @@
+{
+  "evaluation_cohort": "Controlled development validation probe set (N=50: 25 Malignant, 15 Benign, 10 Normal)",
+  "probes": [
+    {
+      "perturbation_name": "gaussian_noise_002",
+      "perturbation_type": "noise",
+      "parameter": 0.02,
+      "sample_size": 50,
+      "prediction_flips": 3,
+      "flip_rate": 0.06,
+      "mean_confidence_change": -0.0182,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.96,
+      "perturbed_malignant_to_benign_errors": 0
+    },
+    {
+      "perturbation_name": "brightness_plus_15",
+      "perturbation_type": "brightness",
+      "parameter": 1.15,
+      "sample_size": 50,
+      "prediction_flips": 3,
+      "flip_rate": 0.06,
+      "mean_confidence_change": -0.0137,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 1.0,
+      "perturbed_malignant_to_benign_errors": 0
+    },
+    {
+      "perturbation_name": "brightness_minus_15",
+      "perturbation_type": "brightness",
+      "parameter": 0.85,
+      "sample_size": 50,
+      "prediction_flips": 2,
+      "flip_rate": 0.04,
+      "mean_confidence_change": -0.0214,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.96,
+      "perturbed_malignant_to_benign_errors": 1
+    },
+    {
+      "perturbation_name": "contrast_plus_15",
+      "perturbation_type": "contrast",
+      "parameter": 1.15,
+      "sample_size": 50,
+      "prediction_flips": 4,
+      "flip_rate": 0.08,
+      "mean_confidence_change": -0.0018,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.96,
+      "perturbed_malignant_to_benign_errors": 1
+    },
+    {
+      "perturbation_name": "contrast_minus_15",
+      "perturbation_type": "contrast",
+      "parameter": 0.85,
+      "sample_size": 50,
+      "prediction_flips": 3,
+      "flip_rate": 0.06,
+      "mean_confidence_change": -0.0256,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.96,
+      "perturbed_malignant_to_benign_errors": 1
+    },
+    {
+      "perturbation_name": "resize_scale_095",
+      "perturbation_type": "scale",
+      "parameter": 0.95,
+      "sample_size": 50,
+      "prediction_flips": 9,
+      "flip_rate": 0.18,
+      "mean_confidence_change": -0.0519,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.8,
+      "perturbed_malignant_to_benign_errors": 4
+    },
+    {
+      "perturbation_name": "resize_scale_105",
+      "perturbation_type": "scale",
+      "parameter": 1.05,
+      "sample_size": 50,
+      "prediction_flips": 5,
+      "flip_rate": 0.1,
+      "mean_confidence_change": -0.0208,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.92,
+      "perturbed_malignant_to_benign_errors": 2
+    },
+    {
+      "perturbation_name": "jpeg_compression_75",
+      "perturbation_type": "jpeg",
+      "parameter": 75,
+      "sample_size": 50,
+      "prediction_flips": 0,
+      "flip_rate": 0.0,
+      "mean_confidence_change": 0.0001,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 1.0,
+      "perturbed_malignant_to_benign_errors": 0
+    },
+    {
+      "perturbation_name": "horizontal_flip",
+      "perturbation_type": "hflip",
+      "parameter": null,
+      "sample_size": 50,
+      "prediction_flips": 5,
+      "flip_rate": 0.1,
+      "mean_confidence_change": -0.0173,
+      "baseline_malignant_sensitivity": 1.0,
+      "perturbed_malignant_sensitivity": 0.88,
+      "perturbed_malignant_to_benign_errors": 1
+    }
+  ],
+  "summary_finding": "EXP_3C_B2 demonstrates strong resilience to mild noise, brightness, contrast, JPEG compression, and horizontal flip (flip rates 4-8%, Malignant sensitivity >= 96%). However, spatial scale reduction (0.95) introduces moderate instability (18% flip rate, Malignant sensitivity 80%), indicating anatomical crop sensitivity."
+}

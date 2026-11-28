@@ -1,0 +1,86 @@
+[
+  {
+    "System": "H5 Full CV (Seed 42)",
+    "Accuracy": 0.7443762781186094,
+    "Balanced_Accuracy": 0.6992534706757586,
+    "Macro_F1": 0.6047390020791583,
+    "Weighted_F1": 0.7499222444526025,
+    "Malignant_Sensitivity": 0.8941798941798942,
+    "Ewing_Recall": 0.4444444444444444,
+    "Chondrosarcoma_Recall": 0.7017543859649122,
+    "Malignant_to_Benign": 36,
+    "Benign_to_Malignant": 176
+  },
+  {
+    "System": "5-Seed CNN Ensemble",
+    "Accuracy": 0.7575226409582237,
+    "Balanced_Accuracy": 0.7215457669446117,
+    "Macro_F1": 0.6332373569990044,
+    "Weighted_F1": 0.7610196871605701,
+    "Malignant_Sensitivity": 0.9021164021164021,
+    "Ewing_Recall": 0.5,
+    "Chondrosarcoma_Recall": 0.7192982456140351,
+    "Malignant_to_Benign": 33,
+    "Benign_to_Malignant": 155
+  },
+  {
+    "System": "Radiomics-only (28 Feat)",
+    "Accuracy": 0.5170902716914987,
+    "Balanced_Accuracy": 0.4716033455044796,
+    "Macro_F1": 0.358862892883932,
+    "Weighted_F1": 0.5599624581711136,
+    "Malignant_Sensitivity": 0.798941798941799,
+    "Ewing_Recall": 0.24074074074074073,
+    "Chondrosarcoma_Recall": 0.47368421052631576,
+    "Malignant_to_Benign": 27,
+    "Benign_to_Malignant": 455
+  },
+  {
+    "System": "CNN + Radiomics Fusion",
+    "Accuracy": 0.5588664913818288,
+    "Balanced_Accuracy": 0.327413053376789,
+    "Macro_F1": 0.35443229283905026,
+    "Weighted_F1": 0.5347769914601171,
+    "Malignant_Sensitivity": 0.1693121693121693,
+    "Ewing_Recall": 0.09259259259259259,
+    "Chondrosarcoma_Recall": 0.14035087719298245,
+    "Malignant_to_Benign": 255,
+    "Benign_to_Malignant": 4
+  },
+  {
+    "System": "3-Branch Ensemble (Equal 1/3)",
+    "Accuracy": 0.7461291264972246,
+    "Balanced_Accuracy": 0.660053241478604,
+    "Macro_F1": 0.6416537354841002,
+    "Weighted_F1": 0.7486550458073341,
+    "Malignant_Sensitivity": 0.7777777777777778,
+    "Ewing_Recall": 0.42592592592592593,
+    "Chondrosarcoma_Recall": 0.5964912280701754,
+    "Malignant_to_Benign": 76,
+    "Benign_to_Malignant": 84
+  },
+  {
+    "System": "3-Branch Ensemble (0.50/0.20/0.30)",
+    "Accuracy": 0.7592754893368391,
+    "Balanced_Accuracy": 0.6975418944448559,
+    "Macro_F1": 0.6667848239140628,
+    "Weighted_F1": 0.7612498960837636,
+    "Malignant_Sensitivity": 0.8359788359788359,
+    "Ewing_Recall": 0.4444444444444444,
+    "Chondrosarcoma_Recall": 0.6842105263157895,
+    "Malignant_to_Benign": 58,
+    "Benign_to_Malignant": 93
+  },
+  {
+    "System": "3-Branch Ensemble (0.70/0.10/0.20)",
+    "Accuracy": 0.7645340344726848,
+    "Balanced_Accuracy": 0.7222772999175759,
+    "Macro_F1": 0.662073482742913,
+    "Weighted_F1": 0.7668651716246274,
+    "Malignant_Sensitivity": 0.8809523809523809,
+    "Ewing_Recall": 0.5,
+    "Chondrosarcoma_Recall": 0.7192982456140351,
+    "Malignant_to_Benign": 41,
+    "Benign_to_Malignant": 120
+  }
+]

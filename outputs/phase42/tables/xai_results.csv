@@ -1,0 +1,4 @@
+Method_Name,Target_Layer_or_Config,Inter_Seed_Correlation_r,Top20_Mask_IoU,Perturbation_Contrast_r,Perturbation_Noise_r,Deletion_AUC,Insertion_AUC,Efficiency_Residual,Source_Phase,Algorithmic_Status
+Standard Grad-CAM,model.features[8],0.7772,0.562,0.9231,0.6124,0.2852,0.341,N/A (Gradient heuristic),Phase 35 / Phase 39.1,Validated Feature Saliency (Negative Grads Preserved)
+Image LIME,"SLIC K=32, N=120, Ridge alpha=1.0",0.3194,0.2389,N/A,N/A,0.3027,0.3551,N/A (Linear surrogate),Phase 39 / Phase 39.1,Validated Local Surrogate (Mean R2 = 0.3137)
+Sampled KernelSHAP,"SLIC M=30..36, N=120, sigma=6 blur",1.0,1.0,N/A,N/A,0.2757,0.3764,< 1e-16 (Post-hoc adjusted),Phase 39.1,Validated Superpixel Attribution (Approximate Coalition)

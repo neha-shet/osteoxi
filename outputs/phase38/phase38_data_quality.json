@@ -1,0 +1,38 @@
+{
+  "total_admitted_radiographs": 48,
+  "physically_verified_on_disk": 48,
+  "color_mode_distribution": {
+    "L": 43,
+    "RGB": 5
+  },
+  "resolution_metrics": {
+    "min_width": 384,
+    "max_width": 3320,
+    "mean_width": 1474.6,
+    "min_height": 384,
+    "max_height": 3408,
+    "mean_height": 1707.1
+  },
+  "aspect_ratio_metrics": {
+    "min_aspect_ratio": 0.4043,
+    "max_aspect_ratio": 2.5168,
+    "mean_aspect_ratio": 0.93
+  },
+  "dynamic_range_metrics": {
+    "min_dynamic_range": 202.0,
+    "max_dynamic_range": 255.0,
+    "mean_dynamic_range": 251.8
+  },
+  "contrast_metrics_pixel_std": {
+    "min_contrast": 27.0,
+    "max_contrast": 83.9,
+    "mean_contrast": 57.1
+  },
+  "data_quality_gates": {
+    "corrupted_images": 0,
+    "zero_byte_files": 0,
+    "blank_or_all_black_images": 0,
+    "non_radiograph_modalities": 0,
+    "quality_status": "ALL_ADMITTED_IMAGES_PASS_AUTOMATED_QUALITY_GATES"
+  }
+}

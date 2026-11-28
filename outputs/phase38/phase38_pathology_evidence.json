@@ -1,0 +1,303 @@
+{
+  "tier_definitions": {
+    "Tier_A": "Biopsy histopathology confirmed with immunohistochemistry/molecular markers (e.g. CD99, EWSR1, IDH1/2).",
+    "Tier_B": "Surgical resection pathology report explicitly identifies histological diagnosis.",
+    "Tier_C": "Radiology report diagnosis without histological confirmation.",
+    "Tier_D": "Curated cancer repository label without linked individual histological report."
+  },
+  "tier_distribution": {
+    "Tier_A_Biopsy_Confirmed": 3,
+    "Tier_B_Surgical_Pathology_Confirmed": 2,
+    "Tier_C_Radiology_Report_Only": 0,
+    "Tier_D_Dataset_Label_Only": 30
+  },
+  "tier_proportions": {
+    "Tier_A_Biopsy_Confirmed": 0.0857,
+    "Tier_B_Surgical_Pathology_Confirmed": 0.0571,
+    "Tier_C_Radiology_Report_Only": 0.0,
+    "Tier_D_Dataset_Label_Only": 0.8571
+  },
+  "retraining_readiness_finding": "Currently 5/35 patients (14.3%) possess Tier A/B primary histological reports; 30/35 (85.7%) possess Tier D curated dataset labels. Future multi-center expansion must prioritize Tier A/B institutional acquisition to achieve >=80% primary pathology verification.",
+  "patient_details": [
+    {
+      "patient_group_id": "CS_PATIENT_001",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_002",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_003",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_004",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_005",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_006",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_007",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_008",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_009",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_010",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_011",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_012",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_013",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_014",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_015",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_B_Surgical_Pathology_Confirmed",
+      "raw_evidence_type": "SURGICAL_RESECTION_HISTOPATHOLOGY",
+      "source": "EUROPE_PMC_PMC13552049-PAT01",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "CS_PATIENT_016",
+      "class": "Chondrosarcoma",
+      "evidence_tier": "Tier_B_Surgical_Pathology_Confirmed",
+      "raw_evidence_type": "SURGICAL_RESECTION_HISTOPATHOLOGY",
+      "source": "EUROPE_PMC_PMC12996726-PAT01",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_001",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_002",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_003",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_004",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_005",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_006",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_007",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_008",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_009",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_010",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_011",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_012",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_013",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_014",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_015",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_016",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_D_Dataset_Label_Only",
+      "raw_evidence_type": "EXPLICIT_DATASET_LABEL",
+      "source": "LEGACY_BTXRD_BASELINE",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_017",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_A_Biopsy_Confirmed",
+      "raw_evidence_type": "BIOPSY_HISTOPATHOLOGY_CONFIRMED",
+      "source": "EUROPE_PMC_PMC13552074-PAT01",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_018",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_A_Biopsy_Confirmed",
+      "raw_evidence_type": "BIOPSY_HISTOPATHOLOGY_CONFIRMED",
+      "source": "EUROPE_PMC_PMC13136729-PAT01",
+      "verification_status": "VERIFIED_100_PERCENT"
+    },
+    {
+      "patient_group_id": "EW_PATIENT_019",
+      "class": "Ewing's Sarcoma",
+      "evidence_tier": "Tier_A_Biopsy_Confirmed",
+      "raw_evidence_type": "BIOPSY_HISTOPATHOLOGY_CONFIRMED",
+      "source": "EUROPE_PMC_PMC12925086-PAT01",
+      "verification_status": "VERIFIED_100_PERCENT"
+    }
+  ]
+}

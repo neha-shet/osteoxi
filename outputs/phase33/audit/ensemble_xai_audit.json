@@ -1,0 +1,82 @@
+{
+  "description": "OsteoXAI Phase 33 Ensemble Explainability Strategy & Perturbation Audit",
+  "timestamp": "2026-09-19 20:11:06",
+  "seeds": [
+    42,
+    1337,
+    2026,
+    2027,
+    2028
+  ],
+  "mean_metrics": {
+    "mean_seed_agreement_pearson_r": 0.6679957081361716,
+    "mean_seed_agreement_top20_iou": 0.6819540674762405,
+    "mean_approach_a_vs_b_pearson_r": 0.7092286434643273,
+    "mean_approach_a_vs_b_iou": 0.73936915814303,
+    "mean_noise_stability_pearson_r": 0.6018196262701393,
+    "mean_contrast_stability_pearson_r": 0.7825510623237492,
+    "mean_std_vs_pp_pearson_r": 0.4274387913297524
+  },
+  "per_class_results": [
+    {
+      "class_idx": 0,
+      "class_name": "NORMAL",
+      "filename": "IMG001868.png",
+      "seed_agreement_pearson_r": 0.8958259269075836,
+      "seed_agreement_top20_iou": 0.563189974021393,
+      "approach_a_vs_b_pearson_r": 0.9198008639735122,
+      "approach_a_vs_b_iou": 0.5525990099005627,
+      "noise_stability_pearson_r": 0.4571256189556223,
+      "contrast_stability_pearson_r": 0.9211224914691553,
+      "std_vs_pp_pearson_r": 0.8119980345525003
+    },
+    {
+      "class_idx": 1,
+      "class_name": "BENIGN",
+      "filename": "CASE-BEN-04.png",
+      "seed_agreement_pearson_r": 0.9241166832228591,
+      "seed_agreement_top20_iou": 0.7103343081603196,
+      "approach_a_vs_b_pearson_r": 0.980556720368265,
+      "approach_a_vs_b_iou": 0.8125338631020295,
+      "noise_stability_pearson_r": 0.9309255988437599,
+      "contrast_stability_pearson_r": 0.9995325639890371,
+      "std_vs_pp_pearson_r": 0.926833111670136
+    },
+    {
+      "class_idx": 2,
+      "class_name": "OSTEOSARCOMA",
+      "filename": "CASE-OS-01.png",
+      "seed_agreement_pearson_r": 0.4802004819828413,
+      "seed_agreement_top20_iou": 0.34906440359816754,
+      "approach_a_vs_b_pearson_r": 0.6643454953174354,
+      "approach_a_vs_b_iou": 0.5185241191588398,
+      "noise_stability_pearson_r": 0.7500030042808808,
+      "contrast_stability_pearson_r": 0.9944209643498613,
+      "std_vs_pp_pearson_r": -0.4121301457819941
+    },
+    {
+      "class_idx": 3,
+      "class_name": "EWING",
+      "filename": "CASE-EW-02.png",
+      "seed_agreement_pearson_r": 0.06203250052486834,
+      "seed_agreement_top20_iou": 0.9999999999998007,
+      "approach_a_vs_b_pearson_r": 0.0,
+      "approach_a_vs_b_iou": 0.9999999999998007,
+      "noise_stability_pearson_r": 0.0,
+      "contrast_stability_pearson_r": 0.0,
+      "std_vs_pp_pearson_r": 0.0
+    },
+    {
+      "class_idx": 4,
+      "class_name": "CHONDROSARCOMA",
+      "filename": "CASE-CS-03.png",
+      "seed_agreement_pearson_r": 0.9778029480427051,
+      "seed_agreement_top20_iou": 0.7871816516015218,
+      "approach_a_vs_b_pearson_r": 0.9814401376624238,
+      "approach_a_vs_b_iou": 0.8131887985539176,
+      "noise_stability_pearson_r": 0.8710439092704336,
+      "contrast_stability_pearson_r": 0.9976792918106923,
+      "std_vs_pp_pearson_r": 0.8104929562081195
+    }
+  ]
+}

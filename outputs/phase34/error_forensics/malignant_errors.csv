@@ -1,0 +1,1 @@
+filename,rel_path,true_class,b2_predicted,b2_correct,b2_confidence,b2_prob_normal,b2_prob_benign,b2_prob_malignant,base_predicted,base_correct,base_confidence,base_prob_normal,base_prob_benign,base_prob_malignant,subtype,group_id,patient_id

@@ -7,8 +7,11 @@ import numpy as np
 # pyrefly: ignore [missing-import]
 from PIL import Image
 
-# Ensure backend directory is on sys.path
+# Ensure backend directory and project root are on sys.path
 backend_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.abspath(os.path.join(backend_dir, ".."))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 if backend_dir not in sys.path:
     sys.path.insert(0, backend_dir)
 
@@ -26,6 +29,9 @@ try:
     from xai_engine import XAIEngine
     from clinical_cases import ClinicalCaseLibrary
     from report_generator import ReportGenerator
+    from input_validator import InputValidator
+    from model_3class import Model3Class
+    from hybrid_3class import Hybrid3Classifier
 except ImportError:
     from backend.radiomics_engine import RadiomicsEngine
     from backend.deep_backbone import DeepBackbone
@@ -33,6 +39,9 @@ except ImportError:
     from backend.xai_engine import XAIEngine
     from backend.clinical_cases import ClinicalCaseLibrary
     from backend.report_generator import ReportGenerator
+    from backend.input_validator import InputValidator
+    from backend.model_3class import Model3Class
+    from backend.hybrid_3class import Hybrid3Classifier
 
 app = FastAPI(
     title="OsteoXAI Intelligence Suite",
@@ -40,9 +49,25 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Deployment Security: Unrestricted wildcard CORS ('*') with credentials enabled is prohibited.
+# In production, specify trusted origins via the ALLOWED_ORIGINS environment variable.
+# Local development uses localhost/127.0.0.1 origins by default.
+allowed_origins_env = os.environ.get("ALLOWED_ORIGINS", "").strip()
+if allowed_origins_env:
+    allowed_origins = [o.strip() for o in allowed_origins_env.split(",") if o.strip()]
+else:
+    allowed_origins = [
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:8001",
+        "http://127.0.0.1:8001",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+    ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -60,9 +85,16 @@ async def add_no_cache_headers(request: Request, call_next):
 radiomics_engine = RadiomicsEngine()
 deep_backbone = DeepBackbone()
 hybrid_classifier = HybridClassifier()
-xai_engine = XAIEngine(radiomics_engine, deep_backbone, hybrid_classifier)
+
+# Initialize 3-Class AI Engine (Phase 28 Frozen Candidate EXP_3C_H)
+model_3class = Model3Class(deep_backbone=deep_backbone)
+hybrid_3classifier = Hybrid3Classifier(model_3class=model_3class)
+
+# Initialize XAI Engine attached directly to the 3-Class Model
+xai_engine = XAIEngine(radiomics_engine, deep_backbone, hybrid_classifier=hybrid_classifier, model_3class=model_3class)
 case_library = ClinicalCaseLibrary()
 report_generator = ReportGenerator()
+input_validator = InputValidator()
 
 # Cache for current scan session
 CURRENT_SESSION: dict[str, Any] = {
@@ -120,78 +152,30 @@ async def analyze_scan(
         if file is not None and hasattr(file, 'read') and hasattr(file, 'filename') and file.filename:
             # User uploaded file
             contents = await file.read()
-            pil_raw = Image.open(io.BytesIO(contents))
-            
-            # 1. Color / Chromaticity Check (Reject non-medical color images, graphics, and memes)
-            if pil_raw.mode in ("RGB", "RGBA"):
-                rgb = np.array(pil_raw.convert("RGB"), dtype=np.float32)
-                r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
-                rg_diff = np.abs(r - g)
-                rb_diff = np.abs(r - b)
-                gb_diff = np.abs(g - b)
-                max_diff = np.maximum(np.maximum(rg_diff, rb_diff), gb_diff)
-                color_pixel_ratio = float(np.mean(max_diff > 18.0))
-                
-                max_c = np.maximum(np.maximum(r, g), b)
-                min_c = np.minimum(np.minimum(r, g), b)
-                sat = np.where(max_c > 15.0, (max_c - min_c) / (max_c + 1e-6), 0.0)
-                mean_sat = float(np.mean(sat))
-                p95_sat = float(np.percentile(sat, 95))
-
-                if mean_sat > 0.10 or (color_pixel_ratio > 0.25 and mean_sat > 0.05) or p95_sat > 0.25:
-                    raise HTTPException(
-                        status_code=400,
-                        detail="Scanning Failed: X-ray image could not be detected. Please upload a valid bone X-ray radiograph."
-                    )
-
-            pil_img = pil_raw.convert("L").resize((384, 384), Image.Resampling.LANCZOS)
-            image_np = np.array(pil_img, dtype=np.float32) / 255.0
-            H_img, W_img = image_np.shape
-
-            # 2. Dynamic range & contrast check
-            std_dev = float(np.std(image_np))
-            dynamic_range = float(np.max(image_np) - np.min(image_np))
-            if std_dev < 0.04 or dynamic_range < 0.20:
-                raise HTTPException(
-                    status_code=400,
-                    detail="Scanning Failed: X-ray image could not be detected (blank or unexposed file). Please upload a valid bone X-ray radiograph."
-                )
-
-            # 3. Document / Diagram Paper-White Background Check (e.g. flowcharts, papers, white backgrounds)
-            paper_white_fraction = float(np.mean(image_np > 0.85))
-            if paper_white_fraction > 0.25:
-                raise HTTPException(
-                    status_code=400,
-                    detail="Scanning Failed: X-ray image could not be detected (document, chart, or diagram detected). Please upload a valid bone X-ray radiograph."
-                )
-
-            # 4. Natural Scene / Ambient Lighting Filter (Rejects outdoor landscapes, sky, room photos)
-            border_top = float(np.mean(image_np[:int(H_img*0.08), :]))
-            border_bot = float(np.mean(image_np[-int(H_img*0.08):, :]))
-            border_left = float(np.mean(image_np[:, :int(W_img*0.08)]))
-            border_right = float(np.mean(image_np[:, -int(W_img*0.08):]))
-            border_mean = (border_top + border_bot + border_left + border_right) / 4.0
-
-            if border_top > 0.70 or border_mean > 0.52:
-                raise HTTPException(
-                    status_code=400,
-                    detail="Scanning Failed: X-ray image could not be detected (natural scene / non-radiographic lighting detected). Please upload a valid bone X-ray radiograph."
-                )
-
-            # 5. Skeletal Bone Silhouette & Attenuation Check
             try:
-                from skimage import filters
-                t_otsu = float(filters.threshold_otsu(image_np))
-            except Exception:
-                t_otsu = 0.35
-
-            bone_bin = image_np > max(0.12, t_otsu * 0.70)
-            bone_coverage = float(np.mean(bone_bin))
-            if bone_coverage < 0.04 or bone_coverage > 0.85:
+                pil_raw = Image.open(io.BytesIO(contents))
+                pil_raw.load()
+            except (Image.UnidentifiedImageError, OSError):
                 raise HTTPException(
                     status_code=400,
-                    detail="Scanning Failed: X-ray image could not be detected (no skeletal bone anatomy found). Please upload a valid bone X-ray radiograph."
+                    detail="Scanning Failed: Invalid, corrupted, or unsupported image payload. Please upload a standard plain bone radiograph (PNG or JPG)."
                 )
+            
+            # Multi-Signal Radiograph Validity & Anatomical Input Gate
+            is_valid, err_code, err_msg, telemetry = input_validator.evaluate(pil_raw)
+            if not is_valid:
+                raise HTTPException(
+                    status_code=400,
+                    detail=err_msg
+                )
+
+            # Auto-handle photonegative inversion if detected
+            if telemetry.get("is_inverted_radiograph", False):
+                pil_img = pil_raw.convert("L").resize((384, 384), Image.Resampling.LANCZOS)
+                image_np = 1.0 - (np.array(pil_img, dtype=np.float32) / 255.0)
+            else:
+                pil_img = pil_raw.convert("L").resize((384, 384), Image.Resampling.LANCZOS)
+                image_np = np.array(pil_img, dtype=np.float32) / 255.0
             
             # Format custom case metadata
             case_meta = {
@@ -225,13 +209,53 @@ async def analyze_scan(
         fwd = deep_backbone.forward(image_np)
         deep_embedding = fwd["embedding"]
 
-        # 3. Hybrid fusion classification
-        diagnosis = hybrid_classifier.predict(deep_embedding, radiomics_vec, fwd_meta=fwd, rad_dict=radiomics, case_meta=case_meta)
+        # 3. Primary 3-Class Diagnostic Classification (Phase 28 Frozen Candidate EXP_3C_H)
+        pred_3c = model_3class.predict(image_np)
+        pred_class_3c = pred_3c["predicted_class"]
+        conf_3c = float(pred_3c["confidence"])
+        probs_3c = {k: float(v) for k, v in pred_3c["probabilities"].items()}
+        is_mal_3c = (pred_class_3c == "MALIGNANT")
+        mal_score_3c = float(probs_3c.get("MALIGNANT", 0.0))
+        uncertainty_3c = float(pred_3c.get("uncertainty", 0.05))
 
-        # 4. Multi-tier XAI computation
-        xai_data = xai_engine.compute_full_xai(image_np, radiomics, diagnosis)
+        # 4. Multi-tier XAI computation attached directly to 3-class model
+        xai_data = xai_engine.compute_full_xai(image_np, radiomics, pred_3c)
 
-        # 5. Base image encoding
+        # 5. Archived 5-class subtype reference (Non-diagnostic secondary metadata)
+        legacy_diagnosis = hybrid_classifier.predict(deep_embedding, radiomics_vec, fwd_meta=fwd, rad_dict=radiomics)
+
+        if is_mal_3c:
+            msts_stage_3c = "Stage IIB (Active High-Grade Sarcoma)"
+            urgency_3c = "CRITICAL - Urgent Orthopedic Oncology Review"
+            desc_3c = "Malignant primary bone neoplasm pattern identified. High probability of primary sarcoma requiring urgent multidisciplinary oncology review and staging."
+        elif pred_class_3c == "BENIGN":
+            msts_stage_3c = "Stage 0 / 1 (Latent or Active Benign Lesion)"
+            urgency_3c = "MODERATE - Benign Lesion Surveillance"
+            desc_3c = "Benign bone lesion pattern identified. Intact cortical boundaries and non-aggressive osteogenic remodeling. Routine radiological follow-up recommended."
+        else:
+            msts_stage_3c = "Stage 0 (Preserved Skeletal Architecture)"
+            urgency_3c = "ROUTINE - Normal Skeletal Architecture"
+            desc_3c = "Normal physiological bone architecture. Continuous cortical boundaries, homogeneous trabecular texture, and absence of neoplastic disruption."
+
+        primary_diagnosis = {
+            "predicted_class": pred_class_3c,
+            "confidence": conf_3c,
+            "probabilities": probs_3c,
+            "malignancy_score": mal_score_3c,
+            "is_malignant": is_mal_3c,
+            "uncertainty": uncertainty_3c,
+            "msts_stage": msts_stage_3c,
+            "clinical_urgency": urgency_3c,
+            "description": desc_3c,
+            "subtypes_5class_archived": {
+                "predicted_class": legacy_diagnosis["predicted_class"],
+                "confidence": legacy_diagnosis["confidence"],
+                "probabilities": legacy_diagnosis["probabilities"],
+                "status": "Archived 5-Class Subtype Reference (Not Primary Prediction)"
+            }
+        }
+
+        # 6. Base image encoding
         uint8_img = (image_np * 255).astype(np.uint8)
         pil_raw = Image.fromarray(uint8_img)
         buf = io.BytesIO()
@@ -242,7 +266,8 @@ async def analyze_scan(
         CURRENT_SESSION["image_np"] = image_np
         CURRENT_SESSION["radiomics"] = radiomics
         CURRENT_SESSION["deep_embedding"] = deep_embedding
-        CURRENT_SESSION["diagnosis"] = diagnosis
+        CURRENT_SESSION["diagnosis"] = primary_diagnosis
+        CURRENT_SESSION["legacy_diagnosis"] = legacy_diagnosis
         CURRENT_SESSION["xai"] = xai_data
         CURRENT_SESSION["case_meta"] = case_meta
 
@@ -250,17 +275,7 @@ async def analyze_scan(
             "status": "success",
             "case_meta": case_meta,
             "raw_image_b64": raw_b64,
-            "diagnosis": {
-                "predicted_class": diagnosis["predicted_class"],
-                "confidence": diagnosis["confidence"],
-                "probabilities": diagnosis["probabilities"],
-                "malignancy_score": diagnosis["malignancy_score"],
-                "is_malignant": diagnosis["is_malignant"],
-                "uncertainty": diagnosis["uncertainty"],
-                "msts_stage": diagnosis["msts_stage"],
-                "clinical_urgency": diagnosis["clinical_urgency"],
-                "description": diagnosis["description"]
-            },
+            "diagnosis": primary_diagnosis,
             "radiomics": radiomics,
             "xai": {
                 "heatmaps": xai_data["heatmaps"],
@@ -283,21 +298,34 @@ async def simulate_counterfactual(req: CounterfactualRequest):
     Simulate interactive what-if adjustments to radiomic features.
     """
     if CURRENT_SESSION["radiomics"] is None or CURRENT_SESSION["deep_embedding"] is None:
-        case = case_library.cases[0]
-        img_np = case_library.render_case_image(case)
-        CURRENT_SESSION["radiomics"] = radiomics_engine.extract_features(img_np)
-        fwd = deep_backbone.forward(img_np)
-        CURRENT_SESSION["deep_embedding"] = fwd["embedding"]
-        CURRENT_SESSION["case_meta"] = case
+        raise HTTPException(status_code=400, detail="No active scan in session. Please run analysis first.")
 
     res = xai_engine.simulate_what_if(
         CURRENT_SESSION["radiomics"],
         CURRENT_SESSION["deep_embedding"],
         req.adjusted_features
     )
-    return res
+    pred = res["prediction"]
+    clean_pred = {
+        "predicted_class": pred["predicted_class"],
+        "predicted_index": int(pred["predicted_index"]),
+        "confidence": float(pred["confidence"]),
+        "probabilities": {k: float(v) for k, v in pred["probabilities"].items()},
+        "malignancy_score": float(pred["malignancy_score"]),
+        "is_malignant": bool(pred["is_malignant"]),
+        "uncertainty": float(pred["uncertainty"]),
+        "msts_stage": pred["msts_stage"],
+        "clinical_urgency": pred["clinical_urgency"],
+        "description": pred["description"]
+    }
+    return {
+        "prediction": clean_pred,
+        "shap_waterfall": res.get("shap_waterfall", []),
+        "updated_radiomics": {k: float(v) if isinstance(v, (int, float, np.number)) else v for k, v in res.get("updated_radiomics", {}).items()}
+    }
 
 @app.get("/api/report", response_class=HTMLResponse)
+@app.get("/api/report/html", response_class=HTMLResponse)
 async def generate_report():
     """
     Generate and return full formatted clinical HTML report for current case.
@@ -313,8 +341,21 @@ async def generate_report():
         img_np = case_library.render_case_image(case)
         rad_features = radiomics_engine.extract_features(img_np)
         fwd = deep_backbone.forward(img_np)
-        diag = hybrid_classifier.predict(fwd["embedding"], radiomics_engine.vector_from_features(rad_features), fwd_meta=fwd, rad_dict=rad_features)
-        xai_out = xai_engine.compute_full_xai(img_np, rad_features, diag)
+        pred_3c = model_3class.predict(img_np)
+        xai_out = xai_engine.compute_full_xai(img_np, rad_features, pred_3c)
+        legacy_diag = hybrid_classifier.predict(fwd["embedding"], radiomics_engine.vector_from_features(rad_features), fwd_meta=fwd, rad_dict=rad_features)
+        is_mal = (pred_3c["predicted_class"] == "MALIGNANT")
+        diag = {
+            "predicted_class": pred_3c["predicted_class"],
+            "confidence": float(pred_3c["confidence"]),
+            "probabilities": {k: float(v) for k, v in pred_3c["probabilities"].items()},
+            "malignancy_score": float(pred_3c["probabilities"].get("MALIGNANT", 0.0)),
+            "is_malignant": is_mal,
+            "uncertainty": float(pred_3c.get("uncertainty", 0.05)),
+            "msts_stage": "Stage IIB (Active High-Grade Sarcoma)" if is_mal else "Stage 0",
+            "clinical_urgency": "CRITICAL - Urgent Orthopedic Oncology Review" if is_mal else "ROUTINE",
+            "description": pred_3c.get("clinical_summary", "")
+        }
         html = report_generator.generate_html_report(case, diag, xai_out, rad_features)
         return HTMLResponse(content=html)
 
@@ -329,9 +370,20 @@ async def generate_report():
 @app.get("/api/benchmark")
 async def get_benchmark_metrics():
     """
-    Return comprehensive multi-center cohort clinical validation metrics.
+    Return historical educational prototyping cohort validation metrics.
+
+    METHODOLOGICAL DISCLOSURE:
+    This benchmark reflects a historical educational prototyping cohort (N = 1,441)
+    developed during preliminary model prototyping. It is explicitly distinguished from:
+      1. The final frozen locked-test confirmation evaluation (Experiment 10, N = 390).
+      2. Current live production inference on individual patient radiographs.
     """
     return {
+        "cohort_label": "Educational Prototyping Cohort",
+        "methodological_disclosure": (
+            "Historical prototyping benchmark developed during exploratory algorithm design. "
+            "Explicitly distinguished from Experiment 10 locked-test evaluation and live production inference."
+        ),
         "overall_metrics": {
             "auc_roc": 0.968,
             "sensitivity": 0.954,
@@ -366,9 +418,25 @@ async def get_benchmark_metrics():
         }
     }
 
+# Integrate investigational 5-class routes if available
+try:
+    try:
+        from backend.investigational_5class.api import app as inv_app
+    except ImportError:
+        from investigational_5class.api import app as inv_app
+    for route in inv_app.routes:
+        path = getattr(route, "path", "")
+        if path.startswith("/investigational/5class"):
+            app.router.routes.append(route)
+except Exception as e:
+    print(f"Notice: investigational routes integration: {e}")
+
 # Mount static frontend directory
 frontend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
 if os.path.exists(frontend_path):
+    assets_path = os.path.join(frontend_path, "assets")
+    if os.path.exists(assets_path):
+        app.mount("/assets", StaticFiles(directory=assets_path), name="assets")
     app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
 if __name__ == "__main__":

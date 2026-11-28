@@ -1,0 +1,31 @@
+{
+  "primary_task": "5-CLASS BONE-TUMOR CLASSIFICATION",
+  "classes": {
+    "0": "NORMAL",
+    "1": "BENIGN",
+    "2": "OSTEOSARCOMA",
+    "3": "EWING",
+    "4": "CHONDROSARCOMA"
+  },
+  "selected_architecture": "EXP31_H5_TwoStage_FineTune",
+  "backbone": "EfficientNet-B0",
+  "input_size": [
+    3,
+    224,
+    224
+  ],
+  "stage1": {
+    "epochs": 5,
+    "lr": 0.001,
+    "frozen": "early_backbone"
+  },
+  "stage2": {
+    "epochs": 15,
+    "lr": 1e-05,
+    "unfrozen": "all_layers"
+  },
+  "loss": "SubtypeWeightedCrossEntropy",
+  "class_weights": "damped_inverse_frequency",
+  "label_smoothing": 0.05,
+  "dataset_manifest_sha256": "739f389667940f325ef0f8e6cbc6aa0eb8bb658a7f41f853aba5cb4cc03b2045"
+}

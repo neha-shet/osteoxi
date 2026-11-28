@@ -1,0 +1,25 @@
+{
+  "paired_contingency_table": {
+    "both_correct": 363,
+    "c3_correct_production_wrong": 26,
+    "production_correct_c3_wrong": 35,
+    "both_wrong": 83,
+    "total_evaluated": 507
+  },
+  "statistical_tests": {
+    "exact_mcnemar_binomial_test": {
+      "description": "Two-tailed exact binomial test on discordant pairs (b and c)",
+      "discordant_pairs_total": 61,
+      "b_c3_superior": 26,
+      "c_production_superior": 35,
+      "p_value": 0.305677
+    },
+    "asymptotic_mcnemar_continuity_corrected": {
+      "description": "McNemar chi-square test with Edwards continuity correction ((|b-c|-1)^2 / (b+c))",
+      "chi2_statistic": 1.0492,
+      "degrees_of_freedom": 1,
+      "p_value": 0.305696
+    }
+  },
+  "interpretation": "C3 achieved 26 correct cases where Production was incorrect, while Production achieved 35 correct cases where C3 was incorrect. Exact McNemar p-value = 0.3057."
+}

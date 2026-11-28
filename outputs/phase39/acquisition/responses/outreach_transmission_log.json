@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-09-15T19:19:45.217776+00:00",
+  "AUTONOMOUS_EMAIL_SENDING_AUTHORIZED": true,
+  "EMAILS_ATTEMPTED": 5,
+  "EMAILS_SUCCESSFULLY_SENT": 0,
+  "EMAILS_FAILED": 5,
+  "DUPLICATES_SENT": 0,
+  "transmission_records": [
+    {
+      "institution_id": "INST_001_RIZZOLI",
+      "institution": "Istituto Ortopedico Rizzoli",
+      "recipient": "direzione.scientifica@ior.it",
+      "timestamp": "2026-09-15T19:19:45.217776+00:00",
+      "subject": "Academic Research Data Request \u2014 De-identified Bone Tumor Radiographs (OsteoXAI)",
+      "delivery_status": "FAILED",
+      "failure_reason": "TRANSPORT_UNAVAILABLE: Execution environment has no authenticated SMTP transport agent, mail relay, or user email credentials configured.",
+      "response_status": "NO_RESPONSE"
+    },
+    {
+      "institution_id": "INST_002_RNOH",
+      "institution": "Royal National Orthopaedic Hospital NHS Trust",
+      "recipient": "rnoh.research@nhs.net",
+      "timestamp": "2026-09-15T19:19:45.217776+00:00",
+      "subject": "Academic Research Data Request \u2014 De-identified Bone Tumor Radiographs (OsteoXAI)",
+      "delivery_status": "FAILED",
+      "failure_reason": "TRANSPORT_UNAVAILABLE: Execution environment has no authenticated SMTP transport agent, mail relay, or user email credentials configured.",
+      "response_status": "NO_RESPONSE"
+    },
+    {
+      "institution_id": "INST_003_MDA",
+      "institution": "The University of Texas MD Anderson Cancer Center",
+      "recipient": "sarcomacenter@mdanderson.org",
+      "timestamp": "2026-09-15T19:19:45.217776+00:00",
+      "subject": "Academic Research Data Request \u2014 De-identified Bone Tumor Radiographs (OsteoXAI)",
+      "delivery_status": "FAILED",
+      "failure_reason": "TRANSPORT_UNAVAILABLE: Execution environment has no authenticated SMTP transport agent, mail relay, or user email credentials configured.",
+      "response_status": "NO_RESPONSE"
+    },
+    {
+      "institution_id": "INST_004_MSK",
+      "institution": "Memorial Sloan Kettering Cancer Center",
+      "recipient": "sarcomaresearch@mskcc.org",
+      "timestamp": "2026-09-15T19:19:45.217776+00:00",
+      "subject": "Academic Research Data Request \u2014 De-identified Bone Tumor Radiographs (OsteoXAI)",
+      "delivery_status": "FAILED",
+      "failure_reason": "TRANSPORT_UNAVAILABLE: Execution environment has no authenticated SMTP transport agent, mail relay, or user email credentials configured.",
+      "response_status": "NO_RESPONSE"
+    },
+    {
+      "institution_id": "INST_005_TUM",
+      "institution": "Technical University of Munich / Klinikum rechts der Isar",
+      "recipient": "sarkomzentrum@mri.tum.de",
+      "timestamp": "2026-09-15T19:19:45.217776+00:00",
+      "subject": "Academic Research Data Request \u2014 De-identified Bone Tumor Radiographs (OsteoXAI)",
+      "delivery_status": "FAILED",
+      "failure_reason": "TRANSPORT_UNAVAILABLE: Execution environment has no authenticated SMTP transport agent, mail relay, or user email credentials configured.",
+      "response_status": "NO_RESPONSE"
+    }
+  ],
+  "environment_transport_audit": {
+    "smtp_transport_available": false,
+    "transport_diagnostics": "No local or default SMTP transport agent/relay available in execution environment.",
+    "remediation_guidance": "Because the local environment has no direct SMTP relay or authenticated user email client session, the human researcher must manually transmit the finalized drafts using their authorized academic webmail client (DBIT email)."
+  }
+}

@@ -1,0 +1,50 @@
+Subject: Academic Research Collaboration & Data Access Inquiry: De-Identified Rare Bone Sarcoma Radiographs (Radiology 2021; 301:398–406)
+
+To:
+  Dr. med. Claudio E. von Schacky <c.schacky@tum.de> (Lead Investigator, TUM)
+  Prof. Dr. med. Marcus R. Makowski <marcus.makowski@tum.de> (Director, Department of Radiology, TUM)
+  Prof. Dr. med. Alexandra S. Gersing <alexandra.gersing@tum.de> (Senior / Corresponding Author, TUM)
+
+Affiliation:
+  Department of Diagnostic and Interventional Radiology, Klinikum rechts der Isar, Technical University of Munich (TUM), Munich, Germany
+  In collaboration with Department of Radiology, Medical Center – University of Freiburg, Germany
+
+Reference Publication: Radiology 2021; 301(2):398–406 (DOI: 10.1148/radiol.2021204531)
+
+Dear Dr. von Schacky, Prof. Makowski, and Prof. Gersing,
+
+We are writing to you on behalf of the OsteoXAI Research Initiative, an academic student and engineering research project investigating transparent, explainable machine learning architectures for primary bone tumor identification and localization from conventional planar radiographs.
+
+We want to congratulate you and your colleagues on your landmark multi-center study in Radiology (2021; 301:398–406) regarding multitask deep learning for primary bone tumors. Your histopathologically confirmed retrospective cohort from Klinikum rechts der Isar and Freiburg University Hospital represents the gold standard in the musculoskeletal imaging literature.
+
+Context & Academic Research Purpose:
+Deep learning architectures for musculoskeletal oncology face severe performance and explainability degradation when presented with ultra-rare malignant primary bone tumors—specifically Ewing Sarcoma and Chondrosarcoma. In OsteoXAI, we are developing few-shot prototypical metric learning, concept bottleneck models, and radiomics cross-attention architectures specifically engineered to address rare histological subtypes without learning spurious background shortcuts.
+
+To establish defensible, publication-grade academic benchmarks and prevent single-center overfitting, our research protocol mandates an evidentiary threshold of ≥50 histopathologically verified, unique patients per rare category.
+
+Specific Data Collaboration Request:
+We respectfully inquire regarding the possibility of establishing an academic research data-sharing collaboration to access a de-identified retrospective cohort of conventional planar radiographs from your Radiology 2021 study:
+1. Ewing Sarcoma: Pre-treatment baseline plain radiographs from ≥16 unique patients (or available eligible cohort).
+2. Chondrosarcoma: Pre-treatment baseline plain radiographs from ≥18 unique patients (or available eligible cohort).
+3. Osteosarcoma: Pre-treatment baseline plain radiographs (for multi-class reference).
+4. Benign / Intermediate Lesions: Eligible cohort only if permitted and scientifically useful as control cases.
+5. Flexible Cohort Clause: If institutional governance restricts the requested patient count, we respectfully request any partial cohort approved by your ethics board.
+
+Technical & Governance Disclosures:
+- Academic Student/Research Project: OsteoXAI is an investigator-initiated academic study; commercial exploitation is explicitly waived.
+- Modality: Conventional planar projection radiographs only (AP/lateral/oblique views). Cross-sectional CT/MRI scans are not requested and cannot be used.
+- Explicit ML Training Disclosure: The requested images will be used strictly for machine learning model development, feature learning, validation, and academic publication.
+- No Redistribution: Raw radiographic image files will NEVER be redistributed or publicly uploaded; data will reside in encrypted, access-controlled offline storage.
+- De-Identified Case Grouping: Zero Protected Health Information (PHI), names, or direct personal identifiers are requested. We require only a non-identifying subject hash (e.g. TUM_PT_01) linking multi-view projections to prevent patient-level leakage across train/validation splits.
+- DTA & Ethics Compliance: We are fully prepared to execute your institution's standard bilateral Data Transfer Agreement (DTA) in strict compliance with EU GDPR (Art. 89), the German Federal Data Protection Act (BDSG), and Bavarian hospital regulations.
+- Academic Attribution & Co-Authorship: Full citation of your Radiology paper will be maintained, and formal co-authorship on resulting rare-sarcoma publications will be extended to participating TUM and Freiburg investigators.
+
+We have attached our detailed research proposal (MUNICH_FREIBURG_ACCESS_REQUEST.md) and required variable dictionary (MUNICH_FREIBURG_REQUIRED_INFORMATION.csv) for your initial consideration.
+
+We would be deeply honored to discuss an academic research collaboration at your convenience.
+
+Sincerely,
+
+The OsteoXAI Core Research Team
+Investigator-Initiated Academic Musculoskeletal AI Research
+Contact: osteoxai-research@academic.org

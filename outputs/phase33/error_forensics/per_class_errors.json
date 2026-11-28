@@ -1,0 +1,29 @@
+{
+  "NORMAL": {
+    "total_samples": 253,
+    "total_errors": 35,
+    "error_rate": 0.1383,
+    "misclassified_as": {
+      "BENIGN": 31,
+      "MALIGNANT": 4
+    }
+  },
+  "BENIGN": {
+    "total_samples": 205,
+    "total_errors": 87,
+    "error_rate": 0.4244,
+    "misclassified_as": {
+      "NORMAL": 67,
+      "MALIGNANT": 20
+    }
+  },
+  "MALIGNANT": {
+    "total_samples": 45,
+    "total_errors": 4,
+    "error_rate": 0.0889,
+    "misclassified_as": {
+      "BENIGN": 3,
+      "NORMAL": 1
+    }
+  }
+}

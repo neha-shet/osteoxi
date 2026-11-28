@@ -1,0 +1,21 @@
+{
+  "candidate": "EXP_F_WEIGHTED_CE_PLUS_BALANCED_SAMPLER",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "loss": "ClassWeightedCrossEntropyLoss",
+  "sampler": "WeightedRandomSampler",
+  "lr": 0.001,
+  "epochs": 50,
+  "batch_size": 64,
+  "optimizer": "AdamW",
+  "weights": [
+    0.2967729730794549,
+    2.300488482595774,
+    2.300488482595774,
+    0.05651653485684589,
+    0.045733526872150806
+  ]
+}

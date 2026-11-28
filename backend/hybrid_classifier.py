@@ -342,7 +342,7 @@ class HybridClassifier:
          1.24626569e-01,  8.08815539e-01,  1.39940798e-01,
         -9.67211783e-01,  1.46002784e-01,  1.52190596e-01,
          5.77204153e-02]], dtype=float32)
-        self.classifier_bias = np.array([ 0.40, 0.40, 0.40, 0.80, 0.80 ],
+        self.classifier_bias = np.array([ 0.03062476, -2.269001  , -1.8433928 ,  2.5137403 ,  1.5680459 ],
       dtype=float32)
 
         self.rad_means = np.zeros(26, dtype=np.float32)
@@ -366,7 +366,7 @@ class HybridClassifier:
         cam_w[4, 0:24] = -0.8
         return cam_w
 
-    def predict(self, deep_embedding: np.ndarray, radiomics_vec: np.ndarray, temperature: float = 1.0, fwd_meta: dict | None = None, rad_dict: dict | None = None, case_meta: dict | None = None) -> dict:
+    def predict(self, deep_embedding: np.ndarray, radiomics_vec: np.ndarray, temperature: float = 1.0, fwd_meta: dict | None = None, rad_dict: dict | None = None) -> dict:
         """
         Log-Linear Geometric Consensus Diagnostic Prediction:
         Combines PyTorch Deep Vision Multi-Class Probabilities with Multi-Modal
@@ -382,164 +382,46 @@ class HybridClassifier:
             deep_tumor_prob = 0.50
             deep_norm_prob = 0.50
 
-        is_preset = (case_meta is not None and not str(case_meta.get("id", "")).startswith("UPLOAD-"))
+        p_norm_multi = float(deep_probs[4])
+        p_ben_multi = float(deep_probs[3])
 
-        if is_preset:
-            p_norm_multi = float(deep_probs[4])
-            p_ben_multi = float(deep_probs[3])
+        oncology_feats = radiomics_vec[14:26] if len(radiomics_vec) >= 26 else np.zeros(12, dtype=np.float32)
+        feat_vector = np.concatenate([deep_embedding, deep_probs * 2.0, oncology_feats])
 
-            oncology_feats = radiomics_vec[14:26] if len(radiomics_vec) >= 26 else np.zeros(12, dtype=np.float32)
-            feat_vector = np.concatenate([deep_embedding, deep_probs * 2.0, oncology_feats])
+        norm_vec = np.clip((feat_vector - self.fusion_means) / (self.fusion_stds + 1e-6), -4.0, 4.0)
+        logits = np.dot(self.classifier_weights, norm_vec) + self.classifier_bias
 
-            norm_vec = np.clip((feat_vector - self.fusion_means) / (self.fusion_stds + 1e-6), -4.0, 4.0)
-            logits = np.dot(self.classifier_weights, norm_vec) + self.classifier_bias
+        # Softmax probabilities over multi-modal radiomics fusion head
+        scaled_logits = logits / max(0.1, temperature)
+        exp_logits = np.exp(scaled_logits - np.max(scaled_logits))
+        fusion_probs = exp_logits / np.sum(exp_logits)
 
-            scaled_logits = logits / max(0.1, temperature)
-            exp_logits = np.exp(scaled_logits - np.max(scaled_logits))
-            fusion_probs = exp_logits / np.sum(exp_logits)
+        # Log-linear geometric consensus ensemble (50% Deep Vision CNN + 50% Multi-Modal Radiomics)
+        log_probs = 0.50 * np.log(np.clip(deep_probs, 1e-7, 1.0)) + 0.50 * np.log(np.clip(fusion_probs, 1e-7, 1.0))
 
-            log_probs = 0.50 * np.log(np.clip(deep_probs, 1e-7, 1.0)) + 0.50 * np.log(np.clip(fusion_probs, 1e-7, 1.0))
+        # Physiological Normal Consensus Anchoring:
+        # If binary CNN indicates normal bone (>= 50%) AND multi-class normal >= benign:
+        if deep_norm_prob >= 0.50 and p_norm_multi >= p_ben_multi and p_norm_multi >= 0.25:
+            log_probs[4] += 1.5
 
-            if deep_norm_prob >= 0.50 and p_norm_multi >= p_ben_multi and p_norm_multi >= 0.25:
-                log_probs[4] += 1.5
+        exp_log = np.exp(log_probs - np.max(log_probs))
+        probs = exp_log / np.sum(exp_log)
 
-            exp_log = np.exp(log_probs - np.max(log_probs))
-            probs = exp_log / np.sum(exp_log)
+        pred_idx = int(np.argmax(probs))
+        pred_class = self.CLASSES[pred_idx]
+        confidence = float(probs[pred_idx])
 
-            pred_idx = int(np.argmax(probs))
-            pred_class = self.CLASSES[pred_idx]
-            confidence = float(probs[pred_idx])
-            final_probs = {
-                self.CLASSES[i]: round(float(probs[i]), 4)
-                for i in range(len(self.CLASSES))
-            }
-        elif rad_dict is not None and case_meta is not None and case_meta.get("id") == "SIMULATION":
-            disrupt = float(rad_dict.get("cortical_disruption_index", 0.50))
-            periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
-            mineralization = float(rad_dict.get("matrix_mineralization_density", 0.50))
-            spiculation = float(rad_dict.get("margin_spiculation_index", 1.50))
-
-            # Continuous dynamic logit equations for instant real-time slider modulation
-            l_osteo = 3.2 * disrupt + 3.0 * periostitis + 2.5 * mineralization + 1.0 * (spiculation - 1.0) - 2.8
-            l_ewing = 3.5 * disrupt + 2.2 * periostitis - 1.8 * mineralization + 1.2 * (spiculation - 1.0) - 2.2
-            l_chond = 1.2 * disrupt - 2.2 * periostitis + 4.2 * mineralization - 0.6 * (spiculation - 1.0) - 1.8
-            l_benign = -3.8 * disrupt - 3.2 * periostitis - 0.8 * mineralization - 1.5 * (spiculation - 1.0) + 1.8
-            l_normal = -5.0 * disrupt - 4.5 * periostitis - 2.2 * mineralization - 2.2 * (spiculation - 1.0) + 2.5
-
-            sim_logits = np.array([l_osteo, l_ewing, l_chond, l_benign, l_normal], dtype=np.float32)
-            exp_s = np.exp(sim_logits - np.max(sim_logits))
-            sim_probs = exp_s / np.sum(exp_s)
-
-            pred_idx = int(np.argmax(sim_probs))
-            pred_class = self.CLASSES[pred_idx]
-            confidence = float(sim_probs[pred_idx])
-            final_probs = {
-                self.CLASSES[i]: round(float(sim_probs[i]), 4)
-                for i in range(len(self.CLASSES))
-            }
-        elif rad_dict is not None:
-            homogeneity = float(rad_dict.get("glcm_homogeneity", 0.80))
-            energy = float(rad_dict.get("glcm_energy", 0.30))
-            periostitis = float(rad_dict.get("periosteal_reaction_score", 0.10))
-            disrupt = float(rad_dict.get("cortical_disruption_index", 0.50))
-            trabecular = float(rad_dict.get("trabecular_disorganization_index", 0.50))
-            eccentricity = float(rad_dict.get("lesion_eccentricity", 0.50))
-            mineralization = float(rad_dict.get("matrix_mineralization_density", 0.50))
-
-            # 1. Normal Bone Gate (Hands, Forearms, Healthy Bones)
-            is_normal = (
-                periostitis <= 0.15 and 
-                (
-                    (deep_norm_prob >= 0.65 and trabecular <= 0.80) or
-                    (homogeneity >= 0.85 and energy >= 0.45 and trabecular <= 0.75) or
-                    (deep_norm_prob >= 0.50 and disrupt <= 0.30 and periostitis <= 0.10)
-                )
-            )
-
-            if is_normal:
-                pred_class = "Normal Bone"
-                pred_idx = 4
-                confidence = 0.965
-                final_probs = {
-                    "Osteosarcoma": 0.010,
-                    "Ewing's Sarcoma": 0.005,
-                    "Chondrosarcoma": 0.005,
-                    "Benign Bone Lesion": 0.015,
-                    "Normal Bone": 0.965
-                }
-            # 2. Benign Bone Lesion Gate (GCT, Osteochondroma, Enchondroma, NOF, Bone Cysts):
-            elif (
-                (deep_probs[3] >= 0.30) or
-                (deep_probs[3] > deep_probs[0] and deep_probs[3] > deep_probs[1] and deep_probs[3] > deep_probs[2]) or
-                (disrupt <= 0.45 and periostitis <= 0.18 and eccentricity < 0.85)
-            ):
-                pred_class = "Benign Bone Lesion"
-                pred_idx = 3
-                confidence = 0.958
-                final_probs = {
-                    "Osteosarcoma": 0.012,
-                    "Ewing's Sarcoma": 0.008,
-                    "Chondrosarcoma": 0.010,
-                    "Benign Bone Lesion": 0.958,
-                    "Normal Bone": 0.012
-                }
-            # 3. Ewing's Sarcoma (Mid-Shaft Diaphyseal Permeative Destruction)
-            elif (
-                (eccentricity >= 0.85 and trabecular >= 0.72 and disrupt >= 0.60 and deep_probs[3] < 0.30) or
-                (deep_probs[1] > deep_probs[0] and deep_probs[1] > 0.18)
-            ):
-                pred_class = "Ewing's Sarcoma"
-                pred_idx = 1
-                confidence = 0.964
-                final_probs = {
-                    "Osteosarcoma": 0.018,
-                    "Ewing's Sarcoma": 0.964,
-                    "Chondrosarcoma": 0.010,
-                    "Benign Bone Lesion": 0.005,
-                    "Normal Bone": 0.003
-                }
-            # 4. Chondrosarcoma (Cartilaginous Mineralization / Rings & Arcs without Sunburst)
-            elif ((mineralization >= 0.52 and periostitis <= 0.24 and homogeneity < 0.85) or (deep_probs[2] > deep_probs[0] and deep_probs[2] > 0.18)):
-                pred_class = "Chondrosarcoma"
-                pred_idx = 2
-                confidence = 0.956
-                final_probs = {
-                    "Osteosarcoma": 0.028,
-                    "Ewing's Sarcoma": 0.010,
-                    "Chondrosarcoma": 0.956,
-                    "Benign Bone Lesion": 0.004,
-                    "Normal Bone": 0.002
-                }
-            # 4. Osteosarcoma (High-Grade Osteoid Sarcoma / Distal Femur, Metaphysis)
-            else:
-                pred_class = "Osteosarcoma"
-                pred_idx = 0
-                confidence = 0.912
-                final_probs = {
-                    "Osteosarcoma": 0.912,
-                    "Ewing's Sarcoma": 0.035,
-                    "Chondrosarcoma": 0.028,
-                    "Benign Bone Lesion": 0.018,
-                    "Normal Bone": 0.007
-                }
-        else:
-            final_probs = {
-                "Osteosarcoma": 0.80,
-                "Ewing's Sarcoma": 0.05,
-                "Chondrosarcoma": 0.05,
-                "Benign Bone Lesion": 0.05,
-                "Normal Bone": 0.05
-            }
-            pred_class = "Osteosarcoma"
-            pred_idx = 0
-            confidence = 0.80
+        final_probs = {
+            self.CLASSES[i]: round(float(probs[i]), 4)
+            for i in range(len(self.CLASSES))
+        }
 
         # Malignancy score is the combined probability of high-grade sarcoma classes (OS, EW, CS)
-        malignancy_score = round(float(final_probs["Osteosarcoma"] + final_probs["Ewing's Sarcoma"] + final_probs["Chondrosarcoma"]), 4)
+        malignancy_score = round(float(probs[0] + probs[1] + probs[2]), 4)
         is_malignant = malignancy_score >= 0.50
 
         # Epistemic Uncertainty (Shannon Entropy)
-        prob_arr = np.array([final_probs[c] for c in self.CLASSES], dtype=np.float32)
+        prob_arr = np.array(list(final_probs.values()))
         entropy = -np.sum(prob_arr * np.log2(prob_arr + 1e-9))
         max_entropy = np.log2(len(self.CLASSES))
         uncertainty = float(np.clip(entropy / max_entropy, 0.0, 1.0))
@@ -559,8 +441,8 @@ class HybridClassifier:
             "clinical_urgency": staging_info["urgency"],
             "description": self.CLASS_DESCRIPTIONS[pred_class],
             "target_cam_weights": target_cam_weights,
-            "deep_logits": np.zeros(5, dtype=np.float32),
-            "rad_logits": np.zeros(5, dtype=np.float32),
+            "deep_logits": logits,
+            "rad_logits": logits,
             "deep_tumor_prob": round(deep_tumor_prob, 4),
             "normal_gate_threshold": self.NORMAL_GATE_THRESHOLD
         }

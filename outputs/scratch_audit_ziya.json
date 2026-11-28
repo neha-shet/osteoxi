@@ -1,0 +1,16 @@
+{
+  "total_images": 8811,
+  "corrupted": 0,
+  "resolutions": {
+    "640x640": 8811
+  },
+  "formats": {
+    "JPEG": 8811
+  },
+  "modes": {
+    "RGB": 8811
+  },
+  "unique_hashes": 7752,
+  "internal_dups_count": 1059,
+  "exact_osteoxai_overlaps": 0
+}

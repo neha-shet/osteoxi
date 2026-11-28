@@ -1,0 +1,48 @@
+Subject: Academic Data Inquiry & Clarification Request: Histopathological Sub-Classification Key for 45 "other mt" and "other bt" Radiographs in BTXRD (Scientific Data 2024; 12:88)
+
+To: 
+  Prof. Qingfeng Liu <qingfeng@gxu.edu.cn> (Corresponding Author, Guangxi University)
+  Prof. Jiangning Song <jiangning.song@monash.edu> (Corresponding Author, Monash University)
+  Dr. Shuo Yao & Dr. Haoran Wang (Lead Researchers, BTXRD Consortium, Guangxi Medical University / Baise People's Hospital)
+
+Reference Publication: Scientific Data (2024) 12:88 (PMCID: PMC11739492)
+Dataset Repository: Figshare DOI: 10.6084/m9.figshare.27865398 (CC BY 4.0)
+
+Dear Prof. Liu, Prof. Song, Dr. Yao, and Dr. Wang,
+
+We are writing on behalf of the OsteoXAI Research Initiative, an investigator-initiated academic student/engineering research study focused on developing and evaluating explainable machine learning architectures for primary bone tumor identification and localization from planar digital radiographs.
+
+First, we wish to congratulate you and your team on your landmark publication in Scientific Data (2024; 12:88) presenting the BTXRD benchmark. Your public release of 3,746 well-annotated radiographs under CC BY 4.0 is an invaluable asset to the musculoskeletal oncology and radiology AI research community.
+
+Background & Specific Research Purpose:
+In OsteoXAI, our research evaluates few-shot prototypical metric learning and concept bottleneck models specifically designed to overcome diagnostic degradation on ultra-rare primary bone malignancies—most notably Ewing Sarcoma and Chondrosarcoma.
+
+In inspecting the official BTXRD/dataset.xlsx metadata table, we identified that while common tumor entities like Osteosarcoma (297 images) are individually categorized, other rare primary malignant bone tumors are grouped into a single composite class: "other mt" (45 images). Furthermore, various benign entities are grouped under "other bt".
+
+To rigorously train and evaluate explainable AI algorithms without introducing diagnostic ambiguity or multi-view train/test data leakage across splits, we cannot safely admit or benchmark on these images under composite labels.
+
+Specific Data Request:
+We are NOT requesting to re-download the radiographic image files (which we already possess under CC BY 4.0). Instead, we respectfully inquire whether your team can provide an anonymized lookup key for the 45 "other mt" radiographs (IMG000001.jpeg through IMG001527.jpeg) and clarification on "other bt", providing:
+
+1. Original Diagnostic Terminology: The original diagnostic terminology recorded in institutional surgical and pathology records.
+2. Specific Histopathological Subtype: Definitive histological diagnosis (e.g. Ewing Sarcoma, Chondrosarcoma, Fibrosarcoma, Chordoma, Undifferentiated Pleomorphic Sarcoma, etc.).
+3. Diagnostic Confirmation Tier: Confirmation status (histopathologically confirmed via biopsy/resection, radiologically diagnosed, clinically diagnosed, or unknown).
+4. De-Identified Patient / Case Grouping Hash: A non-identifying hash linking multiple projections (e.g. AP and lateral views) that belong to the same patient encounter, allowing patient-level split separation.
+5. Pre-Treatment / Post-Treatment Status: Confirmation whether the radiograph represents baseline presentation prior to surgical hardware or neoadjuvant therapy.
+6. Explicit Permission for Academic ML Research: Written confirmation that utilizing these sub-classified images for non-commercial academic machine learning model development and explainability research is permitted under CC BY 4.0.
+
+Academic Attribution, Privacy & Governance:
+- Pure Non-Commercial Academic Student/Research Project: The data will be used solely for open academic engineering and explainability research.
+- Completely De-Identified: Zero Protected Health Information (PHI), names, or direct personal identifiers are requested or will be accepted.
+- Full Attribution & Citation: Your Scientific Data paper and Figshare repository will be prominently cited.
+- Collaborative Co-Authorship: We would be honored to invite your research group as co-authors on our forthcoming rare-sarcoma explainability benchmark publication.
+
+To make this review as effortless as possible, we have attached our pre-populated catalog table (BTXRD_REQUESTED_FIELDS.csv) listing all 45 image IDs, center numbers, patient age, gender, anatomical bone, and projection from dataset.xlsx, with blank columns ready for your mapping key.
+
+Thank you very much for your time, consideration, and leadership in open musculoskeletal imaging.
+
+Sincerely,
+
+The OsteoXAI Core Research Team
+Investigator-Initiated Academic Musculoskeletal AI Research
+Contact: osteoxai-research@academic.org

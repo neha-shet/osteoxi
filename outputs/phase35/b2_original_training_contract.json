@@ -1,0 +1,36 @@
+{
+  "candidate_id": "EXP_3C_B2",
+  "checkpoint_path": "models/3class/checkpoints/EXP_3C_B2.pth",
+  "checkpoint_sha256": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece",
+  "training_manifest": "outputs/splits/train_split.csv",
+  "training_n": 2980,
+  "validation_manifest": "outputs/splits/val_split.csv",
+  "validation_n": 388,
+  "class_counts_train": {
+    "NORMAL": 1499,
+    "BENIGN": 1213,
+    "MALIGNANT": 268
+  },
+  "class_weights": [
+    0.8,
+    1.0,
+    2.5
+  ],
+  "weighting_strategy": "moderated_class_weighting",
+  "architecture": "nn.Sequential(nn.Dropout(p=0.2), nn.Linear(1280, 3))",
+  "input_features": "1280D Conv Pooled GAP from EfficientNet-B0 backbone (frozen)",
+  "feature_cache_source": "outputs/accuracy_experiments/cache/features_train_1280.npz",
+  "loss_function": "CrossEntropyLoss(weight=[0.8, 1.0, 2.5])",
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "scheduler": null,
+  "batch_size": 32,
+  "epochs": 35,
+  "random_seed": 42,
+  "checkpoint_selection_rule": "final_epoch (epoch 35)",
+  "selected_epoch": 35,
+  "data_augmentation": null,
+  "radiomics_features": null,
+  "post_hoc_temperature_scaling": null
+}

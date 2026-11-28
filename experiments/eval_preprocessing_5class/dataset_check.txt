@@ -1,0 +1,18 @@
+=== CHECKING LOCKED TEST SPLIT ===
+Total rows in locked test: 390
+  benign_bone_lesion: 160
+  chondrosarcoma: 2
+  ewings_sarcoma: 3
+  normal_bone: 195
+  osteosarcoma: 30
+Locked test files: 390 found, 0 missing out of 390
+
+=== CHECKING VAL MANIFEST (FOLD 0) ===
+Total rows in val manifest: 685
+  BENIGN: 272
+  CHONDROSARCOMA: 12
+  EWING: 11
+  NORMAL: 336
+  OSTEOSARCOMA: 54
+Val manifest files: 685 found, 0 missing out of 685
+COMPLETE

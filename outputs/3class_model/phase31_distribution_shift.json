@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "phase": "PHASE_31",
+    "workstreams": [
+      "WORKSTREAM_A",
+      "WORKSTREAM_B"
+    ],
+    "timestamp": "2026-09-14 13:14:32 UTC",
+    "runtime_seconds": 378.12,
+    "train_samples": 2980,
+    "val_samples": 388
+  },
+  "data_integrity_audit": {
+    "exact_duplicate_leaks": 1,
+    "near_duplicates_hamming_le_2": 4591,
+    "near_duplicates_hamming_le_4": 13305,
+    "patient_grouping_audit": {
+      "known_manifest_records": 48,
+      "train_images_with_patient_id": 37,
+      "val_images_with_patient_id": 5,
+      "train_unique_patients": 27,
+      "val_unique_patients": 5,
+      "cross_split_patient_overlap": [
+        "EW_PATIENT_009",
+        "EW_PATIENT_008"
+      ],
+      "patient_isolation_status": "OVERLAP_DETECTED",
+      "btxrd_clinical_id_limitation": "Bulk BTXRD images (Normal, Benign, Osteosarcoma) lack published hospital patient identifiers. Patient grouping is confirmed for rare classes (Ewing, Chondrosarcoma) but unavailable for bulk dataset."
+    },
+    "label_consistency": "100% Consistent across train and val splits",
+    "channels_summary": {
+      "train_rgb_count": 0,
+      "train_gray_count": 2980,
+      "val_rgb_count": 0,
+      "val_gray_count": 388
+    }
+  },
+  "distribution_shift_metrics": {
+    "width": {
+      "train_mean": 1629.798322147651,
+      "train_std": 647.9152033008068,
+      "val_mean": 1674.520618556701,
+      "val_std": 728.9677931083842,
+      "ks_statistic": 0.06718674323669827,
+      "ks_pvalue": 0.08572869113317368,
+      "wasserstein_distance": 100.05259461703453,
+      "significant_shift_p05": false
+    },
+    "height": {
+      "train_mean": 2139.747986577181,
+      "train_std": 830.7426433675888,
+      "val_mean": 2142.528350515464,
+      "val_std": 830.5155625945322,
+      "ks_statistic": 0.06467515394727735,
+      "ks_pvalue": 0.10783509633833464,
+      "wasserstein_distance": 72.7376461634263,
+      "significant_shift_p05": false
+    },
+    "aspect_ratio": {
+      "train_mean": 0.8020662727101088,
+      "train_std": 0.27375511382774315,
+      "val_mean": 0.7993951869364477,
+      "val_std": 0.26185393503193605,
+      "ks_statistic": 0.041517332041790644,
+      "ks_pvalue": 0.5786893019830295,
+      "wasserstein_distance": 0.018648611551827718,
+      "significant_shift_p05": false
+    },
+    "mean": {
+      "train_mean": 68.5892095271373,
+      "train_std": 25.248954194640792,
+      "val_mean": 67.08987707698468,
+      "val_std": 22.470129834813914,
+      "ks_statistic": 0.050356327406074874,
+      "ks_pvalue": 0.3363628835980257,
+      "wasserstein_distance": 2.068699940534511,
+      "significant_shift_p05": false
+    },
+    "std": {
+      "train_mean": 54.43692733425422,
+      "train_std": 13.11372257583149,
+      "val_mean": 54.22636488049301,
+      "val_std": 12.708810963620472,
+      "ks_statistic": 0.03986715560783238,
+      "ks_pvalue": 0.629879123142854,
+      "wasserstein_distance": 0.626846503934291,
+      "significant_shift_p05": false
+    },
+    "dynamic_range": {
+      "train_mean": 238.85536912751678,
+      "train_std": 17.325880320797282,
+      "val_mean": 237.69072164948454,
+      "val_std": 15.58588498672527,
+      "ks_statistic": 0.06507991420466341,
+      "ks_pvalue": 0.1039818111936856,
+      "wasserstein_distance": 2.1269667197121707,
+      "significant_shift_p05": false
+    },
+    "skewness": {
+      "train_mean": 0.7349680400197739,
+      "train_std": 0.6542077950812282,
+      "val_mean": 0.7493135319349413,
+      "val_std": 0.6322872644658081,
+      "ks_statistic": 0.0398152632671418,
+      "ks_pvalue": 0.6315026483779252,
+      "wasserstein_distance": 0.04799773779344273,
+      "significant_shift_p05": false
+    },
+    "entropy": {
+      "train_mean": 6.608888578036862,
+      "train_std": 1.0057863723146232,
+      "val_mean": 6.588586243126766,
+      "val_std": 0.912713011738423,
+      "ks_statistic": 0.0707500172974469,
+      "ks_pvalue": 0.06099132543371566,
+      "wasserstein_distance": 0.12040790971055111,
+      "significant_shift_p05": false
+    },
+    "sharpness": {
+      "train_mean": 119.60543540280138,
+      "train_std": 94.82337777245117,
+      "val_mean": 141.41122813568902,
+      "val_std": 264.94205334125735,
+      "ks_statistic": 0.0505050854493877,
+      "ks_pvalue": 0.33292774270176406,
+      "wasserstein_distance": 26.955522740740417,
+      "significant_shift_p05": false
+    },
+    "edge_density": {
+      "train_mean": 0.03249299745153763,
+      "train_std": 0.01998254217178488,
+      "val_mean": 0.03234198744139851,
+      "val_std": 0.02060431835624832,
+      "ks_statistic": 0.06057911852210612,
+      "ks_pvalue": 0.15383981682466155,
+      "wasserstein_distance": 0.0016434477380869396,
+      "significant_shift_p05": false
+    },
+    "contrast": {
+      "train_mean": 0.8774296121149764,
+      "train_std": 0.31297599011072197,
+      "val_mean": 0.8827981443648766,
+      "val_std": 0.3125762041100243,
+      "ks_statistic": 0.05189580017989337,
+      "ks_pvalue": 0.3019567583040625,
+      "wasserstein_distance": 0.025854178969393276,
+      "significant_shift_p05": false
+    }
+  },
+  "class_balance_comparison": {
+    "train_total": 2980,
+    "val_total": 388,
+    "5class_counts_train": {
+      "normal_bone": 1499,
+      "benign_bone_lesion": 1213,
+      "osteosarcoma": 231,
+      "ewings_sarcoma": 23,
+      "chondrosarcoma": 14
+    },
+    "5class_counts_val": {
+      "normal_bone": 194,
+      "benign_bone_lesion": 152,
+      "osteosarcoma": 37,
+      "ewings_sarcoma": 3,
+      "chondrosarcoma": 2
+    },
+    "3class_counts_train": {
+      "NORMAL": 1499,
+      "BENIGN": 1213,
+      "MALIGNANT": 268
+    },
+    "3class_counts_val": {
+      "NORMAL": 194,
+      "BENIGN": 152,
+      "MALIGNANT": 42
+    },
+    "3class_proportions_train": {
+      "NORMAL": 0.5030201342281879,
+      "BENIGN": 0.4070469798657718,
+      "MALIGNANT": 0.08993288590604027
+    },
+    "3class_proportions_val": {
+      "NORMAL": 0.5,
+      "BENIGN": 0.3917525773195876,
+      "MALIGNANT": 0.10824742268041238
+    }
+  }
+}

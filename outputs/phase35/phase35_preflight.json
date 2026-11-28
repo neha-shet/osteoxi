@@ -1,0 +1,28 @@
+{
+  "status": "PASSED",
+  "timestamp": "2026-09-15 20:28:44",
+  "hashes": {
+    "production_backbone": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+    "production_classifier": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+    "frozen_phase30_3class_checkpoint": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+    "original_b2_checkpoint": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece",
+    "historical_train_manifest": "ecd549f9b291d68fb66722b64d4fbff09c33fc386cc254e8c1e07d6efc9ea3f2",
+    "historical_val_manifest": "4da0da51a9eb2b197480c5019c77c7a5846230d118d82f98524385644b951524",
+    "clean_train_manifest": "070124b908ccbe8f35a546d97eec1d3b6fb09c1359aecb99126cc361c119ad8b",
+    "clean_val_manifest": "73ae3e5ad7a3f085c329e9093029fdabaf87f0a3a7c9ee65837052c5c73565d4",
+    "clean_reserve_manifest_hash_only": "708100c57a8261ccd3fb724a97b70497408b0beb35f1d32d2961dbbb30b3f5b3"
+  },
+  "governance_rules": {
+    "LOCKED_TEST_ACCESS": false,
+    "LOCKED_TEST_RE_EVALUATION": false,
+    "CLEAN_RESERVE_CONTENT_ACCESSED": false,
+    "CLEAN_RESERVE_EVALUATED": false,
+    "CLEAN_RESERVE_USED_FOR_TRAINING": false,
+    "CLEAN_RESERVE_USED_FOR_TUNING": false,
+    "CLEAN_RESERVE_HASH_ONLY_VERIFICATION": true,
+    "HISTORICAL_MANIFESTS_MODIFIED": false,
+    "PRODUCTION_MODEL_MODIFIED": false,
+    "PRODUCTION_CLASSIFIER_MODIFIED": false,
+    "ORIGINAL_B2_CHECKPOINT_MODIFIED": false
+  }
+}

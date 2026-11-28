@@ -1,0 +1,22 @@
+{
+  "ensemble_type": "3-Way Multimodal Branch Ensemble",
+  "branches": [
+    {
+      "name": "CNN-only",
+      "checkpoint": "single_best.pth",
+      "weight": 0.5
+    },
+    {
+      "name": "Radiomics-only",
+      "checkpoint": "radiomics_best.pth",
+      "weight": 0.2
+    },
+    {
+      "name": "Multimodal-Fusion",
+      "checkpoint": "fusion_best.pth",
+      "weight": 0.3
+    }
+  ],
+  "aggregation": "Soft Probability Averaging",
+  "notes": "Selected using development CV strictly."
+}

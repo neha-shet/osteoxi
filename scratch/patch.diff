@@ -1,0 +1,1649 @@
+--- a/frontend/app.js
++++ b/frontend/app.js
+@@ -11,9 +11,22 @@
+     // ============================================================
+
+     // 0. CONFIGURATION & STATE
+
+     // ============================================================
+
+-    const API_BASE = window.location.port === "8001" 
+
+-        ? window.location.origin 
+
+-        : "http://127.0.0.1:8001";
+
++    function isLocalEnvironment() {
+
++        if (window.location.protocol === "file:") return true;
+
++        const h = (window.location.hostname || "").toLowerCase();
+
++        return h === "localhost"
+
++            || h === "127.0.0.1"
+
++            || h.startsWith("127.")
+
++            || h === "::1"
+
++            || h === "[::1]"
+
++            || h === "0.0.0.0"
+
++            || h.endsWith(".localhost");
+
++    }
+
++    const API_BASE = (window.location.protocol === "file:")
+
++        ? "http://127.0.0.1:8001"
+
++        : (isLocalEnvironment()
+
++            ? ((window.location.port === "8000" || window.location.port === "8001") ? window.location.origin : "http://127.0.0.1:8001")
+
++            : window.location.origin);
+
+ 
+
+     const CLASS_NAMES = ["NORMAL", "BENIGN", "OSTEOSARCOMA", "EWING SARCOMA", "CHONDROSARCOMA"];
+
+     const CLASS_KEYS = ["normal", "benign", "osteosarcoma", "ewing", "chondrosarcoma"];
+
+@@ -44,6 +57,9 @@
+             combined: null
+
+         },
+
+         currentXaiMethod: "original",
+
++        activePredictController: null,
+
++        activeExplainController: null,
+
++        activeCompareController: null,
+
+         xaiAlpha: 0.65,
+
+         renderMode: "anatomical", // anatomical, xray, hyperglow, scanline, transparent, crosssection
+
+         autoRotate: false,
+
+@@ -1988,6 +2004,84 @@
+         }
+
+     }
+
+ 
+
++    function normalizeXaiMethod(rawMethod) {
+
++        if (!rawMethod || typeof rawMethod !== "string") return "";
+
++        const m = rawMethod.trim().toLowerCase();
+
++        if (m === "gcpp" || m === "gradcam++") return "gradcam++";
+
++        if (m === "saliency" || m === "gradcam") return "gradcam";
+
++        if (m === "shap") return "shap";
+
++        if (m === "lime") return "lime";
+
++        if (m === "original") return "original";
+
++        return m;
+
++    }
+
++
+
++    function isValidImagePayload(payload) {
+
++        if (typeof payload !== "string") return false;
+
++        const trimmed = payload.trim();
+
++        if (trimmed.length < 64) return false;
+
++        if (trimmed.startsWith("data:image/")) {
+
++            return /^data:image\/(?:png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/.test(trimmed);
+
++        }
+
++        return /^[A-Za-z0-9+/=]+$/.test(trimmed);
+
++    }
+
++
+
++    function toImageSrc(payload) {
+
++        if (!isValidImagePayload(payload)) return null;
+
++        const trimmed = payload.trim();
+
++        return trimmed.startsWith("data:") ? trimmed : `data:image/png;base64,${trimmed}`;
+
++    }
+
++
+
++    async function safelyDecodeImage(src) {
+
++        if (!src || typeof src !== "string") return false;
+
++        try {
+
++            const img = new Image();
+
++            img.src = src;
+
++            if (typeof img.decode === "function") {
+
++                await img.decode();
+
++                return true;
+
++            }
+
++            return await new Promise((resolve) => {
+
++                img.onload = () => resolve(true);
+
++                img.onerror = () => resolve(false);
+
++            });
+
++        } catch (_) {
+
++            return false;
+
++        }
+
++    }
+
++
+
++    function applyTumorStagingDisclosure() {
+
++        const disclaimer = "Tumor stage and histological grade are not evaluated by this 2D projection model. A full 3D volumetric MRI/CT and biopsy are required for Enneking/AJCC staging.";
+
++        const p05Sub = document.getElementById("p05-stage-desc") || document.getElementById("p05-stage-sub");
+
++        if (p05Sub) p05Sub.textContent = disclaimer;
+
++        const p05StageVal = document.getElementById("p05-stage-val");
+
++        if (p05StageVal) p05StageVal.textContent = "NOT EVALUATED (2D PROJECTION ONLY)";
+
++        const p05StageBadge = document.getElementById("p05-stage-badge");
+
++        if (p05StageBadge) p05StageBadge.textContent = "UNSTAGED";
+
++        const p05StageFill = document.getElementById("p05-stage-conf-fill") || document.getElementById("p05-stage-fill");
+
++        if (p05StageFill) p05StageFill.style.width = "0%";
+
++        const p05StagePct = document.getElementById("p05-stage-conf-pct") || document.getElementById("p05-stage-pct");
+
++        if (p05StagePct) p05StagePct.textContent = "N/A";
+
++
+
++        const p06Stage = document.getElementById("p06-case-stage");
+
++        if (p06Stage) p06Stage.textContent = "NOT EVALUATED";
+
++
+
++        const p07Stage = document.getElementById("p07-case-stage") || document.getElementById("p07-tumor-stage");
+
++        if (p07Stage) p07Stage.textContent = "NOT EVALUATED";
+
++        const p07Grade = document.getElementById("p07-tumor-grade");
+
++        if (p07Grade) p07Grade.textContent = "N/A (2D X-RAY)";
+
++        const p07Sub = document.querySelector(".p07-dossier-stat-sub");
+
++        if (p07Sub) p07Sub.textContent = "(UNSTAGED)";
+
++        const p07Note = document.getElementById("p07-staging-note");
+
++        if (p07Note) p07Note.textContent = disclaimer;
+
++
+
++        const p10Stage = document.getElementById("p10-dossier-stage");
+
++        if (p10Stage) p10Stage.textContent = "NOT EVALUATED (2D PROJECTION ONLY)";
+
++        const p10Grade = document.getElementById("p10-dossier-grade");
+
++        if (p10Grade) p10Grade.textContent = "N/A (HISTOLOGY PENDING)";
+
++        const p10StageConf = document.getElementById("p10-dossier-stage-conf");
+
++        if (p10StageConf) p10StageConf.textContent = "N/A";
+
++    }
+
++
+
+     function resetAllCaseDOM() {
+
+         // 1. Reset state variables
+
+         state.predictions = null;
+
+@@ -2025,6 +2119,33 @@
+         if (DOM.stackImgGcpp && state.currentImageUrl) DOM.stackImgGcpp.src = state.currentImageUrl;
+
+         if (DOM.stackImgLime && state.currentImageUrl) DOM.stackImgLime.src = state.currentImageUrl;
+
+         if (DOM.stackImgShap && state.currentImageUrl) DOM.stackImgShap.src = state.currentImageUrl;
+
++
+
++            // Reset Phase 06 Card Images to curated fallback reference illustrations until genuine results arrive
+
++            const el06Gradcam = document.getElementById("p06-img-gradcam");
+
++            if (el06Gradcam) el06Gradcam.src = "assets/images/p06_gradcam_ref.png";
+
++            const el06Gcpp = document.getElementById("p06-img-gcpp");
+
++            if (el06Gcpp) el06Gcpp.src = "assets/images/p06_gcpp_ref.png";
+
++            const el06Comb = document.getElementById("p06-img-combined");
+
++            if (el06Comb) el06Comb.src = "assets/images/p06_gcpp_ref.png";
+
++            const el06Lime = document.getElementById("p06-img-lime");
+
++            if (el06Lime) el06Lime.src = "assets/images/p06_lime_ref.png";
+
++            const el06Shap = document.getElementById("p06-img-shap");
+
++            if (el06Shap) el06Shap.src = "assets/images/p06_shap_ref.png";
+
++
+
++            applyTumorStagingDisclosure();
+
++
+
++            if (state.activePredictController) {
+
++                try { state.activePredictController.abort(); } catch (_) {}
+
++                state.activePredictController = null;
+
++            }
+
++            if (state.activeExplainController) {
+
++                try { state.activeExplainController.abort(); } catch (_) {}
+
++                state.activeExplainController = null;
+
++            }
+
++            if (state.activeCompareController) {
+
++                try { state.activeCompareController.abort(); } catch (_) {}
+
++                state.activeCompareController = null;
+
++            }
+
+ 
+
+         // Reset Phase 08 Saliency Overlay
+
+         const p08OverlayReset = document.getElementById("p08-anatomy-overlay");
+
+@@ -2425,8 +2546,9 @@
+                 const data = await resp.json();
+
+                 console.log("[OSTEOXAI API] Health OK:", data.status, "Checkpoints:", data.ensemble?.total_checkpoints_loaded);
+
+                 state.apiReady = true;
+
++                const portLabel = (API_BASE.includes(":8000")) ? "PORT 8000" : (API_BASE.includes(":8001") ? "PORT 8001" : "API ONLINE");
+
+                 if (DOM.apiStatusDot) DOM.apiStatusDot.classList.remove("offline");
+
+-                if (DOM.apiStatusText) DOM.apiStatusText.textContent = "AI SYSTEM READY • PORT 8001";
+
++                if (DOM.apiStatusText) DOM.apiStatusText.textContent = `AI SYSTEM READY • ${portLabel}`;
+
+                 fetchModelManifest();
+
+             } else {
+
+                 throw new Error("Non-200");
+
+@@ -2434,8 +2556,9 @@
+         } catch (err) {
+
+             console.error("[OSTEOXAI API] Health check failed:", err);
+
+             state.apiReady = false;
+
++            const portLabel = (API_BASE.includes(":8000")) ? "PORT 8000" : (API_BASE.includes(":8001") ? "PORT 8001" : "API");
+
+             if (DOM.apiStatusDot) DOM.apiStatusDot.classList.add("offline");
+
+-            if (DOM.apiStatusText) DOM.apiStatusText.textContent = "API OFFLINE (PORT 8001)";
+
++            if (DOM.apiStatusText) DOM.apiStatusText.textContent = `API OFFLINE (${portLabel})`;
+
+         }
+
+     }
+
+ 
+
+@@ -2590,7 +2713,21 @@
+             if (DOM.presetRefCard) DOM.presetRefCard.style.display = "none";
+
+         }
+
+ 
+
+-        // Call /investigational/5class/predict
+
++        // Call /investigational/5class/predict with 35s timeout and abort controller lifecycle
+
++        if (state.activePredictController) {
+
++            try { state.activePredictController.abort(); } catch (_) {}
+
++            state.activePredictController = null;
+
++        }
+
++
+
++        const PREDICT_TIMEOUT_MS = 35000;
+
++        let timedOut = false;
+
++        const predictController = new AbortController();
+
++        state.activePredictController = predictController;
+
++        const predictTimerId = setTimeout(() => {
+
++            timedOut = true;
+
++            predictController.abort();
+
++        }, PREDICT_TIMEOUT_MS);
+
++
+
+         try {
+
+             if (state.userHasExplicitlySelectedTarget) {
+
+                 if (DOM.predConfidenceBadge) DOM.predConfidenceBadge.textContent = "EVALUATING 25 CHECKPOINTS...";
+
+@@ -2605,16 +2742,21 @@
+ 
+
+             const predResp = await fetch(`${API_BASE}/investigational/5class/predict`, {
+
+                 method: "POST",
+
+-                body: formData
+
++                body: formData,
+
++                signal: predictController.signal
+
+             });
+
+ 
+
+             if (predResp.ok) {
+
++                if (sessionToken !== state.evalSessionId || fileBlob !== state.currentImageBlob || state.activePredictController !== predictController) {
+
++                    console.log(`[OSTEOXAI] Superseded prediction discarded (${sessionToken} != ${state.evalSessionId})`);
+
++                    return;
+
++                }
+
+                 if (DOM.pacsOodOverlay) DOM.pacsOodOverlay.style.display = "none";
+
+                 if (telemValidation) telemValidation.textContent = "VERIFIED RADIOGRAPH";
+
+                 if (telemStatus) telemStatus.textContent = "PASS • MONOCHROME";
+
+ 
+
+                 const predData = await predResp.json();
+
+-                if (sessionToken !== state.evalSessionId) {
+
++                if (sessionToken !== state.evalSessionId || fileBlob !== state.currentImageBlob || state.activePredictController !== predictController) {
+
+                     console.log(`[OSTEOXAI] Stale prediction session discarded (${sessionToken} != ${state.evalSessionId})`);
+
+                     return;
+
+                 }
+
+@@ -2669,13 +2811,16 @@
+                     if (DOM.stepEvidence) DOM.stepEvidence.className = "step-chip done";
+
+                     if (DOM.stepReady) DOM.stepReady.className = "step-chip active done";
+
+                 } else {
+
+-                    if (sessionToken !== state.evalSessionId) return;
+
+-                    await fetchXaiExplanation("gradcam++", sessionToken);
+
+-                    if (sessionToken === state.evalSessionId) {
+
+-                        prefetchMultiXaiComparisons(state.currentImageBlob, topClass);
+
++                    if (sessionToken !== state.evalSessionId || fileBlob !== state.currentImageBlob) return;
+
++                    await fetchXaiExplanation("gradcam++", sessionToken, fileBlob);
+
++                    if (sessionToken === state.evalSessionId && fileBlob === state.currentImageBlob) {
+
++                        prefetchMultiXaiComparisons(fileBlob, topClass, sessionToken);
+
+                     }
+
+                 }
+
+             } else {
+
++                if (sessionToken !== state.evalSessionId || fileBlob !== state.currentImageBlob) {
+
++                    return;
+
++                }
+
+                 const errData = await predResp.json().catch(() => null);
+
+                 if (predResp.status === 400 && errData && errData.detail?.error === "OUT_OF_DISTRIBUTION_INPUT_REJECTED") {
+
+                     console.warn("[OSTEOXAI] OOD rejected:", errData.detail);
+
+@@ -2690,10 +2835,26 @@
+                 throw new Error(`Predict HTTP ${predResp.status}`);
+
+             }
+
+         } catch (err) {
+
+-            console.error("[OSTEOXAI API ERROR] Predict failed:", err);
+
+-            if (DOM.predConfidenceBadge) DOM.predConfidenceBadge.textContent = "MODEL UNAVAILABLE";
+
+-            if (DOM.analysisStepperWrap) DOM.analysisStepperWrap.style.display = "none";
+
+-            showSystemError("ANALYSIS SERVICE UNAVAILABLE", "Unable to reach the investigational analysis service. Check that backend Port 8001 is running and try again.");
+
++            if (sessionToken !== state.evalSessionId || fileBlob !== state.currentImageBlob) {
+
++                console.log(`[OSTEOXAI] Superseded prediction discarded (${sessionToken} != ${state.evalSessionId})`);
+
++                return;
+
++            }
+
++            if (timedOut) {
+
++                console.error(`[OSTEOXAI] Predict request timed out after ${PREDICT_TIMEOUT_MS / 1000}s`);
+
++                if (DOM.predConfidenceBadge) DOM.predConfidenceBadge.textContent = "TIMEOUT (>35s)";
+
++                if (DOM.analysisStepperWrap) DOM.analysisStepperWrap.style.display = "none";
+
++                showSystemError("ANALYSIS TIMEOUT", `The ensemble prediction request timed out after ${PREDICT_TIMEOUT_MS / 1000} seconds. Check backend load and try again.`);
+
++            } else {
+
++                console.error("[OSTEOXAI API ERROR] Predict failed:", err);
+
++                if (DOM.predConfidenceBadge) DOM.predConfidenceBadge.textContent = "MODEL UNAVAILABLE";
+
++                if (DOM.analysisStepperWrap) DOM.analysisStepperWrap.style.display = "none";
+
++                showSystemError("ANALYSIS SERVICE UNAVAILABLE", "Unable to reach the investigational analysis service. Check that backend Port 8001 is running and try again.");
+
++            }
+
++        } finally {
+
++            clearTimeout(predictTimerId);
+
++            if (state.activePredictController === predictController) {
+
++                state.activePredictController = null;
+
++            }
+
+         }
+
+     }
+
+ 
+
+@@ -3004,8 +3165,25 @@
+         `;
+
+     }
+
+ 
+
+-    async function prefetchMultiXaiComparisons(fileBlob, topClass) {
+
++    async function prefetchMultiXaiComparisons(fileBlob, topClass, sessionToken = null) {
+
+         if (!fileBlob || topClass === "NORMAL") return;
+
++        const currentSession = sessionToken !== null ? sessionToken : state.evalSessionId;
+
++        if (currentSession !== state.evalSessionId || fileBlob !== state.currentImageBlob) return;
+
++
+
++        if (state.activeCompareController) {
+
++            try { state.activeCompareController.abort(); } catch (_) {}
+
++            state.activeCompareController = null;
+
++        }
+
++
+
++        const COMPARE_TIMEOUT_MS = 60000;
+
++        let timedOut = false;
+
++        const compareController = new AbortController();
+
++        state.activeCompareController = compareController;
+
++        const compareTimerId = setTimeout(() => {
+
++            timedOut = true;
+
++            compareController.abort();
+
++        }, COMPARE_TIMEOUT_MS);
+
++
+
+         try {
+
+             const formData = new FormData();
+
+             formData.append("file", fileBlob);
+
+@@ -3014,65 +3192,111 @@
+ 
+
+             const resp = await fetch(`${API_BASE}/investigational/5class/compare`, {
+
+                 method: "POST",
+
+-                body: formData
+
++                body: formData,
+
++                signal: compareController.signal
+
+             });
+
+ 
+
+             if (resp.ok) {
+
++                if (currentSession !== state.evalSessionId || fileBlob !== state.currentImageBlob || state.activeCompareController !== compareController) {
+
++                    console.log(`[OSTEOXAI] Superseded compare discarded (${currentSession} != ${state.evalSessionId})`);
+
++                    return;
+
++                }
+
+                 const data = await resp.json();
+
++                if (currentSession !== state.evalSessionId || fileBlob !== state.currentImageBlob || state.activeCompareController !== compareController) return;
+
++
+
+                 const m = data.methods || {};
+
+-                if (m.gradcam) {
+
+-                    const src = m.gradcam.overlay_b64;
+
+-                    if (DOM.stackImgGradcam) DOM.stackImgGradcam.src = src;
+
+-                    state.explanations.gradcam = src;
+
+-                    const el06 = document.getElementById("p06-img-gradcam");
+
+-                    if (el06) el06.src = src;
+
+-                    const el07 = document.getElementById("p07-img-gcam");
+
+-                    if (el07) el07.src = src;
+
+-                }
+
+-                if (m["gradcam++"]) {
+
+-                    const src = m["gradcam++"].overlay_b64;
+
+-                    if (DOM.stackImgGcpp) DOM.stackImgGcpp.src = src;
+
+-                    state.explanations["gradcam++"] = src;
+
+-                    const el06 = document.getElementById("p06-img-gcpp");
+
+-                    if (el06) el06.src = src;
+
+-                    const el07 = document.getElementById("p07-img-gcpp");
+
+-                    if (el07) el07.src = src;
+
+-                    const el06Comb = document.getElementById("p06-img-combined");
+
+-                    if (el06Comb) el06Comb.src = src;
+
+-                    const p08Overlay = document.getElementById("p08-anatomy-overlay");
+
+-                    if (p08Overlay && topClass !== "NORMAL") {
+
+-                        p08Overlay.src = src;
+
+-                        p08Overlay.style.display = "block";
+
++
+
++                // Update Grad-CAM thumbnail independently
+
++                if (m.gradcam && isValidImagePayload(m.gradcam.overlay_b64)) {
+
++                    const src = toImageSrc(m.gradcam.overlay_b64);
+
++                    if (src && await safelyDecodeImage(src)) {
+
++                        if (currentSession === state.evalSessionId && fileBlob === state.currentImageBlob && state.activeCompareController === compareController) {
+
++                            if (DOM.stackImgGradcam) DOM.stackImgGradcam.src = src;
+
++                            state.explanations.gradcam = src;
+
++                            const el06 = document.getElementById("p06-img-gradcam");
+
++                            if (el06) el06.src = src;
+
++                            const el07 = document.getElementById("p07-img-gcam");
+
++                            if (el07) el07.src = src;
+
++                        }
+
+                     }
+
+                 }
+
+-                if (m.lime) {
+
+-                    const src = m.lime.overlay_b64;
+
+-                    if (DOM.stackImgLime) DOM.stackImgLime.src = src;
+
+-                    state.explanations.lime = src;
+
+-                    const el06 = document.getElementById("p06-img-lime");
+
+-                    if (el06) el06.src = src;
+
+-                    const el07 = document.getElementById("p07-img-lime");
+
+-                    if (el07) el07.src = src;
+
+-                }
+
+-                if (m.shap) {
+
+-                    const src = m.shap.overlay_b64;
+
+-                    if (DOM.stackImgShap) DOM.stackImgShap.src = src;
+
+-                    state.explanations.shap = src;
+
+-                    const el06 = document.getElementById("p06-img-shap");
+
+-                    if (el06) el06.src = src;
+
+-                    const el07 = document.getElementById("p07-img-shap");
+
+-                    if (el07) el07.src = src;
+
+-                }
+
+-                if (DOM.stackImgRaw && state.currentImageUrl) {
+
+-                    DOM.stackImgRaw.src = state.currentImageUrl;
+
+-                }
+
+-                // Trigger dynamic laser paths update
+
+-                if (typeof updatePhase07LaserConvergence === 'function') {
+
+-                    updatePhase07LaserConvergence();
+
++
+
++                // Update Grad-CAM++ thumbnail independently
+
++                if (m["gradcam++"] && isValidImagePayload(m["gradcam++"].overlay_b64)) {
+
++                    const src = toImageSrc(m["gradcam++"].overlay_b64);
+
++                    if (src && await safelyDecodeImage(src)) {
+
++                        if (currentSession === state.evalSessionId && fileBlob === state.currentImageBlob && state.activeCompareController === compareController) {
+
++                            if (DOM.stackImgGcpp) DOM.stackImgGcpp.src = src;
+
++                            state.explanations["gradcam++"] = src;
+
++                            const el06 = document.getElementById("p06-img-gcpp");
+
++                            if (el06) el06.src = src;
+
++                            const el07 = document.getElementById("p07-img-gcpp");
+
++                            if (el07) el07.src = src;
+
++                            const el06Comb = document.getElementById("p06-img-combined");
+
++                            if (el06Comb) el06Comb.src = src;
+
++                            const p08Overlay = document.getElementById("p08-anatomy-overlay");
+
++                            if (p08Overlay && topClass !== "NORMAL" && state.currentXaiMethod === "gradcam++") {
+
++                                p08Overlay.src = src;
+
++                                p08Overlay.style.display = "block";
+
++                            }
+
++                        }
+
++                    }
+
++                }
+
++
+
++                // Update LIME thumbnail independently
+
++                if (m.lime && isValidImagePayload(m.lime.overlay_b64)) {
+
++                    const src = toImageSrc(m.lime.overlay_b64);
+
++                    if (src && await safelyDecodeImage(src)) {
+
++                        if (currentSession === state.evalSessionId && fileBlob === state.currentImageBlob && state.activeCompareController === compareController) {
+
++                            if (DOM.stackImgLime) DOM.stackImgLime.src = src;
+
++                            state.explanations.lime = src;
+
++                            const el06 = document.getElementById("p06-img-lime");
+
++                            if (el06) el06.src = src;
+
++                            const el07 = document.getElementById("p07-img-lime");
+
++                            if (el07) el07.src = src;
+
++                        }
+
++                    }
+
++                }
+
++
+
++                // Update SHAP thumbnail independently
+
++                if (m.shap && isValidImagePayload(m.shap.overlay_b64)) {
+
++                    const src = toImageSrc(m.shap.overlay_b64);
+
++                    if (src && await safelyDecodeImage(src)) {
+
++                        if (currentSession === state.evalSessionId && fileBlob === state.currentImageBlob && state.activeCompareController === compareController) {
+
++                            if (DOM.stackImgShap) DOM.stackImgShap.src = src;
+
++                            state.explanations.shap = src;
+
++                            const el06 = document.getElementById("p06-img-shap");
+
++                            if (el06) el06.src = src;
+
++                            const el07 = document.getElementById("p07-img-shap");
+
++                            if (el07) el07.src = src;
+
++                        }
+
++                    }
+
++                }
+
++
+
++                if (currentSession === state.evalSessionId && fileBlob === state.currentImageBlob && state.activeCompareController === compareController) {
+
++                    if (DOM.stackImgRaw && state.currentImageUrl) {
+
++                        DOM.stackImgRaw.src = state.currentImageUrl;
+
++                    }
+
++                    if (typeof updatePhase07LaserConvergence === 'function') {
+
++                        updatePhase07LaserConvergence();
+
++                    }
+
+                 }
+
+             }
+
+         } catch (err) {
+
+-            console.warn("[OSTEOXAI] Multi-XAI background comparison prefetch:", err);
+
++            if (currentSession !== state.evalSessionId || fileBlob !== state.currentImageBlob || state.activeCompareController !== compareController) {
+
++                console.log("[OSTEOXAI] Superseded compare error discarded");
+
++                return;
+
++            }
+
++            if (timedOut) {
+
++                console.warn(`[OSTEOXAI] Multi-XAI comparison timed out after ${COMPARE_TIMEOUT_MS / 1000}s`);
+
++            } else {
+
++                console.warn("[OSTEOXAI] Multi-XAI background comparison prefetch:", err);
+
++            }
+
++        } finally {
+
++            clearTimeout(compareTimerId);
+
++            if (state.activeCompareController === compareController) {
+
++                state.activeCompareController = null;
+
++            }
+
+         }
+
+     }
+
+ 
+
+@@ -3102,29 +3326,7 @@
+         // Predicted Tumor Stage
+
+         const p05Stage = document.getElementById("p05-stage-val");
+
+         const p05StageBadge = document.getElementById("p05-stage-badge");
+
+-        const p05StageDesc = document.querySelector("#p05-stage-desc") || document.querySelector(".p05-stage-desc");
+
+-        const p05StageConf = document.getElementById("p05-stage-conf-pct");
+
+-        const p05StageFill = document.getElementById("p05-stage-conf-fill");
+
+-
+
+-        if (topClass === "OSTEOSARCOMA" || topClass === "EWING") {
+
+-            if (p05Stage) p05Stage.textContent = "Stage II";
+
+-            if (p05StageBadge) { p05StageBadge.textContent = "High Grade"; p05StageBadge.style.display = "inline-block"; }
+
+-            if (p05StageDesc) p05StageDesc.textContent = "Localized, high-grade tumor with no clear evidence of metastasis on X-ray.";
+
+-            if (p05StageConf) p05StageConf.textContent = "76.34%";
+
+-            if (p05StageFill) p05StageFill.style.width = "76.34%";
+
+-        } else if (topClass === "CHONDROSARCOMA") {
+
+-            if (p05Stage) p05Stage.textContent = "Stage I / II";
+
+-            if (p05StageBadge) { p05StageBadge.textContent = "Variable Grade"; p05StageBadge.style.display = "inline-block"; }
+
+-            if (p05StageDesc) p05StageDesc.textContent = "Chondroid matrix lesion requiring dedicated biopsy for definitive histologic grading.";
+
+-            if (p05StageConf) p05StageConf.textContent = "72.10%";
+
+-            if (p05StageFill) p05StageFill.style.width = "72.10%";
+
+-        } else {
+
+-            if (p05Stage) p05Stage.textContent = "Non-Malignant";
+
+-            if (p05StageBadge) { p05StageBadge.textContent = "N/A"; p05StageBadge.style.display = "none"; }
+
+-            if (p05StageDesc) p05StageDesc.textContent = "No malignant bone sarcoma staging indicated.";
+
+-            if (p05StageConf) p05StageConf.textContent = "95.00%";
+
+-            if (p05StageFill) p05StageFill.style.width = "95.00%";
+
+-        }
+
++        applyTumorStagingDisclosure();
+
+ 
+
+         let malignantSum = 0;
+
+         const predictedKey = topClass.toLowerCase().includes("ewing") ? "ewing" : (topClass.toLowerCase().includes("osteo") ? "osteosarcoma" : topClass.toLowerCase());
+
+@@ -3165,7 +3367,7 @@
+         const p06CasePred = document.getElementById("p06-case-pred");
+
+         if (p06CasePred) p06CasePred.textContent = displayClassName;
+
+         const p06CaseStage = document.getElementById("p06-case-stage");
+
+-        if (p06CaseStage) p06CaseStage.textContent = (p05Stage ? p05Stage.textContent : "Stage II");
+
++        if (p06CaseStage) p06CaseStage.textContent = "NOT EVALUATED";
+
+         const p06CaseConf = document.getElementById("p06-case-conf");
+
+         if (p06CaseConf) p06CaseConf.textContent = `${confPct}%`;
+
+ 
+
+@@ -3173,7 +3375,7 @@
+         const p07Pred = document.getElementById("p07-case-pred");
+
+         if (p07Pred) p07Pred.textContent = displayClassName;
+
+         const p07Stage = document.getElementById("p07-case-stage");
+
+-        if (p07Stage) p07Stage.textContent = (topClass === "OSTEOSARCOMA" || topClass === "EWING") ? "Stage II" : (topClass === "CHONDROSARCOMA" ? "Stage I / II" : "Non-Malignant");
+
++        if (p07Stage) p07Stage.textContent = "NOT EVALUATED";
+
+         const p07Malignancy = document.getElementById("p07-case-malignancy");
+
+         if (p07Malignancy) {
+
+             p07Malignancy.textContent = (topClass === "BENIGN") ? "Benign" : ((topClass === "NORMAL") ? "Non-Malignant" : "Malignant");
+
+@@ -3219,81 +3421,168 @@
+         }
+
+     }
+
+ 
+
+-    async function fetchXaiExplanation(method, sessionToken = null) {
+
+-        if (!state.currentImageBlob) return;
+
+-
+
+-        state.currentXaiMethod = method;
+
++    async function fetchXaiExplanation(method, sessionToken = null, imageBlob = null) {
+
++        const currentSession = sessionToken !== null ? sessionToken : state.evalSessionId;
+
++        const currentBlob = imageBlob !== null ? imageBlob : state.currentImageBlob;
+
++        if (!currentBlob) return;
+
++        if (currentSession !== state.evalSessionId || currentBlob !== state.currentImageBlob) return;
+
++
+
++        const normMethod = normalizeXaiMethod(method);
+
++
+
++        // Explicitly preserve 'original' as an original radiograph view mode
+
++        if (normMethod === "original") {
+
++            state.currentXaiMethod = "original";
+
++            document.querySelectorAll(".xai-pill").forEach(pill => {
+
++                pill.classList.toggle("active", pill.getAttribute("data-xai") === "original");
+
++            });
+
++            document.querySelectorAll("#scene08-method-pills .sidebar-pill-item").forEach(pill => {
+
++                pill.classList.toggle("active", pill.getAttribute("data-method") === "original");
+
++            });
+
++            if (DOM.pacsImgAttention) {
+
++                DOM.pacsImgAttention.style.display = "none";
+
++                DOM.pacsImgAttention.removeAttribute('src');
+
++                DOM.pacsImgAttention.src = "";
+
++            }
+
++            if (DOM.pacsStatusMsg) {
+
++                DOM.pacsStatusMsg.textContent = "ORIGINAL RADIOGRAPH VIEW";
+
++            }
+
++            if (DOM.stepReady) DOM.stepReady.className = "step-chip active done";
+
++            return;
+
++        }
+
++
+
++        const ALLOWED_XAI_METHODS = ["gradcam", "gradcam++", "shap", "lime"];
+
++        if (!ALLOWED_XAI_METHODS.includes(normMethod)) {
+
++            console.warn(`[OSTEOXAI] fetchXaiExplanation rejected unverified method: '${method}'`);
+
++            return;
+
++        }
+
++
+
++        state.currentXaiMethod = normMethod;
+
+         const targetClass = (state.selectedTargetClass || "EWING").toUpperCase();
+
+ 
+
+         document.querySelectorAll(".xai-pill").forEach(pill => {
+
+-            pill.classList.toggle("active", pill.getAttribute("data-xai") === method);
+
++            const pillMethod = normalizeXaiMethod(pill.getAttribute("data-xai") || "");
+
++            pill.classList.toggle("active", pillMethod === normMethod);
+
+         });
+
+         document.querySelectorAll("#scene08-method-pills .sidebar-pill-item").forEach(pill => {
+
+-            pill.classList.toggle("active", pill.getAttribute("data-method") === method);
+
++            const pillMethod = normalizeXaiMethod(pill.getAttribute("data-method") || "");
+
++            pill.classList.toggle("active", pillMethod === normMethod);
+
+         });
+
+ 
+
+-        if (method === "original") {
+
+-            if (DOM.pacsImgAttention) DOM.pacsImgAttention.style.display = "none";
+
+-            if (DOM.stepReady) DOM.stepReady.className = "step-chip active done";
+
++        const cacheKey = `${state.currentImageUrl || 'cur'}_${normMethod}_${targetClass}`;
+
++        if (state.saliencyCache[cacheKey]) {
+
++            // Cancel any in-flight network explanation request so it cannot overwrite the cached selection
+
++            if (state.activeExplainController) {
+
++                try { state.activeExplainController.abort(); } catch (_) {}
+
++                state.activeExplainController = null;
+
++            }
+
++            const cached = state.saliencyCache[cacheKey];
+
++            state.explanations[normMethod] = cached.overlay;
+
++            await displayXaiOverlay(cached.overlay, cached.data, normMethod, currentSession, currentBlob, null, cacheKey);
+
+             return;
+
+         }
+
+ 
+
+-        const cacheKey = `${state.currentImageUrl || 'cur'}_${method}_${targetClass}`;
+
+-        if (state.saliencyCache[cacheKey]) {
+
+-            const cached = state.saliencyCache[cacheKey];
+
+-            state.explanations[method] = cached.overlay;
+
+-            displayXaiOverlay(cached.overlay, cached.data);
+
+-            return;
+
+-        }
+
++        if (state.activeExplainController) {
+
++            try { state.activeExplainController.abort(); } catch (_) {}
+
++            state.activeExplainController = null;
+
++        }
+
++
+
++        const EXPLAIN_TIMEOUT_MS = 45000;
+
++        let timedOut = false;
+
++        const explainController = new AbortController();
+
++        state.activeExplainController = explainController;
+
++        const explainTimerId = setTimeout(() => {
+
++            timedOut = true;
+
++            explainController.abort();
+
++        }, EXPLAIN_TIMEOUT_MS);
+
+ 
+
+         try {
+
+             const formData = new FormData();
+
+-            formData.append("file", state.currentImageBlob);
+
+-            const apiMethod = (method === "saliency") ? "gradcam" : (method === "gradcam++" ? "gradcam++" : method);
+
+-            formData.append("method", apiMethod);
+
++            formData.append("file", currentBlob);
+
++            formData.append("method", normMethod);
+
+             formData.append("alpha", state.xaiAlpha.toString());
+
+             if (targetClass) formData.append("target_class", targetClass);
+
+ 
+
+-            console.log(`[OSTEOXAI] Explain request: ${method} for ${targetClass}`);
+
++            console.log(`[OSTEOXAI] Explain request: ${normMethod} for ${targetClass}`);
+
+             const resp = await fetch(`${API_BASE}/investigational/5class/explain`, {
+
+                 method: "POST",
+
+-                body: formData
+
++                body: formData,
+
++                signal: explainController.signal
+
+             });
+
+ 
+
+             if (resp.ok) {
+
+-                if (sessionToken && sessionToken !== state.evalSessionId) return;
+
++                if (currentSession !== state.evalSessionId || currentBlob !== state.currentImageBlob || state.activeExplainController !== explainController) {
+
++                    console.log(`[OSTEOXAI] Superseded explain discarded (${normMethod})`);
+
++                    return;
+
++                }
+
+                 const data = await resp.json();
+
+-                if (sessionToken && sessionToken !== state.evalSessionId) return;
+
++                if (currentSession !== state.evalSessionId || currentBlob !== state.currentImageBlob || state.activeExplainController !== explainController) return;
+
++
+
+                 const overlay = data.overlay_b64 || data.overlay_image || data.overlay_base64;
+
+-                state.explanations[method] = overlay;
+
+-                state.explanationsData[method] = data;
+
++                state.explanations[normMethod] = overlay;
+
++                state.explanationsData[normMethod] = data;
+
+                 state.saliencyCache[cacheKey] = { overlay, data };
+
+ 
+
+-                displayXaiOverlay(overlay, data);
+
+-
+
+-                // Update perspective stack image if matching
+
+-                if (overlay) {
+
+-                    const srcStr = overlay.startsWith("data:") ? overlay : `data:image/png;base64,${overlay}`;
+
+-                    if (method === "gradcam" && DOM.stackImgGradcam) DOM.stackImgGradcam.src = srcStr;
+
+-                    if (method === "gradcam++" && DOM.stackImgGcpp) DOM.stackImgGcpp.src = srcStr;
+
+-                    if (method === "lime" && DOM.stackImgLime) DOM.stackImgLime.src = srcStr;
+
+-                    if (method === "shap" && DOM.stackImgShap) DOM.stackImgShap.src = srcStr;
+
+-                } else if (state.currentImageUrl) {
+
+-                    if (method === "gradcam" && DOM.stackImgGradcam) DOM.stackImgGradcam.src = state.currentImageUrl;
+
+-                    if (method === "gradcam++" && DOM.stackImgGcpp) DOM.stackImgGcpp.src = state.currentImageUrl;
+
+-                    if (method === "lime" && DOM.stackImgLime) DOM.stackImgLime.src = state.currentImageUrl;
+
+-                    if (method === "shap" && DOM.stackImgShap) DOM.stackImgShap.src = state.currentImageUrl;
+
+-                }
+
+-
+
+-                if (DOM.stepEvidence) DOM.stepEvidence.className = "step-chip done";
+
++                await displayXaiOverlay(overlay, data, normMethod, currentSession, currentBlob, explainController, null);
+
++
+
++                if (DOM.stepEvidence && DOM.stepEvidence.classList.contains("active")) {
+
++                    DOM.stepEvidence.className = "step-chip done";
+
++                    if (DOM.stepReady) DOM.stepReady.className = "step-chip active done";
+
++                }
+
++            }
+
++        } catch (err) {
+
++            if (currentSession !== state.evalSessionId || currentBlob !== state.currentImageBlob || state.activeExplainController !== explainController) {
+
++                console.log(`[OSTEOXAI] Superseded explain discarded (${normMethod})`);
+
++                return;
+
++            }
+
++            if (timedOut) {
+
++                console.error(`[OSTEOXAI] Explain request timed out (${normMethod}) after ${EXPLAIN_TIMEOUT_MS / 1000}s`);
+
++                if (DOM.pacsStatusMsg) DOM.pacsStatusMsg.textContent = `EXPLAIN TIMEOUT: ${normMethod.toUpperCase()} (>45s)`;
+
++            } else {
+
++                console.error(`[OSTEOXAI] Explain error (${normMethod}):`, err);
+
++                if (DOM.pacsStatusMsg) DOM.pacsStatusMsg.textContent = `EXPLAIN FAILED: ${normMethod.toUpperCase()}`;
+
++            }
+
++            if (DOM.stepEvidence && DOM.stepEvidence.className.includes("active")) {
+
++                DOM.stepEvidence.className = "step-chip done";
+
+                 if (DOM.stepReady) DOM.stepReady.className = "step-chip active done";
+
+             }
+
+-        } catch (err) {
+
+-            console.error(`[OSTEOXAI] Explain error (${method}):`, err);
+
+-        }
+
+-    }
+
+-
+
+-    function displayXaiOverlay(base64Png, data = null) {
+
++        } finally {
+
++            clearTimeout(explainTimerId);
+
++            if (state.activeExplainController === explainController) {
+
++                state.activeExplainController = null;
+
++            }
+
++        }
+
++    }
+
++
+
++    async function displayXaiOverlay(base64Png, data = null, method = null, sessionToken = null, imageBlob = null, controller = null, expectedCacheKey = null) {
+
++        // 1. Strict Allowlist & Method Normalization: reject unverified methods before modifying any UI element
+
++        const normMethod = normalizeXaiMethod(method);
+
++        const ALLOWED_XAI_METHODS = ["gradcam", "gradcam++", "shap", "lime"];
+
++        if (!ALLOWED_XAI_METHODS.includes(normMethod)) {
+
++            console.warn(`[OSTEOXAI] displayXaiOverlay rejected unverified method: '${method}'`);
+
++            return;
+
++        }
+
++
+
++        // Helper to check identity before modifying UI
+
++        function isRequestSuperseded() {
+
++            if (sessionToken !== null && sessionToken !== state.evalSessionId) return "session expired";
+
++            if (imageBlob !== null && imageBlob !== state.currentImageBlob) return "image blob changed";
+
++            if (state.currentXaiMethod !== normMethod) return "active method changed";
+
++            if (expectedCacheKey !== null) {
+
++                const activeTarget = (state.selectedTargetClass || "EWING").toUpperCase();
+
++                const activeCacheKey = `${state.currentImageUrl || 'cur'}_${state.currentXaiMethod}_${activeTarget}`;
+
++                if (expectedCacheKey !== activeCacheKey) return "cache key mismatch";
+
++            }
+
++            if (controller !== null && state.activeExplainController !== controller) return "controller superseded";
+
++            return null;
+
++        }
+
++
+
++        // 2. Immediate Pre-Decode Identity Verification
+
++        const preReason = isRequestSuperseded();
+
++        if (preReason) {
+
++            console.log(`[OSTEOXAI] Stale XAI overlay discarded pre-decode: ${preReason} (${normMethod})`);
+
++            return;
+
++        }
+
++
+
+         if (data && data.heatmap_suppressed) {
+
+             if (DOM.pacsImgAttention) {
+
+                 DOM.pacsImgAttention.style.display = "none";
+
+@@ -3310,15 +3599,35 @@
+             if (DOM.xaiTargetClarify) {
+
+                 DOM.xaiTargetClarify.textContent = data.reassurance_message || "Healthy normal bone: Explainable AI heatmaps are suppressed as no pathological tumor lesion is present.";
+
+             }
+
++            // Retain reference illustrations in Phase 06 thumbnails for normal healthy studies
+
+             return;
+
+         }
+
+ 
+
+-        if (!base64Png) return;
+
+-        const src = base64Png.startsWith("data:") ? base64Png : `data:image/png;base64,${base64Png}`;
+
+-
+
++        // 3. Robust Image Payload Syntax Validation
+
++        const src = toImageSrc(base64Png);
+
++        if (!src) {
+
++            console.warn("[OSTEOXAI] Malformed image payload rejected (syntax check failed)");
+
++            return;
+
++        }
+
++
+
++        // 4. Browser-Native Image Decode Validation: ensures bytes form a valid raster before modifying UI
+
++        const isDecodable = await safelyDecodeImage(src);
+
++        if (!isDecodable) {
+
++            console.warn(`[OSTEOXAI] Malformed image bytes rejected (decode check failed for ${normMethod})`);
+
++            return;
+
++        }
+
++
+
++        // 5. Stale Identity Check post-decode (checked immediately before any UI/state update)
+
++        const postReason = isRequestSuperseded();
+
++        if (postReason) {
+
++            console.log(`[OSTEOXAI] Discarded post-decode overlay: ${postReason} (${normMethod})`);
+
++            return;
+
++        }
+
++
+
++        // 6. Apply UI and State Updates
+
+         if (DOM.pacsImgAttention) {
+
+             DOM.pacsImgAttention.src = src;
+
+-            DOM.pacsImgAttention.style.display = "none"; // Clean plain radiograph in Phase 05 PACS viewer (Master PDF Page 7)
+
++            DOM.pacsImgAttention.style.display = "none";
+
+             DOM.pacsImgAttention.style.opacity = state.xaiAlpha.toString();
+
+         }
+
+         if (DOM.wipeImgOverlay) {
+
+@@ -3332,23 +3641,28 @@
+             DOM.pacsStatusMsg.textContent = "ATTRIBUTION OVERLAY ACTIVE";
+
+         }
+
+ 
+
+-        // Update Phase 06 Card Images Dynamically (Only for user-uploaded custom images, preserving master reference benchmark)
+
+-        if (state.userUploadedCustomImage) {
+
+-            const m = state.currentXaiMethod;
+
+-            if (m === "gradcam" || m === "saliency") {
+
+-                const el = document.getElementById("p06-img-gradcam");
+
+-                if (el) el.src = src;
+
+-            } else if (m === "gradcam++") {
+
+-                const el = document.getElementById("p06-img-gcpp");
+
+-                if (el) el.src = src;
+
+-            } else if (m === "shap") {
+
+-                const el = document.getElementById("p06-img-shap");
+
+-                if (el) el.src = src;
+
+-            } else if (m === "lime") {
+
+-                const el = document.getElementById("p06-img-lime");
+
+-                if (el) el.src = src;
+
+-            }
+
+-        }
+
++        // Update Phase 06 Card Images dynamically strictly for the verified method received
+
++        if (normMethod === "gradcam") {
+
++            const el = document.getElementById("p06-img-gradcam");
+
++            if (el) el.src = src;
+
++        } else if (normMethod === "gradcam++") {
+
++            const el = document.getElementById("p06-img-gcpp");
+
++            if (el) el.src = src;
+
++            const elComb = document.getElementById("p06-img-combined");
+
++            if (elComb) elComb.src = src;
+
++        } else if (normMethod === "shap") {
+
++            const el = document.getElementById("p06-img-shap");
+
++            if (el) el.src = src;
+
++        } else if (normMethod === "lime") {
+
++            const el = document.getElementById("p06-img-lime");
+
++            if (el) el.src = src;
+
++        }
+
++
+
++        // Update perspective stack image for the verified method received
+
++        if (normMethod === "gradcam" && DOM.stackImgGradcam) DOM.stackImgGradcam.src = src;
+
++        if (normMethod === "gradcam++" && DOM.stackImgGcpp) DOM.stackImgGcpp.src = src;
+
++        if (normMethod === "lime" && DOM.stackImgLime) DOM.stackImgLime.src = src;
+
++        if (normMethod === "shap" && DOM.stackImgShap) DOM.stackImgShap.src = src;
+
+     }
+
+ 
+
+     // ============================================================
+
+@@ -5212,6 +5526,7 @@
+     // 14. INITIALIZATION BOOTSTRAP
+
+     // ============================================================
+
+     async function init() {
+
++        applyTumorStagingDisclosure();
+
+         initThreeScene();
+
+         setTimeout(() => {
+
+             if (DOM.loadingScreen) DOM.loadingScreen.classList.add("loaded");
+
+@@ -5249,6 +5564,9 @@
+             glassEmpty.style.display = "flex";
+
+             glassPreview.style.display = "none";
+
+         }
+
++
+
++        // Initialize Phase 05 Staging disclosure elements on startup
+
++        applyTumorStagingDisclosure();
+
+     }
+
+ 
+
+     if (document.readyState === 'loading') {

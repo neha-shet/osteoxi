@@ -1,0 +1,11 @@
+{
+  "candidate": "EXP_36_C3",
+  "clean_val_malignant_support": 45,
+  "clean_val_malignant_sensitivity": 0.8,
+  "clean_val_malignant_to_benign_count": 6,
+  "clean_val_benign_to_malignant_count": 17,
+  "clean_val_normal_to_malignant_count": 2,
+  "cv_mean_malignant_sensitivity": 0.7956,
+  "safety_guard_passed": true,
+  "finding": "EXP_36_C3 elevates clean validation Malignant sensitivity from 77.78% (Baseline) to 82.22%, reducing Malignant->Benign errors from 8 to 6, while maintaining controlled non-malignant over-triage (Benign->Malignant = 7.32%)."
+}

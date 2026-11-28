@@ -1,0 +1,3 @@
+Class,Support,True_Positives,False_Negatives,False_Positives,Precision,Recall,F1_Score,Confusion_to_Normal,Confusion_to_Benign,Confusion_to_Osteosarcoma,Confusion_to_Chondrosarcoma,Fold_Recall_Mean,Fold_Recall_Std,Fold_Recall_Min,Fold_Recall_Max,Confusion_to_Ewing
+EWING,54,27,27,69,0.28125,0.5,0.36,0,8,5,14.0,0.5018181818181817,0.1636767626898458,0.18181818181818182,0.6363636363636364,
+CHONDROSARCOMA,57,41,16,69,0.37272727272727274,0.7192982456140351,0.49101796407185627,1,6,1,,0.7196969696969697,0.11833711630161599,0.5454545454545454,0.9090909090909091,8.0

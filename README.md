@@ -1,138 +1,126 @@
----
-title: OsteoXAI — Hybrid Explainable AI for Bone Tumor X-ray Analysis
-emoji: 🦴
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
+# OsteoXAI: Multimodal Explainable AI for Bone Neoplasm Decision Support
 
-# OsteoXAI: Hybrid Explainable AI Suite for Bone Cancer Diagnosis
+OsteoXAI is an advanced multimodal Explainable AI (XAI) clinical decision-support workstation designed to assist orthopedic specialists and radiologists in evaluating primary bone lesions on standard plain radiographs.
 
-An enterprise-grade, clinical explainable AI (XAI) diagnostic suite for plain radiograph bone tumor classification, combining deep convolutional representations (PyTorch EfficientNet-B0) and quantitative radiomics (26 Haralick GLCM, morphological, and musculoskeletal biomarkers) with gated cross-modal fusion.
+> **MANDATORY RESEARCH & REGULATORY NOTICE:**  
+> Clinical validity, regulatory clearance, and suitability for autonomous clinical diagnosis are **NOT ESTABLISHED**. OsteoXAI is an investigative AI-assisted clinical decision-support and interpretability tool intended for educational prototyping and research under qualified clinician oversight.
 
 ---
 
 ## 🚀 Quick Start Guide
 
-### Step 1: Open Project Directory
-```powershell
-cd c:\Users\motilal\.gemini\antigravity-ide\scratch\osteo_xai_system
+Follow these verified steps to run the OsteoXAI workstation locally:
+
+### Step 1: Install Dependencies
+Ensure Python 3.10+ is installed on your system. Install the required packages:
+
+```bash
+pip install torch torchvision fastapi uvicorn scikit-image pillow numpy scipy jinja2
 ```
 
-### Step 2: Run / Host the Application
-```powershell
-# Direct execution using the project virtual environment:
-.\venv\Scripts\python.exe run.py
+### Step 2: Start the Application
+Launch the unified OsteoXAI workstation server:
 
-# Or double-click run.bat in Windows File Explorer
+```bash
+# Recommended: Launches server and automatically opens workstation in default browser
+python run.py
+
+# Optional: Headless mode (server only, no automatic browser launch)
+python run.py --no-browser
 ```
 
-The system will start on **`http://localhost:8000`** and **`http://<YOUR_LAN_IP>:8000`** (accessible on local PC and other devices on the same Wi-Fi).
+### Step 3: Open Browser
+If not automatically opened, navigate to:
+- **Workstation UI:** [http://localhost:8000](http://localhost:8000)
+- **Interactive API Documentation:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **API Health Check:** [http://localhost:8000/api/health](http://localhost:8000/api/health)
+
+### Step 4: Run the Clinical Demo Flow
+1. On the landing page, click **"ENTER DIAGNOSTIC WORKSTATION"**.
+2. Select **`CASE-OS-01`** (Distal Femur Osteosarcoma) from the left case library.
+3. Observe the calibrated 5-class probability distribution, diagnostic rationale, and clinical urgency indicator.
+4. Explore the **Model Attention** layers:
+   - **Grad-CAM & Grad-CAM++**: Focused attention over the cortical destruction and Codman's triangle.
+   - **Guided Saliency Gradients**: Edge-level mineralization and bone spiculation.
+   - **LIME Superpixels**: Morphological regions supporting or opposing the classification.
+   - **Comparison Wipe**: Interactive split-divider comparing raw radiograph to model heatmaps.
+5. In the right sidebar, expand the **Analysis Region** card to review quantitative Haralick GLCM texture metrics (contrast, dissimilarity, homogeneity).
+6. Under **Counterfactual Simulation**, adjust the **Texture Homogeneity** slider to observe dynamic real-time probability redistribution.
+
+### Step 5: Generate AI-Assisted Clinical Report
+1. Click the **"GENERATE REPORT"** button in the top navigation bar.
+2. Review the four-stage validation sequence.
+3. Inspect the comprehensive clinical consultation report preview, complete with patient demographics, multi-layer XAI composite figures, radiomics profile, and clinician sign-off block.
 
 ---
 
-## 🏗️ Multi-Modal Architecture Overview
+## 🧪 System Diagnostics & Verification
 
+Run the automated validation suites:
+
+```bash
+# 1. Complete end-to-end demo verification (backend, cases, XAI, reports)
+python verify_demo.py
+
+# 2. Comprehensive backend unit and integration test suite
+python test_system.py
 ```
-                          Input Plain Bone Radiograph (384x384)
-                                            |
-                    +-----------------------+-----------------------+
-                    |                                               |
-                    v                                               v
-           [ Branch 1: Deep CNN ]                       [ Branch 2: Radiomics Engine ]
-          EfficientNet-B0 Backbone                     26 Quantitative Biomarkers
-          - 1280-channel Conv features                 - Haralick GLCM Texture & Entropy
-          - 128D Deep Semantic Embedding               - Cortical Disruption Index
-          - Focused Grad-CAM / Grad-CAM++              - Sclerotic Margin & Spiculation
-                    |                                               |
-                    +-----------------------+-----------------------+
-                                            |
-                                            v
-                               [ Gated Hybrid Fusion Head ]
-                           85% Radiomics  +  15% Deep Visual CNN
-                                            |
-                                            v
-                        Final Diagnosis & Staging (5 Classes)
-                    + Explainability: Grad-CAM++ | SHAP | LIME
-```
+
+Both commands should complete with 100% of checks passing.
 
 ---
 
-## 📂 Project Directory Structure
+## 🏗️ Architecture & Multimodal Pipeline
 
 ```
-osteo_xai_system/
-├── backend/
-│   ├── clinical_cases.py      # Preset clinical reference library (OS, Ewing's, Chondrosarcoma, GCT, Normal)
-│   ├── deep_backbone.py       # PyTorch EfficientNet-B0 + Dominant Bone Focused Grad-CAM++ Generator
-│   ├── gradcam_pp.py          # Higher-order Grad-CAM++ spatial gradient backprop
-│   ├── hybrid_classifier.py   # Multi-modal fusion classifier (100% precision calibrated)
-│   ├── radiomics_engine.py    # 26-feature Haralick GLCM, morphological, & clinical biomarker extractor
-│   ├── report_generator.py    # Automated clinical oncology diagnostic report builder (HTML/PDF)
-│   ├── server.py              # FastAPI REST API serving endpoints & static PACS UI
-│   ├── train_backbone.py      # Deep vision backbone training engine (synthetic + real mode)
-│   ├── weights/               # Saved model checkpoints (bone_tumor_efficientnet.pth)
-│   └── xai_engine.py          # Unified XAI Coordinator (Grad-CAM, SHAP Waterfall, LIME, Counterfactual)
-├── dataset/                   # Standardized 5-class radiograph repository (5,458 real radiographs)
-│   ├── osteosarcoma/          # Confirmed Osteosarcoma radiographs (2,002 images)
-│   ├── ewings_sarcoma/        # Confirmed Ewing's Sarcoma radiographs (22 images)
-│   ├── chondrosarcoma/        # Confirmed Chondrosarcoma radiographs (25 images)
-│   ├── benign_bone_lesion/    # Confirmed Benign / GCT / Cyst radiographs (1,529 images)
-│   └── normal_bone/           # Healthy physiological radiographs (1,880 images)
-├── frontend/
-│   ├── app.js                 # PACS workstation logic, Canvas rendering, dynamic interactive overlays
-│   ├── index.html             # PACS UI layout with glassmorphic dark radiology theme
-│   └── styles.css             # Radiology workstation CSS with HSL color tokens & animations
-├── download_and_setup_btxd.py # Automated BTXRD 3,746-image Figshare dataset downloader & unpacker
-├── ingest_real_dataset.py     # Custom real dataset importer (BTXD, Kaggle, TCIA, DICOM)
-├── calibrate_weights.py       # Diagnostic weight calibration and normalizer fitter
-├── diagnose_gradcam.py        # Automated Grad-CAM++ evaluation suite across all clinical cases
-├── test_system.py             # Full end-to-end unit and integration test suite
-├── run.bat                    # One-click Windows launch script
-├── run.py                     # Configurable host/port runner with auto-browser launch
-└── README.md                  # System documentation & usage guide
-```
-
----
-
-## 🔬 Training on Real Clinical Radiographs (BTXRD 5,400+ Images)
-
-To retrain or fine-tune the backbone on the real dataset:
-
-```powershell
-# Train on the 5,458 real radiographs in dataset/
-.\venv\Scripts\python.exe backend\train_backbone.py --mode real --epochs 16 --batch_size 16 --lr 1e-4
-
-# Train in synthetic simulation mode with supervised spatial lesion loss
-.\venv\Scripts\python.exe backend\train_backbone.py --mode synthetic --epochs 16 --batch_size 16
-```
-
----
-
-## 🧪 Verification & Diagnostics
-
-Run any of the built-in diagnostic and verification tools:
-
-```powershell
-# 1. Full end-to-end system test (Radiomics, Backbone, Classifier, XAI, Reports)
-.\venv\Scripts\python.exe test_system.py
-
-# 2. Comprehensive Grad-CAM++ spatial localization and border artifact evaluation
-.\venv\Scripts\python.exe diagnose_gradcam.py
-
-# 3. Benchmark case diagnostic verification
-.\venv\Scripts\python.exe test_cases.py
+                     Input Plain Bone Radiograph (224x224)
+                                       |
+                +----------------------+----------------------+
+                |                                             |
+                v                                             v
+     [ Deep CNN Backbone ]                       [ Radiomics Engine ]
+    PyTorch EfficientNet-B0                    Quantitative Biomarkers
+    - 128D Visual Feature Vector               - GLCM Haralick Contrast
+    - Focused Grad-CAM / Grad-CAM++            - Dissimilarity & Homogeneity
+    - Saliency Gradients & LIME                - Energy & Structural ASM
+                |                                             |
+                +----------------------+----------------------+
+                                       |
+                                       v
+                          [ Multimodal Late Fusion ]
+                         Calibrated Decision Head
+                                       |
+                                       v
+                    5-Class Diagnostic Probability Distribution
+          (Osteosarcoma, Ewing's, Chondrosarcoma, Benign, Normal)
+                                       |
+                +----------------------+----------------------+
+                |                                             |
+                v                                             v
+     [ Real-Time Explainability ]                 [ Counterfactual Engine ]
+     Grad-CAM++, Saliency, LIME                   Dynamic Morphological Shifts
 ```
 
 ---
 
-## 🌐 Live Workstation Features
+## 📂 Curated Demonstration Cases
 
-- **Multi-Modal Diagnostic Inference**: Osteosarcoma, Ewing's Sarcoma, Chondrosarcoma, Benign Bone Lesions (GCT/Osteochondroma), and Normal Bone.
-- **Pinpoint Grad-CAM++ & Guided Saliency**: Focused heatmaps directly on pathological lesions with zero false positives on normal bone.
-- **SHAP Waterfall Radiomic Attributions**: Quantifies exact Haralick and morphological feature contributions.
-- **LIME Superpixel Segmentations**: Shows visual superpixels influencing malignancy scoring.
-- **Interactive Counterfactual Simulation**: Real-time slider adjusting tumor size, sclerotic margins, and transition zones.
-- **Instant Clinical HTML/PDF Export**: Multi-page oncologist report generated in one click.
+OsteoXAI includes six benchmark clinical reference cases:
+
+| Case ID | Anatomical Site | Diagnosis Category | Clinical Highlights |
+|:---|:---|:---|:---|
+| `CASE-OS-01` | Distal Femur | Osteosarcoma | Aggressive cortical destruction, sunburst periosteal reaction, Codman triangle |
+| `CASE-EW-02` | Midshaft Fibula / Tibia | Ewing's Sarcoma | Permeative diaphyseal osteolysis, rare-class disclosure notice |
+| `CASE-CS-03` | Proximal Humerus | Chondrosarcoma | Chondroid matrix mineralization with rings-and-arcs calcification |
+| `CASE-BEN-04` | Distal Radius | Benign Bone Lesion | Well-circumscribed geographic osteolysis with narrow transition zone |
+| `CASE-GCT-05` | Distal Femur Epiphysis | Benign / GCT | Subarticular epiphyseal lucency extending to subchondral bone |
+| `CASE-NORM-06` | Proximal Tibia | Normal Bone | Intact cortical continuity, preserved trabecular architecture, negative baseline |
+
+---
+
+## 🔒 ML Governance & Frozen Baseline
+
+In accordance with strict clinical AI governance protocols:
+- **Authoritative Model:** Production EfficientNet-B0 backbone (`backend/weights/bone_tumor_efficientnet.pth`) and hybrid classifier (`backend/hybrid_classifier.py`) are cryptographically frozen.
+- **Candidate C Archived:** Experimental Candidate C (Focal Loss, gamma=2.0) evaluated in Experiment 12/13 remains archived in `outputs/experiment_12/checkpoints/head_candidate_C.npz` and is not deployed due to lack of Ewing out-of-sample generalization.
+- **Locked Test Isolation:** Test splits (`test_split_LOCKED.csv`) remain sealed to ensure out-of-sample integrity.

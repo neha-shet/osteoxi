@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OsteoXAI Investigational 5-Class Frontend API Contract",
+  "description": "Standardized OpenAPI/JSON-Schema interface contract for frontend PACS viewers, investigational dashboards, and clinical research clients.",
+  "version": "1.0.0-investigational",
+  "status": "INVESTIGATIONAL_ONLY",
+  "disclaimer_guidelines": {
+    "mandatory_banner_text": "INVESTIGATIONAL / RESEARCH USE ONLY. NOT FOR CLINICAL DIAGNOSTIC USE. This system is a research prototype and must not be used for patient care or primary diagnosis.",
+    "saliency_terminology": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION",
+    "forbidden_ui_strings": [
+      "Tumor Detected",
+      "Cancer Confirmed",
+      "Tumor Boundary",
+      "Anatomical Margin",
+      "Diagnostic Certainty"
+    ],
+    "secondary_risk_display_label": "SECONDARY RESEARCH RISK AGGREGATION"
+  },
+  "endpoints": {
+    "health": {
+      "path": "/investigational/5class/health",
+      "method": "GET",
+      "summary": "Investigational service health and operational status",
+      "request": {
+        "headers": {},
+        "parameters": {},
+        "body": null
+      },
+      "responses": {
+        "200": {
+          "description": "Service is healthy and ready to accept inference requests.",
+          "schema": {
+            "type": "object",
+            "required": [
+              "status",
+              "service",
+              "mode",
+              "clinical_clearance",
+              "taxonomy",
+              "ensemble",
+              "xai_engine",
+              "firewall_status",
+              "disclaimer"
+            ],
+            "properties": {
+              "status": { "type": "string", "enum": ["healthy"] },
+              "service": { "type": "string" },
+              "mode": { "type": "string", "enum": ["INVESTIGATIONAL_ONLY / NOT_PRODUCTION_READY"] },
+              "clinical_clearance": { "type": "boolean", "const": false },
+              "taxonomy": {
+                "type": "object",
+                "required": ["num_classes", "classes", "indices"],
+                "properties": {
+                  "num_classes": { "type": "integer", "const": 5 },
+                  "classes": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 5,
+                    "maxItems": 5
+                  },
+                  "indices": { "type": "object" }
+                }
+              },
+              "ensemble": {
+                "type": "object",
+                "required": ["total_checkpoints_loaded", "seeds", "folds", "aggregation"],
+                "properties": {
+                  "total_checkpoints_loaded": { "type": "integer", "const": 25 },
+                  "seeds": { "type": "array", "items": { "type": "integer" } },
+                  "folds": { "type": "array", "items": { "type": "integer" } },
+                  "aggregation": { "type": "string" }
+                }
+              },
+              "xai_engine": {
+                "type": "object",
+                "required": ["method", "target_layer", "status", "modes_available"],
+                "properties": {
+                  "method": { "type": "string" },
+                  "target_layer": { "type": "string", "const": "model.features[8]" },
+                  "status": { "type": "string" },
+                  "modes_available": { "type": "array", "items": { "type": "string" } }
+                }
+              },
+              "firewall_status": { "type": "string" },
+              "disclaimer": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "model_info": {
+      "path": "/investigational/5class/model-info",
+      "method": "GET",
+      "summary": "Detailed ensemble checkpoint manifests and preprocessing specifications",
+      "request": {
+        "headers": {},
+        "parameters": {},
+        "body": null
+      },
+      "responses": {
+        "200": {
+          "description": "Full model configuration, checkpoint digests, and XAI specification.",
+          "schema": {
+            "type": "object",
+            "required": [
+              "model_name",
+              "version",
+              "status",
+              "regulatory_notice",
+              "taxonomy",
+              "total_checkpoints",
+              "manifest",
+              "backbone",
+              "preprocessing",
+              "secondary_risk_formula",
+              "xai_specifications"
+            ],
+            "properties": {
+              "model_name": { "type": "string" },
+              "version": { "type": "string" },
+              "status": { "type": "string" },
+              "regulatory_notice": { "type": "string" },
+              "taxonomy": { "type": "array", "items": { "type": "string" } },
+              "total_checkpoints": { "type": "integer", "const": 25 },
+              "manifest": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["seed", "fold", "checkpoint_filename", "sha256", "architecture"]
+                }
+              },
+              "backbone": { "type": "object" },
+              "preprocessing": { "type": "object" },
+              "secondary_risk_formula": { "type": "object" },
+              "xai_specifications": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "predict": {
+      "path": "/investigational/5class/predict",
+      "method": "POST",
+      "summary": "5-class softmax classification and secondary risk aggregation",
+      "request": {
+        "headers": {
+          "Content-Type": "multipart/form-data"
+        },
+        "body": {
+          "type": "object",
+          "required": ["file"],
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "binary",
+              "description": "Input radiograph image binary (PNG, JPEG, TIFF, BMP; max 25MB)."
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Inference successfully executed across 25 checkpoints.",
+          "schema": {
+            "type": "object",
+            "required": [
+              "research_only",
+              "predicted_class",
+              "predicted_class_index",
+              "confidence",
+              "probabilities",
+              "malignant_risk_research",
+              "secondary_risk_label",
+              "ensemble_metadata",
+              "disclaimer"
+            ],
+            "properties": {
+              "research_only": { "type": "boolean", "const": true },
+              "predicted_class": {
+                "type": "string",
+                "enum": ["NORMAL", "BENIGN", "OSTEOSARCOMA", "EWING", "CHONDROSARCOMA"]
+              },
+              "predicted_class_index": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "probabilities": {
+                "type": "object",
+                "required": ["normal", "benign", "osteosarcoma", "ewing", "chondrosarcoma"],
+                "properties": {
+                  "normal": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                  "benign": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                  "osteosarcoma": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                  "ewing": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+                  "chondrosarcoma": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+                }
+              },
+              "malignant_risk_research": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "secondary_risk_label": { "type": "string", "const": "SECONDARY RESEARCH RISK AGGREGATION" },
+              "ensemble_metadata": {
+                "type": "object",
+                "required": ["models_evaluated", "seeds", "folds", "aggregation_method"]
+              },
+              "disclaimer": { "type": "string" }
+            }
+          }
+        },
+        "400": {
+          "description": "Invalid input: empty file, unreadable image, or unsupported format.",
+          "schema": {
+            "type": "object",
+            "properties": { "detail": { "type": "string" } }
+          }
+        },
+        "413": {
+          "description": "Payload too large (> 25MB).",
+          "schema": {
+            "type": "object",
+            "properties": { "detail": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "explain": {
+      "path": "/investigational/5class/explain",
+      "method": "POST",
+      "summary": "Standard Grad-CAM saliency map and visual overlay",
+      "request": {
+        "headers": {
+          "Content-Type": "multipart/form-data"
+        },
+        "body": {
+          "type": "object",
+          "required": ["file"],
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "binary",
+              "description": "Input radiograph image binary."
+            },
+            "target_class": {
+              "type": "string",
+              "description": "Target class name or index (0-4). Defaults to top predicted class."
+            },
+            "mode": {
+              "type": "string",
+              "enum": ["seed42", "ensemble"],
+              "default": "seed42",
+              "description": "Mode A (canonical seed 42) or Mode B (5-seed spatial mean and variance)."
+            },
+            "colormap": {
+              "type": "string",
+              "default": "jet",
+              "description": "Matplotlib colormap name."
+            },
+            "alpha": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.55,
+              "description": "Heatmap overlay alpha blending factor."
+            },
+            "include_overlay": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether to return data:image/png;base64 encoded overlay."
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Grad-CAM explanation successfully generated.",
+          "schema": {
+            "type": "object",
+            "required": [
+              "research_only",
+              "disclaimer",
+              "warning",
+              "method",
+              "target_layer",
+              "mode",
+              "target_class",
+              "target_class_index",
+              "cam_width",
+              "cam_height",
+              "cam_statistics",
+              "is_zero_variance",
+              "seed_count",
+              "mode_details",
+              "terminology"
+            ],
+            "properties": {
+              "research_only": { "type": "boolean", "const": true },
+              "disclaimer": { "type": "string" },
+              "warning": { "type": "string" },
+              "method": { "type": "string", "const": "Standard Grad-CAM (Selvaraju et al., ICCV 2017)" },
+              "target_layer": { "type": "string", "const": "model.features[8]" },
+              "mode": { "type": "string", "enum": ["seed42", "ensemble"] },
+              "target_class": { "type": "string" },
+              "target_class_index": { "type": "integer", "minimum": 0, "maximum": 4 },
+              "cam_width": { "type": "integer", "const": 224 },
+              "cam_height": { "type": "integer", "const": 224 },
+              "cam_statistics": {
+                "type": "object",
+                "required": ["min", "max", "mean", "std"],
+                "properties": {
+                  "min": { "type": "number" },
+                  "max": { "type": "number" },
+                  "mean": { "type": "number" },
+                  "std": { "type": "number" }
+                }
+              },
+              "is_zero_variance": { "type": "boolean" },
+              "seed_count": { "type": "integer" },
+              "mode_details": { "type": "object" },
+              "overlay_base64_png": {
+                "type": ["string", "null"],
+                "description": "Data URI base64 PNG string or null if zero-variance / suppressed."
+              },
+              "terminology": { "type": "string", "const": "MODEL ATTENTION / MODEL-ASSOCIATED IMAGE REGION" }
+            }
+          }
+        },
+        "400": {
+          "description": "Invalid parameter (class name, mode, image format).",
+          "schema": {
+            "type": "object",
+            "properties": { "detail": { "type": "string" } }
+          }
+        },
+        "413": {
+          "description": "Payload too large.",
+          "schema": {
+            "type": "object",
+            "properties": { "detail": { "type": "string" } }
+          }
+        },
+        "500": {
+          "description": "Internal server error during explanation generation.",
+          "schema": {
+            "type": "object",
+            "properties": { "detail": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

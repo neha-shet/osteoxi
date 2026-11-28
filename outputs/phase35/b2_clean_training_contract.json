@@ -1,0 +1,34 @@
+{
+  "candidate_id": "EXP_34_B2_CLEAN_RETRAINED",
+  "training_manifest": "outputs/splits/phase32_clean_train.csv",
+  "training_n": 2358,
+  "validation_manifest": "outputs/splits/phase32_clean_val.csv",
+  "validation_n": 503,
+  "class_counts_train": {
+    "NORMAL": 1184,
+    "BENIGN": 955,
+    "MALIGNANT": 219
+  },
+  "class_weights": [
+    0.8,
+    1.0,
+    2.5
+  ],
+  "weighting_strategy": "moderated_class_weighting",
+  "architecture": "nn.Sequential(nn.Dropout(p=0.2), nn.Linear(1280, 3))",
+  "input_features": "1280D Conv Pooled GAP from EfficientNet-B0 backbone (frozen)",
+  "feature_cache_source": "extracted via feat_map from clean train rel_paths",
+  "loss_function": "CrossEntropyLoss(weight=[0.8, 1.0, 2.5])",
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "scheduler": null,
+  "batch_size": 32,
+  "epochs": 35,
+  "random_seed": 42,
+  "checkpoint_selection_rule": "final_epoch (epoch 35)",
+  "selected_epoch": 35,
+  "data_augmentation": null,
+  "radiomics_features": null,
+  "post_hoc_temperature_scaling": null
+}

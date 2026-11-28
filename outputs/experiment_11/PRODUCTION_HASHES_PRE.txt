@@ -1,0 +1,103 @@
+================================================================================
+EXPERIMENT 11: PRE-EXECUTION CRYPTOGRAPHIC PRODUCTION FREEZE
+Timestamp: 2026-09-13 01:03:36
+================================================================================
+
+Environment: Python 3.14.6 on win32
+
+CRITICAL PRODUCTION AND GOVERNANCE ASSET CHECKSUMS (PRE-AUDIT):
+Asset: Production Weights
+  Path:    backend/weights/bone_tumor_efficientnet.pth
+  SHA-256: aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90
+  Size:    40,903,085 bytes
+  MTime:   2026-09-11 19:42:01
+
+Asset: Production Classifier
+  Path:    backend/hybrid_classifier.py
+  SHA-256: 46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c
+  Size:    26,145 bytes
+  MTime:   2026-09-11 19:41:44
+
+Asset: Deep Backbone
+  Path:    backend/deep_backbone.py
+  SHA-256: 35877c6eb1c8b321439c2f67a5c9bc8046d0f04e1a152acac5dd809245ce0ec7
+  Size:    12,761 bytes
+  MTime:   2026-09-11 19:41:44
+
+Asset: Radiomics Engine
+  Path:    backend/radiomics_engine.py
+  SHA-256: df0c60e0c3c7bf9ba0ee7f1c098e11cb435159477371259b7af62c2d7fdff22a
+  Size:    15,880 bytes
+  MTime:   2026-09-11 19:41:44
+
+Asset: Input Validator
+  Path:    backend/input_validator.py
+  SHA-256: 232b93b7c771a0f505dc246efbf7cbd759e4ace86d1b5b546138c54007cb44b9
+  Size:    13,797 bytes
+  MTime:   2026-09-12 16:06:34
+
+Asset: Preprocessing
+  Path:    backend/preprocessing.py
+  SHA-256: d44bd77a863982217b2d242881b68104a8397c216bc6e169b76269b47b36b859
+  Size:    5,490 bytes
+  MTime:   2026-09-11 19:41:44
+
+Asset: XAI Engine
+  Path:    backend/xai_engine.py
+  SHA-256: 805324e9a115896fcb811bd7c0ea323a181dba28da2a8af8ffed199305eebf90
+  Size:    19,042 bytes
+  MTime:   2026-09-11 19:41:47
+
+Asset: GradCAM++
+  Path:    backend/gradcam_pp.py
+  SHA-256: 774f28acfe92c859bf3e5117cdf49e2b9dcde5e62f3725f7e0d77b1f48ae643f
+  Size:    12,749 bytes
+  MTime:   2026-09-11 19:41:44
+
+Asset: Report Generator
+  Path:    backend/report_generator.py
+  SHA-256: e59b5f1ecaa9fc18ba1c16f459f11efde7bc635414e38d84b37d2e4704f4402c
+  Size:    17,145 bytes
+  MTime:   2026-09-11 19:41:46
+
+Asset: Clinical Cases
+  Path:    backend/clinical_cases.py
+  SHA-256: 603f92c60aaf61def219d955160ee3a2f1f83a6bd19e1c8752381e0502f120b8
+  Size:    15,229 bytes
+  MTime:   2026-09-11 19:41:43
+
+Asset: FastAPI Server
+  Path:    backend/server.py
+  SHA-256: a3f4bf5702dad66b3d5298f135e5a34157447a14a4beb80d17d48f65196090f0
+  Size:    12,618 bytes
+  MTime:   2026-09-12 16:07:19
+
+Asset: Frontend JS Controller
+  Path:    frontend/app.js
+  SHA-256: 98f6e207cf106e94408c16ebdfc6cf56ac5a5321b51b0a9c32562c1abe68b2b6
+  Size:    35,146 bytes
+  MTime:   2026-09-11 19:51:58
+
+Asset: Frontend UI HTML
+  Path:    frontend/index.html
+  SHA-256: 0dfd3e61a06ba174a032f82516fd3eddb77cf2d2283f7f640c7a3f601e73be2f
+  Size:    23,525 bytes
+  MTime:   2026-09-11 19:52:00
+
+Asset: Frontend Styles
+  Path:    frontend/styles.css
+  SHA-256: 86d6220dea50349c42df111cd33ea5fd780da76a660b872e6c744eff55475d4a
+  Size:    26,273 bytes
+  MTime:   2026-09-11 19:52:00
+
+Asset: Locked Test CSV
+  Path:    outputs/splits/test_split_LOCKED.csv
+  SHA-256: b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b
+  Size:    28,512 bytes
+  MTime:   2026-09-12 16:03:53
+
+Asset: Locked Test Cache NPZ
+  Path:    outputs/cache/features_test_locked.npz
+  SHA-256: d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842
+  Size:    215,071 bytes
+  MTime:   2026-09-12 16:49:16

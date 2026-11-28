@@ -1,0 +1,284 @@
+{
+  "external_benign": {
+    "total": 22,
+    "raw_correct": 22,
+    "calibrated_correct": 16
+  },
+  "external_ewing": {
+    "total": 26,
+    "raw_correct": 26,
+    "calibrated_correct": 20
+  },
+  "user_uploads_comparison": [
+    {
+      "filename": "media_1791619063584_34d8fd42.jpg",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.5582811832427979,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.8857258558273315,
+      "calibrated_probs": {
+        "normal": 0.03489696606993675,
+        "benign": 0.014441223815083504,
+        "osteosarcoma": 0.00931000430136919,
+        "ewing": 0.8857258558273315,
+        "chondrosarcoma": 0.055625926703214645
+      }
+    },
+    {
+      "filename": "media_1791618673700_52d6691b.jpg",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.5582811832427979,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.8857258558273315,
+      "calibrated_probs": {
+        "normal": 0.03489696606993675,
+        "benign": 0.014441223815083504,
+        "osteosarcoma": 0.00931000430136919,
+        "ewing": 0.8857258558273315,
+        "chondrosarcoma": 0.055625926703214645
+      }
+    },
+    {
+      "filename": "media_1791578670694_b015bc49.png",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.5416637659072876,
+      "calibrated_prediction": "BENIGN",
+      "calibrated_confidence": 0.5720666646957397,
+      "calibrated_probs": {
+        "normal": 0.006875354330986738,
+        "benign": 0.5720666646957397,
+        "osteosarcoma": 0.014467756263911724,
+        "ewing": 0.30203360319137573,
+        "chondrosarcoma": 0.10455659031867981
+      }
+    },
+    {
+      "filename": "media_1791578670638_047d2709.png",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.8713030815124512,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.7692290544509888,
+      "calibrated_probs": {
+        "normal": 0.006686760578304529,
+        "benign": 0.05215447396039963,
+        "osteosarcoma": 0.013217845931649208,
+        "ewing": 0.7692290544509888,
+        "chondrosarcoma": 0.15871188044548035
+      }
+    },
+    {
+      "filename": "media_1791577590488_5aea3405.png",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.5416637659072876,
+      "calibrated_prediction": "BENIGN",
+      "calibrated_confidence": 0.5720666646957397,
+      "calibrated_probs": {
+        "normal": 0.006875354330986738,
+        "benign": 0.5720666646957397,
+        "osteosarcoma": 0.014467756263911724,
+        "ewing": 0.30203360319137573,
+        "chondrosarcoma": 0.10455659031867981
+      }
+    },
+    {
+      "filename": "media_1791577590467_148828a3.png",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.8713030815124512,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.7692290544509888,
+      "calibrated_probs": {
+        "normal": 0.006686760578304529,
+        "benign": 0.05215447396039963,
+        "osteosarcoma": 0.013217845931649208,
+        "ewing": 0.7692290544509888,
+        "chondrosarcoma": 0.15871188044548035
+      }
+    },
+    {
+      "filename": "media_1791571242384_15d4c228.jpg",
+      "size": [
+        320,
+        106
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.5825424790382385,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.9383228421211243,
+      "calibrated_probs": {
+        "normal": 0.0029822522774338722,
+        "benign": 0.036575861275196075,
+        "osteosarcoma": 0.007067434024065733,
+        "ewing": 0.9383228421211243,
+        "chondrosarcoma": 0.015051685273647308
+      }
+    },
+    {
+      "filename": "media_1791571032605_a54dc1a8.png",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "NORMAL",
+      "raw_confidence": 0.9063148498535156,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.4938380718231201,
+      "calibrated_probs": {
+        "normal": 0.2783042788505554,
+        "benign": 0.09799990803003311,
+        "osteosarcoma": 0.021304896101355553,
+        "ewing": 0.4938380718231201,
+        "chondrosarcoma": 0.10855284333229065
+      }
+    },
+    {
+      "filename": "media_1791568863040_8080f5d6.jpg",
+      "size": [
+        320,
+        106
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.5825424790382385,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.9383228421211243,
+      "calibrated_probs": {
+        "normal": 0.0029822522774338722,
+        "benign": 0.036575861275196075,
+        "osteosarcoma": 0.007067434024065733,
+        "ewing": 0.9383228421211243,
+        "chondrosarcoma": 0.015051685273647308
+      }
+    },
+    {
+      "filename": "media_1791568841005_8bc6d0d4.png",
+      "size": [
+        1024,
+        576
+      ],
+      "raw_prediction": "NORMAL",
+      "raw_confidence": 0.9063148498535156,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.4938380718231201,
+      "calibrated_probs": {
+        "normal": 0.2783042788505554,
+        "benign": 0.09799990803003311,
+        "osteosarcoma": 0.021304896101355553,
+        "ewing": 0.4938380718231201,
+        "chondrosarcoma": 0.10855284333229065
+      }
+    },
+    {
+      "filename": "media_1791565337095_50137fdb.jpg",
+      "size": [
+        320,
+        106
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.7171143293380737,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.6330800652503967,
+      "calibrated_probs": {
+        "normal": 0.027754580602049828,
+        "benign": 0.21923065185546875,
+        "osteosarcoma": 0.024222448468208313,
+        "ewing": 0.6330800652503967,
+        "chondrosarcoma": 0.09571224451065063
+      }
+    },
+    {
+      "filename": "media_1791565332929_71f27160.jpg",
+      "size": [
+        320,
+        106
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.6537635922431946,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.9412791132926941,
+      "calibrated_probs": {
+        "normal": 0.002730410546064377,
+        "benign": 0.03529374301433563,
+        "osteosarcoma": 0.006384669337421656,
+        "ewing": 0.9412791132926941,
+        "chondrosarcoma": 0.014312086626887321
+      }
+    },
+    {
+      "filename": "media_1791562800069_2926cd46.jpg",
+      "size": [
+        320,
+        106
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.7306815385818481,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.7628911733627319,
+      "calibrated_probs": {
+        "normal": 0.016258805990219116,
+        "benign": 0.141572043299675,
+        "osteosarcoma": 0.017972338944673538,
+        "ewing": 0.7628911733627319,
+        "chondrosarcoma": 0.06130559742450714
+      }
+    },
+    {
+      "filename": "media_1791562797990_a8559dea.jpg",
+      "size": [
+        320,
+        106
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.7122489213943481,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.9044978618621826,
+      "calibrated_probs": {
+        "normal": 0.004512494429945946,
+        "benign": 0.05327557027339935,
+        "osteosarcoma": 0.013990811072289944,
+        "ewing": 0.9044978618621826,
+        "chondrosarcoma": 0.023723207414150238
+      }
+    },
+    {
+      "filename": "media_1791555248475_70f4d8dc.jpg",
+      "size": [
+        1024,
+        341
+      ],
+      "raw_prediction": "EWING",
+      "raw_confidence": 0.8541935086250305,
+      "calibrated_prediction": "EWING",
+      "calibrated_confidence": 0.8940024971961975,
+      "calibrated_probs": {
+        "normal": 0.005295764189213514,
+        "benign": 0.03377094492316246,
+        "osteosarcoma": 0.010317369364202023,
+        "ewing": 0.8940024971961975,
+        "chondrosarcoma": 0.05661343038082123
+      }
+    }
+  ]
+}

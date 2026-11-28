@@ -1,0 +1,3 @@
+Bin,N,Accuracy,Macro-F1,OS Recall,Benign Recall,Tumor->Normal Misses
+LOW (0.10-<0.25),10,60.00%,0.4750,100.0% (1/1) [LOW SAMPLE SIZE],42.9% (3/7),1 (10.0%)
+FAILED (< 0.10),184,70.65%,0.4927,97.2% (35/36),63.4% (92/145),37 (20.1%)

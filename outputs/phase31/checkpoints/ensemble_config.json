@@ -1,0 +1,26 @@
+{
+  "ensemble_type": "5-Seed CNN Ensemble",
+  "models": [
+    "cnn_seed42.pth",
+    "cnn_seed1337.pth",
+    "cnn_seed2026.pth",
+    "cnn_seed2027.pth",
+    "cnn_seed2028.pth"
+  ],
+  "aggregation": "Softmax Probability Averaging",
+  "weights": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "num_classes": 5,
+  "classes": {
+    "0": "NORMAL",
+    "1": "BENIGN",
+    "2": "OSTEOSARCOMA",
+    "3": "EWING",
+    "4": "CHONDROSARCOMA"
+  }
+}

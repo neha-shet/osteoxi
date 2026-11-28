@@ -1,0 +1,21 @@
+category,name,radiograph_count,unique_patient_group_count
+Class,NORMAL,1890,1890
+Class,BENIGN,1527,1527
+Class,OSTEOSARCOMA,298,298
+Class,EWING,83,62
+Class,CHONDROSARCOMA,83,65
+Governance Tier,A,3423,3408
+Governance Tier,C,390,390
+Governance Tier,D,3779,3760
+Governance Tier,B,8,6
+Governance Tier,E,21,21
+Governance Tier,F,7,7
+Governance Tier,H,1,1
+Source Pool,dataset,3762,3762
+Source Pool,holdout_v1,8,6
+Source Pool,expansion_v2,52,37
+Source Pool,verified_prev,32,31
+Source Pool,quarantined,19,19
+Source Pool,rejected,8,8
+Source Pool,medpix,2,2
+Source Pool,raw_btxrd,3746,3746

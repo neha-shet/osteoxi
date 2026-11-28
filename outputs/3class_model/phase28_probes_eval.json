@@ -1,0 +1,199 @@
+{
+  "user_uploaded_probes": [
+    {
+      "probe_index": 1,
+      "filename": "media_1789328183818.png",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.9589,
+      "probabilities": {
+        "NORMAL": 0.041,
+        "BENIGN": 0.0001,
+        "MALIGNANT": 0.9589
+      },
+      "vision_probabilities": {
+        "NORMAL": 0.0492,
+        "BENIGN": 0.0001,
+        "MALIGNANT": 0.9508
+      },
+      "is_malignant": true
+    },
+    {
+      "probe_index": 2,
+      "filename": "media_1789328255311.jpg",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.9378,
+      "probabilities": {
+        "NORMAL": 0.0126,
+        "BENIGN": 0.0497,
+        "MALIGNANT": 0.9378
+      },
+      "vision_probabilities": {
+        "NORMAL": 0.0148,
+        "BENIGN": 0.0708,
+        "MALIGNANT": 0.9144
+      },
+      "is_malignant": true
+    },
+    {
+      "probe_index": 3,
+      "filename": "media_1789328266258.jpg",
+      "predicted_class": "NORMAL",
+      "confidence": 0.8087,
+      "probabilities": {
+        "NORMAL": 0.8087,
+        "BENIGN": 0.0111,
+        "MALIGNANT": 0.1803
+      },
+      "vision_probabilities": {
+        "NORMAL": 0.8327,
+        "BENIGN": 0.0138,
+        "MALIGNANT": 0.1535
+      },
+      "is_malignant": false
+    },
+    {
+      "probe_index": 4,
+      "filename": "media_1789328272501.jpg",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.9998,
+      "probabilities": {
+        "NORMAL": 0.0,
+        "BENIGN": 0.0002,
+        "MALIGNANT": 0.9998
+      },
+      "vision_probabilities": {
+        "NORMAL": 0.0,
+        "BENIGN": 0.0002,
+        "MALIGNANT": 0.9998
+      },
+      "is_malignant": true
+    },
+    {
+      "probe_index": 5,
+      "filename": "media_1789328282742.jpg",
+      "predicted_class": "BENIGN",
+      "confidence": 0.921,
+      "probabilities": {
+        "NORMAL": 0.0247,
+        "BENIGN": 0.921,
+        "MALIGNANT": 0.0542
+      },
+      "vision_probabilities": {
+        "NORMAL": 0.0209,
+        "BENIGN": 0.9412,
+        "MALIGNANT": 0.0379
+      },
+      "is_malignant": false
+    }
+  ],
+  "external_probes_n9": [
+    {
+      "probe_id": "EXT_PROBE_01",
+      "source_subtype": "Chondrosarcoma",
+      "predicted_class": "BENIGN",
+      "confidence": 0.5115979313850403,
+      "is_malignant_correct": false,
+      "probabilities": {
+        "NORMAL": 0.3460008203983307,
+        "BENIGN": 0.5115979313850403,
+        "MALIGNANT": 0.1424013376235962
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_02",
+      "source_subtype": "Chondrosarcoma",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.9906598925590515,
+      "is_malignant_correct": true,
+      "probabilities": {
+        "NORMAL": 0.0007071009604260325,
+        "BENIGN": 0.00863298773765564,
+        "MALIGNANT": 0.9906598925590515
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_03",
+      "source_subtype": "Chondrosarcoma",
+      "predicted_class": "NORMAL",
+      "confidence": 0.980884313583374,
+      "is_malignant_correct": false,
+      "probabilities": {
+        "NORMAL": 0.980884313583374,
+        "BENIGN": 0.01856021210551262,
+        "MALIGNANT": 0.0005554311210289598
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_04",
+      "source_subtype": "Chondrosarcoma",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.8951542973518372,
+      "is_malignant_correct": true,
+      "probabilities": {
+        "NORMAL": 0.008321612142026424,
+        "BENIGN": 0.09652412682771683,
+        "MALIGNANT": 0.8951542973518372
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_05",
+      "source_subtype": "Chondrosarcoma",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.962428867816925,
+      "is_malignant_correct": true,
+      "probabilities": {
+        "NORMAL": 0.02727743797004223,
+        "BENIGN": 0.010293719358742237,
+        "MALIGNANT": 0.962428867816925
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_06",
+      "source_subtype": "Ewing's Sarcoma",
+      "predicted_class": "BENIGN",
+      "confidence": 0.8905242085456848,
+      "is_malignant_correct": false,
+      "probabilities": {
+        "NORMAL": 0.05655090883374214,
+        "BENIGN": 0.8905242085456848,
+        "MALIGNANT": 0.05292491614818573
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_07",
+      "source_subtype": "Ewing's Sarcoma",
+      "predicted_class": "BENIGN",
+      "confidence": 0.9899811148643494,
+      "is_malignant_correct": false,
+      "probabilities": {
+        "NORMAL": 0.0003469426592346281,
+        "BENIGN": 0.9899811148643494,
+        "MALIGNANT": 0.009671966545283794
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_08",
+      "source_subtype": "Ewing's Sarcoma",
+      "predicted_class": "MALIGNANT",
+      "confidence": 0.9556921720504761,
+      "is_malignant_correct": true,
+      "probabilities": {
+        "NORMAL": 0.007650416344404221,
+        "BENIGN": 0.03665737062692642,
+        "MALIGNANT": 0.9556921720504761
+      }
+    },
+    {
+      "probe_id": "EXT_PROBE_09",
+      "source_subtype": "Ewing's Sarcoma",
+      "predicted_class": "BENIGN",
+      "confidence": 0.7197751998901367,
+      "is_malignant_correct": false,
+      "probabilities": {
+        "NORMAL": 0.007381170988082886,
+        "BENIGN": 0.7197751998901367,
+        "MALIGNANT": 0.272843599319458
+      }
+    }
+  ]
+}

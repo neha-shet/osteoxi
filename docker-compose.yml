@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  osteoxai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: osteoxai_suite
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped

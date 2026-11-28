@@ -1,0 +1,25 @@
+================================================================================
+EXPERIMENT 10: POST-EXECUTION CRYPTOGRAPHIC SAFETY VERIFICATION
+Timestamp: 2026-09-13 00:54:14
+================================================================================
+
+PROTECTED ASSET SHA-256 CHECKSUMS (POST-EVALUATION):
+  File: backend/weights/bone_tumor_efficientnet.pth
+    SHA-256: aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90
+    Size:    40,903,085 bytes
+    MTime:   2026-09-11 19:42:01
+
+  File: backend/hybrid_classifier.py
+    SHA-256: 46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c
+    Size:    26,145 bytes
+    MTime:   2026-09-11 19:41:44
+
+  File: outputs/splits/test_split_LOCKED.csv
+    SHA-256: b9113953997af16eb6c3ef3a32e4b1d5cec66cff6b7cfdc630f8653d303c625b
+    Size:    28,512 bytes
+    MTime:   2026-09-12 16:03:53
+
+  File: outputs/cache/features_test_locked.npz
+    SHA-256: d87e139211b5351033b379a81274d72a232163b3b6d5b092439476ddd41ef842
+    Size:    215,071 bytes
+    MTime:   2026-09-12 16:49:16

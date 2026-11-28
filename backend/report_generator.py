@@ -28,15 +28,15 @@ class ReportGenerator:
         msts_stage = diagnosis["msts_stage"]
         urgency = diagnosis["clinical_urgency"]
 
-        is_malignant = diagnosis["is_malignant"]
-        badge_color = "#ff3366" if is_malignant else "#00e676" if pred_class == "Normal Bone" else "#ffb703"
+        is_malignant = diagnosis.get("is_malignant", False) or pred_class in ["MALIGNANT", "Osteosarcoma", "Ewing's Sarcoma", "Chondrosarcoma"]
+        badge_color = "#ff3366" if is_malignant else "#00e676" if pred_class in ["Normal Bone", "NORMAL"] else "#ffb703"
 
         # Probability distribution rows
         prob_rows = ""
         for cls_name, prob in diagnosis["probabilities"].items():
             pct = round(prob * 100, 1)
             bar_w = max(4, pct)
-            color = "#ff3366" if "Sarcoma" in cls_name or "Osteosarcoma" in cls_name else "#00f0ff" if cls_name == "Normal Bone" else "#ffb703"
+            color = "#ff3366" if (cls_name == "MALIGNANT" or "Sarcoma" in cls_name or "Osteosarcoma" in cls_name) else "#00e676" if cls_name in ["Normal Bone", "NORMAL"] else "#ffb703"
             prob_rows += f"""
             <div style="margin-bottom: 8px;">
                 <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 2px;">
@@ -46,6 +46,20 @@ class ReportGenerator:
                 <div style="background: #202636; height: 8px; border-radius: 4px; overflow: hidden;">
                     <div style="background: {color}; width: {bar_w}%; height: 100%; border-radius: 4px;"></div>
                 </div>
+            </div>
+            """
+
+        # Archived 5-class subtype reference (if present)
+        archived_box = ""
+        archived_subtypes = diagnosis.get("subtypes_5class_archived")
+        if archived_subtypes and isinstance(archived_subtypes, dict):
+            arch_pred = archived_subtypes.get("predicted_class", "N/A")
+            arch_conf = float(archived_subtypes.get("confidence", 0.0)) * 100
+            archived_box = f"""
+            <div style="margin-top: 12px; padding: 10px 12px; background: #161c28; border: 1px dashed #3a4760; border-radius: 6px; font-size: 11px;">
+                <div style="color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">SOURCE SUBTYPE / DEVELOPMENT AUDIT</div>
+                <div style="color: #cbd5e1;">Archived 5-Class Reference: <strong>{arch_pred}</strong> (Reference Confidence: {arch_conf:.1f}%)</div>
+                <div style="color: #64748b; font-size: 10px; margin-top: 2px;">Investigational research metadata only. The 3-class model did not clinically diagnose this specific histological subtype.</div>
             </div>
             """
 
@@ -78,13 +92,13 @@ class ReportGenerator:
         if is_malignant:
             recommendations = """
             <ol style="padding-left: 20px; line-height: 1.6;">
-                <li><strong>Urgent Orthopedic Oncology Referral</strong> for definitive surgical and multidisciplinary tumor board staging.</li>
+                <li><strong>Urgent Orthopedic Oncology Referral</strong> for multidisciplinary tumor board evaluation and comprehensive surgical staging.</li>
                 <li><strong>Contrast-Enhanced MRI of Affected Limb</strong>: With full compartment coverage to determine precise intra-osseous longitudinal extent, neurovascular bundle proximity, and skip lesions.</li>
                 <li><strong>Systemic Staging Workup</strong>: High-resolution Chest CT (to rule out pulmonary metastases) and Whole-Body 99mTc Bone Scintigraphy or 18F-FDG PET-CT.</li>
-                <li><strong>Image-Guided Core Needle Biopsy</strong>: Must be performed by or in direct consultation with the operating orthopedic oncologic surgeon along the planned definitive excision tract.</li>
+                <li><strong>Image-Guided Core Needle Biopsy</strong>: Must be performed by or in direct consultation with the operating orthopedic oncologic surgeon along the planned surgical resection tract.</li>
             </ol>
             """
-        elif pred_class == "Benign Bone Lesion":
+        elif pred_class in ["Benign Bone Lesion", "BENIGN"]:
             recommendations = """
             <ol style="padding-left: 20px; line-height: 1.6;">
                 <li><strong>Baseline MSK Radiology Follow-up</strong>: Interval plain radiography in 4-6 months to document lesion stability and ensure absence of cortical erosion.</li>
@@ -104,7 +118,7 @@ class ReportGenerator:
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>OsteoXAI Clinical Diagnostic AI Report - {case_id}</title>
+    <title>OsteoXAI — AI-Assisted Clinical Bone Oncology Consultation Report - {case_id}</title>
     <style>
         body {{
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
@@ -233,7 +247,7 @@ class ReportGenerator:
                 <div class="logo-icon">OX</div>
                 <div>
                     <h1 style="margin: 0; font-size: 24px; color: #f8fafc;">OsteoXAI Intelligence Suite</h1>
-                    <div style="font-size: 12px; color: #00f0ff; font-weight: 600;">Hybrid Explainable Machine Learning Bone Oncology Consultation</div>
+                    <div style="font-size: 12px; color: #00f0ff; font-weight: 600;">AI-Assisted Clinical Bone Oncology Consultation Report</div>
                 </div>
             </div>
             <div style="text-align: right;">
@@ -266,10 +280,16 @@ class ReportGenerator:
             </div>
 
             <div class="section-box">
-                <div class="section-title">🔬 Primary AI Hybrid Diagnosis</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
-                    <span style="font-size: 22px; font-weight: 800; color: {badge_color};">{pred_class}</span>
-                    <span style="font-size: 16px; font-weight: 700; color: #00f0ff;">{confidence:.1f}% Confidence</span>
+                <div class="section-title">🔬 AI-ASSISTED MODEL CLASSIFICATION</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                    <div style="display: flex; align-items: baseline; gap: 10px;">
+                        <span style="font-size: 22px; font-weight: 800; color: {badge_color};">{pred_class}</span>
+                        <span style="font-size: 15px; font-weight: 700; color: #00f0ff;">Model Confidence: {confidence:.1f}%</span>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <span style="background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.4); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;">AI-ASSISTED RESULT</span>
+                        <span style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;">HUMAN REVIEW REQUIRED</span>
+                    </div>
                 </div>
                 <div class="data-label">MSTS / Enneking Surgical Staging</div>
                 <div class="data-val" style="color: #fbbf24;">{msts_stage}</div>
@@ -277,14 +297,18 @@ class ReportGenerator:
                 <div class="data-val">{uncertainty:.1f}% (Normalized Entropy)</div>
                 <div class="data-label">Clinical Urgency Directive</div>
                 <div class="data-val" style="font-size: 12px; color: #ff6b81;">{urgency}</div>
+                <div style="margin-top: 10px; padding: 8px 10px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 4px; font-size: 11px; color: #fbbf24; line-height: 1.4;">
+                    <strong>LIMITATION NOTICE:</strong> Some tumor classes have limited representation in the development data. Model outputs should be interpreted with appropriate clinical oversight.
+                </div>
             </div>
         </div>
 
         <!-- Diagnostic Probabilities & Clinical Findings -->
         <div class="grid-2">
             <div class="section-box">
-                <div class="section-title">📊 Multi-Class Probability Distribution</div>
+                <div class="section-title">📊 3-Class Diagnostic Probability Distribution</div>
                 {prob_rows}
+                {archived_box}
             </div>
 
             <div class="section-box">
@@ -316,14 +340,15 @@ class ReportGenerator:
 
         <!-- Explainable AI Visual Panel -->
         <div class="section-box" style="margin-bottom: 25px;">
-            <div class="section-title">🔍 Multi-Tier Explainability & Spatial Attributions (XAI Panel)</div>
+            <div class="section-title">🔍 MODEL ATTENTION & SPATIAL ATTRIBUTIONS (EXPLAINABILITY PANEL)</div>
+            <div style="font-size: 11px; color: #94a3b8; margin-bottom: 12px;"><strong>MODEL ATTENTION:</strong> Highlights image regions contributing to classification. Not a confirmed tumor boundary.</div>
             <div class="grid-3" style="margin-bottom: 0;">
                 <div>
-                    <div class="data-label" style="text-align: center; margin-bottom: 6px;">Grad-CAM (Malignancy Hotspot)</div>
+                    <div class="data-label" style="text-align: center; margin-bottom: 6px;">Grad-CAM (Model Attention Hotspot)</div>
                     <img src="{grad_cam_img}" class="image-preview" alt="Grad-CAM" />
                 </div>
                 <div>
-                    <div class="data-label" style="text-align: center; margin-bottom: 6px;">Guided Saliency (Cortical Margin)</div>
+                    <div class="data-label" style="text-align: center; margin-bottom: 6px;">Guided Saliency (Model Gradient Attention)</div>
                     <img src="{saliency_img}" class="image-preview" alt="Saliency" />
                 </div>
                 <div>
@@ -357,7 +382,8 @@ class ReportGenerator:
 
         <!-- Footer / Certification -->
         <div style="margin-top: 30px; font-size: 11px; color: #64748b; text-align: center; border-top: 1px solid #2a3449; padding-top: 15px;">
-            OsteoXAI Clinical Decision Support System • ISO 13485 / SaMD AI Framework Validation Benchmark • For Clinical Research & Decision Support Only
+            <p style="margin: 0 0 6px 0; font-weight: 600; color: #94a3b8;">MANDATORY CLINICAL DISCLAIMER: Clinical validity, regulatory clearance, and suitability for autonomous clinical diagnosis are NOT ESTABLISHED.</p>
+            <p style="margin: 0;">OsteoXAI Clinical Research Decision Support System • Educational Prototyping Cohort Benchmark • For Investigational Use Only</p>
         </div>
     </div>
 </body>

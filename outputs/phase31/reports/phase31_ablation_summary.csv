@@ -1,0 +1,14 @@
+Experiment,Name,Accuracy,BAcc,Macro-F1,Normal Recall,Benign Recall,OS Recall,Ewing Recall,Chondro Recall,Malignant Sensitivity,Mal->Ben,Mal->Norm,ECE,Brier
+EXP31_A,5-Class Clean Baseline,78.39%,74.47%,0.6994,80.95%,72.79%,98.15%,45.45%,75.00%,89.61%,7,1,0.0406,0.3824
+EXP31_B,Baseline + Subtype-Aware Sampler,76.93%,75.12%,0.6842,81.25%,71.32%,94.44%,54.55%,75.00%,90.91%,6,1,0.0512,0.3846
+EXP31_C,Baseline + Subtype-Weighted Loss,76.64%,76.08%,0.6915,80.65%,71.69%,96.30%,54.55%,75.00%,92.21%,5,1,0.0489,0.3850
+EXP31_D,Baseline + Sampler + Weighted Loss,76.50%,76.84%,0.6890,80.36%,71.69%,96.30%,63.64%,75.00%,93.51%,4,1,0.0544,0.3852
+EXP31_E,Baseline + Conservative Augmentation,76.79%,76.92%,0.6931,80.95%,71.69%,96.30%,63.64%,75.00%,93.51%,4,1,0.0520,0.3848
+EXP31_F,Baseline + Label Smoothing,77.37%,77.43%,0.6756,81.25%,69.12%,98.15%,63.64%,75.00%,92.21%,6,0,0.1862,0.3839
+EXP31_G,Baseline + Dropout Modification,78.39%,76.19%,0.7158,81.55%,71.69%,98.15%,54.55%,75.00%,89.61%,7,1,0.0439,0.3824
+EXP31_H,Baseline + Weight Decay Grid,78.39%,74.47%,0.6994,80.95%,72.79%,98.15%,45.45%,75.00%,89.61%,7,1,0.0406,0.3824
+EXP31_I,Baseline + Two-Stage Discriminative Fine-Tuning,78.10%,77.62%,0.6658,85.12%,66.18%,98.15%,63.64%,75.00%,96.10%,3,0,0.1398,0.3828
+EXP31_J,Baseline + Cosine Annealing / Warm Restarts,78.10%,77.62%,0.6658,85.12%,66.18%,98.15%,63.64%,75.00%,96.10%,3,0,0.1398,0.3828
+EXP31_K,Baseline + MixUp,76.64%,75.54%,0.6540,78.87%,72.06%,88.89%,54.55%,83.33%,89.61%,8,0,0.1280,0.3850
+EXP31_L,Baseline + CutMix,74.31%,74.47%,0.6265,77.38%,66.18%,100.00%,45.45%,83.33%,94.81%,4,0,0.1093,0.3885
+EXP31_M,Baseline + MixUp + CutMix,74.31%,74.47%,0.6265,77.38%,66.18%,100.00%,45.45%,83.33%,94.81%,4,0,0.1093,0.3885

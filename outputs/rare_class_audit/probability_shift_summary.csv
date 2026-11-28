@@ -1,0 +1,13 @@
+cohort,target_class,evaluated_metric,sample_count,mean_delta,median_delta,min_delta,max_delta,trend
+VAL,Ewing's Sarcoma,P(Ewing)_hybrid - P(Ewing)_cnn,3,0.0069,0.0048,0.0016,0.0142,Positive enhancement
+VAL,Chondrosarcoma,P(Chondro)_hybrid - P(Chondro)_cnn,2,0.0158,0.0158,0.0088,0.0229,Positive enhancement
+VAL,All Cases,P(Benign)_hybrid - P(Benign)_cnn,388,-0.0264,-0.0248,-0.6664,0.5882,Benign suppression
+TRAIN,Ewing's Sarcoma,P(Ewing)_hybrid - P(Ewing)_cnn,23,-0.0043,0.0008,-0.2065,0.1316,Suppression
+TRAIN,Chondrosarcoma,P(Chondro)_hybrid - P(Chondro)_cnn,14,0.0718,0.0338,-0.001,0.3372,Positive enhancement
+TRAIN,All Cases,P(Benign)_hybrid - P(Benign)_cnn,857,-0.0416,-0.0343,-0.7634,0.6462,Benign suppression
+EXTERNAL,Ewing's Sarcoma,P(Ewing)_hybrid - P(Ewing)_cnn,4,-0.1446,-0.1274,-0.2529,-0.0706,Suppression
+EXTERNAL,Chondrosarcoma,P(Chondro)_hybrid - P(Chondro)_cnn,5,0.0518,0.1244,-0.2629,0.2748,Positive enhancement
+EXTERNAL,All Cases,P(Benign)_hybrid - P(Benign)_cnn,9,0.0356,-0.0535,-0.113,0.3785,Benign attractor shift
+ALL,Ewing's Sarcoma,P(Ewing)_hybrid - P(Ewing)_cnn,30,-0.0219,0.0007,-0.2529,0.1316,Suppression
+ALL,Chondrosarcoma,P(Chondro)_hybrid - P(Chondro)_cnn,21,0.0617,0.0255,-0.2629,0.3372,Positive enhancement
+ALL,All Cases,P(Benign)_hybrid - P(Benign)_cnn,1254,-0.0364,-0.0311,-0.7634,0.6462,Benign suppression

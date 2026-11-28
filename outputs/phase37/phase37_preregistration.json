@@ -1,0 +1,133 @@
+{
+  "study_title": "OsteoXAI Phase 37 \u2014 Pre-Registered Clean Reserve Confirmation",
+  "pre_registration_timestamp": "2026-09-15T23:01:00Z",
+  "protocol_version": "1.0-FROZEN",
+  "governance_mode": "STRICT CONFIRMATION / NO-TUNING",
+  "candidate_specification": {
+    "candidate_id": "EXP_36_C3",
+    "candidate_name": "Clean Inverse-Frequency Weighted Head",
+    "checkpoint_path": "outputs/phase36/checkpoints/P36_C3_seed_42.pth",
+    "checkpoint_sha256": "39eed0180325540cc63ae473f3633ac6b01dd5292391f1ae34139da2192e3df3",
+    "backbone_path": "backend/weights/bone_tumor_efficientnet.pth",
+    "backbone_sha256": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+    "architecture": "BoneTumorEfficientNetB0 (1280D Conv GAP) + Linear(1280, 3) with Dropout(0.2)",
+    "training_class_weights": [
+      0.6639,
+      0.823,
+      3.589
+    ],
+    "training_loss": "CrossEntropyLoss"
+  },
+  "comparator_specification": {
+    "comparator_id": "FROZEN_PHASE30_PRODUCTION",
+    "comparator_name": "Phase 30 Final Frozen Candidate",
+    "checkpoint_path": "models/3class/checkpoints/final_frozen_3class_candidate.pth",
+    "checkpoint_sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+    "backbone_path": "backend/weights/bone_tumor_efficientnet.pth",
+    "backbone_sha256": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+    "architecture": "BoneTumorEfficientNetB0 + CosineMarginHead3Class (m=0.20, s=16.0)"
+  },
+  "reserve_cohort_specification": {
+    "manifest_path": "outputs/splits/phase32_clean_reserve.csv",
+    "manifest_sha256": "708100c57a8261ccd3fb724a97b70497408b0beb35f1d32d2961dbbb30b3f5b3",
+    "expected_n": 507,
+    "access_authorization": "Phase 37 evaluation authorization only; sealed since Phase 32 construction; zero previous content access."
+  },
+  "class_mapping": {
+    "NORMAL": 0,
+    "BENIGN": 1,
+    "MALIGNANT": 2,
+    "source_mapping": {
+      "normal_bone": "NORMAL",
+      "benign_bone_lesion": "BENIGN",
+      "osteosarcoma": "MALIGNANT",
+      "ewings_sarcoma": "MALIGNANT",
+      "chondrosarcoma": "MALIGNANT"
+    },
+    "invariance_rule": "Never map any malignant subtype to BENIGN or NORMAL."
+  },
+  "preprocessing_pipeline": {
+    "image_size": [
+      224,
+      224
+    ],
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "color_channels": 3,
+    "interpolation": "bilinear",
+    "rule": "Standard production-compatible radiograph pipeline identical to development cohorts. Zero per-image custom adjustments."
+  },
+  "endpoints": {
+    "primary_endpoint": {
+      "metric": "Balanced Accuracy (BAcc)",
+      "definition": "Macro-average of class recalls: (Recall_Normal + Recall_Benign + Recall_Malignant) / 3",
+      "cohort": "Clean Reserve N=507"
+    },
+    "secondary_endpoints": [
+      "Overall Accuracy",
+      "Macro-averaged F1 Score",
+      "Per-class recall (Normal Recall, Benign Recall, Malignant Sensitivity)",
+      "Per-class precision (Normal, Benign, Malignant)",
+      "Directional error counts and rates: Malignant->Benign, Malignant->Normal, Benign->Malignant, Normal->Malignant",
+      "Expected Calibration Error (ECE, 10 equal-width bins)",
+      "Brier multi-class score",
+      "Confidence statistics: overall mean confidence, correct prediction confidence, incorrect prediction confidence",
+      "Subtype malignant sensitivity: Osteosarcoma, Ewing's Sarcoma, Chondrosarcoma"
+    ]
+  },
+  "statistical_procedures": {
+    "bootstrap_ci": {
+      "n_iterations": 1000,
+      "random_seed": 42,
+      "confidence_level": 0.95,
+      "metrics": [
+        "Accuracy",
+        "Balanced Accuracy",
+        "Macro-F1",
+        "Malignant Sensitivity"
+      ]
+    },
+    "paired_comparison": {
+      "method": "Exact McNemar Test (two-tailed binomial test on discordant pairs) and paired contingency table",
+      "table_categories": [
+        "Both Correct",
+        "C3 Correct / Prod Wrong",
+        "Prod Correct / C3 Wrong",
+        "Both Wrong"
+      ]
+    }
+  },
+  "decision_rules": {
+    "project_governance_criteria": [
+      "1. C3 must not show a catastrophic decline in malignant sensitivity compared to development (safety threshold: Malignant Sensitivity >= 70%).",
+      "2. C3 must not show a substantial increase in malignant->benign errors (threshold: Malignant->Benign rate <= 25%).",
+      "3. C3 must demonstrate credible overall generalization on the reserve (Balanced Accuracy >= 72%).",
+      "4. The reserve result must be consistent with Phase 36 development benchmark rather than an isolated validation artifact.",
+      "5. Zero data leakage, zero reserve retraining, and zero procedural violations."
+    ],
+    "production_promotion_criteria": {
+      "Outcome_A": "C3 generalizes clearly better than production -> Recommend: C3 demonstrates promising external development-cohort generalization; requires formal review before any production replacement.",
+      "Outcome_B": "C3 and production are comparable -> Recommend: Production retained; C3 remains a research candidate.",
+      "Outcome_C": "C3 performs worse -> Recommend: Production retained; C3 rejected or retained only for research analysis."
+    }
+  },
+  "anti_tuning_declaration": {
+    "RESERVE_EVALUATION_MAX_COUNT": 1,
+    "ZERO_RETRAINING_AFTER_RESERVE": true,
+    "ZERO_WEIGHT_ALTERATION": true,
+    "ZERO_THRESHOLD_TUNING": true,
+    "ZERO_CALIBRATION_ON_RESERVE": true,
+    "ZERO_SUBSET_SELECTION": true,
+    "IMMUTABILITY": "Reserve evaluation results are final. Any subsequent development requires opening a new development phase."
+  }
+}

@@ -1,0 +1,7 @@
+Class_Index,Class_Name,Category,Development_Count,Unique_Patient_Groups,Stratification_Ratio_Pct,Locked_Test_Status
+0,NORMAL,Non-Neoplastic,1684,1684,49.20%,SEALED (390 locked test images intact)
+1,BENIGN,Non-Malignant,1361,1361,39.76%,SEALED (390 locked test images intact)
+2,OSTEOSARCOMA,Primary Malignant,267,267,7.80%,SEALED (390 locked test images intact)
+3,EWING,Primary Malignant,54,47,1.58%,SEALED (390 locked test images intact)
+4,CHONDROSARCOMA,Primary Malignant,57,49,1.66%,SEALED (390 locked test images intact)
+TOTAL,ALL_CLASSES,Total Development Pool,3423,3408,100.00%,SEALED (Zero reads / evaluations)

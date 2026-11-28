@@ -1,0 +1,10 @@
+configuration,accuracy,macro_f1,balanced_accuracy,os_recall,os_correct,os_total,overall_tumor_sens,ewing_recall,chondro_recall,benign_recall,normal_recall,normal_specificity,tumor_to_normal_misses,normal_to_tumor_errors,ece,brier_score,mean_entropy
+A: Vision-Only,77.58,0.6952,89.64,100.0,37,37,84.54,100.0,100.0,67.76,80.41,80.41,30,38,0.031,0.3129,0.3587
+B: Current Fusion (with Ad-Hoc Rule),75.52,0.7168,88.15,97.3,36,37,80.41,100.0,100.0,62.5,80.93,80.93,38,37,0.1461,0.3689,0.1618
+B-raw: Current Fusion (No Ad-Hoc Rule),75.26,0.7164,88.13,97.3,36,37,81.96,100.0,100.0,64.47,78.87,78.87,35,41,0.1276,0.3741,0.194
+C: Reliability-Weighted Radiomics,76.8,0.8108,89.35,100.0,37,37,82.99,100.0,100.0,68.42,78.35,78.35,33,42,0.0851,0.3338,0.2328
+D: Reliability + ROI Quality Gated,76.8,0.8108,89.35,100.0,37,37,82.99,100.0,100.0,68.42,78.35,78.35,33,42,0.0834,0.3352,0.2351
+E: Reliability + ROI Quality + Calibrated,77.84,0.7493,89.74,100.0,37,37,83.51,100.0,100.0,67.76,80.93,80.93,32,37,0.0524,0.3048,0.4012
+E-NG: Config E + Predefined Normal Gate,77.84,0.7487,89.65,100.0,37,37,81.96,100.0,100.0,65.79,82.47,82.47,35,34,0.0515,0.3065,0.3836
+E-MS: Config E + Deep Malignancy Safety Clamp,77.84,0.7493,89.74,100.0,37,37,83.51,100.0,100.0,67.76,80.93,80.93,32,37,0.0477,0.3057,0.4007
+F: Radiomics-Only (Diagnostic Reference),61.34,0.3368,33.32,40.54,15,37,56.7,0.0,0.0,51.32,74.74,74.74,84,49,0.0944,0.5325,0.6499

@@ -1,0 +1,19 @@
+dataset_id,source_label,image_count,patient_count,confirmation,modality
+bone_cancer_detection_dataset,cancer,5618,UNKNOWN,NONE (Scraped),Plain Radiograph
+bone_cancer_detection_dataset,normal,3193,UNKNOWN,NONE (Contaminated),Plain Radiograph
+kaggle_bone_tumor_classification,Osteosarcoma,60,UNKNOWN,UNVERIFIED,Plain Radiograph
+kaggle_bone_tumor_classification,Chondrosarcoma,60,UNKNOWN,UNVERIFIED,Plain Radiograph
+kaggle_bone_tumor_classification,Ewing Sarcoma,60,UNKNOWN,UNVERIFIED,Plain Radiograph
+primary_bone_tumor_884,Osteosarcoma,230,UNKNOWN,HISTOPATHOLOGY,Plain Radiograph
+primary_bone_tumor_884,Chondrosarcoma,105,UNKNOWN,HISTOPATHOLOGY,Plain Radiograph
+primary_bone_tumor_884,Ewing sarcoma,75,UNKNOWN,HISTOPATHOLOGY,Plain Radiograph
+primary_bone_tumor_884,Giant cell tumor,180,UNKNOWN,HISTOPATHOLOGY,Plain Radiograph
+primary_bone_tumor_884,Other benign/malignant,294,UNKNOWN,HISTOPATHOLOGY,Plain Radiograph
+munich_freiburg_bone_tumor,Chondrosarcoma,118,87,HISTOPATHOLOGY,Plain Radiograph
+munich_freiburg_bone_tumor,Ewing sarcoma,45,32,HISTOPATHOLOGY,Plain Radiograph
+munich_freiburg_bone_tumor,Osteosarcoma,48,34,HISTOPATHOLOGY,Plain Radiograph
+munich_freiburg_bone_tumor,Benign/Intermediate,974,727,HISTOPATHOLOGY / RADIOLOGY,Plain Radiograph
+radiopaedia,Ewing sarcoma,29,29,VARIABLE,X-ray/CT/MRI
+radiopaedia,Chondrosarcoma,25,25,VARIABLE,X-ray/CT/MRI
+radiopaedia,Osteosarcoma,30,30,VARIABLE,X-ray/CT/MRI
+hibiscus,Ewing sarcoma,0,>2000,GENOMIC/HISTOLOGY,Clinical/Genomics Only

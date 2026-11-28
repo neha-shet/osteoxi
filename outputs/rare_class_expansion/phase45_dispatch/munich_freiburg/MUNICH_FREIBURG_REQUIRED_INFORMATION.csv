@@ -1,0 +1,11 @@
+field_name,data_type,description,mandatory,example_value
+de_identified_case_id,String (Hash),Unique non-identifying patient encounter hash linking multiple projections of the same individual (e.g. TUM_CS_PT_01),YES,TUM_CS_001
+image_id,String,Unique image file identifier,YES,TUM_XR_001_AP.dcm
+histological_diagnosis,String,Gold-standard primary bone tumor diagnosis per WHO classification,YES,Chondrosarcoma (Grade II)
+target_osteo_xai_class,String,OsteoXAI target category (EWING or CHONDROSARCOMA),YES,CHONDROSARCOMA
+anatomical_bone,String,Specific skeletal structure,YES,Proximal Femur
+projection_view,String,Radiographic projection angle,YES,AP
+diagnostic_confirmation,String,Diagnostic confirmation tier (histopathologically confirmed via biopsy / resection),YES,histopathologically confirmed
+pre_treatment_status,String,"Verification that imaging was baseline pre-treatment (hardware-free, pre-resection)",YES,YES
+patient_age_approx,Integer / Range,Age at presentation or age bracket for demographic matching,NO,52
+patient_gender,String,Biological sex (M / F),NO,M

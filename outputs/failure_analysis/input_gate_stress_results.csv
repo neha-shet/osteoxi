@@ -1,0 +1,91 @@
+case_id,name,category,true_valid,pred_valid,outcome,rejection_reason,confidence,was_inverted
+NORM_01,IMG002010.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_02,IMG002011.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_03,IMG002012.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_04,IMG002013.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_05,IMG002014.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_06,IMG002015.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_07,IMG002016.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_08,IMG002017.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_09,IMG002191.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_10,IMG002192.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_11,IMG002193.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_12,IMG002194.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_13,IMG002195.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_14,IMG002196.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_15,IMG002197.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_16,IMG002198.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_17,IMG002199.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_18,IMG002200.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_19,IMG002201.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+NORM_20,IMG002415.png,Valid Normal Radiograph,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_01,IMG000046.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_02,IMG000047.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_03,IMG000083.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_04,IMG000084.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_05,IMG000160.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_06,IMG000161.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_07,IMG000002.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_08,IMG000003.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_09,IMG000027.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_10,IMG000028.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_11,IMG000029.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_12,IMG000039.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_13,IMG000061.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_14,IMG000062.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_15,IMG000102.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_16,IMG001379.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_17,IMG000030.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_18,IMG000031.png,Valid Malignant Sarcoma,True,False,FALSE_NEGATIVE (False Reject - OVERFILTER),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False
+TUMOR_19,IMG000011.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+TUMOR_20,IMG000012.png,Valid Malignant Sarcoma,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_01,IMG000693.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_02,IMG000247.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_03,IMG000248.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_04,IMG000249.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_05,IMG000367.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_06,IMG000764.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_07,IMG000724.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_08,IMG000408.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_09,IMG000415.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+BENIGN_10,IMG000497.png,Valid Benign Lesion,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+INVERT_01,inverted_IMG002416.png,Inverted Photonegative X-ray,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+INVERT_02,inverted_IMG002417.png,Inverted Photonegative X-ray,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+INVERT_03,inverted_IMG002418.png,Inverted Photonegative X-ray,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+INVERT_04,inverted_IMG002419.png,Inverted Photonegative X-ray,True,True,TRUE_POSITIVE (Correct Accept),Accepted,1.0,False
+INVERT_05,inverted_IMG002420.png,Inverted Photonegative X-ray,True,False,FALSE_NEGATIVE (False Reject - OVERFILTER),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False
+LOWCONT_01,low_contrast_IMG002421.png,Severe Low-Contrast Failure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+LOWCONT_02,low_contrast_IMG002422.png,Severe Low-Contrast Failure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+LOWCONT_03,low_contrast_IMG002423.png,Severe Low-Contrast Failure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+LOWCONT_04,low_contrast_IMG002424.png,Severe Low-Contrast Failure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+LOWCONT_05,low_contrast_IMG002425.png,Severe Low-Contrast Failure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+BLUR_01,blur_IMG000103.png,Severe Motion Blur,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+BLUR_02,blur_IMG000104.png,Severe Motion Blur,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+BLUR_03,blur_IMG000105.png,Severe Motion Blur,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+BLUR_04,blur_IMG000162.png,Severe Motion Blur,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+BLUR_05,blur_IMG000163.png,Severe Motion Blur,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+AXIAL_CT_01,axial_brain_scan_1,Cross-Sectional Scanner (CT/MRI),False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs.,1.0,False
+AXIAL_CT_02,axial_brain_scan_2,Cross-Sectional Scanner (CT/MRI),False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs.,1.0,False
+AXIAL_CT_03,axial_brain_scan_3,Cross-Sectional Scanner (CT/MRI),False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs.,1.0,False
+AXIAL_CT_04,axial_brain_scan_4,Cross-Sectional Scanner (CT/MRI),False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs.,1.0,False
+AXIAL_CT_05,axial_brain_scan_5,Cross-Sectional Scanner (CT/MRI),False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Unsupported cross-sectional modality detected (Axial Head MRI / CT scan). OsteoXAI is trained and validated specifically for plain projection bone radiographs.,1.0,False
+DOC_01,medical_report_page_1,Printed Document / Text,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+DOC_02,medical_report_page_2,Printed Document / Text,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+DOC_03,medical_report_page_3,Printed Document / Text,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+DOC_04,medical_report_page_4,Printed Document / Text,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+DOC_05,medical_report_page_5,Printed Document / Text,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+PHOTO_01,photo_scene_1,Photograph / Non-Radiographic Scene,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+PHOTO_02,photo_scene_2,Photograph / Non-Radiographic Scene,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+PHOTO_03,photo_scene_3,Photograph / Non-Radiographic Scene,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+PHOTO_04,photo_scene_4,Photograph / Non-Radiographic Scene,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+PHOTO_05,photo_scene_5,Photograph / Non-Radiographic Scene,False,True,FALSE_POSITIVE (Improper Accept - LEAK),Accepted,1.0,False
+BLANK_01,blank_exposure_0.00,Blank / Uniform Exposure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+BLANK_02,blank_exposure_1.00,Blank / Uniform Exposure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+BLANK_03,blank_exposure_0.50,Blank / Uniform Exposure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+BLANK_04,blank_exposure_0.05,Blank / Uniform Exposure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+BLANK_05,blank_exposure_0.95,Blank / Uniform Exposure,False,False,TRUE_NEGATIVE (Correct Reject),"Scanning Failed: Blank, unexposed, or contrast-deficient file. Please upload an appropriately exposed plain bone radiograph.",1.0,False
+NOISE_01,noise_static_1,Electronic Noise / Static,False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False
+NOISE_02,noise_static_2,Electronic Noise / Static,False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False
+NOISE_03,noise_static_3,Electronic Noise / Static,False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False
+NOISE_04,noise_static_4,Electronic Noise / Static,False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False
+NOISE_05,noise_static_5,Electronic Noise / Static,False,False,TRUE_NEGATIVE (Correct Reject),Scanning Failed: Non-radiographic lighting or noise detected. Plain radiographs require unattenuated peripheral air fields.,1.0,False

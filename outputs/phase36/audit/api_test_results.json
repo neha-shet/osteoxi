@@ -1,0 +1,114 @@
+{
+  "phase": 36,
+  "timestamp": "2026-09-19T22:25:27",
+  "total_tests": 15,
+  "passed_tests": 15,
+  "overall_status": "PASS",
+  "tests": [
+    {
+      "test_name": "Test 01: Health Endpoint",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 3.08,
+      "details": "Status 200, 25 checkpoints, 5 classes verified, mode=INVESTIGATIONAL_ONLY / NOT_PRODUCTION_READY"
+    },
+    {
+      "test_name": "Test 02: Model Info Endpoint",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 3.71,
+      "details": "25 checkpoints in manifest with valid 64-char SHA256 hashes"
+    },
+    {
+      "test_name": "Test 03: Predict Valid Image",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 80.79,
+      "details": "Predicted EWING (idx=3, conf=0.3893)"
+    },
+    {
+      "test_name": "Test 04: Probabilities Sum to 1.0",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.1,
+      "details": "Sum = 1.000000 (|err| = 1.12e-08), all probs in [0, 1]"
+    },
+    {
+      "test_name": "Test 05: Secondary Malignant Risk Arithmetic",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 0.1,
+      "details": "Returned risk 0.828102 == Sum of malignant subtypes 0.828102"
+    },
+    {
+      "test_name": "Test 06: Explain Mode A Canonical",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 315.41,
+      "details": "Target layer model.features[8], 1 seed, valid base64 PNG overlay"
+    },
+    {
+      "test_name": "Test 07: Explain Mode B Ensemble",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 1000.64,
+      "details": "5 seeds aggregated, inter-seed r=0.6399, IoU=0.3740"
+    },
+    {
+      "test_name": "Test 08: Explain All 5 Classes Explicitly",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 1255.94,
+      "details": "Successfully queried classes 0..4 (mean latency 251.1ms)"
+    },
+    {
+      "test_name": "Test 09: Empty Image Payload Rejection",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 165.38,
+      "details": "HTTP status 400, error: Uploaded file is empty (0 bytes)."
+    },
+    {
+      "test_name": "Test 10: Corrupt Image Payload Rejection",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 70.75,
+      "details": "HTTP status 400, error: Failed to decode image file. Ensure a valid image format (PNG, JPEG, TIFF, BMP) is provided. Error: cannot identify image file <_io.BytesIO object at 0x000001A67FCBD8A0>"
+    },
+    {
+      "test_name": "Test 11: Oversized Payload Rejection",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 408.9,
+      "details": "HTTP status 413, error: Uploaded file size (26215424 bytes) exceeds maximum allowable limit of 25MB."
+    },
+    {
+      "test_name": "Test 12: Invalid Target Class Rejection",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 6.22,
+      "details": "HTTP status 400, rejected invalid target class"
+    },
+    {
+      "test_name": "Test 13: Invalid Mode Rejection",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 4.74,
+      "details": "HTTP status 400, rejected invalid explain mode"
+    },
+    {
+      "test_name": "Test 14: Numerical Parity API vs Offline",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 116.83,
+      "details": "Max prob diff: 0.00e+00, Risk diff: 0.00e+00 (Bitwise identical)"
+    },
+    {
+      "test_name": "Test 15: Firewall & Zero-Persistence Audit",
+      "passed": true,
+      "status": "PASS",
+      "latency_ms": 188.91,
+      "details": "Protected assets verified, zero namespace pollution, zero patient files stored"
+    }
+  ]
+}

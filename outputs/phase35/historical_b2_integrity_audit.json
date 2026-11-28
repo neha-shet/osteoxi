@@ -1,0 +1,7 @@
+{
+  "total_historical_train_images": 2980,
+  "images_reallocated_to_clean_val": 434,
+  "images_reallocated_to_clean_reserve": 445,
+  "images_retained_in_clean_train": 2101,
+  "remediation_status": "Phase 32 successfully eliminated duplicate leaks and verified patient overlaps from clean val, but repartitioning the historical 3368 development pool necessarily meant Clean Val received 434 historical training images."
+}

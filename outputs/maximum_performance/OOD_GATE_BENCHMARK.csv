@@ -1,0 +1,8 @@
+sample,expected,predicted,is_correct,confidence,reason,rationale
+blank_black,REJECTED_INPUT,REJECTED_INPUT,True,0.0,Insufficient dynamic contrast (0.000 < 0.15). Saturated or blank image.,Zero pixel contrast / completely dark
+blank_white,REJECTED_INPUT,REJECTED_INPUT,True,0.0,Insufficient dynamic contrast (0.000 < 0.15). Saturated or blank image.,Saturated white image / no anatomical structure
+random_noise,REJECTED_INPUT,REJECTED_INPUT,True,0.0,Excessive high-frequency gradient variance (0.151 > 0.10). Non-medical random noise.,High-frequency random noise / non-medical
+axial_ct_simulation,REJECTED_INPUT,REJECTED_INPUT,True,0.0,Axial CT cross-sectional circular acquisition detected. OsteoXAI requires plain radiograph projection.,Axial CT slice geometry / cross-sectional modality
+collage_screenshot,REJECTED_INPUT,REJECTED_INPUT,True,0.0,Multi-panel grid or UI screenshot borders detected (8 grid lines).,Multi-panel educational collage / UI screenshot
+low_contrast_bone,LOW_CONFIDENCE_REVIEW_REQUIRED,LOW_CONFIDENCE_REVIEW_REQUIRED,True,0.4,Severely compressed dynamic range (0.188 < 0.25). Underexposed bone radiograph.,Severely underexposed / low dynamic contrast
+valid_bone_control,VALID_BONE_RADIOGRAPH,VALID_BONE_RADIOGRAPH,True,0.95,"Genuine bone radiograph with adequate contrast, anatomical silhouette, and valid projection.",Genuine high-contrast plain bone radiograph

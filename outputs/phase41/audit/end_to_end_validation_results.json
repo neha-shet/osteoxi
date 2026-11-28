@@ -1,0 +1,138 @@
+{
+  "phase": 41,
+  "timestamp": "2026-09-20T00:49:29",
+  "total_tests": 16,
+  "passed_tests": 16,
+  "failed_tests": 0,
+  "overall_status": "PASS",
+  "tests": [
+    {
+      "category": "Prediction_Parity",
+      "name": "Offline vs API Ensemble Parity",
+      "passed": true,
+      "status": "PASS",
+      "details": "Class=CHONDROSARCOMA, Max Prob Diff=0.00e+00 (threshold <= 1e-6)",
+      "latency_ms": 183.32
+    },
+    {
+      "category": "XAI_Parity",
+      "name": "Direct Engine vs API Attribution Parity",
+      "passed": true,
+      "status": "PASS",
+      "details": "Grad-CAM Map Diff=0.00e+00, SHAP Map Diff=0.00e+00",
+      "latency_ms": 9837.43
+    },
+    {
+      "category": "Target_Semantics",
+      "name": "Target Counterfactual Routing vs Prediction",
+      "passed": true,
+      "status": "PASS",
+      "details": "Target=NORMAL (P=0.0403) | Prediction=CHONDROSARCOMA",
+      "latency_ms": 319.53
+    },
+    {
+      "category": "Risk_Aggregation",
+      "name": "Secondary Malignant Risk Equation Consistency",
+      "passed": true,
+      "status": "PASS",
+      "details": "Sum(Osteo+Ewing+Chondro)=0.931239, Reported=0.931239, Diff=7.45e-09",
+      "latency_ms": 0.01
+    },
+    {
+      "category": "Five_Class_Taxonomy",
+      "name": "Taxonomy Integrity (0..4 Exact Order)",
+      "passed": true,
+      "status": "PASS",
+      "details": "Classes=['NORMAL', 'BENIGN', 'OSTEOSARCOMA', 'EWING', 'CHONDROSARCOMA']",
+      "latency_ms": 5.26
+    },
+    {
+      "category": "Reproducibility",
+      "name": "Deterministic Pipeline Execution",
+      "passed": true,
+      "status": "PASS",
+      "details": "Prediction Identical=True, Grad-CAM Identical=True, SHAP Max Diff=0.00e+00",
+      "latency_ms": 9665.11
+    },
+    {
+      "category": "Failure_Handling",
+      "name": "Graceful Rejection of Corrupt & Out-of-Bounds Inputs",
+      "passed": true,
+      "status": "PASS",
+      "details": "Corrupt=HTTP 400, InvTarget=HTTP 400, InvMethod=HTTP 400, InvAlpha=HTTP 400",
+      "latency_ms": 91.4
+    },
+    {
+      "category": "Zero_Variance",
+      "name": "Zero-Variance Flat Image Protection",
+      "passed": true,
+      "status": "PASS",
+      "details": "is_zero_variance=False, NaNs=0, Infs=0",
+      "latency_ms": 358.15
+    },
+    {
+      "category": "API_Contract",
+      "name": "Complete 5-Endpoint Schema & Multi-Method Contract",
+      "passed": true,
+      "status": "PASS",
+      "details": "Checkpoints=25, Compare Methods=['gradcam', 'lime', 'shap']",
+      "latency_ms": 8944.15
+    },
+    {
+      "category": "Frontend_Contract",
+      "name": "UI Model Scope & Scientific Disclosures Presence",
+      "passed": true,
+      "status": "PASS",
+      "details": "Engine spec scope row and post-hoc efficiency disclaimers verified in frontend codebase",
+      "latency_ms": 0.8
+    },
+    {
+      "category": "Privacy",
+      "name": "Ephemeral In-Memory Processing & Zero Telemetry",
+      "passed": true,
+      "status": "PASS",
+      "details": "Zero disk persistence, Zero external tracking URLs: []",
+      "latency_ms": 2.39
+    },
+    {
+      "category": "Production_Firewall",
+      "name": "Production 3-Class Checkpoints Bitwise Invariance",
+      "passed": true,
+      "status": "PASS",
+      "details": "server.py=7e4c034f... hybrid_classifier.py=46f3eb53...",
+      "latency_ms": 113.11
+    },
+    {
+      "category": "Locked_Test",
+      "name": "Sealed Test Set Bitwise Verification (0 Accesses)",
+      "passed": true,
+      "status": "PASS",
+      "details": "test_split_LOCKED.csv=b9113953... features_test_locked.npz=d87e1392...",
+      "latency_ms": 1.01
+    },
+    {
+      "category": "Terminology_Audit",
+      "name": "Prohibited Claims & Saliency Language Sweep",
+      "passed": true,
+      "status": "PASS",
+      "details": "Violations detected: []",
+      "latency_ms": 6.08
+    },
+    {
+      "category": "Performance_Audit",
+      "name": "Execution Latency Benchmark (Median over 3 runs)",
+      "passed": true,
+      "status": "PASS",
+      "details": "Predict=52.5ms, Grad-CAM=295.2ms",
+      "latency_ms": 1041.1
+    },
+    {
+      "category": "Resource_Stability",
+      "name": "Repeated Execution & Garbage Collection Stability",
+      "passed": true,
+      "status": "PASS",
+      "details": "Completed consecutive cycles with zero memory exhaustion or orphaned objects",
+      "latency_ms": 1321.98
+    }
+  ]
+}

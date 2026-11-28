@@ -1,0 +1,31 @@
+{
+  "feature_names": [
+    "intensity_mean",
+    "intensity_std",
+    "intensity_skewness",
+    "intensity_kurtosis",
+    "intensity_entropy",
+    "intensity_p10",
+    "intensity_p90",
+    "intensity_range",
+    "glcm_contrast",
+    "glcm_dissimilarity",
+    "glcm_homogeneity",
+    "glcm_energy",
+    "glcm_correlation",
+    "glcm_asm",
+    "lesion_area_ratio",
+    "lesion_circularity",
+    "margin_spiculation_index",
+    "lesion_solidity",
+    "lesion_eccentricity",
+    "lesion_convexity",
+    "cortical_disruption_index",
+    "periosteal_reaction_score",
+    "matrix_mineralization_density",
+    "zone_of_transition_width",
+    "trabecular_disorganization_index",
+    "lytic_to_sclerotic_ratio"
+  ],
+  "dimension": 26
+}

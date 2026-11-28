@@ -1,0 +1,8 @@
+Candidate,Ewing Val Recall,Ewing Val Prec,Ewing Val F1,Ewing Train Recall,Overall Tumor Sens,OS Recall,CS Recall,Benign Recall,Normal Spec,Tumor->Norm Errors,Normal->Tumor FPs,Macro-F1,Balanced Acc,ECE
+Candidate A (Frozen Baseline),1.0,0.6,0.75,0.7826,0.8041,0.973,1.0,0.625,0.8093,38,37,0.7168,0.8815,0.1461
+Candidate B (Class-Weighted CE),1.0,0.5,0.6667,1.0,0.799,1.0,1.0,0.6184,0.8247,39,34,0.6907,0.8886,0.126
+Candidate C (Focal Loss),1.0,0.6,0.75,0.8261,0.8196,1.0,1.0,0.6579,0.8247,35,34,0.7499,0.8965,0.088
+Candidate D (Weighted Sampling),1.0,0.6,0.75,1.0,0.7887,1.0,1.0,0.5987,0.8351,41,32,0.7026,0.8867,0.1368
+Candidate E (Class-Balanced Loss),1.0,0.5,0.6667,1.0,0.799,1.0,1.0,0.6184,0.8247,39,34,0.6907,0.8886,0.1264
+Candidate F (Targeted Ewing Aug),1.0,0.4286,0.6,1.0,0.8041,1.0,1.0,0.6184,0.8247,38,34,0.6905,0.8886,0.1308
+Candidate G (Combined Strategy),1.0,0.5,0.6667,0.8696,0.8041,1.0,1.0,0.6382,0.8299,38,33,0.7569,0.8936,0.0972

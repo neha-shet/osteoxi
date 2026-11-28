@@ -1,0 +1,129 @@
+{
+  "configurations": {
+    "M_32": {
+      "num_superpixels_requested": 32,
+      "num_superpixels_actual": 29,
+      "num_samples": 120,
+      "surrogate_r2": 0.3750147223472595,
+      "surrogate_intercept": 0.5745388269424438,
+      "elapsed_seconds": 9.56,
+      "top_positive_weights": [
+        {
+          "segment_id": 20,
+          "weight": 0.012443731538951397
+        },
+        {
+          "segment_id": 17,
+          "weight": 0.008134148083627224
+        },
+        {
+          "segment_id": 21,
+          "weight": 0.00782144907861948
+        },
+        {
+          "segment_id": 9,
+          "weight": 0.006412792485207319
+        },
+        {
+          "segment_id": 18,
+          "weight": 0.00612884433940053
+        }
+      ],
+      "top_negative_weights": [],
+      "map_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3258231282234192,
+        "std": 0.18578055500984192
+      }
+    },
+    "M_48": {
+      "num_superpixels_requested": 48,
+      "num_superpixels_actual": 46,
+      "num_samples": 120,
+      "surrogate_r2": 0.3285151720046997,
+      "surrogate_intercept": 0.5950269103050232,
+      "elapsed_seconds": 4.6,
+      "top_positive_weights": [
+        {
+          "segment_id": 28,
+          "weight": 0.0059206862933933735
+        },
+        {
+          "segment_id": 29,
+          "weight": 0.004319912753999233
+        },
+        {
+          "segment_id": 33,
+          "weight": 0.004271108191460371
+        },
+        {
+          "segment_id": 12,
+          "weight": 0.00405244342982769
+        },
+        {
+          "segment_id": 15,
+          "weight": 0.0037290381733328104
+        }
+      ],
+      "top_negative_weights": [],
+      "map_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3759959936141968,
+        "std": 0.17129844427108765
+      }
+    },
+    "M_64": {
+      "num_superpixels_requested": 64,
+      "num_superpixels_actual": 55,
+      "num_samples": 120,
+      "surrogate_r2": 0.285447359085083,
+      "surrogate_intercept": 0.6322145462036133,
+      "elapsed_seconds": 18.61,
+      "top_positive_weights": [
+        {
+          "segment_id": 32,
+          "weight": 0.004285047762095928
+        },
+        {
+          "segment_id": 36,
+          "weight": 0.0030152893159538507
+        },
+        {
+          "segment_id": 11,
+          "weight": 0.00259034289047122
+        },
+        {
+          "segment_id": 16,
+          "weight": 0.0023885751143097878
+        },
+        {
+          "segment_id": 20,
+          "weight": 0.002292583230882883
+        }
+      ],
+      "top_negative_weights": [],
+      "map_stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.27920326590538025,
+        "std": 0.17398367822170258
+      }
+    }
+  },
+  "cross_M_stability": {
+    "pearson_M32_vs_M48": 0.3780997097492218,
+    "pearson_M48_vs_M64": 0.45762792229652405,
+    "pearson_M32_vs_M64": 0.3941401541233063,
+    "iou20_M32_vs_M48": 0.10383183065464524,
+    "iou20_M48_vs_M64": 0.23598345588235295,
+    "iou20_M32_vs_M64": 0.12557967959527824
+  },
+  "seed_stability": {
+    "pearson_s42_vs_s43": 0.3129647374153137,
+    "pearson_s42_vs_s44": 0.5338272452354431,
+    "iou20_s42_vs_s43": 0.17876087417780606,
+    "iou20_s42_vs_s44": 0.2067205205879053
+  }
+}

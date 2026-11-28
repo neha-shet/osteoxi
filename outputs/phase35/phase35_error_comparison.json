@@ -1,0 +1,22 @@
+{
+  "total_samples": 503,
+  "partitions": {
+    "all_three_models_correct": 363,
+    "frozen_b2_only_correct": 0,
+    "original_reproduction_only_correct": 0,
+    "clean_trained_b2_only_correct": 6,
+    "all_three_models_wrong": 71
+  },
+  "accuracy_breakdown_by_subset": {
+    "in_sample_subset_N434": {
+      "frozen_b2_accuracy": 0.8594,
+      "original_reproduction_accuracy": 0.8594,
+      "clean_trained_b2_accuracy": 0.7258
+    },
+    "out_of_sample_subset_N69": {
+      "frozen_b2_accuracy": 0.7681,
+      "original_reproduction_accuracy": 0.7681,
+      "clean_trained_b2_accuracy": 0.7826
+    }
+  }
+}

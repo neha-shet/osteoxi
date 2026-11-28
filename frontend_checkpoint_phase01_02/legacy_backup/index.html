@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OsteoXAI • Advanced Medical AI Bone Oncology Research Workstation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css?v=3.0.0">
+</head>
+<body class="dark-theme">
+    <!-- TOP NAVIGATION & STATUS BAR -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="brand-logo" id="brand-home-trigger" title="OsteoXAI Research Workstation Home">
+                <div class="logo-orb">
+                    <span class="orb-core"></span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Osteo<span class="glow-cyan">XAI</span></span>
+                    <span class="brand-subtitle">AI-Assisted Bone Oncology Research Workstation</span>
+                </div>
+            </div>
+            <div class="telemetry-pill">
+                <span class="status-dot pulsing"></span>
+                <span class="pill-label">SYSTEM:</span>
+                <span class="pill-val glow-cyan">READY</span>
+                <span class="pill-divider">•</span>
+                <span class="pill-label">INPUT VALIDATION:</span>
+                <span class="pill-val">PLAIN RADIOGRAPH</span>
+                <span class="pill-divider">•</span>
+                <span class="pill-label">CASE:</span>
+                <span class="pill-val glow-purple" id="topbar-case-id">NOT AVAILABLE</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button id="btn-new-case" class="btn-subtle" title="Clear current workspace and open hero landing view">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>+ New Scan</span>
+            </button>
+            <button id="btn-benchmark-modal" class="btn-secondary" title="View Educational Prototyping Cohort Benchmark">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                <span>Prototyping Benchmark</span>
+            </button>
+            <button id="btn-export-report" class="btn-primary" title="Export AI-Assisted Clinical Bone Oncology Consultation Report">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>Generate Clinical Report</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. HERO / LANDING STATE (When No Scan is Active) -->
+    <section class="hero-landing-state" id="hero-landing-state">
+        <div class="hero-content-wrapper">
+            <div class="hero-badge-pill">
+                <span class="status-dot pulsing"></span>
+                <span>INVESTIGATIVE CLINICAL DECISION-SUPPORT</span>
+            </div>
+
+            <h1 class="hero-brand-title">OSTEO<span class="glow-cyan">XAI</span></h1>
+            <p class="hero-brand-subtitle">AI-Assisted Bone Tumor Analysis & Explainability Suite</p>
+            <p class="hero-brand-description">
+                High-fidelity radiographic feature attribution, radiomic profiling, and multimodal tumor classification under qualified clinician oversight.
+            </p>
+
+            <!-- Holographic Skeleton Scanner Visual -->
+            <div class="hero-scanner-graphic">
+                <div class="hero-radar-ring ring-1"></div>
+                <div class="hero-radar-ring ring-2"></div>
+                <div class="hero-scanline-beam"></div>
+                <!-- Stylized Silhouette SVG -->
+                <svg class="hero-skeleton-art" viewBox="0 0 160 260" fill="none" stroke="currentColor">
+                    <ellipse cx="80" cy="24" rx="14" ry="18" stroke="var(--cyan)" stroke-width="1.8" fill="rgba(0,240,255,0.06)" />
+                    <line x1="80" y1="42" x2="80" y2="130" stroke="var(--cyan)" stroke-width="3" />
+                    <!-- Ribcage -->
+                    <path d="M62,60 Q80,68 98,60 M56,76 Q80,86 104,76 M58,92 Q80,102 102,92 M64,108 Q80,116 96,108" stroke="rgba(0,240,255,0.5)" stroke-width="1.8" fill="none" />
+                    <!-- Clavicles & Arms -->
+                    <line x1="80" y1="48" x2="48" y2="54" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="80" y1="48" x2="112" y2="54" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" />
+                    <line x1="48" y1="54" x2="38" y2="108" stroke="var(--cyan)" stroke-width="3.5" stroke-linecap="round" />
+                    <line x1="112" y1="54" x2="122" y2="108" stroke="var(--cyan)" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Pelvis -->
+                    <path d="M58,130 C64,120 96,120 102,130 C106,140 96,154 80,154 C64,154 54,140 58,130 Z" stroke="var(--cyan)" stroke-width="2" fill="rgba(0,240,255,0.08)" />
+                    <!-- Femurs -->
+                    <line x1="68" y1="156" x2="64" y2="230" stroke="var(--cyan)" stroke-width="4.5" stroke-linecap="round" />
+                    <line x1="92" y1="156" x2="96" y2="230" stroke="var(--cyan)" stroke-width="4.5" stroke-linecap="round" />
+                    <!-- Distal Femur Target Focus -->
+                    <circle cx="96" cy="225" r="9" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="3 3" fill="rgba(255,51,102,0.15)">
+                        <animate attributeName="r" values="7;11;7" dur="2s" infinite="true" />
+                    </circle>
+                </svg>
+            </div>
+
+            <!-- Main Drag & Drop Zone -->
+            <div class="hero-dropzone-box" id="hero-dropzone">
+                <div class="upload-icon-pulse">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="hero-dropzone-text">
+                    <strong>DRAG & DROP PLAIN BONE RADIOGRAPH</strong>
+                    <span>Supported formats: Plain Bone Radiographs (PNG, JPG) • 384x384 standard matrix</span>
+                </div>
+                <div class="hero-action-buttons">
+                    <button class="btn-primary btn-large" id="btn-hero-upload">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span>Upload Radiograph</span>
+                    </button>
+                    <button class="btn-secondary btn-large" id="btn-hero-demo">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Load Benchmark Demo Case</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mandatory Clinical Regulatory Notice -->
+            <div class="hero-regulatory-notice">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span><strong>MANDATORY REGULATORY NOTICE:</strong> Clinical validity, regulatory clearance, and suitability for autonomous clinical diagnosis are NOT ESTABLISHED. OsteoXAI is an investigative AI-assisted clinical decision-support and interpretability tool intended for research under qualified clinician oversight.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MAIN ACTIVE WORKSTATION GRID -->
+    <main class="workstation-container" id="workstation-container">
+        <!-- LEFT SIDEBAR: Cases Explorer & Interactive Anatomical Skeleton -->
+        <aside class="sidebar-panel">
+            <!-- Sidebar Navigation Tabs -->
+            <div class="sidebar-tab-nav">
+                <button class="sidebar-tab-btn active" id="tab-btn-cases" data-sidebar-tab="sidebar-cases-panel">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    <span>Cases (<span id="cases-count-badge">6</span>)</span>
+                </button>
+                <button class="sidebar-tab-btn" id="tab-btn-skeleton" data-sidebar-tab="sidebar-skeleton-panel">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="15"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="12" y1="15" x2="9" y2="21"/><line x1="12" y1="15" x2="15" y2="21"/></svg>
+                    <span>Anatomical Skeleton</span>
+                </button>
+            </div>
+
+            <!-- Tab 1 Content: Cases Explorer -->
+            <div class="sidebar-tab-content active" id="sidebar-cases-panel">
+                <!-- Dropzone for Active Viewport -->
+                <div class="upload-dropzone" id="dropzone">
+                    <input type="file" id="file-input" accept="image/*" class="file-input-hidden" />
+                    <div class="dropzone-content">
+                        <div class="upload-icon-pulse">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </div>
+                        <div class="upload-text">
+                            <strong>Upload Medical Scan</strong>
+                            <span>Drag & drop Plain Bone Radiograph (PNG, JPG)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cases Scroll List -->
+                <div class="cases-scroll-list" id="cases-list">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <span>Loading Clinical Library...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2 Content: Interactive Anatomical Skeleton Navigator -->
+            <div class="sidebar-tab-content" id="sidebar-skeleton-panel">
+                <div class="skeleton-header-box">
+                    <div class="skeleton-header-title">ANATOMICAL LOCATOR</div>
+                    <p class="skeleton-header-sub">Click an anatomical region to focus the analysis panel or filter matching benchmark cases.</p>
+                    <div class="skeleton-active-pill">
+                        <span>REGION:</span>
+                        <strong id="skeleton-active-landmark">NOT AVAILABLE</strong>
+                    </div>
+                </div>
+
+                <!-- Interactive SVG Anatomical Skeleton Layer -->
+                <div class="skeleton-svg-wrapper">
+                    <svg class="anatomical-skeleton-svg" id="anatomical-skeleton-svg" viewBox="0 0 160 320" preserveAspectRatio="xMidYMid meet">
+                        <!-- Cranium / Skull -->
+                        <g class="skeleton-bone" data-bone="skull" data-name="Cranium / Skull">
+                            <ellipse cx="80" cy="22" rx="13" ry="16" />
+                            <title>Cranium / Skull</title>
+                        </g>
+                        <!-- Cervical Spine -->
+                        <g class="skeleton-bone" data-bone="spine" data-name="Cervical Spine">
+                            <line x1="80" y1="38" x2="80" y2="52" stroke-width="4" stroke-linecap="round" />
+                            <title>Cervical Spine</title>
+                        </g>
+                        <!-- Thoracic Spine & Ribs -->
+                        <g class="skeleton-bone" data-bone="spine" data-name="Thoracic Spine & Ribcage">
+                            <line x1="80" y1="52" x2="80" y2="120" stroke-width="4" stroke-linecap="round" />
+                            <path d="M62,64 Q80,72 98,64 M56,80 Q80,90 104,80 M58,96 Q80,106 102,96 M64,112 Q80,120 96,112" stroke-width="2" fill="none" />
+                            <title>Thoracic Spine & Ribcage</title>
+                        </g>
+                        <!-- Clavicles -->
+                        <g class="skeleton-bone" data-bone="clavicle" data-name="Clavicle / Shoulder Girdle">
+                            <line x1="80" y1="50" x2="54" y2="56" stroke-width="3" stroke-linecap="round" />
+                            <line x1="80" y1="50" x2="106" y2="56" stroke-width="3" stroke-linecap="round" />
+                            <title>Clavicle / Shoulder Girdle</title>
+                        </g>
+                        <!-- Left Humerus (CASE-CS-03 Chondrosarcoma) -->
+                        <g class="skeleton-bone" data-bone="humerus-l" data-name="Proximal Humerus Metaphysis (Left Shoulder)" data-case="CASE-CS-03">
+                            <line x1="52" y1="58" x2="42" y2="112" stroke-width="5.5" stroke-linecap="round" />
+                            <title>Proximal Humerus Metaphysis (Left Shoulder) - Benchmark Match</title>
+                        </g>
+                        <!-- Right Humerus -->
+                        <g class="skeleton-bone" data-bone="humerus-r" data-name="Proximal Humerus (Right Shoulder)">
+                            <line x1="108" y1="58" x2="118" y2="112" stroke-width="5.5" stroke-linecap="round" />
+                            <title>Proximal Humerus (Right Shoulder)</title>
+                        </g>
+                        <!-- Forearms (Radius / Ulna) -->
+                        <g class="skeleton-bone" data-bone="forearm-l" data-name="Left Forearm (Radius & Ulna)">
+                            <line x1="40" y1="116" x2="34" y2="162" stroke-width="4" stroke-linecap="round" />
+                            <title>Left Forearm (Radius & Ulna)</title>
+                        </g>
+                        <g class="skeleton-bone" data-bone="forearm-r" data-name="Right Forearm (Radius & Ulna)">
+                            <line x1="120" y1="116" x2="126" y2="162" stroke-width="4" stroke-linecap="round" />
+                            <title>Right Forearm (Radius & Ulna)</title>
+                        </g>
+                        <!-- Pelvis -->
+                        <g class="skeleton-bone" data-bone="pelvis" data-name="Pelvic Girdle / Ilium">
+                            <path d="M58,126 C64,118 96,118 102,126 C106,136 96,150 80,150 C64,150 54,136 58,126 Z" stroke-width="2.5" />
+                            <title>Pelvic Girdle / Ilium</title>
+                        </g>
+                        <!-- Left Femur -->
+                        <g class="skeleton-bone" data-bone="femur-l" data-name="Femoral Shaft / Distal Femur (Left)">
+                            <line x1="68" y1="154" x2="64" y2="228" stroke-width="6.5" stroke-linecap="round" />
+                            <title>Distal Femur (Left) - NO MATCHING CASE AVAILABLE</title>
+                        </g>
+                        <!-- Right Femur (CASE-OS-01 Osteosarcoma & CASE-NL-06 Normal) -->
+                        <g class="skeleton-bone active-bone" data-bone="femur-r" data-name="Distal Femoral Metaphysis (Right Knee)" data-case="CASE-OS-01">
+                            <line x1="92" y1="154" x2="96" y2="228" stroke-width="6.5" stroke-linecap="round" />
+                            <circle cx="96" cy="226" r="6" stroke="var(--cyan)" stroke-width="2" fill="none" />
+                            <title>Distal Femoral Metaphysis (Right Knee) - Active Case Match</title>
+                        </g>
+                        <!-- Knees (Patellae) -->
+                        <g class="skeleton-bone" data-bone="patella-l" data-name="Left Patella / Knee Joint">
+                            <circle cx="64" cy="233" r="3.5" />
+                        </g>
+                        <g class="skeleton-bone" data-bone="patella-r" data-name="Right Patella / Knee Joint">
+                            <circle cx="96" cy="233" r="3.5" />
+                        </g>
+                        <!-- Left Tibia -->
+                        <g class="skeleton-bone" data-bone="tibia-l" data-name="Left Tibial Shaft">
+                            <line x1="64" y1="238" x2="62" y2="292" stroke-width="5" stroke-linecap="round" />
+                            <title>Left Tibial Shaft</title>
+                        </g>
+                        <!-- Right Tibia (CASE-BN-04 NOF) -->
+                        <g class="skeleton-bone" data-bone="tibia-r" data-name="Distal Tibia (Right Ankle)">
+                            <line x1="96" y1="238" x2="98" y2="292" stroke-width="5" stroke-linecap="round" />
+                            <title>Distal Tibia (Right Ankle) - NO MATCHING CASE AVAILABLE</title>
+                        </g>
+                        <!-- Left Fibula (CASE-EW-02 Ewing's Sarcoma) -->
+                        <g class="skeleton-bone" data-bone="fibula-l" data-name="Mid-Diaphyseal Fibula (Left Leg)" data-case="CASE-EW-02">
+                            <line x1="56" y1="242" x2="55" y2="290" stroke-width="2.8" stroke-linecap="round" />
+                            <title>Mid-Diaphyseal Fibula (Left Leg) - Benchmark Match</title>
+                        </g>
+                        <!-- Right Fibula -->
+                        <g class="skeleton-bone" data-bone="fibula-r" data-name="Right Fibular Shaft">
+                            <line x1="104" y1="242" x2="105" y2="290" stroke-width="2.8" stroke-linecap="round" />
+                            <title>Right Fibular Shaft</title>
+                        </g>
+                        <!-- Feet / Tarsals -->
+                        <g class="skeleton-bone" data-bone="foot-l" data-name="Left Tarsals / Foot">
+                            <line x1="62" y1="295" x2="52" y2="306" stroke-width="3.5" stroke-linecap="round" />
+                        </g>
+                        <g class="skeleton-bone" data-bone="foot-r" data-name="Right Tarsals / Foot">
+                            <line x1="98" y1="295" x2="108" y2="306" stroke-width="3.5" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="skeleton-footnote">
+                    <span>Navigation Layer • Does not indicate confirmed medical boundaries</span>
+                </div>
+            </div>
+
+            <!-- Patient Metadata Telemetry Card -->
+            <div class="patient-metadata-card" id="patient-card">
+                <div class="patient-card-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Patient Telemetry</span>
+                </div>
+                <div class="patient-info-grid">
+                    <div class="info-item">
+                        <label>Age / Sex</label>
+                        <span id="patient-age-sex">NOT AVAILABLE</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Anatomical Site</label>
+                        <span id="patient-site">NOT AVAILABLE</span>
+                    </div>
+                    <div class="info-item full-width">
+                        <label>Clinical History</label>
+                        <p id="patient-history">Select a benchmark case or upload a plain bone radiograph to inspect telemetry.</p>
+                    </div>
+                    <div class="info-item full-width">
+                        <label>Biomarkers & Histology</label>
+                        <p id="patient-labs">NOT AVAILABLE</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER PANEL: PACS Radiograph Canvas & Dedicated Explainability Suite -->
+        <section class="viewer-panel">
+            <!-- Viewer Top Controls Bar -->
+            <div class="viewer-toolbar">
+                <div class="toolbar-group layer-toggles">
+                    <button class="layer-btn active" data-layer="raw" title="Raw Plain Radiograph">
+                        <span>Original</span>
+                    </button>
+                    <button class="layer-btn" data-layer="grad_cam" title="Grad-CAM Malignancy Attention Map">
+                        <span class="indicator cam-dot"></span>
+                        <span>Grad-CAM</span>
+                    </button>
+                    <button class="layer-btn" data-layer="grad_cam_pp" title="Grad-CAM++ Fine Structure Highlighting">
+                        <span class="indicator cam-pp-dot"></span>
+                        <span>Grad-CAM++</span>
+                    </button>
+                    <button class="layer-btn" data-layer="saliency" title="Guided Saliency Cortical Gradient Flow">
+                        <span class="indicator saliency-dot"></span>
+                        <span>Saliency</span>
+                    </button>
+                    <button class="layer-btn" data-layer="lime" title="LIME Superpixel Local Surrogate Attribution">
+                        <span class="indicator lime-dot"></span>
+                        <span>LIME</span>
+                    </button>
+                    <!-- Split-Wipe Comparison Button -->
+                    <button class="layer-btn wipe-btn" id="btn-wipe-toggle" title="Split-View Comparison Wipe between Original Radiograph and Attention Map">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+                        <span>⬌ Compare Wipe</span>
+                    </button>
+                </div>
+
+                <div class="toolbar-group viewer-controls">
+                    <div class="slider-control" title="Layer Overlay Opacity">
+                        <label>Alpha</label>
+                        <input type="range" id="layer-opacity" min="10" max="100" value="55" />
+                        <span id="opacity-val">55%</span>
+                    </div>
+
+                    <div class="colormap-select-wrap">
+                        <select id="colormap-select" title="Colormap Filter">
+                            <option value="bone">Bone Radiograph</option>
+                            <option value="invert">Inverted Negative</option>
+                            <option value="hot">Hot Metal</option>
+                            <option value="jet">Jet Heatmap</option>
+                            <option value="cool">Radiance Blue</option>
+                        </select>
+                    </div>
+
+                    <div class="tool-actions">
+                        <button id="btn-zoom-in" class="icon-btn" title="Zoom In"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
+                        <button id="btn-zoom-out" class="icon-btn" title="Zoom Out"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
+                        <button id="btn-fit-view" class="icon-btn" title="Fit to Viewport"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+                        <button id="btn-reset-view" class="icon-btn" title="Reset Viewport"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PACS Medical Viewport Canvas Container -->
+            <div class="canvas-viewport" id="canvas-container">
+                <canvas id="medical-canvas" width="640" height="640"></canvas>
+
+                <!-- Comparison Wipe Vertical Divider Handle -->
+                <div class="wipe-divider" id="wipe-divider" style="display: none;">
+                    <div class="wipe-handle">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"/></svg>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+                    </div>
+                </div>
+
+                <!-- HUD Overlays -->
+                <div class="hud-overlay top-left">
+                    <span class="hud-case-id" id="hud-case-id">CASE-OS-01</span>
+                    <span class="hud-modality">INPUT VALIDATION: DIGITAL RADIOGRAPHY (384x384 MATRIX)</span>
+                </div>
+                <div class="hud-overlay top-right">
+                    <span class="hud-active-layer" id="hud-active-layer">LAYER: ORIGINAL</span>
+                    <span class="hud-zoom" id="hud-zoom">ZOOM: 100%</span>
+                </div>
+                <div class="hud-overlay bottom-left">
+                    <div class="window-level-sliders">
+                        <div class="mini-slider">
+                            <span>WINDOW: <b id="window-val">100</b></span>
+                            <input type="range" id="contrast-slider" min="50" max="250" value="100" />
+                        </div>
+                        <div class="mini-slider">
+                            <span>LEVEL: <b id="level-val">0</b></span>
+                            <input type="range" id="brightness-slider" min="-80" max="80" value="0" />
+                        </div>
+                    </div>
+                </div>
+                <div class="hud-overlay bottom-right">
+                    <div class="color-scale-bar" id="hud-scale-bar">
+                        <span>MIN</span>
+                        <div class="scale-gradient"></div>
+                        <span>MAX</span>
+                    </div>
+                </div>
+
+                <!-- Model Attention Mandatory Disclaimer on Canvas -->
+                <div class="canvas-attention-disclaimer">
+                    <span class="disclaimer-title">MODEL ATTENTION:</span>
+                    <span>Highlights image regions contributing to classification. Not a confirmed tumor boundary.</span>
+                </div>
+            </div>
+
+            <!-- TUMOR REGION DETAIL CARD (Model-Highlighted Region) -->
+            <div class="tumor-region-card" id="tumor-region-card">
+                <div class="tr-card-header">
+                    <div class="tr-title-wrap">
+                        <span class="tr-badge">ANALYSIS REGION</span>
+                        <h4 id="tr-region-title">ANALYSIS REGION: NOT AVAILABLE</h4>
+                    </div>
+                    <div class="tr-header-right">
+                        <span class="tr-status-pill" id="tr-loc-status">NOT AVAILABLE</span>
+                        <button class="tr-close-btn" id="btn-tr-close" title="Close Card">&times;</button>
+                    </div>
+                </div>
+                <div class="tr-card-body">
+                    <div class="tr-metrics-row">
+                        <div class="tr-stat-block">
+                            <label>Model Classification</label>
+                            <span class="tr-val glow-cyan" id="tr-pred-class">NOT AVAILABLE</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Model Confidence</label>
+                            <span class="tr-val" id="tr-conf-val">--</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Computed Area</label>
+                            <span class="tr-val" id="tr-area-val">NOT AVAILABLE</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Perimeter</label>
+                            <span class="tr-val" id="tr-perimeter-val">NOT AVAILABLE</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Compactness</label>
+                            <span class="tr-val" id="tr-compactness-val">NOT AVAILABLE</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Cortical Disruption</label>
+                            <span class="tr-val glow-red" id="tr-cortical-val">NOT AVAILABLE</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Periosteal Reaction</label>
+                            <span class="tr-val" id="tr-periosteal-val">NOT AVAILABLE</span>
+                        </div>
+                        <div class="tr-stat-block">
+                            <label>Mineralization</label>
+                            <span class="tr-val" id="tr-mineral-val">NOT AVAILABLE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEDICATED 8-TAB EXPLAINABILITY & ANALYTICS WORKSPACE -->
+            <div class="bottom-suite-panel">
+                <div class="suite-tab-headers">
+                    <button class="suite-tab-btn active" data-tab="tab-gradcam">
+                        <span>Grad-CAM</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-gradcam-pp">
+                        <span>Grad-CAM++</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-saliency">
+                        <span>Saliency</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-shap">
+                        <span>SHAP Waterfall</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-lime">
+                        <span>LIME Superpixels</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-counterfactual">
+                        <span>What-If Simulator</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-concept-rules">
+                        <span>Clinical Concepts</span>
+                    </button>
+                    <button class="suite-tab-btn" data-tab="tab-radiomics-suite">
+                        <span>Radiomics Suite (4 Groups)</span>
+                    </button>
+                </div>
+
+                <!-- Tab 1: Grad-CAM -->
+                <div class="suite-tab-content active" id="tab-gradcam">
+                    <div class="xai-info-layout">
+                        <div class="xai-text-column">
+                            <div class="xai-card-title">GRAD-CAM CLASS ACTIVATION MAPPING</div>
+                            <p class="xai-expl">Coarse 2D class activation maps computed from the final convolutional stage (<code>_conv_head</code>). Highlights broad receptive fields influencing the primary model classification.</p>
+                            <div class="xai-badge-row">
+                                <span class="badge-subtle">Receptive Field: 12x12 -> 384x384</span>
+                                <span class="badge-subtle">Colormap: JET</span>
+                            </div>
+                            <div class="xai-alert-banner">
+                                <strong>MODEL ATTENTION:</strong> Highlights image regions that contributed to the model's classification. Not a confirmed tumor boundary.
+                            </div>
+                        </div>
+                        <div class="xai-preview-box">
+                            <button class="btn-subtle" onclick="selectLayer('grad_cam')">Display Grad-CAM on Canvas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Grad-CAM++ -->
+                <div class="suite-tab-content" id="tab-gradcam-pp">
+                    <div class="xai-info-layout">
+                        <div class="xai-text-column">
+                            <div class="xai-card-title">GRAD-CAM++ CLASS ACTIVATION ATTRIBUTION</div>
+                            <p class="xai-expl">Weighted combination of positive partial derivatives with second and third-order gradient scaling. Highlights image regions that contributed to the model's classification. Not a confirmed tumor boundary.</p>
+                            <div class="xai-badge-row">
+                                <span class="badge-subtle">Order: 2nd & 3rd Derivatives</span>
+                                <span class="badge-subtle">Colormap: INFERNO</span>
+                            </div>
+                            <div class="xai-alert-banner">
+                                <strong>MODEL ATTENTION:</strong> Highlights image regions that contributed to the model's classification. Not a confirmed tumor boundary.
+                            </div>
+                        </div>
+                        <div class="xai-preview-box">
+                            <button class="btn-subtle" onclick="selectLayer('grad_cam_pp')">Display Grad-CAM++ on Canvas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Saliency -->
+                <div class="suite-tab-content" id="tab-saliency">
+                    <div class="xai-info-layout">
+                        <div class="xai-text-column">
+                            <div class="xai-card-title">PIXEL-LEVEL GRADIENT SALIENCY</div>
+                            <p class="xai-expl">Calculates absolute input-space gradient magnitude (∂y/∂x). Reveals high-frequency cortical discontinuities, periosteal sunburst spicules, and trabecular micro-fractures.</p>
+                            <div class="xai-badge-row">
+                                <span class="badge-subtle">Resolution: Full Pixel (384x384)</span>
+                                <span class="badge-subtle">Colormap: HOT</span>
+                            </div>
+                            <div class="xai-alert-banner">
+                                <strong>MODEL ATTENTION:</strong> Fine gradient trajectories trace model sensitivity to edge boundaries.
+                            </div>
+                        </div>
+                        <div class="xai-preview-box">
+                            <button class="btn-subtle" onclick="selectLayer('saliency')">Display Saliency on Canvas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: SHAP Waterfall -->
+                <div class="suite-tab-content" id="tab-shap">
+                    <div class="shap-suite-layout">
+                        <div class="shap-chart-main">
+                            <div class="shap-chart-header">
+                                <span>SHAP VALUE RADIOMIC ATTRIBUTION WATERFALL</span>
+                                <span class="badge-subtle">Exact Linear Shapley</span>
+                            </div>
+                            <div class="shap-bar-box">
+                                <canvas id="shap-bar-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="shap-drivers-sidebar">
+                            <div class="shap-drivers-title">Top Contributing Radiomic Drivers</div>
+                            <div class="shap-drivers-list" id="shap-drivers-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 5: LIME Superpixels -->
+                <div class="suite-tab-content" id="tab-lime">
+                    <div class="xai-info-layout">
+                        <div class="xai-text-column">
+                            <div class="xai-card-title">LIME LOCAL INTERPRETABLE SURROGATE EXPLANATION</div>
+                            <p class="xai-expl">SLIC superpixel clustering with local ridge regression fitting. Highlights contiguous anatomical patches supporting (red) vs. opposing (blue) malignancy classification.</p>
+                            <div class="xai-badge-row">
+                                <span class="badge-subtle">Superpixels: ~40 SLIC clusters</span>
+                                <span class="badge-subtle">Surrogate: L2 Ridge Regression</span>
+                            </div>
+                            <div class="xai-alert-banner">
+                                <strong>LOCAL SURROGATE EXPLANATION:</strong> Approximates model decision boundary locally. Does not represent histological tissue segmentation.
+                            </div>
+                        </div>
+                        <div class="xai-preview-box">
+                            <button class="btn-subtle" onclick="selectLayer('lime')">Display LIME on Canvas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 6: Counterfactual Simulator -->
+                <div class="suite-tab-content" id="tab-counterfactual">
+                    <div class="counterfactual-grid">
+                        <div class="cf-sliders-col">
+                            <div class="cf-slider-row">
+                                <div class="cf-slider-meta">
+                                    <span>Cortical Disruption Index</span>
+                                    <b id="cf-val-cortical">0.41</b>
+                                </div>
+                                <input type="range" class="cf-range" id="cf-slider-cortical" min="0.05" max="0.95" step="0.01" value="0.41" />
+                            </div>
+
+                            <div class="cf-slider-row">
+                                <div class="cf-slider-meta">
+                                    <span>Periosteal Reaction Score</span>
+                                    <b id="cf-val-periosteal">0.10</b>
+                                </div>
+                                <input type="range" class="cf-range" id="cf-slider-periosteal" min="0.05" max="0.95" step="0.01" value="0.10" />
+                            </div>
+
+                            <div class="cf-slider-row">
+                                <div class="cf-slider-meta">
+                                    <span>Matrix Mineralization Density</span>
+                                    <b id="cf-val-mineral">0.95</b>
+                                </div>
+                                <input type="range" class="cf-range" id="cf-slider-mineral" min="0.05" max="0.95" step="0.01" value="0.95" />
+                            </div>
+
+                            <div class="cf-slider-row">
+                                <div class="cf-slider-meta">
+                                    <span>Margin Spiculation Index</span>
+                                    <b id="cf-val-spic">2.23</b>
+                                </div>
+                                <input type="range" class="cf-range" id="cf-slider-spic" min="1.0" max="3.2" step="0.05" value="2.23" />
+                            </div>
+                        </div>
+
+                        <div class="cf-output-card">
+                            <div class="cf-output-title">Simulated Feature Trajectory</div>
+                            <div class="cf-shift-display">
+                                <div class="cf-shift-item">
+                                    <label>Simulated Model Classification</label>
+                                    <span class="cf-res-pred" id="cf-pred-class">NOT AVAILABLE</span>
+                                </div>
+                                <div class="cf-shift-item">
+                                    <label>Malignancy Probability</label>
+                                    <span class="cf-res-prob glow-red" id="cf-malignancy-pct">--</span>
+                                </div>
+                            </div>
+                            <p class="cf-guidance" id="cf-guidance-text">
+                                Modulating radiomic markers shows model sensitivity to cortical restoration and periosteal remodeling.
+                            </p>
+                            <div class="cf-disclaimer-sub">
+                                Counterfactual simulation illustrates how selected feature changes influence model output. It is not a clinical treatment plan.
+                            </div>
+                            <button id="btn-reset-cf" class="btn-subtle">Reset to Scan Baseline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 7: MSK Clinical Concepts -->
+                <div class="suite-tab-content" id="tab-concept-rules">
+                    <div class="concepts-grid" id="concepts-summary-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Tab 8: 4-Category Radiomics Suite -->
+                <div class="suite-tab-content" id="tab-radiomics-suite">
+                    <div class="radiomics-suite-layout">
+                        <div class="rad-groups-container">
+                            <!-- Category 1: First-Order -->
+                            <div class="rad-group-card">
+                                <div class="rad-group-title">1. FIRST-ORDER INTENSITY</div>
+                                <div class="rad-group-items" id="rad-first-order">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                            <!-- Category 2: Texture / GLCM -->
+                            <div class="rad-group-card">
+                                <div class="rad-group-title">2. GLCM TEXTURAL PATTERNS</div>
+                                <div class="rad-group-items" id="rad-texture">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                            <!-- Category 3: Morphology -->
+                            <div class="rad-group-card">
+                                <div class="rad-group-title">3. 2D MORPHOMETRY</div>
+                                <div class="rad-group-items" id="rad-morphology">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                            <!-- Category 4: Oncology Descriptors -->
+                            <div class="rad-group-card">
+                                <div class="rad-group-title">4. ONCOLOGICAL DESCRIPTORS</div>
+                                <div class="rad-group-items" id="rad-oncology">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rad-radar-box">
+                            <div class="rad-radar-title">Radiomic Signature Radar</div>
+                            <div class="radar-container">
+                                <canvas id="radiomics-radar-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR: Model Classification & Class Distribution -->
+        <aside class="analysis-panel">
+            <!-- Primary Classification Header -->
+            <div class="diagnostic-card">
+                <div class="card-eyebrow">
+                    <div class="classification-eyebrow-left">
+                        <span class="classification-title-label">MODEL CLASSIFICATION</span>
+                        <span class="badge-ai-assisted">AI-ASSISTED RESULT</span>
+                    </div>
+                    <span class="urgency-badge" id="urgency-badge">CRITICAL</span>
+                </div>
+
+                <div class="human-review-banner">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>HUMAN REVIEW REQUIRED</span>
+                </div>
+
+                <div class="main-diagnosis-wrap">
+                    <h2 class="diagnosis-name" id="diagnosis-name">NOT AVAILABLE</h2>
+                    <div class="confidence-pill">
+                        <span class="conf-number" id="confidence-number">--</span>
+                        <span class="conf-label">Model Confidence</span>
+                    </div>
+                </div>
+
+                <!-- MSTS Staging & Calibrated Uncertainty -->
+                <div class="staging-box">
+                    <div class="staging-row">
+                        <span class="staging-tag">MSTS STAGE</span>
+                        <span class="staging-val" id="msts-stage-val">NOT AVAILABLE</span>
+                    </div>
+                    <div class="staging-row">
+                        <span class="staging-tag">UNCERTAINTY</span>
+                        <span class="staging-val" id="uncertainty-val">NOT AVAILABLE</span>
+                    </div>
+                </div>
+
+                <!-- 3-Class Probability Distribution Bars -->
+                <div class="prob-distribution-wrap">
+                    <div class="prob-header">3-Class Model Probability Distribution</div>
+                    <div id="probabilities-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Rare-Class Limitation Notice -->
+                <div class="rare-class-notice">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Some tumor classes have limited representation in the development data. Model outputs should be interpreted with appropriate clinical oversight.</span>
+                </div>
+
+                <!-- Model Development Context Expandable Section -->
+                <details class="model-context-details">
+                    <summary class="model-context-summary">
+                        <div class="context-summary-left">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <span>MODEL DEVELOPMENT CONTEXT</span>
+                        </div>
+                        <svg class="chevron-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="model-context-body">
+                        <p>Rare-class performance is subject to limited class representation and dataset provenance constraints.</p>
+                    </div>
+                </details>
+
+                <!-- Clinical Safety Warning -->
+                <div class="sidebar-warning-note">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span>Clinical validity, regulatory clearance, and suitability for autonomous clinical diagnosis are NOT ESTABLISHED.</span>
+                </div>
+            </div>
+
+            <!-- Decision Rationale Quick Card -->
+            <div class="rationale-card">
+                <div class="card-header-flex">
+                    <div class="header-title-wrap">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <h3>Diagnostic Reasoning Rationale</h3>
+                    </div>
+                    <span class="badge-subtle">Hybrid Fusion</span>
+                </div>
+                <div class="rationale-body" id="rationale-body-text">
+                    Awaiting case selection or radiograph upload to compute diagnostic rationale.
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MODAL 1: EDUCATIONAL PROTOTYPING COHORT BENCHMARK MODAL -->
+    <div class="modal-backdrop" id="benchmark-modal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                    <h2>Educational Prototyping Cohort (Historical Benchmark, N = 1,441)</h2>
+                </div>
+                <button class="modal-close" id="btn-close-benchmark">&times;</button>
+            </div>
+
+            <!-- Explicit Benchmark Provenance Disclosure -->
+            <div style="background: rgba(255, 180, 0, 0.08); border-left: 3px solid #ffb400; padding: 10px 16px; margin: 0 24px 14px 24px; font-size: 0.82rem; color: #ffca4a; border-radius: 4px; line-height: 1.45;">
+                <strong>METHODOLOGICAL DISCLOSURE:</strong> This benchmark displays a historical educational prototyping cohort (N = 1,441) developed during preliminary algorithm design. It is strictly distinguished from the frozen locked-test confirmation evaluation (Experiment 10, N = 390) and from live individual patient inference.
+            </div>
+
+            <div class="modal-body">
+                <div class="benchmark-stats-row">
+                    <div class="b-stat-card">
+                        <span class="b-stat-val glow-cyan">0.968</span>
+                        <span class="b-stat-lbl">Overall ROC-AUC</span>
+                    </div>
+                    <div class="b-stat-card">
+                        <span class="b-stat-val glow-green">95.4%</span>
+                        <span class="b-stat-lbl">Sensitivity (Recall)</span>
+                    </div>
+                    <div class="b-stat-card">
+                        <span class="b-stat-val glow-purple">96.2%</span>
+                        <span class="b-stat-lbl">Specificity</span>
+                    </div>
+                    <div class="b-stat-card">
+                        <span class="b-stat-val glow-yellow">0.958</span>
+                        <span class="b-stat-lbl">Balanced F1-Score</span>
+                    </div>
+                </div>
+
+                <div class="modal-grid-2">
+                    <div class="chart-box">
+                        <h4>Multi-Class ROC-AUC Curves</h4>
+                        <canvas id="benchmark-roc-chart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h4>Validation Confusion Matrix (N = 1,441)</h4>
+                        <div class="confusion-matrix-grid" id="confusion-matrix-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: REPORT PREVIEW MODAL -->
+    <div class="modal-backdrop" id="report-modal">
+        <div class="modal-window modal-wide">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <h2>OsteoXAI AI-Assisted Clinical Bone Oncology Consultation Report</h2>
+                </div>
+                <div class="modal-header-actions">
+                    <button id="btn-print-report-frame" class="btn-primary">🖨️ Print / Save PDF</button>
+                    <button class="modal-close" id="btn-close-report">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body-iframe">
+                <iframe id="report-iframe" src="about:blank"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: REPORT GENERATING PROGRESS OVERLAY -->
+    <div class="modal-backdrop" id="report-generating-overlay" style="display: none;">
+        <div class="generating-box">
+            <div class="spinner large-spinner"></div>
+            <h3 id="gen-status-title">GENERATING CLINICAL REPORT...</h3>
+            <p id="gen-status-sub">Compiling high-resolution Grad-CAM++, Shapley waterfall attributions, and radiomic feature vectors.</p>
+        </div>
+    </div>
+
+    <script src="app.js?v=3.0.0"></script>
+</body>
+</html>

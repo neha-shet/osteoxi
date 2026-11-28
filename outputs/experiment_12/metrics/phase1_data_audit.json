@@ -1,0 +1,51 @@
+{
+  "training_hash": "ecd549f9b291d68fb66722b64d4fbff09c33fc386cc254e8c1e07d6efc9ea3f2",
+  "validation_hash": "4da0da51a9eb2b197480c5019c77c7a5846230d118d82f98524385644b951524",
+  "training_counts": {
+    "normal_bone": 1499,
+    "benign_bone_lesion": 1213,
+    "osteosarcoma": 231,
+    "ewings_sarcoma": 23,
+    "chondrosarcoma": 14
+  },
+  "validation_counts": {
+    "normal_bone": 194,
+    "benign_bone_lesion": 152,
+    "osteosarcoma": 37,
+    "ewings_sarcoma": 3,
+    "chondrosarcoma": 2
+  },
+  "train_samples_total": 2980,
+  "val_samples_total": 388,
+  "ewing_train_filenames": [
+    "CASE-EW-02.png",
+    "IMG000019.png",
+    "IMG000020.png",
+    "IMG000021.png",
+    "IMG000022.png",
+    "IMG000023.png",
+    "IMG000026.png",
+    "IMG000607.png",
+    "IMG000608.png",
+    "IMG001413.png",
+    "IMG001439.png",
+    "IMG001453.png",
+    "IMG001599.png",
+    "IMG001600.png",
+    "IMG001633.png",
+    "IMG001717.png",
+    "IMG001718.png",
+    "IMG001747.png",
+    "IMG001748.png",
+    "IMG001764.png",
+    "IMG001835.png",
+    "IMG001865.png",
+    "IMG001866.png"
+  ],
+  "ewing_val_filenames": [
+    "IMG000030.png",
+    "IMG000031.png",
+    "IMG001379.png"
+  ],
+  "leakage_count": 0
+}

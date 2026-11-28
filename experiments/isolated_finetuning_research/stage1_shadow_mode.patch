@@ -1,0 +1,73 @@
+--- a/backend/input_validator.py
++++ b/backend/input_validator.py
+@@ -203,17 +203,63 @@ class InputValidator:
++        raw_gray_np = gray_np.copy()
+         paper_white_fraction = float(np.mean(gray_np > 0.86))
+         telemetry["paper_white_fraction"] = round(paper_white_fraction, 4)
+         
++        # --- ACTIVE AUTHORITY: Unmodified Baseline Production Detector ---
+         is_inverted_radiograph = False
+         if paper_white_fraction > 0.30 and float(np.mean(gray_np)) > 0.55:
+             # Test if inverted polarity possesses bone-like structure
+             inv_gray = 1.0 - gray_np
+             inv_dark_air = float(np.mean(inv_gray < 0.22))
+             if inv_dark_air >= 0.18:
+                 is_inverted_radiograph = True
+                 gray_np = inv_gray
+                 telemetry["is_inverted_radiograph"] = True
+ 
++        # --- SHADOW VALIDATION MODE: Multi-Zone Candidate Detector (Observation Only) ---
++        try:
++            cand_mean = float(np.mean(raw_gray_np))
++            b_top = float(np.mean(raw_gray_np[:int(H * 0.08), :]))
++            b_bot = float(np.mean(raw_gray_np[-int(H * 0.08):, :]))
++            b_left = float(np.mean(raw_gray_np[:, :int(W * 0.08)]))
++            b_right = float(np.mean(raw_gray_np[:, -int(W * 0.08):]))
++            cand_border_mean = (b_top + b_bot + b_left + b_right) / 4.0
++
++            ch, cw = int(H * 0.12), int(W * 0.12)
++            c1 = float(np.mean(raw_gray_np[:ch, :cw]))
++            c2 = float(np.mean(raw_gray_np[:ch, -cw:]))
++            c3 = float(np.mean(raw_gray_np[-ch:, :cw]))
++            c4 = float(np.mean(raw_gray_np[-ch:, -cw:]))
++            cand_corners = sorted([c1, c2, c3, c4])
++            cand_corner_high_2 = (cand_corners[2] + cand_corners[3]) / 2.0
++
++            cy1, cy2 = int(H * 0.30), int(H * 0.70)
++            cx1, cx2 = int(W * 0.30), int(W * 0.70)
++            cand_center_mean = float(np.mean(raw_gray_np[cy1:cy2, cx1:cx2]))
++            cand_gradient = cand_border_mean - cand_center_mean
++
++            shadow_is_inverted = False
++            if paper_white_fraction > 0.22 and cand_mean > 0.50:
++                cand_inv = 1.0 - raw_gray_np
++                if float(np.mean(cand_inv < 0.22)) >= 0.14:
++                    shadow_is_inverted = True
++            elif cand_border_mean > 0.55 and cand_corner_high_2 > 0.62 and cand_gradient > 0.04:
++                cand_inv = 1.0 - raw_gray_np
++                if float(np.mean(cand_inv[:int(H * 0.08), :])) < 0.45:
++                    shadow_is_inverted = True
++
++            if cand_corners[3] < 0.30 and cand_border_mean < 0.30:
++                shadow_is_inverted = False
++
++            telemetry["shadow_polarity_validation"] = {
++                "shadow_predicted_inverted": shadow_is_inverted,
++                "disagreement_flag": bool(is_inverted_radiograph != shadow_is_inverted),
++                "border_mean": round(cand_border_mean, 4),
++                "corner_high_2": round(cand_corner_high_2, 4),
++                "center_mean": round(cand_center_mean, 4),
++                "spatial_gradient": round(cand_gradient, 4),
++                "active_production_authority": "baseline_detector_phase31",
++                "privacy_notice": "Ephemeral numerical telemetry only. Zero image bytes persisted."
++            }
++        except Exception as _shadow_err:
++            telemetry["shadow_polarity_validation"] = {
++                "error": str(_shadow_err),
++                "disagreement_flag": False
++            }
++
+         if paper_white_fraction > 0.30 and not is_inverted_radiograph:
+             return (
+                 False,
+                 self.CODE_DOCUMENT_OR_CHART,

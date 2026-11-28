@@ -1,0 +1,83 @@
+{
+  "augmentation_experiment": {
+    "accuracy": 0.7376,
+    "balanced_accuracy": 0.7378,
+    "macro_f1": 0.7255,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.7821,
+        "recall": 0.7945,
+        "f1": 0.7882,
+        "support": 253
+      },
+      "BENIGN": {
+        "precision": 0.6974,
+        "recall": 0.6634,
+        "f1": 0.68,
+        "support": 205
+      },
+      "MALIGNANT": {
+        "precision": 0.6667,
+        "recall": 0.7556,
+        "f1": 0.7083,
+        "support": 45
+      }
+    },
+    "directional_errors": {
+      "malignant_to_benign_count": 8,
+      "malignant_to_benign_rate": 0.1778,
+      "malignant_to_normal_count": 3,
+      "malignant_to_normal_rate": 0.0667,
+      "benign_to_malignant_count": 16,
+      "benign_to_malignant_rate": 0.078,
+      "benign_to_normal_count": 53,
+      "benign_to_normal_rate": 0.2585,
+      "normal_to_malignant_count": 1,
+      "normal_to_malignant_rate": 0.004,
+      "normal_to_benign_count": 51,
+      "normal_to_benign_rate": 0.2016
+    },
+    "ece": 0.0665,
+    "brier_score": 0.3442,
+    "mean_confidence": 0.8031,
+    "correct_confidence": 0.8415,
+    "incorrect_confidence": 0.6954,
+    "confusion_matrix": [
+      [
+        201,
+        51,
+        1
+      ],
+      [
+        53,
+        136,
+        16
+      ],
+      [
+        3,
+        8,
+        34
+      ]
+    ],
+    "subtypes": {
+      "osteosarcoma": {
+        "total": 40,
+        "correct_malignant": 33,
+        "recall": 0.825
+      },
+      "ewings_sarcoma": {
+        "total": 3,
+        "correct_malignant": 1,
+        "recall": 0.3333
+      },
+      "chondrosarcoma": {
+        "total": 2,
+        "correct_malignant": 0,
+        "recall": 0.0
+      }
+    },
+    "augmentation_details": "Conservative Feature Perturbation (Gaussian noise sigma=0.01, scale uniform[0.97, 1.03], dropout 5%)",
+    "checkpoint_path": "outputs\\phase36\\checkpoints\\P36_aug_feature_jitter.pth",
+    "checkpoint_sha256": "a9cfc1df12b9018dedd976a6db02aca5fed0591dd563308897845963159b40ec"
+  }
+}

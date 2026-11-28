@@ -1,0 +1,50 @@
+{
+  "phase": 37,
+  "timestamp": "2026-09-15T23:01:00Z",
+  "status": "PRE_EVALUATION_VERIFIED",
+  "pre_evaluation_hashes": {
+    "production_backbone": {
+      "path": "backend/weights/bone_tumor_efficientnet.pth",
+      "sha256": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+      "expected": "aef6822e7b8a965df564fda0cc7c0396c2adb7c2f2d2cba61b96fe8b2ac39c90",
+      "status": "VERIFIED_UNCHANGED"
+    },
+    "production_classifier": {
+      "path": "backend/hybrid_classifier.py",
+      "sha256": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+      "expected": "46f3eb5342ff650c7d16a128007669001ed22b15989547b66483a880a3cf0f4c",
+      "status": "VERIFIED_UNCHANGED"
+    },
+    "frozen_phase30_checkpoint": {
+      "path": "models/3class/checkpoints/final_frozen_3class_candidate.pth",
+      "sha256": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+      "expected": "d61109dbe3707899401d87f7421bb741b6632f689a3b352a3149afb49389dd0f",
+      "status": "VERIFIED_UNCHANGED"
+    },
+    "original_b2_checkpoint": {
+      "path": "models/3class/checkpoints/EXP_3C_B2.pth",
+      "sha256": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece",
+      "expected": "b87fa6586f79a1d131136eeba79abb41bbedf98e49a9cd5b9aa0282fc74c8ece",
+      "status": "VERIFIED_UNCHANGED"
+    },
+    "candidate_c3_checkpoint": {
+      "path": "outputs/phase36/checkpoints/P36_C3_seed_42.pth",
+      "sha256": "39eed0180325540cc63ae473f3633ac6b01dd5292391f1ae34139da2192e3df3",
+      "status": "FROZEN_LOCKED"
+    },
+    "clean_reserve_manifest": {
+      "path": "outputs/splits/phase32_clean_reserve.csv",
+      "sha256": "708100c57a8261ccd3fb724a97b70497408b0beb35f1d32d2961dbbb30b3f5b3",
+      "expected": "708100c57a8261ccd3fb724a97b70497408b0beb35f1d32d2961dbbb30b3f5b3",
+      "status": "SEALED_VERIFIED"
+    }
+  },
+  "operational_guards": {
+    "LOCKED_TEST_ACCESS": false,
+    "LOCKED_TEST_RE_EVALUATION": false,
+    "CLEAN_RESERVE_PREVIOUSLY_ACCESSED": false,
+    "AUTHORIZED_RESERVE_EVALUATION": true,
+    "RESERVE_EVALUATION_COUNT": 0,
+    "ANTI_TUNING_LOCK_ACTIVE": true
+  }
+}

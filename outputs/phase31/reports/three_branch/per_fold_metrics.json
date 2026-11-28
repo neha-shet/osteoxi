@@ -1,0 +1,3164 @@
+{
+  "h5_full_cv": [
+    {
+      "accuracy": 0.7386861313868613,
+      "balanced_accuracy": 0.725240146563676,
+      "macro_f1": 0.6106453099190164,
+      "weighted_f1": 0.7464165058365178,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8491803278688524,
+          "recall": 0.7708333333333334,
+          "f1": 0.8081123244929798,
+          "support": 336
+        },
+        "BENIGN": {
+          "precision": 0.7228915662650602,
+          "recall": 0.6617647058823529,
+          "f1": 0.690978886756238,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6708860759493671,
+          "recall": 0.9814814814814815,
+          "f1": 0.7969924812030075,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.20689655172413793,
+          "recall": 0.5454545454545454,
+          "f1": 0.3,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.34782608695652173,
+          "recall": 0.6666666666666666,
+          "f1": 0.45714285714285713,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          259,
+          65,
+          3,
+          5,
+          4
+        ],
+        [
+          46,
+          180,
+          23,
+          14,
+          9
+        ],
+        [
+          0,
+          1,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          8
+        ]
+      ],
+      "malignant_sensitivity": 0.948051948051948,
+      "malignant_detected": 73,
+      "malignant_total": 77,
+      "malignant_to_benign_misses": 4,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 46,
+      "normal_to_malignant_false_alarms": 12,
+      "ewing_recall": 0.5454545454545454,
+      "ewing_precision": 0.20689655172413793,
+      "ewing_f1": 0.3,
+      "chondro_recall": 0.6666666666666666,
+      "chondro_precision": 0.34782608695652173,
+      "chondro_f1": 0.45714285714285713,
+      "osteo_recall": 0.9814814814814815,
+      "osteo_precision": 0.6708860759493671,
+      "osteo_f1": 0.7969924812030075,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 23,
+          "recall": 0.5454545454545454
+        },
+        "chondrosarcoma": {
+          "tp": 8,
+          "fn": 4,
+          "fp": 15,
+          "recall": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "accuracy": 0.745985401459854,
+      "balanced_accuracy": 0.6585183391831214,
+      "macro_f1": 0.5834903507094877,
+      "weighted_f1": 0.7485781687492551,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8132530120481928,
+          "recall": 0.8011869436201781,
+          "f1": 0.8071748878923767,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7530864197530864,
+          "recall": 0.6727941176470589,
+          "f1": 0.7106796116504854,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6527777777777778,
+          "recall": 0.8867924528301887,
+          "f1": 0.752,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.16666666666666666,
+          "recall": 0.18181818181818182,
+          "f1": 0.17391304347826086,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.34615384615384615,
+          "recall": 0.75,
+          "f1": 0.47368421052631576,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          270,
+          54,
+          7,
+          4,
+          2
+        ],
+        [
+          60,
+          183,
+          16,
+          4,
+          9
+        ],
+        [
+          1,
+          4,
+          47,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          6
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          9
+        ]
+      ],
+      "malignant_sensitivity": 0.8947368421052632,
+      "malignant_detected": 68,
+      "malignant_total": 76,
+      "malignant_to_benign_misses": 6,
+      "malignant_to_normal_misses": 2,
+      "benign_to_malignant_false_alarms": 29,
+      "normal_to_malignant_false_alarms": 13,
+      "ewing_recall": 0.18181818181818182,
+      "ewing_precision": 0.16666666666666666,
+      "ewing_f1": 0.17391304347826086,
+      "chondro_recall": 0.75,
+      "chondro_precision": 0.34615384615384615,
+      "chondro_f1": 0.47368421052631576,
+      "osteo_recall": 0.8867924528301887,
+      "osteo_precision": 0.6527777777777778,
+      "osteo_f1": 0.752,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 2,
+          "fn": 9,
+          "fp": 10,
+          "recall": 0.18181818181818182
+        },
+        "chondrosarcoma": {
+          "tp": 9,
+          "fn": 3,
+          "fp": 17,
+          "recall": 0.75
+        }
+      }
+    },
+    {
+      "accuracy": 0.7357664233576642,
+      "balanced_accuracy": 0.7567143242514163,
+      "macro_f1": 0.6121881345203746,
+      "weighted_f1": 0.7441979407450264,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8181818181818182,
+          "recall": 0.7744807121661721,
+          "f1": 0.7957317073170732,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7489711934156379,
+          "recall": 0.6666666666666666,
+          "f1": 0.7054263565891473,
+          "support": 273
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6818181818181818,
+          "recall": 0.8333333333333334,
+          "f1": 0.75,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.2727272727272727,
+          "recall": 0.6,
+          "f1": 0.375,
+          "support": 10
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.2857142857142857,
+          "recall": 0.9090909090909091,
+          "f1": 0.43478260869565216,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          261,
+          53,
+          5,
+          6,
+          12
+        ],
+        [
+          57,
+          182,
+          15,
+          8,
+          11
+        ],
+        [
+          1,
+          6,
+          45,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          6,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          10
+        ]
+      ],
+      "malignant_sensitivity": 0.88,
+      "malignant_detected": 66,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 8,
+      "malignant_to_normal_misses": 1,
+      "benign_to_malignant_false_alarms": 34,
+      "normal_to_malignant_false_alarms": 23,
+      "ewing_recall": 0.6,
+      "ewing_precision": 0.2727272727272727,
+      "ewing_f1": 0.375,
+      "chondro_recall": 0.9090909090909091,
+      "chondro_precision": 0.2857142857142857,
+      "chondro_f1": 0.43478260869565216,
+      "osteo_recall": 0.8333333333333334,
+      "osteo_precision": 0.6818181818181818,
+      "osteo_f1": 0.75,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 4,
+          "fp": 16,
+          "recall": 0.6
+        },
+        "chondrosarcoma": {
+          "tp": 10,
+          "fn": 1,
+          "fp": 25,
+          "recall": 0.9090909090909091
+        }
+      }
+    },
+    {
+      "accuracy": 0.7514619883040936,
+      "balanced_accuracy": 0.6651038905008283,
+      "macro_f1": 0.5973776755266206,
+      "weighted_f1": 0.7565363779156531,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8416149068322981,
+          "recall": 0.8041543026706232,
+          "f1": 0.8224582701062215,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7430830039525692,
+          "recall": 0.6911764705882353,
+          "f1": 0.7161904761904762,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6111111111111112,
+          "recall": 0.8301886792452831,
+          "f1": 0.704,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.3,
+          "recall": 0.5454545454545454,
+          "f1": 0.3870967741935484,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.29411764705882354,
+          "recall": 0.45454545454545453,
+          "f1": 0.35714285714285715,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          271,
+          54,
+          8,
+          2,
+          2
+        ],
+        [
+          51,
+          188,
+          20,
+          6,
+          7
+        ],
+        [
+          0,
+          6,
+          44,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          4,
+          5
+        ]
+      ],
+      "malignant_sensitivity": 0.8533333333333334,
+      "malignant_detected": 64,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 11,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 33,
+      "normal_to_malignant_false_alarms": 12,
+      "ewing_recall": 0.5454545454545454,
+      "ewing_precision": 0.3,
+      "ewing_f1": 0.3870967741935484,
+      "chondro_recall": 0.45454545454545453,
+      "chondro_precision": 0.29411764705882354,
+      "chondro_f1": 0.35714285714285715,
+      "osteo_recall": 0.8301886792452831,
+      "osteo_precision": 0.6111111111111112,
+      "osteo_f1": 0.704,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 14,
+          "recall": 0.5454545454545454
+        },
+        "chondrosarcoma": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 12,
+          "recall": 0.45454545454545453
+        }
+      }
+    },
+    {
+      "accuracy": 0.75,
+      "balanced_accuracy": 0.6931173497540574,
+      "macro_f1": 0.6090878705339664,
+      "weighted_f1": 0.7526499940198,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8147058823529412,
+          "recall": 0.8219584569732937,
+          "f1": 0.8183161004431314,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7586206896551724,
+          "recall": 0.6470588235294118,
+          "f1": 0.6984126984126984,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6666666666666666,
+          "recall": 0.9056603773584906,
+          "f1": 0.768,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.2222222222222222,
+          "recall": 0.36363636363636365,
+          "f1": 0.27586206896551724,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.36363636363636365,
+          "recall": 0.7272727272727273,
+          "f1": 0.48484848484848486,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          277,
+          49,
+          3,
+          4,
+          4
+        ],
+        [
+          62,
+          176,
+          17,
+          9,
+          8
+        ],
+        [
+          1,
+          4,
+          48,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          2
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          8
+        ]
+      ],
+      "malignant_sensitivity": 0.8933333333333333,
+      "malignant_detected": 67,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 7,
+      "malignant_to_normal_misses": 1,
+      "benign_to_malignant_false_alarms": 34,
+      "normal_to_malignant_false_alarms": 11,
+      "ewing_recall": 0.36363636363636365,
+      "ewing_precision": 0.2222222222222222,
+      "ewing_f1": 0.27586206896551724,
+      "chondro_recall": 0.7272727272727273,
+      "chondro_precision": 0.36363636363636365,
+      "chondro_f1": 0.48484848484848486,
+      "osteo_recall": 0.9056603773584906,
+      "osteo_precision": 0.6666666666666666,
+      "osteo_f1": 0.768,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 4,
+          "fn": 7,
+          "fp": 14,
+          "recall": 0.36363636363636365
+        },
+        "chondrosarcoma": {
+          "tp": 8,
+          "fn": 3,
+          "fp": 14,
+          "recall": 0.7272727272727273
+        }
+      }
+    }
+  ],
+  "cnn_ensemble": [
+    {
+      "accuracy": 0.7635036496350365,
+      "balanced_accuracy": 0.7535059983589395,
+      "macro_f1": 0.6349894212785377,
+      "weighted_f1": 0.7701971034473291,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8548895899053628,
+          "recall": 0.8065476190476191,
+          "f1": 0.8300153139356815,
+          "support": 336
+        },
+        "BENIGN": {
+          "precision": 0.7603305785123967,
+          "recall": 0.6764705882352942,
+          "f1": 0.7159533073929961,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7162162162162162,
+          "recall": 0.9814814814814815,
+          "f1": 0.828125,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.25925925925925924,
+          "recall": 0.6363636363636364,
+          "f1": 0.3684210526315789,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.32,
+          "recall": 0.6666666666666666,
+          "f1": 0.43243243243243246,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          271,
+          55,
+          3,
+          3,
+          4
+        ],
+        [
+          46,
+          184,
+          18,
+          13,
+          11
+        ],
+        [
+          0,
+          1,
+          53,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          7,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          8
+        ]
+      ],
+      "malignant_sensitivity": 0.961038961038961,
+      "malignant_detected": 74,
+      "malignant_total": 77,
+      "malignant_to_benign_misses": 3,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 42,
+      "normal_to_malignant_false_alarms": 10,
+      "ewing_recall": 0.6363636363636364,
+      "ewing_precision": 0.25925925925925924,
+      "ewing_f1": 0.3684210526315789,
+      "chondro_recall": 0.6666666666666666,
+      "chondro_precision": 0.32,
+      "chondro_f1": 0.43243243243243246,
+      "osteo_recall": 0.9814814814814815,
+      "osteo_precision": 0.7162162162162162,
+      "osteo_f1": 0.828125,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 20,
+          "recall": 0.6363636363636364
+        },
+        "chondrosarcoma": {
+          "tp": 8,
+          "fn": 4,
+          "fp": 17,
+          "recall": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "accuracy": 0.7562043795620438,
+      "balanced_accuracy": 0.6622471749310705,
+      "macro_f1": 0.601207592483461,
+      "weighted_f1": 0.7560693181953916,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8,
+          "recall": 0.8308605341246291,
+          "f1": 0.8151382823871907,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7692307692307693,
+          "recall": 0.6617647058823529,
+          "f1": 0.7114624505928854,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7014925373134329,
+          "recall": 0.8867924528301887,
+          "f1": 0.7833333333333333,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.18181818181818182,
+          "recall": 0.18181818181818182,
+          "f1": 0.18181818181818182,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.391304347826087,
+          "recall": 0.75,
+          "f1": 0.5142857142857142,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          280,
+          48,
+          4,
+          3,
+          2
+        ],
+        [
+          68,
+          180,
+          14,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          47,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          6
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          9
+        ]
+      ],
+      "malignant_sensitivity": 0.8947368421052632,
+      "malignant_detected": 68,
+      "malignant_total": 76,
+      "malignant_to_benign_misses": 6,
+      "malignant_to_normal_misses": 2,
+      "benign_to_malignant_false_alarms": 24,
+      "normal_to_malignant_false_alarms": 9,
+      "ewing_recall": 0.18181818181818182,
+      "ewing_precision": 0.18181818181818182,
+      "ewing_f1": 0.18181818181818182,
+      "chondro_recall": 0.75,
+      "chondro_precision": 0.391304347826087,
+      "chondro_f1": 0.5142857142857142,
+      "osteo_recall": 0.8867924528301887,
+      "osteo_precision": 0.7014925373134329,
+      "osteo_f1": 0.7833333333333333,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 2,
+          "fn": 9,
+          "fp": 9,
+          "recall": 0.18181818181818182
+        },
+        "chondrosarcoma": {
+          "tp": 9,
+          "fn": 3,
+          "fp": 14,
+          "recall": 0.75
+        }
+      }
+    },
+    {
+      "accuracy": 0.7445255474452555,
+      "balanced_accuracy": 0.765382587519086,
+      "macro_f1": 0.6287116866415465,
+      "weighted_f1": 0.7492632051746219,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8029411764705883,
+          "recall": 0.8100890207715133,
+          "f1": 0.8064992614475628,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7699115044247787,
+          "recall": 0.6373626373626373,
+          "f1": 0.6973947895791583,
+          "support": 273
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7014925373134329,
+          "recall": 0.8703703703703703,
+          "f1": 0.7768595041322314,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.2727272727272727,
+          "recall": 0.6,
+          "f1": 0.375,
+          "support": 10
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.3333333333333333,
+          "recall": 0.9090909090909091,
+          "f1": 0.4878048780487805,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          273,
+          46,
+          4,
+          6,
+          8
+        ],
+        [
+          65,
+          174,
+          15,
+          9,
+          10
+        ],
+        [
+          2,
+          4,
+          47,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          6,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          10
+        ]
+      ],
+      "malignant_sensitivity": 0.8933333333333333,
+      "malignant_detected": 67,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 6,
+      "malignant_to_normal_misses": 2,
+      "benign_to_malignant_false_alarms": 34,
+      "normal_to_malignant_false_alarms": 18,
+      "ewing_recall": 0.6,
+      "ewing_precision": 0.2727272727272727,
+      "ewing_f1": 0.375,
+      "chondro_recall": 0.9090909090909091,
+      "chondro_precision": 0.3333333333333333,
+      "chondro_f1": 0.4878048780487805,
+      "osteo_recall": 0.8703703703703703,
+      "osteo_precision": 0.7014925373134329,
+      "osteo_f1": 0.7768595041322314,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 4,
+          "fp": 16,
+          "recall": 0.6
+        },
+        "chondrosarcoma": {
+          "tp": 10,
+          "fn": 1,
+          "fp": 20,
+          "recall": 0.9090909090909091
+        }
+      }
+    },
+    {
+      "accuracy": 0.7587719298245614,
+      "balanced_accuracy": 0.689406998248806,
+      "macro_f1": 0.6160587579869894,
+      "weighted_f1": 0.7640035766663891,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8463949843260188,
+          "recall": 0.8011869436201781,
+          "f1": 0.823170731707317,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7441860465116279,
+          "recall": 0.7058823529411765,
+          "f1": 0.7245283018867924,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6617647058823529,
+          "recall": 0.8490566037735849,
+          "f1": 0.743801652892562,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.2857142857142857,
+          "recall": 0.5454545454545454,
+          "f1": 0.375,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5454545454545454,
+          "f1": 0.41379310344827586,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          270,
+          56,
+          5,
+          3,
+          3
+        ],
+        [
+          49,
+          192,
+          18,
+          7,
+          6
+        ],
+        [
+          0,
+          6,
+          45,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          6,
+          3
+        ],
+        [
+          0,
+          2,
+          0,
+          3,
+          6
+        ]
+      ],
+      "malignant_sensitivity": 0.8666666666666667,
+      "malignant_detected": 65,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 10,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 31,
+      "normal_to_malignant_false_alarms": 11,
+      "ewing_recall": 0.5454545454545454,
+      "ewing_precision": 0.2857142857142857,
+      "ewing_f1": 0.375,
+      "chondro_recall": 0.5454545454545454,
+      "chondro_precision": 0.3333333333333333,
+      "chondro_f1": 0.41379310344827586,
+      "osteo_recall": 0.8490566037735849,
+      "osteo_precision": 0.6617647058823529,
+      "osteo_f1": 0.743801652892562,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 15,
+          "recall": 0.5454545454545454
+        },
+        "chondrosarcoma": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 12,
+          "recall": 0.5454545454545454
+        }
+      }
+    },
+    {
+      "accuracy": 0.7646198830409356,
+      "balanced_accuracy": 0.7392525636922318,
+      "macro_f1": 0.6836264329373776,
+      "weighted_f1": 0.7651359664297406,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8212121212121212,
+          "recall": 0.8041543026706232,
+          "f1": 0.8125937031484258,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7470355731225297,
+          "recall": 0.6948529411764706,
+          "f1": 0.72,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6805555555555556,
+          "recall": 0.9245283018867925,
+          "f1": 0.784,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.4,
+          "recall": 0.5454545454545454,
+          "f1": 0.46153846153846156,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5714285714285714,
+          "recall": 0.7272727272727273,
+          "f1": 0.64,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          271,
+          56,
+          4,
+          5,
+          1
+        ],
+        [
+          59,
+          189,
+          16,
+          4,
+          4
+        ],
+        [
+          0,
+          4,
+          49,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          6,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          8
+        ]
+      ],
+      "malignant_sensitivity": 0.8933333333333333,
+      "malignant_detected": 67,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 8,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 24,
+      "normal_to_malignant_false_alarms": 10,
+      "ewing_recall": 0.5454545454545454,
+      "ewing_precision": 0.4,
+      "ewing_f1": 0.46153846153846156,
+      "chondro_recall": 0.7272727272727273,
+      "chondro_precision": 0.5714285714285714,
+      "chondro_f1": 0.64,
+      "osteo_recall": 0.9245283018867925,
+      "osteo_precision": 0.6805555555555556,
+      "osteo_f1": 0.784,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 9,
+          "recall": 0.5454545454545454
+        },
+        "chondrosarcoma": {
+          "tp": 8,
+          "fn": 3,
+          "fp": 6,
+          "recall": 0.7272727272727273
+        }
+      }
+    }
+  ],
+  "radiomics_only": [
+    {
+      "accuracy": 0.47007299270072994,
+      "balanced_accuracy": 0.3962626969979911,
+      "macro_f1": 0.31228947648200356,
+      "weighted_f1": 0.5171566442047468,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7290836653386454,
+          "recall": 0.5446428571428571,
+          "f1": 0.6235093696763203,
+          "support": 336
+        },
+        "BENIGN": {
+          "precision": 0.6060606060606061,
+          "recall": 0.36764705882352944,
+          "f1": 0.4576659038901602,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.23943661971830985,
+          "recall": 0.6296296296296297,
+          "f1": 0.3469387755102041,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.0379746835443038,
+          "recall": 0.2727272727272727,
+          "f1": 0.06666666666666667,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.041666666666666664,
+          "recall": 0.16666666666666666,
+          "f1": 0.06666666666666667,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          183,
+          58,
+          46,
+          30,
+          19
+        ],
+        [
+          61,
+          100,
+          57,
+          34,
+          20
+        ],
+        [
+          6,
+          5,
+          34,
+          6,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          2,
+          6,
+          2
+        ]
+      ],
+      "malignant_sensitivity": 0.8181818181818182,
+      "malignant_detected": 63,
+      "malignant_total": 77,
+      "malignant_to_benign_misses": 7,
+      "malignant_to_normal_misses": 7,
+      "benign_to_malignant_false_alarms": 111,
+      "normal_to_malignant_false_alarms": 95,
+      "ewing_recall": 0.2727272727272727,
+      "ewing_precision": 0.0379746835443038,
+      "ewing_f1": 0.06666666666666667,
+      "chondro_recall": 0.16666666666666666,
+      "chondro_precision": 0.041666666666666664,
+      "chondro_f1": 0.06666666666666667,
+      "osteo_recall": 0.6296296296296297,
+      "osteo_precision": 0.23943661971830985,
+      "osteo_f1": 0.3469387755102041,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 3,
+          "fn": 8,
+          "fp": 76,
+          "recall": 0.2727272727272727
+        },
+        "chondrosarcoma": {
+          "tp": 2,
+          "fn": 10,
+          "fp": 46,
+          "recall": 0.16666666666666666
+        }
+      }
+    },
+    {
+      "accuracy": 0.5153284671532846,
+      "balanced_accuracy": 0.48599273020485684,
+      "macro_f1": 0.36484303822099945,
+      "weighted_f1": 0.559053236564837,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.708904109589041,
+          "recall": 0.6142433234421365,
+          "f1": 0.6581875993640699,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7709923664122137,
+          "recall": 0.3713235294117647,
+          "f1": 0.5012406947890818,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.29508196721311475,
+          "recall": 0.6792452830188679,
+          "f1": 0.4114285714285714,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.023255813953488372,
+          "recall": 0.18181818181818182,
+          "f1": 0.041237113402061855,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.12962962962962962,
+          "recall": 0.5833333333333334,
+          "f1": 0.21212121212121213,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          207,
+          26,
+          34,
+          52,
+          18
+        ],
+        [
+          74,
+          101,
+          51,
+          27,
+          19
+        ],
+        [
+          8,
+          3,
+          36,
+          3,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.8026315789473685,
+      "malignant_detected": 61,
+      "malignant_total": 76,
+      "malignant_to_benign_misses": 4,
+      "malignant_to_normal_misses": 11,
+      "benign_to_malignant_false_alarms": 97,
+      "normal_to_malignant_false_alarms": 104,
+      "ewing_recall": 0.18181818181818182,
+      "ewing_precision": 0.023255813953488372,
+      "ewing_f1": 0.041237113402061855,
+      "chondro_recall": 0.5833333333333334,
+      "chondro_precision": 0.12962962962962962,
+      "chondro_f1": 0.21212121212121213,
+      "osteo_recall": 0.6792452830188679,
+      "osteo_precision": 0.29508196721311475,
+      "osteo_f1": 0.4114285714285714,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 2,
+          "fn": 9,
+          "fp": 84,
+          "recall": 0.18181818181818182
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 5,
+          "fp": 47,
+          "recall": 0.5833333333333334
+        }
+      }
+    },
+    {
+      "accuracy": 0.5255474452554745,
+      "balanced_accuracy": 0.4714830460231053,
+      "macro_f1": 0.3708627341563183,
+      "weighted_f1": 0.5698076936200902,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.6979166666666666,
+          "recall": 0.5964391691394659,
+          "f1": 0.6432,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7718120805369127,
+          "recall": 0.42124542124542125,
+          "f1": 0.5450236966824644,
+          "support": 273
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.2890625,
+          "recall": 0.6851851851851852,
+          "f1": 0.4065934065934066,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.023529411764705882,
+          "recall": 0.2,
+          "f1": 0.042105263157894736,
+          "support": 10
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.14285714285714285,
+          "recall": 0.45454545454545453,
+          "f1": 0.21739130434782608,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          201,
+          30,
+          44,
+          48,
+          14
+        ],
+        [
+          74,
+          115,
+          43,
+          30,
+          11
+        ],
+        [
+          8,
+          4,
+          37,
+          3,
+          2
+        ],
+        [
+          3,
+          0,
+          2,
+          2,
+          3
+        ],
+        [
+          2,
+          0,
+          2,
+          2,
+          5
+        ]
+      ],
+      "malignant_sensitivity": 0.7733333333333333,
+      "malignant_detected": 58,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 4,
+      "malignant_to_normal_misses": 13,
+      "benign_to_malignant_false_alarms": 84,
+      "normal_to_malignant_false_alarms": 106,
+      "ewing_recall": 0.2,
+      "ewing_precision": 0.023529411764705882,
+      "ewing_f1": 0.042105263157894736,
+      "chondro_recall": 0.45454545454545453,
+      "chondro_precision": 0.14285714285714285,
+      "chondro_f1": 0.21739130434782608,
+      "osteo_recall": 0.6851851851851852,
+      "osteo_precision": 0.2890625,
+      "osteo_f1": 0.4065934065934066,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 2,
+          "fn": 8,
+          "fp": 83,
+          "recall": 0.2
+        },
+        "chondrosarcoma": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 30,
+          "recall": 0.45454545454545453
+        }
+      }
+    },
+    {
+      "accuracy": 0.5292397660818714,
+      "balanced_accuracy": 0.5348552637763933,
+      "macro_f1": 0.3761747214576584,
+      "weighted_f1": 0.574040419137938,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7355072463768116,
+          "recall": 0.6023738872403561,
+          "f1": 0.6623164763458401,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7195121951219512,
+          "recall": 0.4338235294117647,
+          "f1": 0.5412844036697247,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.25892857142857145,
+          "recall": 0.5471698113207547,
+          "f1": 0.3515151515151515,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.06493506493506493,
+          "recall": 0.45454545454545453,
+          "f1": 0.11363636363636363,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.12727272727272726,
+          "recall": 0.6363636363636364,
+          "f1": 0.21212121212121213,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          203,
+          37,
+          35,
+          37,
+          25
+        ],
+        [
+          67,
+          118,
+          46,
+          27,
+          14
+        ],
+        [
+          4,
+          7,
+          29,
+          5,
+          8
+        ],
+        [
+          1,
+          2,
+          2,
+          5,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.8,
+      "malignant_detected": 60,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 9,
+      "malignant_to_normal_misses": 6,
+      "benign_to_malignant_false_alarms": 87,
+      "normal_to_malignant_false_alarms": 97,
+      "ewing_recall": 0.45454545454545453,
+      "ewing_precision": 0.06493506493506493,
+      "ewing_f1": 0.11363636363636363,
+      "chondro_recall": 0.6363636363636364,
+      "chondro_precision": 0.12727272727272726,
+      "chondro_f1": 0.21212121212121213,
+      "osteo_recall": 0.5471698113207547,
+      "osteo_precision": 0.25892857142857145,
+      "osteo_f1": 0.3515151515151515,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 72,
+          "recall": 0.45454545454545453
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 48,
+          "recall": 0.6363636363636364
+        }
+      }
+    },
+    {
+      "accuracy": 0.5453216374269005,
+      "balanced_accuracy": 0.47209693347948073,
+      "macro_f1": 0.3697977822063979,
+      "weighted_f1": 0.5789818323410922,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.6990291262135923,
+          "recall": 0.6409495548961425,
+          "f1": 0.6687306501547987,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7419354838709677,
+          "recall": 0.4227941176470588,
+          "f1": 0.5386416861826698,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.29411764705882354,
+          "recall": 0.660377358490566,
+          "f1": 0.4069767441860465,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.018867924528301886,
+          "recall": 0.09090909090909091,
+          "f1": 0.03125,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.125,
+          "recall": 0.5454545454545454,
+          "f1": 0.2033898305084746,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          216,
+          37,
+          41,
+          19,
+          24
+        ],
+        [
+          81,
+          115,
+          39,
+          25,
+          12
+        ],
+        [
+          7,
+          2,
+          35,
+          6,
+          3
+        ],
+        [
+          5,
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          6
+        ]
+      ],
+      "malignant_sensitivity": 0.8,
+      "malignant_detected": 60,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 3,
+      "malignant_to_normal_misses": 12,
+      "benign_to_malignant_false_alarms": 76,
+      "normal_to_malignant_false_alarms": 84,
+      "ewing_recall": 0.09090909090909091,
+      "ewing_precision": 0.018867924528301886,
+      "ewing_f1": 0.03125,
+      "chondro_recall": 0.5454545454545454,
+      "chondro_precision": 0.125,
+      "chondro_f1": 0.2033898305084746,
+      "osteo_recall": 0.660377358490566,
+      "osteo_precision": 0.29411764705882354,
+      "osteo_f1": 0.4069767441860465,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 1,
+          "fn": 10,
+          "fp": 52,
+          "recall": 0.09090909090909091
+        },
+        "chondrosarcoma": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 42,
+          "recall": 0.5454545454545454
+        }
+      }
+    }
+  ],
+  "multimodal_fusion": [
+    {
+      "accuracy": 0.41021897810218977,
+      "balanced_accuracy": 0.20535714285714285,
+      "macro_f1": 0.1253239061567421,
+      "weighted_f1": 0.25369290920868887,
+      "per_class": {
+        "NORMAL": {
+          "precision": 1.0,
+          "recall": 0.026785714285714284,
+          "f1": 0.05217391304347826,
+          "support": 336
+        },
+        "BENIGN": {
+          "precision": 0.40296296296296297,
+          "recall": 1.0,
+          "f1": 0.5744456177402323,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          327,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          272,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          54,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          1,
+          0
+        ]
+      ],
+      "malignant_sensitivity": 0.012987012987012988,
+      "malignant_detected": 1,
+      "malignant_total": 77,
+      "malignant_to_benign_misses": 76,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 0,
+      "normal_to_malignant_false_alarms": 0,
+      "ewing_recall": 0.0,
+      "ewing_precision": 0.0,
+      "ewing_f1": 0.0,
+      "chondro_recall": 0.0,
+      "chondro_precision": 0.0,
+      "chondro_f1": 0.0,
+      "osteo_recall": 0.0,
+      "osteo_precision": 0.0,
+      "osteo_f1": 0.0,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 0,
+          "fn": 11,
+          "fp": 1,
+          "recall": 0.0
+        },
+        "chondrosarcoma": {
+          "tp": 0,
+          "fn": 12,
+          "fp": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "accuracy": 0.6408759124087591,
+      "balanced_accuracy": 0.3425097986321585,
+      "macro_f1": 0.36200995556732857,
+      "weighted_f1": 0.5882079824586783,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.6079545454545454,
+          "recall": 0.9525222551928784,
+          "f1": 0.7421965317919075,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7549668874172185,
+          "recall": 0.41911764705882354,
+          "f1": 0.5390070921985816,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.5,
+          "recall": 0.09090909090909091,
+          "f1": 0.15384615384615385,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.75,
+          "recall": 0.25,
+          "f1": 0.375,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          321,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          157,
+          114,
+          0,
+          1,
+          0
+        ],
+        [
+          35,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          7,
+          2,
+          0,
+          0,
+          3
+        ]
+      ],
+      "malignant_sensitivity": 0.06578947368421052,
+      "malignant_detected": 5,
+      "malignant_total": 76,
+      "malignant_to_benign_misses": 21,
+      "malignant_to_normal_misses": 50,
+      "benign_to_malignant_false_alarms": 1,
+      "normal_to_malignant_false_alarms": 0,
+      "ewing_recall": 0.09090909090909091,
+      "ewing_precision": 0.5,
+      "ewing_f1": 0.15384615384615385,
+      "chondro_recall": 0.25,
+      "chondro_precision": 0.75,
+      "chondro_f1": 0.375,
+      "osteo_recall": 0.0,
+      "osteo_precision": 0.0,
+      "osteo_f1": 0.0,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 1,
+          "fn": 10,
+          "fp": 1,
+          "recall": 0.09090909090909091
+        },
+        "chondrosarcoma": {
+          "tp": 3,
+          "fn": 9,
+          "fp": 1,
+          "recall": 0.25
+        }
+      }
+    },
+    {
+      "accuracy": 0.41897810218978104,
+      "balanced_accuracy": 0.2448860931353513,
+      "macro_f1": 0.19431419174584044,
+      "weighted_f1": 0.2765098207287625,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8333333333333334,
+          "recall": 0.04451038575667656,
+          "f1": 0.08450704225352113,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.4078549848942598,
+          "recall": 0.989010989010989,
+          "f1": 0.5775401069518716,
+          "support": 273
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.25,
+          "recall": 0.1,
+          "f1": 0.14285714285714285,
+          "support": 10
+        },
+        "CHONDROSARCOMA": {
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666666,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          15,
+          322,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          270,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          54,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          3,
+          1
+        ]
+      ],
+      "malignant_sensitivity": 0.06666666666666667,
+      "malignant_detected": 5,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 70,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 0,
+      "normal_to_malignant_false_alarms": 0,
+      "ewing_recall": 0.1,
+      "ewing_precision": 0.25,
+      "ewing_f1": 0.14285714285714285,
+      "chondro_recall": 0.09090909090909091,
+      "chondro_precision": 1.0,
+      "chondro_f1": 0.16666666666666666,
+      "osteo_recall": 0.0,
+      "osteo_precision": 0.0,
+      "osteo_f1": 0.0,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 1,
+          "fn": 9,
+          "fp": 3,
+          "recall": 0.1
+        },
+        "chondrosarcoma": {
+          "tp": 1,
+          "fn": 10,
+          "fp": 0,
+          "recall": 0.09090909090909091
+        }
+      }
+    },
+    {
+      "accuracy": 0.7587719298245614,
+      "balanced_accuracy": 0.56495984140153,
+      "macro_f1": 0.6100278992856853,
+      "weighted_f1": 0.756877099378385,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8782287822878229,
+          "recall": 0.7062314540059347,
+          "f1": 0.7828947368421053,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.6629526462395543,
+          "recall": 0.875,
+          "f1": 0.7543581616481775,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.8409090909090909,
+          "recall": 0.6981132075471698,
+          "f1": 0.7628865979381443,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.6,
+          "recall": 0.2727272727272727,
+          "f1": 0.375,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.6,
+          "recall": 0.2727272727272727,
+          "f1": 0.375,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          238,
+          97,
+          2,
+          0,
+          0
+        ],
+        [
+          31,
+          238,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          37,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          4,
+          1,
+          2,
+          3
+        ]
+      ],
+      "malignant_sensitivity": 0.6533333333333333,
+      "malignant_detected": 49,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 24,
+      "malignant_to_normal_misses": 2,
+      "benign_to_malignant_false_alarms": 3,
+      "normal_to_malignant_false_alarms": 2,
+      "ewing_recall": 0.2727272727272727,
+      "ewing_precision": 0.6,
+      "ewing_f1": 0.375,
+      "chondro_recall": 0.2727272727272727,
+      "chondro_precision": 0.6,
+      "chondro_f1": 0.375,
+      "osteo_recall": 0.6981132075471698,
+      "osteo_precision": 0.8409090909090909,
+      "osteo_f1": 0.7628865979381443,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 3,
+          "fn": 8,
+          "fp": 2,
+          "recall": 0.2727272727272727
+        },
+        "chondrosarcoma": {
+          "tp": 3,
+          "fn": 8,
+          "fp": 2,
+          "recall": 0.2727272727272727
+        }
+      }
+    },
+    {
+      "accuracy": 0.5657894736842105,
+      "balanced_accuracy": 0.2807320014598772,
+      "macro_f1": 0.2709150570512343,
+      "weighted_f1": 0.5288551614325544,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7772020725388601,
+          "recall": 0.44510385756676557,
+          "f1": 0.5660377358490566,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.48459958932238195,
+          "recall": 0.8676470588235294,
+          "f1": 0.621870882740448,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666666,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          150,
+          187,
+          0,
+          0,
+          0
+        ],
+        [
+          36,
+          236,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          49,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0,
+          3,
+          1
+        ]
+      ],
+      "malignant_sensitivity": 0.05333333333333334,
+      "malignant_detected": 4,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 64,
+      "malignant_to_normal_misses": 7,
+      "benign_to_malignant_false_alarms": 0,
+      "normal_to_malignant_false_alarms": 0,
+      "ewing_recall": 0.0,
+      "ewing_precision": 0.0,
+      "ewing_f1": 0.0,
+      "chondro_recall": 0.09090909090909091,
+      "chondro_precision": 1.0,
+      "chondro_f1": 0.16666666666666666,
+      "osteo_recall": 0.0,
+      "osteo_precision": 0.0,
+      "osteo_f1": 0.0,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 0,
+          "fn": 11,
+          "fp": 3,
+          "recall": 0.0
+        },
+        "chondrosarcoma": {
+          "tp": 1,
+          "fn": 10,
+          "fp": 0,
+          "recall": 0.09090909090909091
+        }
+      }
+    }
+  ],
+  "three_branch_equal": [
+    {
+      "accuracy": 0.691970802919708,
+      "balanced_accuracy": 0.5891177177941884,
+      "macro_f1": 0.5846255793899658,
+      "weighted_f1": 0.6947236389003888,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8914027149321267,
+          "recall": 0.5863095238095238,
+          "f1": 0.7073608617594255,
+          "support": 336
+        },
+        "BENIGN": {
+          "precision": 0.5891472868217055,
+          "recall": 0.8382352941176471,
+          "f1": 0.6919575113808801,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7843137254901961,
+          "recall": 0.7407407407407407,
+          "f1": 0.7619047619047619,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.23529411764705882,
+          "recall": 0.36363636363636365,
+          "f1": 0.2857142857142857,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5555555555555556,
+          "recall": 0.4166666666666667,
+          "f1": 0.47619047619047616,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          197,
+          136,
+          0,
+          2,
+          1
+        ],
+        [
+          24,
+          228,
+          11,
+          7,
+          2
+        ],
+        [
+          0,
+          14,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          4,
+          5
+        ]
+      ],
+      "malignant_sensitivity": 0.7012987012987013,
+      "malignant_detected": 54,
+      "malignant_total": 77,
+      "malignant_to_benign_misses": 23,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 20,
+      "normal_to_malignant_false_alarms": 3,
+      "ewing_recall": 0.36363636363636365,
+      "ewing_precision": 0.23529411764705882,
+      "ewing_f1": 0.2857142857142857,
+      "chondro_recall": 0.4166666666666667,
+      "chondro_precision": 0.5555555555555556,
+      "chondro_f1": 0.47619047619047616,
+      "osteo_recall": 0.7407407407407407,
+      "osteo_precision": 0.7843137254901961,
+      "osteo_f1": 0.7619047619047619,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 4,
+          "fn": 7,
+          "fp": 13,
+          "recall": 0.36363636363636365
+        },
+        "chondrosarcoma": {
+          "tp": 5,
+          "fn": 7,
+          "fp": 4,
+          "recall": 0.4166666666666667
+        }
+      }
+    },
+    {
+      "accuracy": 0.7708029197080292,
+      "balanced_accuracy": 0.671347919330708,
+      "macro_f1": 0.6388286009950936,
+      "weighted_f1": 0.7655829405138969,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7663316582914573,
+          "recall": 0.9050445103857567,
+          "f1": 0.8299319727891157,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.8316831683168316,
+          "recall": 0.6176470588235294,
+          "f1": 0.7088607594936709,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7678571428571429,
+          "recall": 0.8113207547169812,
+          "f1": 0.7889908256880734,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.3,
+          "recall": 0.2727272727272727,
+          "f1": 0.2857142857142857,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.47368421052631576,
+          "recall": 0.75,
+          "f1": 0.5806451612903226,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          305,
+          29,
+          1,
+          1,
+          1
+        ],
+        [
+          88,
+          168,
+          11,
+          3,
+          2
+        ],
+        [
+          4,
+          5,
+          43,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          7
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          9
+        ]
+      ],
+      "malignant_sensitivity": 0.868421052631579,
+      "malignant_detected": 66,
+      "malignant_total": 76,
+      "malignant_to_benign_misses": 5,
+      "malignant_to_normal_misses": 5,
+      "benign_to_malignant_false_alarms": 16,
+      "normal_to_malignant_false_alarms": 3,
+      "ewing_recall": 0.2727272727272727,
+      "ewing_precision": 0.3,
+      "ewing_f1": 0.2857142857142857,
+      "chondro_recall": 0.75,
+      "chondro_precision": 0.47368421052631576,
+      "chondro_f1": 0.5806451612903226,
+      "osteo_recall": 0.8113207547169812,
+      "osteo_precision": 0.7678571428571429,
+      "osteo_f1": 0.7889908256880734,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 3,
+          "fn": 8,
+          "fp": 7,
+          "recall": 0.2727272727272727
+        },
+        "chondrosarcoma": {
+          "tp": 9,
+          "fn": 3,
+          "fp": 10,
+          "recall": 0.75
+        }
+      }
+    },
+    {
+      "accuracy": 0.7328467153284671,
+      "balanced_accuracy": 0.6831673854225783,
+      "macro_f1": 0.6586934182292666,
+      "weighted_f1": 0.7359583361603927,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8467153284671532,
+          "recall": 0.6884272997032641,
+          "f1": 0.7594108019639935,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.6489675516224189,
+          "recall": 0.8058608058608059,
+          "f1": 0.7189542483660131,
+          "support": 273
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.8409090909090909,
+          "recall": 0.6851851851851852,
+          "f1": 0.7551020408163265,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.42857142857142855,
+          "recall": 0.6,
+          "f1": 0.5,
+          "support": 10
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5,
+          "recall": 0.6363636363636364,
+          "f1": 0.56,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          232,
+          99,
+          1,
+          3,
+          2
+        ],
+        [
+          40,
+          220,
+          6,
+          4,
+          3
+        ],
+        [
+          0,
+          15,
+          37,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          6,
+          1
+        ],
+        [
+          1,
+          3,
+          0,
+          0,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.7066666666666667,
+      "malignant_detected": 53,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 20,
+      "malignant_to_normal_misses": 2,
+      "benign_to_malignant_false_alarms": 13,
+      "normal_to_malignant_false_alarms": 6,
+      "ewing_recall": 0.6,
+      "ewing_precision": 0.42857142857142855,
+      "ewing_f1": 0.5,
+      "chondro_recall": 0.6363636363636364,
+      "chondro_precision": 0.5,
+      "chondro_f1": 0.56,
+      "osteo_recall": 0.6851851851851852,
+      "osteo_precision": 0.8409090909090909,
+      "osteo_f1": 0.7551020408163265,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 4,
+          "fp": 8,
+          "recall": 0.6
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 7,
+          "recall": 0.6363636363636364
+        }
+      }
+    },
+    {
+      "accuracy": 0.7660818713450293,
+      "balanced_accuracy": 0.6788847710498811,
+      "macro_f1": 0.6541798863312847,
+      "weighted_f1": 0.7689858499711046,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8622950819672132,
+          "recall": 0.7804154302670623,
+          "f1": 0.8193146417445483,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7157534246575342,
+          "recall": 0.7683823529411765,
+          "f1": 0.7411347517730497,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6557377049180327,
+          "recall": 0.7547169811320755,
+          "f1": 0.7017543859649122,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.35714285714285715,
+          "recall": 0.45454545454545453,
+          "f1": 0.4,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5833333333333334,
+          "recall": 0.6363636363636364,
+          "f1": 0.6086956521739131,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          263,
+          66,
+          6,
+          1,
+          1
+        ],
+        [
+          42,
+          209,
+          15,
+          4,
+          2
+        ],
+        [
+          0,
+          12,
+          40,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          5,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.7733333333333333,
+      "malignant_detected": 58,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 17,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 21,
+      "normal_to_malignant_false_alarms": 8,
+      "ewing_recall": 0.45454545454545453,
+      "ewing_precision": 0.35714285714285715,
+      "ewing_f1": 0.4,
+      "chondro_recall": 0.6363636363636364,
+      "chondro_precision": 0.5833333333333334,
+      "chondro_f1": 0.6086956521739131,
+      "osteo_recall": 0.7547169811320755,
+      "osteo_precision": 0.6557377049180327,
+      "osteo_f1": 0.7017543859649122,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 9,
+          "recall": 0.45454545454545453
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 5,
+          "recall": 0.6363636363636364
+        }
+      }
+    },
+    {
+      "accuracy": 0.7690058479532164,
+      "balanced_accuracy": 0.6817058691793161,
+      "macro_f1": 0.6673814968135682,
+      "weighted_f1": 0.7700719655240579,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8409090909090909,
+          "recall": 0.7685459940652819,
+          "f1": 0.8031007751937984,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7167235494880546,
+          "recall": 0.7720588235294118,
+          "f1": 0.7433628318584071,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7666666666666667,
+          "recall": 0.8679245283018868,
+          "f1": 0.8141592920353983,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.45454545454545453,
+          "recall": 0.45454545454545453,
+          "f1": 0.45454545454545453,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5,
+          "recall": 0.5454545454545454,
+          "f1": 0.5217391304347826,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          259,
+          72,
+          1,
+          3,
+          2
+        ],
+        [
+          48,
+          210,
+          10,
+          1,
+          3
+        ],
+        [
+          1,
+          6,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          5,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          2,
+          6
+        ]
+      ],
+      "malignant_sensitivity": 0.84,
+      "malignant_detected": 63,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 11,
+      "malignant_to_normal_misses": 1,
+      "benign_to_malignant_false_alarms": 14,
+      "normal_to_malignant_false_alarms": 6,
+      "ewing_recall": 0.45454545454545453,
+      "ewing_precision": 0.45454545454545453,
+      "ewing_f1": 0.45454545454545453,
+      "chondro_recall": 0.5454545454545454,
+      "chondro_precision": 0.5,
+      "chondro_f1": 0.5217391304347826,
+      "osteo_recall": 0.8679245283018868,
+      "osteo_precision": 0.7666666666666667,
+      "osteo_f1": 0.8141592920353983,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 6,
+          "recall": 0.45454545454545453
+        },
+        "chondrosarcoma": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 6,
+          "recall": 0.5454545454545454
+        }
+      }
+    }
+  ],
+  "three_branch_prereg": [
+    {
+      "accuracy": 0.7328467153284671,
+      "balanced_accuracy": 0.6795412104235634,
+      "macro_f1": 0.6459655673485832,
+      "weighted_f1": 0.7358421750454747,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8870967741935484,
+          "recall": 0.6547619047619048,
+          "f1": 0.7534246575342466,
+          "support": 336
+        },
+        "BENIGN": {
+          "precision": 0.6416184971098265,
+          "recall": 0.8161764705882353,
+          "f1": 0.7184466019417476,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7741935483870968,
+          "recall": 0.8888888888888888,
+          "f1": 0.8275862068965517,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.3125,
+          "recall": 0.45454545454545453,
+          "f1": 0.37037037037037035,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5833333333333334,
+          "f1": 0.56,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          220,
+          112,
+          0,
+          2,
+          2
+        ],
+        [
+          28,
+          222,
+          14,
+          6,
+          2
+        ],
+        [
+          0,
+          6,
+          48,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          5,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          3,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.8441558441558441,
+      "malignant_detected": 65,
+      "malignant_total": 77,
+      "malignant_to_benign_misses": 12,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 22,
+      "normal_to_malignant_false_alarms": 4,
+      "ewing_recall": 0.45454545454545453,
+      "ewing_precision": 0.3125,
+      "ewing_f1": 0.37037037037037035,
+      "chondro_recall": 0.5833333333333334,
+      "chondro_precision": 0.5384615384615384,
+      "chondro_f1": 0.56,
+      "osteo_recall": 0.8888888888888888,
+      "osteo_precision": 0.7741935483870968,
+      "osteo_f1": 0.8275862068965517,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 11,
+          "recall": 0.45454545454545453
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 5,
+          "fp": 6,
+          "recall": 0.5833333333333334
+        }
+      }
+    },
+    {
+      "accuracy": 0.7678832116788321,
+      "balanced_accuracy": 0.6595001447601756,
+      "macro_f1": 0.626889722207953,
+      "weighted_f1": 0.76271364409426,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.7760416666666666,
+          "recall": 0.884272997032641,
+          "f1": 0.826629680998613,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.8037383177570093,
+          "recall": 0.6323529411764706,
+          "f1": 0.7078189300411523,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7377049180327869,
+          "recall": 0.8490566037735849,
+          "f1": 0.7894736842105263,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.25,
+          "recall": 0.18181818181818182,
+          "f1": 0.21052631578947367,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5,
+          "recall": 0.75,
+          "f1": 0.6,
+          "support": 12
+        }
+      },
+      "confusion_matrix": [
+        [
+          298,
+          35,
+          3,
+          1,
+          0
+        ],
+        [
+          83,
+          172,
+          11,
+          3,
+          3
+        ],
+        [
+          2,
+          5,
+          45,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          6
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          9
+        ]
+      ],
+      "malignant_sensitivity": 0.868421052631579,
+      "malignant_detected": 66,
+      "malignant_total": 76,
+      "malignant_to_benign_misses": 7,
+      "malignant_to_normal_misses": 3,
+      "benign_to_malignant_false_alarms": 17,
+      "normal_to_malignant_false_alarms": 4,
+      "ewing_recall": 0.18181818181818182,
+      "ewing_precision": 0.25,
+      "ewing_f1": 0.21052631578947367,
+      "chondro_recall": 0.75,
+      "chondro_precision": 0.5,
+      "chondro_f1": 0.6,
+      "osteo_recall": 0.8490566037735849,
+      "osteo_precision": 0.7377049180327869,
+      "osteo_f1": 0.7894736842105263,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 2,
+          "fn": 9,
+          "fp": 6,
+          "recall": 0.18181818181818182
+        },
+        "chondrosarcoma": {
+          "tp": 9,
+          "fn": 3,
+          "fp": 9,
+          "recall": 0.75
+        }
+      }
+    },
+    {
+      "accuracy": 0.7532846715328467,
+      "balanced_accuracy": 0.7377023218566247,
+      "macro_f1": 0.6908557837686718,
+      "weighted_f1": 0.7561887685091753,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8445945945945946,
+          "recall": 0.7418397626112759,
+          "f1": 0.7898894154818326,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.6840390879478827,
+          "recall": 0.7692307692307693,
+          "f1": 0.7241379310344828,
+          "support": 273
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7884615384615384,
+          "recall": 0.7592592592592593,
+          "f1": 0.7735849056603774,
+          "support": 54
+        },
+        "EWING": {
+          "precision": 0.42857142857142855,
+          "recall": 0.6,
+          "f1": 0.5,
+          "support": 10
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5625,
+          "recall": 0.8181818181818182,
+          "f1": 0.6666666666666666,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          250,
+          82,
+          2,
+          2,
+          1
+        ],
+        [
+          45,
+          210,
+          9,
+          5,
+          4
+        ],
+        [
+          1,
+          11,
+          41,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          9
+        ]
+      ],
+      "malignant_sensitivity": 0.7866666666666666,
+      "malignant_detected": 59,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 15,
+      "malignant_to_normal_misses": 1,
+      "benign_to_malignant_false_alarms": 18,
+      "normal_to_malignant_false_alarms": 5,
+      "ewing_recall": 0.6,
+      "ewing_precision": 0.42857142857142855,
+      "ewing_f1": 0.5,
+      "chondro_recall": 0.8181818181818182,
+      "chondro_precision": 0.5625,
+      "chondro_f1": 0.6666666666666666,
+      "osteo_recall": 0.7592592592592593,
+      "osteo_precision": 0.7884615384615384,
+      "osteo_f1": 0.7735849056603774,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 4,
+          "fp": 8,
+          "recall": 0.6
+        },
+        "chondrosarcoma": {
+          "tp": 9,
+          "fn": 2,
+          "fp": 7,
+          "recall": 0.8181818181818182
+        }
+      }
+    },
+    {
+      "accuracy": 0.7690058479532164,
+      "balanced_accuracy": 0.7070585780209442,
+      "macro_f1": 0.6714078693145235,
+      "weighted_f1": 0.7723725725656757,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8590163934426229,
+          "recall": 0.7774480712166172,
+          "f1": 0.8161993769470405,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7222222222222222,
+          "recall": 0.7647058823529411,
+          "f1": 0.7428571428571429,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.6935483870967742,
+          "recall": 0.8113207547169812,
+          "f1": 0.7478260869565218,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5454545454545454,
+          "f1": 0.41379310344827586,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.6363636363636364,
+          "recall": 0.6363636363636364,
+          "f1": 0.6363636363636364,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          262,
+          67,
+          4,
+          2,
+          2
+        ],
+        [
+          43,
+          208,
+          15,
+          6,
+          0
+        ],
+        [
+          0,
+          9,
+          43,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          6,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.8266666666666667,
+      "malignant_detected": 62,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 13,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 21,
+      "normal_to_malignant_false_alarms": 8,
+      "ewing_recall": 0.5454545454545454,
+      "ewing_precision": 0.3333333333333333,
+      "ewing_f1": 0.41379310344827586,
+      "chondro_recall": 0.6363636363636364,
+      "chondro_precision": 0.6363636363636364,
+      "chondro_f1": 0.6363636363636364,
+      "osteo_recall": 0.8113207547169812,
+      "osteo_precision": 0.6935483870967742,
+      "osteo_f1": 0.7478260869565218,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 6,
+          "fn": 5,
+          "fp": 12,
+          "recall": 0.5454545454545454
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 4,
+          "recall": 0.6363636363636364
+        }
+      }
+    },
+    {
+      "accuracy": 0.7733918128654971,
+      "balanced_accuracy": 0.7074348571724551,
+      "macro_f1": 0.6919762255840659,
+      "weighted_f1": 0.7740646295512678,
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.8464052287581699,
+          "recall": 0.7685459940652819,
+          "f1": 0.8055987558320373,
+          "support": 337
+        },
+        "BENIGN": {
+          "precision": 0.7167235494880546,
+          "recall": 0.7720588235294118,
+          "f1": 0.7433628318584071,
+          "support": 272
+        },
+        "OSTEOSARCOMA": {
+          "precision": 0.7619047619047619,
+          "recall": 0.9056603773584906,
+          "f1": 0.8275862068965517,
+          "support": 53
+        },
+        "EWING": {
+          "precision": 0.5555555555555556,
+          "recall": 0.45454545454545453,
+          "f1": 0.5,
+          "support": 11
+        },
+        "CHONDROSARCOMA": {
+          "precision": 0.5384615384615384,
+          "recall": 0.6363636363636364,
+          "f1": 0.5833333333333334,
+          "support": 11
+        }
+      },
+      "confusion_matrix": [
+        [
+          259,
+          72,
+          1,
+          3,
+          2
+        ],
+        [
+          47,
+          210,
+          11,
+          1,
+          3
+        ],
+        [
+          0,
+          5,
+          48,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          5,
+          1
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          7
+        ]
+      ],
+      "malignant_sensitivity": 0.8533333333333334,
+      "malignant_detected": 64,
+      "malignant_total": 75,
+      "malignant_to_benign_misses": 11,
+      "malignant_to_normal_misses": 0,
+      "benign_to_malignant_false_alarms": 15,
+      "normal_to_malignant_false_alarms": 6,
+      "ewing_recall": 0.45454545454545453,
+      "ewing_precision": 0.5555555555555556,
+      "ewing_f1": 0.5,
+      "chondro_recall": 0.6363636363636364,
+      "chondro_precision": 0.5384615384615384,
+      "chondro_f1": 0.5833333333333334,
+      "osteo_recall": 0.9056603773584906,
+      "osteo_precision": 0.7619047619047619,
+      "osteo_f1": 0.8275862068965517,
+      "rare_class_audit": {
+        "ewing": {
+          "tp": 5,
+          "fn": 6,
+          "fp": 4,
+          "recall": 0.45454545454545453
+        },
+        "chondrosarcoma": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 6,
+          "recall": 0.6363636363636364
+        }
+      }
+    }
+  ]
+}

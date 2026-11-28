@@ -1,0 +1,34 @@
+{
+  "gate_timestamp": "2026-09-15T23:45:00Z",
+  "current_counts": {
+    "ewings_sarcoma_unique_patients": 19,
+    "chondrosarcoma_unique_patients": 16,
+    "total_rare_class_patients": 35,
+    "total_rare_class_radiographs": 48
+  },
+  "minimum_research_gate": {
+    "target_per_class": 50,
+    "target_combined_patients": 100,
+    "ewing_progress_pct": 38.0,
+    "chondrosarcoma_progress_pct": 32.0,
+    "combined_progress_pct": 35.0,
+    "ewing_remaining_gap": 31,
+    "chondrosarcoma_remaining_gap": 34,
+    "RETRAINING_ELIGIBLE": false
+  },
+  "preferred_research_gate": {
+    "target_per_class": 100,
+    "target_combined_patients": 200,
+    "ewing_progress_pct": 19.0,
+    "chondrosarcoma_progress_pct": 16.0,
+    "combined_progress_pct": 17.5,
+    "ewing_remaining_gap": 81,
+    "chondrosarcoma_remaining_gap": 84,
+    "PREFERRED_RETRAINING_ELIGIBLE": false
+  },
+  "gate_evaluation_summary": {
+    "status": "RETRAINING_EMBARGO_ACTIVE",
+    "decision": "RARE-CLASS ACQUISITION INSUFFICIENT \u2014 RETRAINING NOT ELIGIBLE",
+    "justification": "Ewing unique patient count (19/50, 38.0%) and Chondrosarcoma unique patient count (16/50, 32.0%) are below the minimum project governance threshold of 50 unique patients per rare class. Blind retraining on under-represented cohorts risks severe overfitting and false clinical confidence."
+  }
+}

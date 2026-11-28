@@ -1,0 +1,31 @@
+study_group_id,class_name,member_count,image_filenames,splits,evidence_type,anatomical_site,view_diversity
+EW_STUDY_001,ewings_sarcoma,5,IMG000019.png; IMG000020.png; IMG000021.png; IMG000022.png; IMG000023.png,TRAIN,"Sequential study series (H=3056, W=1723-2232, multi-projection)",Long bone diaphysis/metaphysis,Multi-angle projections
+EW_STUDY_002,ewings_sarcoma,1,IMG000026.png,TRAIN,Singleton acquisition,Femur/pelvis,AP
+EW_STUDY_003,ewings_sarcoma,2,IMG000030.png; IMG000031.png,VAL,"Sequential pair (2544x3056, AP and lateral orthogonal projections)",Lower extremity long bone,Bi-planar (AP + Lateral)
+EW_STUDY_004,ewings_sarcoma,2,IMG000607.png; IMG000608.png,TRAIN,"Sequential pair (2172x1972 & 2284x2124, paired views)",Long bone,Paired projections
+EW_STUDY_005,ewings_sarcoma,1,IMG001379.png,VAL,Singleton acquisition (2766x1099),Upper extremity/humerus,AP
+EW_STUDY_006,ewings_sarcoma,1,IMG001413.png,TRAIN,Singleton acquisition (1484x1628),Long bone diaphysis,AP
+EW_STUDY_007,ewings_sarcoma,1,IMG001439.png,TRAIN,Singleton acquisition (1150x1068),Fibula/tibia,AP
+EW_STUDY_008,ewings_sarcoma,1,IMG001453.png,TRAIN,Singleton acquisition (874x2133),Lower extremity,Lateral
+EW_STUDY_009,ewings_sarcoma,2,IMG001599.png; IMG001600.png,TRAIN,"Sequential pair (1242x958 & 1412x711, paired study)",Femur/knee,AP + Oblique
+EW_STUDY_010,ewings_sarcoma,1,IMG001633.png,TRAIN,Singleton acquisition (862x2132),Tibia/fibula,AP
+EW_STUDY_011,ewings_sarcoma,2,IMG001717.png; IMG001718.png,TRAIN,"Sequential pair (661x1500 & 889x1500, orthogonal views)",Humerus/radius,Bi-planar (AP + Lat)
+EW_STUDY_012,ewings_sarcoma,2,IMG001747.png; IMG001748.png,TRAIN,"Sequential pair (1024x1162, identical resolution study pair)",Femoral shaft,AP + Lateral
+EW_STUDY_013,ewings_sarcoma,1,IMG001764.png,TRAIN,Singleton acquisition (1024x851),Pelvis/ilium,AP
+EW_STUDY_014,ewings_sarcoma,1,IMG001835.png,TRAIN,Singleton acquisition (1024x1304),Tibia,AP
+EW_STUDY_015,ewings_sarcoma,2,IMG001865.png; IMG001866.png,TRAIN,"Sequential pair (550x1029 & 575x1027, paired views)",Long bone,AP + Oblique
+EW_STUDY_016,ewings_sarcoma,1,CASE-EW-02.png,TRAIN,Pre-processed cropped case patch (384x384),Diaphysis,Cropped Patch
+CS_STUDY_001,chondrosarcoma,1,IMG000001.png,TRAIN,Singleton acquisition (3213x2397),Pelvis / Ilium,AP Pelvis
+CS_STUDY_002,chondrosarcoma,2,IMG000011.png; IMG000012.png,VAL,"Sequential pair (3320x3408 & 2800x3408, AP + Lateral knee study)",Distal Femur / Knee,Bi-planar (AP + Lateral)
+CS_STUDY_003,chondrosarcoma,1,IMG000032.png,TRAIN,Singleton acquisition (2544x3056),Proximal Femur,AP Hip
+CS_STUDY_004,chondrosarcoma,2,IMG000210.png; IMG000211.png,TRAIN,"Sequential pair (1344x1746, identical resolution study pair)",Proximal Humerus,Bi-planar (AP + Lateral)
+CS_STUDY_005,chondrosarcoma,1,IMG000223.png,TRAIN,Singleton acquisition (2829x2829),Pelvis / Acetabulum,AP
+CS_STUDY_006,chondrosarcoma,1,IMG000880.png,TRAIN,Singleton acquisition (1472x1887),Femur,AP
+CS_STUDY_007,chondrosarcoma,1,IMG001390.png,TRAIN,Singleton acquisition (474x1017),Phalanx / Hand,AP
+CS_STUDY_008,chondrosarcoma,1,IMG001406.png,TRAIN,Singleton acquisition (2979x2362),Pelvis,AP
+CS_STUDY_009,chondrosarcoma,1,IMG001492.png,TRAIN,Singleton acquisition (1448x2132),Tibia / Knee,Lateral
+CS_STUDY_010,chondrosarcoma,1,IMG001716.png,TRAIN,Singleton acquisition (1024x842),Proximal Humerus,AP
+CS_STUDY_011,chondrosarcoma,1,IMG001767.png,TRAIN,Singleton acquisition (521x837),Scapula / Shoulder,AP
+CS_STUDY_012,chondrosarcoma,1,IMG001827.png,TRAIN,Singleton acquisition (1019x1176),Femur,AP
+CS_STUDY_013,chondrosarcoma,1,IMG001838.png,TRAIN,Singleton acquisition (764x396),Rib / Thorax,Oblique
+CS_STUDY_014,chondrosarcoma,1,CASE-CS-03.png,TRAIN,Pre-processed cropped case patch (384x384),Bone shaft,Cropped Patch

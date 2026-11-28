@@ -1,0 +1,48 @@
+{
+  "dataset": "val_fold0",
+  "condition": "baseline",
+  "classes": [
+    "NORMAL",
+    "BENIGN",
+    "OSTEOSARCOMA",
+    "EWING",
+    "CHONDROSARCOMA"
+  ],
+  "matrix": [
+    [
+      336,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      271,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      54,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      11,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      12
+    ]
+  ]
+}

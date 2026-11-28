@@ -1,0 +1,76 @@
+{
+  "parameter_differences": [
+    {
+      "field": "training_manifest",
+      "category": "DATA",
+      "original": "outputs/splits/train_split.csv",
+      "clean": "outputs/splits/phase32_clean_train.csv",
+      "impact": "CRITICAL: Clean split excludes 622 samples (partitioned into clean val N=503 and clean reserve N=507)."
+    },
+    {
+      "field": "training_n",
+      "category": "DATA",
+      "original": 2980,
+      "clean": 2358,
+      "impact": "HIGH: Clean train cohort is 20.87% smaller than historical train cohort."
+    },
+    {
+      "field": "class_counts_train",
+      "category": "DATA",
+      "original": {
+        "NORMAL": 1499,
+        "BENIGN": 1213,
+        "MALIGNANT": 268
+      },
+      "clean": {
+        "NORMAL": 1184,
+        "BENIGN": 955,
+        "MALIGNANT": 219
+      },
+      "impact": "MODERATE: Normal: 1500->1184, Benign: 1213->955, Malignant: 267->219."
+    },
+    {
+      "field": "evaluation_cohort_relationship",
+      "category": "DATA",
+      "original": "Clean Val N=503 contains 434 images (86.28%) that were IN-SAMPLE for original B2 training.",
+      "clean": "Clean Val N=503 is 100% OUT-OF-SAMPLE with zero sample overlap.",
+      "impact": "PRIMARY ROOT CAUSE: In-sample evaluation leakage vs strictly out-of-sample generalization."
+    },
+    {
+      "field": "architecture",
+      "category": "ARCHITECTURE",
+      "original": "nn.Sequential(nn.Dropout(p=0.2), nn.Linear(1280, 3))",
+      "clean": "nn.Sequential(nn.Dropout(p=0.2), nn.Linear(1280, 3))",
+      "impact": "NONE: Bitwise identical model architecture."
+    },
+    {
+      "field": "class_weights",
+      "category": "WEIGHTING",
+      "original": [
+        0.8,
+        1.0,
+        2.5
+      ],
+      "clean": [
+        0.8,
+        1.0,
+        2.5
+      ],
+      "impact": "NONE: Identical class penalty weights."
+    },
+    {
+      "field": "optimizer",
+      "category": "OPTIMIZER",
+      "original": "AdamW(lr=1e-3, wd=1e-2)",
+      "clean": "AdamW(lr=1e-3, wd=1e-2)",
+      "impact": "NONE: Identical optimization algorithm and hyperparameters."
+    },
+    {
+      "field": "epochs_and_selection",
+      "category": "CHECKPOINT_SELECTION",
+      "original": "35 epochs, final epoch checkpoint",
+      "clean": "35 epochs, final epoch checkpoint",
+      "impact": "NONE: Identical training budget and stopping criterion."
+    }
+  ]
+}
